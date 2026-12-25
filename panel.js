@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   El Manijero Radio · panel.js v2.2
+   El Manijero Radio · panel.js v2.3
    Arquitectura: el frontend SOLO reproduce. El backend decide todo.
    1. Al entrar: sincroniza con el estado actual del backend
    2. Cuando un tema termina: reporta el fin y pregunta al backend qué sigue
@@ -20,6 +20,7 @@ let estadoPanel      = 'idle';
 let audioGenId       = 0;
 let idSonandoActual  = null; // ID del tema que el backend dice que suena
 let _ultimoCambioLocalMs = 0; // timestamp del último cambio de tema hecho por este navegador
+let _inicioTemaMs = 0; // cuándo empezó (según el backend) el tema que está al aire
 let _temaSonandoID = null; // ID del tema que YA está sonando de verdad ahora mismo
 
 // ── Web Audio API ──────────────────────────────────────────────────────────
@@ -36,9 +37,8 @@ let audioEl         = null;
 let knobValue    = 72;
 let bassValue    = 50;
 let trebleValue  = 50;
+let oyentesTema  = null; // corta los avisos del tema anterior
 let knobDragging = null;
-let knobStartY   = 0;
-let knobStartVal = 0;
 
 // ── Timers ─────────────────────────────────────────────────────────────────
 let pollingTimer  = null;
@@ -109,8 +109,8 @@ async function sincronizarEntrada() {
         idSonandoActual = estado.ID;
         renderTemaActual(biblioteca[indexActual], indexActual);
         renderCola(biblioteca.slice(indexActual + 1, indexActual + 6));
-        // Guardar offset para cuando el usuario presione play
-        biblioteca[indexActual]._offsetSeg = estado.OffsetSeg || 0;
+        setCopiloto('La radio está al aire. Tocá "Escuchar" y sumate.');
+        _inicioTemaMs = Date.now() - (estado.OffsetSeg || 0) * 1000;
       } else {
         renderBibliotecaCargada();
       }
@@ -138,6 +138,9 @@ async function sincronizarConBackend() {
     const estado = await res.json();
 
     if (!estado.ok || !estado.AudioURL) return;
+    if (estado.ID === idSonandoActual && estadoPanel !== 'playing' && (estado.OffsetSeg || 0) < (estado.DuracionSeg || Infinity)) {
+      _inicioTemaMs = Date.now() - (estado.OffsetSeg || 0) * 1000;
+    }
 
    // Si el backend dice que suena algo distinto a lo que reproduce el panel
     // Pero si ESTE navegador ya cambió de tema hace poco (por su cuenta),
@@ -147,6 +150,7 @@ async function sincronizarConBackend() {
     if (estado.ID !== idSonandoActual && (Date.now() - _ultimoCambioLocalMs) > margenGraciaMs) {
       console.log('🔄 Backend cambió tema → sincronizando:', estado.ID);
       idSonandoActual = estado.ID;
+      _inicioTemaMs = Date.now() - (estado.OffsetSeg || 0) * 1000;
 
       // Buscar en biblioteca local
       let idx = biblioteca.findIndex(t => t.ID === estado.ID);
@@ -217,9 +221,7 @@ function initAudioContext() {
 
 function conectarAudioEl(el) {
   if (!audioCtx) initAudioContext();
-  if (sourceNode) {
-    try { sourceNode.disconnect(); } catch(e) {}
-  }
+  if (sourceNode) return; // un solo reproductor, se conecta una sola vez
   sourceNode = audioCtx.createMediaElementSource(el);
   sourceNode.connect(bassFilter);
 }
@@ -258,61 +260,36 @@ function detenerVU() {
 // CONTROL DE REPRODUCCIÓN
 // ══════════════════════════════════════════════════════════════════════════
 
-function iniciarMilonga() {
-  if (!biblioteca.length) return;
-  if (estadoPanel === 'paused') { reanudar(); return; }
-  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+// Un solo botón, como cualquier radio: escuchar o no escuchar.
+// Al volver a escuchar se entra a lo que está al aire en ese momento.
+function alternarEscucha() {
+  if (estadoPanel === 'playing') dejarDeEscuchar();
+  else escuchar();
+}
+
+function escuchar() {
+  if (!biblioteca.length || estadoPanel === 'playing') return;
   estadoPanel = 'playing';
-  actualizarBotones();
-  actualizarLiveBadge();
-
-  const tema      = biblioteca[indexActual];
-  const offsetSeg = tema._offsetSeg || 0;
-  tema._offsetSeg = 0;
-
-  if (tema.AudioURL) {
-    reproducirAudio(tema, offsetSeg);
+  const tema = biblioteca[indexActual];
+  if (tema && tema.AudioURL) {
+    reproducirAudio(tema, Math.max(0, (Date.now() - _inicioTemaMs) / 1000));
+    actualizarCopilotoParaTema(tema, indexActual);
   } else {
-    // Sin audio → sincronizar con backend
     sincronizarConBackend();
   }
-}
-
-function pausarMilonga() {
-  if (estadoPanel !== 'playing') return;
-  estadoPanel = 'paused';
-  if (audioEl && !audioEl.paused) audioEl.pause();
-  if (audioCtx) audioCtx.suspend();
-  detenerVU();
-  activarRing(false);
   actualizarBotones();
   actualizarLiveBadge();
-  setCopiloto('Radio en pausa. Tocá "Continuar" cuando quieras seguir.');
 }
 
-function reanudar() {
-  estadoPanel = 'playing';
-  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-  if (audioEl && audioEl.paused) audioEl.play();
-  actualizarBotones();
-  actualizarLiveBadge();
-  activarRing(true);
-  iniciarVU();
-}
-
-function stopMilonga() {
+function dejarDeEscuchar() {
   estadoPanel = 'stopped';
   detenerAudio();
   detenerVU();
   activarRing(false);
+  resetProgressUI();
   actualizarBotones();
   actualizarLiveBadge();
-  resetProgressUI();
-  setEl('time-total', '0:00');
-  setEl('now-name', '—');
-  setEl('now-orq',  '—');
-  setCopiloto('Radio detenida. Cuando quieras volvés a entrar y seguimos.');
-  renderCola([]);
+  setCopiloto('La radio sigue al aire. Cuando quieras, tocá "Escuchar" y te sumás.');
 }
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -328,18 +305,23 @@ function reproducirAudio(tema, offsetSeg) {
 
   const miGenId = ++audioGenId;
 
-  if (audioEl) {
-    try { audioEl.pause(); } catch(e) {}
+  // Siempre el mismo reproductor: el celular lo habilita una vez, con el toque
+  // en "Escuchar", y después deja pasar los temas siguientes.
+  if (!audioEl) {
+    audioEl = new Audio();
+    audioEl.crossOrigin = 'anonymous';
+    audioEl.preload = 'auto';
   }
+  if (oyentesTema) oyentesTema.abort();
+  oyentesTema = new AbortController();
+  const opc = { signal: oyentesTema.signal };
+  const el = audioEl;
+  try { conectarAudioEl(el); } catch(e) { console.warn('Web Audio no disponible:', e); }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  el.src = tema.AudioURL;
 
-  const el = new Audio();
-  el.crossOrigin = 'anonymous';
-  el.src         = tema.AudioURL;
-  el.preload     = 'auto';
-  audioEl        = el;
   let yaReportado = false; // evita reportar el fin de ESTE tema más de una vez
- 
-   function reportarUnaVez() {
+  function reportarUnaVez() {
     if (yaReportado) return;
     yaReportado = true;
     _reportarFinYSincronizar(tema.ID);
@@ -348,29 +330,19 @@ function reproducirAudio(tema, offsetSeg) {
     if (audioGenId !== miGenId || !el.duration || isNaN(el.duration)) return;
     setEl('time-total', fmt(Math.floor(el.duration)));
   }
-  el.addEventListener('loadedmetadata', actualizarDuracion);
-  el.addEventListener('durationchange',  actualizarDuracion);
+  el.addEventListener('loadedmetadata', function () {
+    actualizarDuracion();
+    if (offsetSeg > 0 && el.duration && offsetSeg < el.duration) el.currentTime = offsetSeg;
+  }, opc);
+  el.addEventListener('durationchange', actualizarDuracion, opc);
 
-  el.addEventListener('canplaythrough', function onReady() {
-    el.removeEventListener('canplaythrough', onReady);
+  el.addEventListener('playing', function () {
     if (audioGenId !== miGenId) return;
-
-    try { conectarAudioEl(el); } catch(e) { console.warn('Web Audio no disponible:', e); }
-
-    if (offsetSeg > 0 && el.duration && offsetSeg < el.duration) {
-      el.currentTime = offsetSeg;
-    }
 
     if (cortinaGainNode) {
       cortinaGainNode.gain.cancelScheduledValues(audioCtx.currentTime);
       cortinaGainNode.gain.setValueAtTime(1, audioCtx.currentTime);
     }
-
-   el.play().catch(function (err) {
-      if (audioGenId !== miGenId) return;
-      console.warn('Error reproduciendo:', err);
-      // Sin llamar avanzarTema — esperar al polling
-    });
 
     resetProgressUI();
     activarRing(true);
@@ -390,10 +362,10 @@ function reproducirAudio(tema, offsetSeg) {
       });
 
       navigator.mediaSession.setActionHandler('play', function () {
-        if (estadoPanel === 'paused') reanudar();
+        escuchar();
       });
       navigator.mediaSession.setActionHandler('pause', function () {
-        if (estadoPanel === 'playing') pausarMilonga();
+        if (estadoPanel === 'playing') dejarDeEscuchar();
       });
       navigator.mediaSession.setActionHandler('previoustrack', null);
       navigator.mediaSession.setActionHandler('nexttrack', null);
@@ -418,21 +390,21 @@ function reproducirAudio(tema, offsetSeg) {
         reportarUnaVez();
       }, restante * 1000);
     }
-  }, { once: true });
+  }, { once: true, signal: oyentesTema.signal });
 
   // Tema terminó naturalmente → reportar fin y sincronizar
  el.addEventListener('ended', function () {
     if (audioGenId !== miGenId) return;
     detenerVU();
     reportarUnaVez();
-  });
+  }, opc);
 
   el.addEventListener('error', function () {
     if (audioGenId !== miGenId) return;
     console.warn('Error de audio:', tema.Titulo);
     detenerVU();
     reportarUnaVez();
-  });
+  }, opc);
    
   el.addEventListener('timeupdate', function () {
     if (audioGenId !== miGenId || !el.duration) return;
@@ -440,6 +412,13 @@ function reproducirAudio(tema, offsetSeg) {
     const pf  = document.getElementById('progress-fill');
     if (pf) pf.style.width = pct.toFixed(1) + '%';
     setEl('time-current', fmt(el.currentTime));
+  }, opc);
+
+  // Se pide reproducir acá mismo, dentro del toque de la persona
+  el.play().catch(function (err) {
+    if (audioGenId !== miGenId) return;
+    console.warn('Error reproduciendo:', err);
+    if (err && err.name === 'NotAllowedError') dejarDeEscuchar();
   });
 }
 
@@ -469,6 +448,7 @@ async function _reportarFinYSincronizar(idTemaFinalizado, intento) {
 
       if (idx !== -1 && estadoPanel === 'playing') {
         indexActual = idx;
+        _inicioTemaMs = Date.now();
         _ultimoCambioLocalMs = Date.now(); // marca: "yo ya avancé, no me pisen por unos segundos"
         reproducirAudio(biblioteca[idx], 0); // ya sabemos que arranca en 0, sin pedirlo de nuevo
         renderTemaActual(biblioteca[idx], idx);
@@ -505,16 +485,14 @@ function _intentarSincronizar(intento) {
 }
 
 function detenerAudio() {
+  audioGenId++;
+  if (oyentesTema) { oyentesTema.abort(); oyentesTema = null; }
   if (audioEl) {
     audioEl.pause();
-    audioEl.src = '';
-    audioEl = null;
+    audioEl.removeAttribute('src');
+    audioEl.load();
   }
-  if (sourceNode) {
-    try { sourceNode.disconnect(); } catch(e) {}
-    sourceNode = null;
-  }
-  audioGenId++;
+  _temaSonandoID = null;
 }
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -588,10 +566,11 @@ function enviarPedido() {
   const valor   = (input ? input.value : '').trim();
   const user    = (usuario ? usuario.value : '') || 'Oyente';
   if (!valor) return;
-  _enviarMensajeChat(user, 'Pedido: ' + valor);
-  cerrarPedirTema();
-  if (input) input.value = '';
-  mostrarToast('Pedido enviado. El Manijero lo tiene en cuenta.');
+  _enviarMensajeChat(user, 'Pedido: ' + valor, function () {
+    cerrarPedirTema();
+    if (input) input.value = '';
+    mostrarToast('Tu pedido ya está en el chat');
+  });
 }
 
 function enviarChat() {
@@ -601,11 +580,13 @@ function enviarChat() {
   const msg  = (input.value || '').trim();
   const user = (usuario ? usuario.value : '') || 'Oyente';
   if (!msg) return;
-  input.value = '';
-  _enviarMensajeChat(user, msg);
+  _enviarMensajeChat(user, msg, function () { input.value = ''; });
 }
 
-function _enviarMensajeChat(usuario, mensaje) {
+let _enviandoChat = false;
+function _enviarMensajeChat(usuario, mensaje, alLlegar) {
+  if (_enviandoChat) return;
+  _enviandoChat = true;
   const input = document.getElementById('chat-input');
   if (input) input.disabled = true;
 
@@ -616,11 +597,18 @@ function _enviarMensajeChat(usuario, mensaje) {
   })
     .then(r => r.json())
     .then(function (data) {
+      _enviandoChat = false;
       if (input) input.disabled = false;
+      if (data.ok === false || data.error) throw new Error(data.error || 'rechazado');
+      if (alLlegar) alLlegar();
       if (data.respuestaIA) mostrarRespuestaIA(data.respuestaIA);
       cargarChat();
     })
-    .catch(function () { if (input) input.disabled = false; });
+    .catch(function () {
+      _enviandoChat = false;
+      if (input) input.disabled = false;
+      mostrarToast('No se pudo enviar. Probá de nuevo.');
+    });
 }
 
 function mostrarRespuestaIA(texto) {
@@ -657,16 +645,20 @@ function renderChat(mensajes) {
     return;
   }
   _ultimoChatCount = mensajes.length;
+  // El más nuevo abajo, como en cualquier chat
+  mensajes = mensajes.slice().sort(function (a, b) { return new Date(a.Timestamp) - new Date(b.Timestamp); });
   lista.innerHTML = mensajes.map(function (m) {
     const ts    = m.Timestamp
       ? new Date(m.Timestamp).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
       : '';
     const tipo  = String(m.Tipo || '').toUpperCase();
-    const badge = tipo === 'PEDIDO'      ? '<span class="chat-badge pedido">pedido</span>'
+    const crudo = String(m.MensajeTraducido || m.MensajeOriginal || '');
+    const esPedido = tipo === 'PEDIDO' || /^pedido:/i.test(crudo);
+    const badge = esPedido      ? '<span class="chat-badge pedido">pedido</span>'
                 : tipo === 'DEDICATORIA' ? '<span class="chat-badge dedic">dedicatoria</span>'
                 : '';
-    const texto = escapeHtml(m.MensajeTraducido || m.MensajeOriginal || '');
-    return '<div class="chat-item">' +
+    const texto = escapeHtml(crudo.replace(/^pedido:\s*/i, ''));
+    return '<div class="chat-item' + (esPedido ? ' es-pedido' : '') + '">' +
       '<span class="chat-user">' + escapeHtml(m.Usuario || 'anon') + '</span>' +
       '<span class="chat-ts">'   + ts + '</span>' +
       badge +
@@ -696,7 +688,7 @@ function renderBibliotecaCargada() {
   setEl('now-name', 'El Manijero Radio');
   setEl('now-orq',  biblioteca.length + ' temas listos');
   setEl('now-year', '');
-  setCopiloto('Radio lista. Tocá "Entrar a la radio" para sumarte.');
+  setCopiloto('Radio lista. Tocá "Escuchar" para sumarte.');
   renderCola(biblioteca.slice(0, 5));
   actualizarContadorTemas();
   actualizarLiveBadge();
@@ -733,10 +725,6 @@ function renderTemaActual(tema, index) {
 }
 
 function actualizarContadorTemas() {
-  if (estadoPanel === 'stopped') {
-    setEl('m-tanda', '0 / 0');
-    return;
-  }
   const tema = biblioteca[indexActual];
   if (!tema) {
     setEl('m-tanda', '0 / 0');
@@ -772,7 +760,7 @@ function renderCola(temas) {
     const esNext = i === 0;
     const num    = indexActual + i + 2;
     return '<div class="q-item ' + (esNext ? 'q-next' : '') + '">' +
-      (esNext ? '<i class="ti ti-arrow-right q-arrow"></i>' : '<span class="q-num">' + num + '</span>') +
+      (esNext ? '<svg class="ti q-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>' : '<span class="q-num">' + num + '</span>') +
       '<div class="q-info">' +
         '<div class="q-track">' + (t.Titulo || '—') + ' · ' + (t.Orquesta || '—') + '</div>' +
         '<div class="q-orq">'  + (t.Duracion || '') + ' · ' + (t.Estilo || '') + '</div>' +
@@ -783,25 +771,13 @@ function renderCola(temas) {
 }
 
 function actualizarBotones() {
-  const bi = document.getElementById('btn-iniciar');
-  const bp = document.getElementById('btn-pausar');
-  const bs = document.getElementById('btn-stop');
-  if (!bi) return;
-  if (estadoPanel === 'idle' || estadoPanel === 'stopped') {
-    bi.disabled  = !biblioteca.length;
-    bi.innerHTML = '<i class="ti ti-player-play"></i> Entrar a la radio';
-    if (bp) bp.disabled = true;
-    if (bs) bs.disabled = true;
-  } else if (estadoPanel === 'playing') {
-    bi.disabled  = true;
-    if (bp) { bp.disabled = false; bp.innerHTML = '<i class="ti ti-player-pause"></i> Pausar'; }
-    if (bs) bs.disabled = false;
-  } else if (estadoPanel === 'paused') {
-    bi.disabled  = false;
-    bi.innerHTML = '<i class="ti ti-player-play"></i> Continuar';
-    if (bp) bp.disabled = true;
-    if (bs) bs.disabled = false;
-  }
+  const b = document.getElementById('btn-escuchar');
+  if (!b) return;
+  const sonando = estadoPanel === 'playing';
+  b.disabled = !biblioteca.length;
+  b.classList.toggle('sonando', sonando);
+  b.innerHTML = '<svg class="ti" aria-hidden="true"><use href="#i-player-' + (sonando ? 'stop' : 'play') + '"></use></svg> <span>' +
+    (sonando ? 'Dejar de escuchar' : 'Escuchar') + '</span>';
 }
 
 function actualizarLiveBadge() {
@@ -809,8 +785,6 @@ function actualizarLiveBadge() {
   if (!b) return;
   if (estadoPanel === 'playing') {
     b.innerHTML = '<div class="live-dot"></div><span>EN VIVO</span>';
-  } else if (estadoPanel === 'paused') {
-    b.innerHTML = '<div class="live-dot" style="background:#c9a84c;animation:none"></div><span>En pausa</span>';
   } else if (biblioteca.length) {
     b.innerHTML = '<div class="live-dot" style="background:#c9a84c;animation:none;box-shadow:none"></div><span>Listo</span>';
   } else {
@@ -824,8 +798,6 @@ function actualizarLiveBadge() {
 
 const COPILOTO_MENSAJES_TANGO = [
   'Tanda en curso. Si querés pedir un tango o mandar un saludo, escribilo en el chat.',
-  'Cuatro tangos seguidos de la misma orquesta, como manda la tradición milonguera.',
-  'Esta selección prioriza la Época de Oro (1935-1955).',
   '¿Sabías que las tandas se arman por orquesta para que las parejas reconozcan el estilo?',
 ];
 const COPILOTO_MENSAJES_VALS = [
@@ -933,12 +905,6 @@ function drawKnobVol(value)    { drawKnobGeneric('knob-canvas',        value, -4
 function drawKnobBass(value)   { drawKnobGeneric('knob-bass-canvas',   value, -15, 15, 'bass-db',   v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB'); }
 function drawKnobTreble(value) { drawKnobGeneric('knob-treble-canvas', value, -15, 15, 'treble-db', v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB'); }
 
-function getEventY(e) {
-  if (e.touches && e.touches.length > 0)               return e.touches[0].clientY;
-  if (e.changedTouches && e.changedTouches.length > 0) return e.changedTouches[0].clientY;
-  return e.clientY;
-}
-
 function aplicarKnob(tipo, value) {
   if (tipo === 'vol') {
     knobValue = value; drawKnobVol(value);
@@ -952,22 +918,49 @@ function aplicarKnob(tipo, value) {
   }
 }
 
+// La perilla sigue al dedo alrededor del círculo.
 function bindKnob(canvasId, tipo, getValue) {
   const canvas = document.getElementById(canvasId);
   if (!canvas) return;
-  function onStart(e) { knobDragging = tipo; knobStartY = getEventY(e); knobStartVal = getValue(); e.preventDefault(); }
-  function onMove(e) {
-    if (knobDragging !== tipo) return;
-    aplicarKnob(tipo, Math.max(0, Math.min(100, knobStartVal + (knobStartY - getEventY(e)) * 0.6)));
-    e.preventDefault();
+  function poner(v) {
+    v = Math.max(0, Math.min(100, v));
+    aplicarKnob(tipo, v);
+    canvas.setAttribute('aria-valuenow', Math.round(v));
   }
-  function onEnd() { if (knobDragging === tipo) knobDragging = null; }
-  canvas.addEventListener('mousedown', onStart);
-  window.addEventListener('mousemove', onMove);
-  window.addEventListener('mouseup', onEnd);
-  canvas.addEventListener('touchstart', onStart, { passive: false });
-  canvas.addEventListener('touchmove', onMove, { passive: false });
-  canvas.addEventListener('touchend', onEnd);
+  function valorEn(e) {
+    const r = canvas.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    if (Math.hypot(dx, dy) < 6) return null; // justo en el centro no hay dirección
+    // 0° = arranque del arco (abajo a la izquierda), 270° = final (abajo a la derecha)
+    const g = (Math.atan2(dy, dx) * 180 / Math.PI - 135 + 720) % 360;
+    if (g > 270) return g > 315 ? 0 : 100; // hueco de abajo: se queda en la punta más cercana
+    return g / 2.7;
+  }
+  canvas.addEventListener('pointerdown', function (e) {
+    knobDragging = tipo;
+    canvas.setPointerCapture(e.pointerId);
+    const v = valorEn(e);
+    if (v !== null) poner(v);
+    e.preventDefault();
+    canvas.focus({ preventScroll: true });
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (knobDragging !== tipo) return;
+    const v = valorEn(e);
+    // Sin saltos de mínimo a máximo al cruzar por abajo
+    if (v === null || Math.abs(v - getValue()) > 50) return;
+    poner(v);
+  });
+  function soltar() { if (knobDragging === tipo) knobDragging = null; }
+  canvas.addEventListener('pointerup', soltar);
+  canvas.addEventListener('pointercancel', soltar);
+  canvas.addEventListener('keydown', function (e) {
+    const paso = { ArrowUp: 4, ArrowRight: 4, ArrowDown: -4, ArrowLeft: -4 }[e.key];
+    if (!paso) return;
+    poner(getValue() + paso);
+    e.preventDefault();
+  });
+  canvas.setAttribute('aria-valuenow', Math.round(getValue()));
 }
 
 function initKnobs() {
@@ -1024,4 +1017,4 @@ function updateClock() {
   setEl('evento-fecha', dias[now.getDay()] + ' ' + now.getDate() + ' ' + meses[now.getMonth()]);
 }
 
-console.log('El Manijero Radio v2.2 · listo');
+console.log('El Manijero Radio v2.3 · listo');
