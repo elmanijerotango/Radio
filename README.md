@@ -10,6 +10,7 @@ En vivo: https://elmanijerotango.github.io/Radio/
 | `index.html` | La página de la radio |
 | `css/radio.css` | Colores, tipografías y diseño |
 | `js/programa.js` | Qué suena según la hora |
+| `js/transmision.js` | Pega los temas en un solo audio continuo: sigue sonando en segundo plano |
 | `js/audio.js` · `js/perillas.js` | Reproductor y perillas: no dependen de la radio, sirven para los DJ |
 | `js/chat.js` | Chat y pedidos |
 | `js/pantalla.js` · `js/copiloto.js` | Lo que se ve y las frases de El Manijero |

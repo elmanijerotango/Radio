@@ -51,10 +51,13 @@ function programarConsulta() {
 // Pone en pantalla (y en el parlante, si está escuchando) lo que corresponde a esta hora
 function alCambiarTema() {
   clearTimeout(cambioTimer);
-  const i = indiceActual();
+  // Escuchando: manda lo que de verdad está sonando. Si no, manda el reloj.
+  const enVivo = estadoPanel === 'playing' && tx && tx.seg;
+  let i = enVivo ? prog.findIndex(y => y.ini === tx.seg.x.ini) : indiceActual();
+  if (i < 0) i = indiceActual();
   if (i < 0) return;
   const x = prog[i];
-  if (estadoPanel === 'playing' && audioEl && !audioEl.paused) {
+  if (!tx && estadoPanel === 'playing' && audioEl && !audioEl.paused) {
     // Ya pasamos al próximo un instante antes: no volver atrás
     if (sonandoIni > x.ini) { cambioTimer = setTimeout(alCambiarTema, 1000); return; }
     // Arrancó un poquito tarde: dejarlo terminar en vez de cortarle el final
@@ -64,10 +67,14 @@ function alCambiarTema() {
   if (x.ini !== temaIni) {
     temaIni = x.ini;
     renderTemaActual(x, i);
-    if (estadoPanel === 'playing') actualizarCopilotoParaTema(x, i);
+    if (estadoPanel === 'playing' && !enVivo) actualizarCopilotoParaTema(x, i);
   }
   renderCola(prog.slice(i + 1, i + 6));
   renderHistorial(i);
-  if (estadoPanel === 'playing' && sonandoIni !== x.ini) reproducirAudio(x);
+  if (enVivo) return; // la transmisión avisa sola cuando cambia
+  if (estadoPanel === 'playing' && !tx) {
+    if (TxFuente) txIniciar();
+    else if (sonandoIni !== x.ini) reproducirAudio(x);
+  }
   cambioTimer = setTimeout(alCambiarTema, Math.max(300, finDe(x) - ahoraRadio() + 50));
 }

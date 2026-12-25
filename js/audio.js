@@ -53,7 +53,7 @@ function iniciarVU() {
   if (vuTimer) return;
   const data = new Uint8Array(analyserNode ? analyserNode.frequencyBinCount : 0);
   vuTimer = setInterval(function () {
-    if (!analyserNode) return;
+    if (!analyserNode || document.hidden) return;
     analyserNode.getByteFrequencyData(data);
     const avg = data.reduce((a, b) => a + b, 0) / data.length;
     const db  = avg > 0 ? (20 * Math.log10(avg / 255)).toFixed(1) : '-∞';
@@ -94,6 +94,102 @@ function dejarDeEscuchar() {
   setCopiloto('La radio sigue al aire. Cuando quieras, tocá "Escuchar" y te sumás.');
 }
 
+// Deja listo el único reproductor de la página. La primera vez tiene que ser
+// dentro del toque de la persona: después el aparato lo deja seguir solo.
+function prepararReproductor() {
+  // Le dice al iPhone que esto es música, no un efecto de la página
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  if (!audioEl) {
+    audioEl = new Audio();
+    audioEl.crossOrigin = 'anonymous';
+    audioEl.preload = 'auto';
+  }
+  try { conectarAudioEl(audioEl); } catch (e) { console.warn('Web Audio no disponible:', e); }
+  if (audioCtx && audioCtx.state !== 'running') audioCtx.resume().catch(function () {});
+  return audioEl;
+}
+
+function reproducirEl(el, vigente) {
+  el.play().catch(function (err) {
+    if (!vigente() || !err || err.name !== 'NotAllowedError') return;
+    dejarDeEscuchar();
+    setCopiloto('El teléfono frenó la radio. Tocá "Escuchar" y seguimos.');
+  });
+}
+
+// Título y controles en la pantalla bloqueada
+function anunciarTema(x) {
+  // Media Session API: declara esta reproducción ante el SO para que
+  // siga sonando con pantalla bloqueada y muestre controles nativos
+  // en la pantalla de bloqueo / notificaciones (como cualquier app de música).
+  if ('mediaSession' in navigator) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title:  x.T  || 'El Manijero Radio',
+      artist: x.O || 'Radio en vivo',
+      album:  'El Manijero · Tango 24hs',
+      artwork: [
+        { src: 'https://res.cloudinary.com/dwgwbdtud/image/upload/v1781838389/zcl7vri8xmrryanv6s2l.png', sizes: '512x512', type: 'image/png' }
+      ]
+    });
+    navigator.mediaSession.playbackState = 'playing';
+
+    navigator.mediaSession.setActionHandler('play', function () {
+      escuchar();
+    });
+    navigator.mediaSession.setActionHandler('pause', function () {
+      if (estadoPanel === 'playing') dejarDeEscuchar();
+    });
+    navigator.mediaSession.setActionHandler('previoustrack', null);
+    navigator.mediaSession.setActionHandler('nexttrack', null);
+  }
+}
+
+function volumenCortina(v) {
+  if (!cortinaGainNode) return;
+  cortinaGainNode.gain.cancelScheduledValues(audioCtx.currentTime);
+  cortinaGainNode.gain.setValueAtTime(v, audioCtx.currentTime);
+}
+
+// Entrada y salida suaves de la cortina
+function desvanecerCortina(seg, conEntrada) {
+  if (!cortinaGainNode || seg < CORTINA_FADE_SEG * 2) return;
+  const g = cortinaGainNode.gain, t = audioCtx.currentTime;
+  g.cancelScheduledValues(t);
+  if (conEntrada) { g.setValueAtTime(0.0001, t); g.exponentialRampToValueAtTime(1, t + CORTINA_FADE_SEG); }
+  g.setValueAtTime(1, t + seg - CORTINA_FADE_SEG);
+  g.exponentialRampToValueAtTime(0.0001, t + seg);
+  g.setValueAtTime(1, t + seg + 0.05);
+}
+
+function mostrarProgreso(va, total) {
+  const pf = document.getElementById('progress-fill');
+  if (pf) pf.style.width = Math.min(100, va / total * 100).toFixed(1) + '%';
+  setEl('time-current', fmt(va));
+  setEl('time-total', fmt(total));
+}
+
+// Vuelve a entrar a lo que está al aire en este momento
+let ultimoReenganche = 0;
+function reenganchar() {
+  if (estadoPanel !== 'playing' || Date.now() - ultimoReenganche < 8000) return;
+  ultimoReenganche = Date.now();
+  console.log('Reenganchando con lo que está al aire');
+  mostrarEstadoCarga('Retomando la radio…');
+  if (TxFuente) txIniciar();
+  else { sonandoIni = 0; alCambiarTema(); }
+}
+
+// Guardián: si debería sonar y no avanza, reengancha. Si otra aplicación
+// tomó el sonido (un audio de WhatsApp), espera a que la persona vuelva.
+let guardiaPos = -1, guardiaMs = 0;
+setInterval(function () {
+  if (estadoPanel !== 'playing' || !audioEl) return;
+  if (audioEl.currentTime !== guardiaPos) { guardiaPos = audioEl.currentTime; guardiaMs = Date.now(); if (tx) txLatido(tx); return; }
+  if (audioEl.paused && document.visibilityState !== 'visible') return;
+  if (Date.now() - guardiaMs > 12000) { guardiaMs = Date.now(); reenganchar(); }
+}, 3000);
+
+// Reproducción tema por tema: solo para navegadores sin transmisión continua
 function reproducirAudio(x) {
   sonandoIni = x.ini;
   // Los primeros segundos no se saltean: es la demora normal de carga
@@ -102,19 +198,10 @@ function reproducirAudio(x) {
 
   const miGenId = ++audioGenId;
 
-  // Siempre el mismo reproductor: el celular lo habilita una vez, con el toque
-  // en "Escuchar", y después deja pasar los temas siguientes.
-  if (!audioEl) {
-    audioEl = new Audio();
-    audioEl.crossOrigin = 'anonymous';
-    audioEl.preload = 'auto';
-  }
   if (oyentesTema) oyentesTema.abort();
   oyentesTema = new AbortController();
   const opc = { signal: oyentesTema.signal };
-  const el = audioEl;
-  try { conectarAudioEl(el); } catch(e) { console.warn('Web Audio no disponible:', e); }
-  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  const el = prepararReproductor();
   el.src = x.A;
 
   // Terminó: sigue el próximo del programa, aunque falte un instante
@@ -125,7 +212,7 @@ function reproducirAudio(x) {
     detenerVU();
     const sig = prog.find(y => y.ini > x.ini && ahoraRadio() < finDe(y));
     const antes = sig ? sig.ini - ahoraRadio() : 0;
-    if (antes > 1500 && antes < 9000) { // vamos adelantados: una pausa corta y seguimos a la par
+    if (antes > 1500 && antes < 9000 && document.visibilityState === 'visible') { // vamos adelantados: una pausa corta y seguimos a la par
       pasado = false;
       setTimeout(pasarAlSiguiente, antes - 500);
     } else if (sig && antes < 9000) {
@@ -163,28 +250,7 @@ function reproducirAudio(x) {
     activarRing(true);
     iniciarVU();
      
-    // Media Session API: declara esta reproducción ante el SO para que
-    // siga sonando con pantalla bloqueada y muestre controles nativos
-    // en la pantalla de bloqueo / notificaciones (como cualquier app de música).
-    if ('mediaSession' in navigator) {
-      navigator.mediaSession.metadata = new MediaMetadata({
-        title:  x.T  || 'El Manijero Radio',
-        artist: x.O || 'Radio en vivo',
-        album:  'El Manijero · Tango 24hs',
-        artwork: [
-          { src: 'https://res.cloudinary.com/dwgwbdtud/image/upload/v1781838389/zcl7vri8xmrryanv6s2l.png', sizes: '512x512', type: 'image/png' }
-        ]
-      });
-
-      navigator.mediaSession.setActionHandler('play', function () {
-        escuchar();
-      });
-      navigator.mediaSession.setActionHandler('pause', function () {
-        if (estadoPanel === 'playing') dejarDeEscuchar();
-      });
-      navigator.mediaSession.setActionHandler('previoustrack', null);
-      navigator.mediaSession.setActionHandler('nexttrack', null);
-    }
+    anunciarTema(x);
     // Cortina: 45 segundos con entrada y salida suaves
     if (esCortina(x) && cortinaGainNode && audioCtx) {
       const now      = audioCtx.currentTime;
@@ -222,15 +288,13 @@ function reproducirAudio(x) {
   }, opc);
 
   // Se pide reproducir acá mismo, dentro del toque de la persona
-  el.play().catch(function (err) {
-    if (audioGenId !== miGenId) return;
-    console.warn('Error reproduciendo:', err);
-    if (err && err.name === 'NotAllowedError') dejarDeEscuchar();
-  });
+  reproducirEl(el, function () { return audioGenId === miGenId; });
 }
 
 function detenerAudio() {
   audioGenId++;
+  txCortar();
+  if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
   if (oyentesTema) { oyentesTema.abort(); oyentesTema = null; }
   if (audioEl) {
     audioEl.pause();

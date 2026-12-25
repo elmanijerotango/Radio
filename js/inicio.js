@@ -13,9 +13,12 @@ document.addEventListener('DOMContentLoaded', function () {
   // se acomoda enseguida a lo que está al aire.
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') {
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      if (audioCtx && audioCtx.state !== 'running') audioCtx.resume().catch(function () {});
       if (estadoPanel === 'playing') {
-        alCambiarTema();
+        const s = tx && tx.seg, va = s ? audioEl.currentTime - s.desde + s.salto : 0;
+        const lejos = s && !s.dur && Math.abs((ahoraRadio() - s.x.ini) / 1000 - va) > 20;
+        if (!audioEl || audioEl.paused || lejos) reenganchar();
+        else alCambiarTema();
       }
       consultar();
     }
