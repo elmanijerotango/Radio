@@ -900,3 +900,15 @@ svg.ti { width: 1.35em; height: 1.35em; flex-shrink: 0; vertical-align: -0.3em; 
 .chat-item.es-pedido { background: var(--oro-dim); border-left: 2px solid var(--oro); border-radius: 4px; padding: 7px 10px; }
 .chat-item.es-pedido .chat-msg { color: var(--crema); font-size: 13px; }
 @media (max-width: 1099px) { .chat-f-input-row input[type="text"], .chat-f-usuario-wrap input, .modal-pedido-body input { font-size: 16px; } }
+
+/* ═══ Buscador de pedidos ═══ */
+.modal-pedido { background: rgba(0,0,0,0.85); }
+.modal-pedido-inner, .chat-panel-flotante { background: #15100b; }
+.pedido-lista { height: 46vh; max-height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+.pedido-tema { text-align: left; background: rgba(255,255,255,0.03); border: 0.5px solid var(--border); border-radius: 6px; color: var(--crema); padding: 10px 12px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 14px; flex-shrink: 0; }
+.pedido-tema:hover, .pedido-tema:focus-visible { background: var(--oro-dim); border-color: var(--oro-border); outline: none; }
+.pedido-tema span { display: block; } .pedido-tema small { color: var(--crema3); font-size: 12px; }
+.pedido-aviso { color: var(--crema3); font-size: 13px; padding: 16px 4px; }
+.pedidos-espera { padding: 8px 14px; font-size: 12px; color: var(--oro-claro); border-top: 0.5px solid var(--border-soft); flex-shrink: 0; }
+body.enviando .pedido-lista, body.enviando .chat-send-btn { opacity: 0.5; pointer-events: none; }
+.now-year { color: var(--oro-claro); }

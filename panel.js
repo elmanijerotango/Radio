@@ -1,27 +1,24 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   El Manijero Radio · panel.js v2.3
-   Arquitectura: el frontend SOLO reproduce. El backend decide todo.
-   1. Al entrar: sincroniza con el estado actual del backend
-   2. Cuando un tema termina: reporta el fin y pregunta al backend qué sigue
-   3. Polling cada 8s para mantenerse sincronizado
+   El Manijero Radio · panel.js v3
+   El servidor manda el programa: qué tema suena y a qué hora exacta arranca.
+   Cada oyente lo sigue con el reloj, sin avisar nada cuando termina un tema.
+   Una sola consulta trae todo, y el servidor dice cada cuánto preguntar.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 const GAS_URL         = 'https://script.google.com/macros/s/AKfycbw1x9KMW1ZH3QBmVk_dickovUFfNmeHo7IcJtGeNq8RITfBFaKG83jkG8tbm7wxQMxEsQ/exec';
-const POLLING_MS      = 8000;
-const CHAT_POLLING_MS = 8000;
 const CORTINA_DURACION_SEG = 45;
 const CORTINA_FADE_SEG     = 2.5;
 const COPILOTO_ROTACION_MS = 12000;
 
 // ── Estado ─────────────────────────────────────────────────────────────────
-let biblioteca       = [];
-let indexActual      = 0;
-let estadoPanel      = 'idle';
-let audioGenId       = 0;
-let idSonandoActual  = null; // ID del tema que el backend dice que suena
-let _ultimoCambioLocalMs = 0; // timestamp del último cambio de tema hecho por este navegador
-let _inicioTemaMs = 0; // cuándo empezó (según el backend) el tema que está al aire
-let _temaSonandoID = null; // ID del tema que YA está sonando de verdad ahora mismo
+let prog          = [];     // programa: { ID, T, O, G, A, D, ini, por }
+let relojDif      = 0;      // diferencia entre el reloj del servidor y el de este aparato
+let temaIni       = 0;      // inicio del tema que está en pantalla
+let sonandoIni    = 0;      // inicio del tema que está saliendo por el parlante
+let cadaSeg       = 15;
+let fallos        = 0;
+let estadoPanel   = 'idle'; // idle · playing · stopped
+let audioGenId    = 0;
 
 // ── Web Audio API ──────────────────────────────────────────────────────────
 let audioCtx        = null;
@@ -41,8 +38,8 @@ let oyentesTema  = null; // corta los avisos del tema anterior
 let knobDragging = null;
 
 // ── Timers ─────────────────────────────────────────────────────────────────
-let pollingTimer  = null;
-let chatTimer     = null;
+let consultaTimer = null;
+let cambioTimer   = null;
 let vuTimer       = null;
 let copilotoTimer = null;
 
@@ -55,134 +52,97 @@ document.addEventListener('DOMContentLoaded', function () {
   setInterval(updateClock, 30000);
   initKnobs();
   actualizarBotones();
-  sincronizarEntrada();
+  mostrarEstadoCarga('Conectando con la radio…');
+  consultar();
   iniciarCopilotoRotativo();
 
   // Cuando el celular vuelve de estar bloqueado/en segundo plano,
-  // resincronizamos de inmediato en vez de esperar al próximo poll de 8s.
+  // se acomoda enseguida a lo que está al aire.
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') {
       if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       if (estadoPanel === 'playing') {
-        console.log('👁️ Pantalla visible de nuevo → resincronizando');
-        sincronizarConBackend();
+        alCambiarTema();
       }
+      consultar();
     }
   });
 });
 
 // ══════════════════════════════════════════════════════════════════════════
-// SINCRONIZACIÓN — pregunta al backend qué suena y se ajusta
+// PROGRAMA — qué suena según la hora
 // ══════════════════════════════════════════════════════════════════════════
 
-async function sincronizarEntrada() {
-  mostrarEstadoCarga('Conectando con la radio…');
-
-  let intentos = 0;
-  const MAX_INTENTOS = 5;
-
-  while (intentos < MAX_INTENTOS) {
-    try {
-      const [resEstado, resBib] = await Promise.all([
-        fetch(GAS_URL + '?action=getEstadoRadio'),
-        fetch(GAS_URL + '?action=getBiblioteca'),
-      ]);
-
-      if (!resEstado.ok || !resBib.ok) throw new Error('HTTP error');
-
-      const estado = await resEstado.json();
-      const bib    = await resBib.json();
-
-      if (!Array.isArray(bib) || !bib.length) {
-        mostrarEstadoCarga('Radio sin contenido aún…');
-        return;
-      }
-
-      biblioteca = bib;
-      mostrarEstadoCarga(null);
-      iniciarPolling();
-      iniciarChatPolling();
-
-      if (estado.ok && estado.AudioURL) {
-        const idx = biblioteca.findIndex(t => t.ID === estado.ID);
-        indexActual     = idx >= 0 ? idx : 0;
-        idSonandoActual = estado.ID;
-        renderTemaActual(biblioteca[indexActual], indexActual);
-        renderCola(biblioteca.slice(indexActual + 1, indexActual + 6));
-        setCopiloto('La radio está al aire. Tocá "Escuchar" y sumate.');
-        _inicioTemaMs = Date.now() - (estado.OffsetSeg || 0) * 1000;
-      } else {
-        renderBibliotecaCargada();
-      }
-
-      actualizarBotones();
-      actualizarLiveBadge();
-      return;
-
-    } catch(e) {
-      intentos++;
-      const espera = intentos * 3;
-      console.warn('Intento ' + intentos + ' fallido:', e.message);
-      mostrarEstadoCarga('Reconectando… (' + intentos + ' de ' + MAX_INTENTOS + ')');
-      await new Promise(r => setTimeout(r, espera * 1000));
-    }
-  }
-
-  mostrarEstadoCarga('No se pudo conectar. Recargá la página.');
+function ahoraRadio() { return Date.now() + relojDif; }
+function finDe(x) { return x.ini + x.D * 1000; }
+function indiceActual() {
+  const t = ahoraRadio();
+  for (let i = 0; i < prog.length; i++) if (t < finDe(prog[i])) return i;
+  return -1;
 }
 
-// Consulta al backend qué suena ahora y sincroniza si cambió
-async function sincronizarConBackend() {
+async function consultar() {
+  clearTimeout(consultaTimer);
+  const salida = Date.now();
   try {
-    const res    = await fetch(GAS_URL + '?action=getEstadoRadio');
-    const estado = await res.json();
-
-    if (!estado.ok || !estado.AudioURL) return;
-    if (estado.ID === idSonandoActual && estadoPanel !== 'playing' && (estado.OffsetSeg || 0) < (estado.DuracionSeg || Infinity)) {
-      _inicioTemaMs = Date.now() - (estado.OffsetSeg || 0) * 1000;
-    }
-
-   // Si el backend dice que suena algo distinto a lo que reproduce el panel
-    // Pero si ESTE navegador ya cambió de tema hace poco (por su cuenta),
-    // ignoramos por unos segundos para no pisar esa transición con datos
-    // desactualizados del backend (caché o latencia de red).
-    const margenGraciaMs = 6000;
-    if (estado.ID !== idSonandoActual && (Date.now() - _ultimoCambioLocalMs) > margenGraciaMs) {
-      console.log('🔄 Backend cambió tema → sincronizando:', estado.ID);
-      idSonandoActual = estado.ID;
-      _inicioTemaMs = Date.now() - (estado.OffsetSeg || 0) * 1000;
-
-      // Buscar en biblioteca local
-      let idx = biblioteca.findIndex(t => t.ID === estado.ID);
-
-      // Si no está en la biblioteca local → refrescar y volver a buscar
-      if (idx === -1) {
-        await refrescarBiblioteca();
-        idx = biblioteca.findIndex(t => t.ID === estado.ID);
-      }
-
-      if (idx === -1) {
-        console.warn('Tema del backend no encontrado en biblioteca:', estado.ID);
-        return;
-      }
-
-      indexActual = idx;
-
-      if (estadoPanel === 'playing') {
-        // Calcular offset actualizado
-        const offsetSeg = estado.OffsetSeg || 0;
-        reproducirAudio(biblioteca[indexActual], offsetSeg);
-        renderTemaActual(biblioteca[indexActual], indexActual);
-        renderCola(biblioteca.slice(indexActual + 1, indexActual + 6));
-        actualizarCopilotoParaTema(biblioteca[indexActual], indexActual);
-      } else {
-        renderTemaActual(biblioteca[indexActual], indexActual);
-        renderCola(biblioteca.slice(indexActual + 1, indexActual + 6));
-      }
-    }
-  } catch(e) {
-    console.warn('Error sincronizando con backend:', e.message);
+    const res = await fetch(GAS_URL + '?action=getRadio');
+    const d = await res.json();
+    if (!d.ok) throw new Error(d.error || 'sin datos');
+    fallos = 0;
+    cadaSeg = d.cada || 15;
+    // Se corrige solo si la diferencia es apreciable: la red siempre demora un poco
+    const dif = d.ahora - (salida + Date.now()) / 2;
+    if (!prog.length || Math.abs(dif - relojDif) > 2500) relojDif = dif;
+    const primera = !prog.length;
+    prog = d.prog || [];
+    if (d.chat) recibirChat(d.chat);
+    renderPendientes(d.pend || []);
+    mostrarEstadoCarga(prog.length ? null : 'La radio está arrancando…');
+    if (primera && prog.length) setCopiloto('La radio está al aire. Tocá "Escuchar" y sumate.');
+    alCambiarTema();
+    actualizarBotones();
+    actualizarLiveBadge();
+  } catch (e) {
+    fallos++;
+    console.warn('No se pudo consultar:', e.message);
+    if (!prog.length) mostrarEstadoCarga(fallos < 6 ? 'Reconectando…' : 'No se pudo conectar. Seguimos intentando…');
   }
+  programarConsulta();
+}
+
+// Con el chat a la vista se pregunta seguido; con el chat cerrado o la pantalla
+// apagada, mucho menos. El azar evita que todos pregunten en el mismo instante.
+function programarConsulta() {
+  clearTimeout(consultaTimer);
+  let seg = cadaSeg;
+  if (!chatVisible()) seg = Math.max(seg, 45);
+  if (document.visibilityState !== 'visible') seg = Math.max(seg, 100);
+  if (fallos) seg = Math.min(120, 5 * Math.pow(2, fallos - 1));
+  consultaTimer = setTimeout(consultar, seg * 1000 * (0.8 + Math.random() * 0.4));
+}
+
+// Pone en pantalla (y en el parlante, si está escuchando) lo que corresponde a esta hora
+function alCambiarTema() {
+  clearTimeout(cambioTimer);
+  const i = indiceActual();
+  if (i < 0) return;
+  const x = prog[i];
+  if (estadoPanel === 'playing' && audioEl && !audioEl.paused) {
+    // Ya pasamos al próximo un instante antes: no volver atrás
+    if (sonandoIni > x.ini) { cambioTimer = setTimeout(alCambiarTema, 1000); return; }
+    // Arrancó un poquito tarde: dejarlo terminar en vez de cortarle el final
+    const falta = audioEl.duration - audioEl.currentTime;
+    if (sonandoIni && sonandoIni < x.ini && falta < 6 && ahoraRadio() - x.ini < 8000) { cambioTimer = setTimeout(alCambiarTema, falta * 1000 + 700); return; }
+  }
+  if (x.ini !== temaIni) {
+    temaIni = x.ini;
+    renderTemaActual(x, i);
+    if (estadoPanel === 'playing') actualizarCopilotoParaTema(x, i);
+  }
+  renderCola(prog.slice(i + 1, i + 6));
+  renderHistorial(i);
+  if (estadoPanel === 'playing' && sonandoIni !== x.ini) reproducirAudio(x);
+  cambioTimer = setTimeout(alCambiarTema, Math.max(300, finDe(x) - ahoraRadio() + 50));
 }
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -268,15 +228,11 @@ function alternarEscucha() {
 }
 
 function escuchar() {
-  if (!biblioteca.length || estadoPanel === 'playing') return;
+  if (estadoPanel === 'playing' || indiceActual() < 0) return;
   estadoPanel = 'playing';
-  const tema = biblioteca[indexActual];
-  if (tema && tema.AudioURL) {
-    reproducirAudio(tema, Math.max(0, (Date.now() - _inicioTemaMs) / 1000));
-    actualizarCopilotoParaTema(tema, indexActual);
-  } else {
-    sincronizarConBackend();
-  }
+  sonandoIni = 0;
+  alCambiarTema();
+  actualizarCopilotoParaTema(prog[indiceActual()], indiceActual());
   actualizarBotones();
   actualizarLiveBadge();
 }
@@ -293,15 +249,14 @@ function dejarDeEscuchar() {
 }
 
 // ══════════════════════════════════════════════════════════════════════════
-// AUDIO — cuando termina, reporta el fin y pregunta al backend qué sigue
+// AUDIO
 // ══════════════════════════════════════════════════════════════════════════
 
-function reproducirAudio(tema, offsetSeg) {
-  if (_temaSonandoID === tema.ID && audioEl && !audioEl.paused && !audioEl.ended) {
-    console.log('⏭ Ya sonando ' + tema.ID + ', se ignora pedido duplicado');
-    return;
-  }
-  _temaSonandoID = tema.ID;
+function reproducirAudio(x) {
+  sonandoIni = x.ini;
+  // Los primeros segundos no se saltean: es la demora normal de carga
+  let offsetSeg = (ahoraRadio() - x.ini) / 1000;
+  if (offsetSeg < 4) offsetSeg = 0;
 
   const miGenId = ++audioGenId;
 
@@ -318,13 +273,31 @@ function reproducirAudio(tema, offsetSeg) {
   const el = audioEl;
   try { conectarAudioEl(el); } catch(e) { console.warn('Web Audio no disponible:', e); }
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-  el.src = tema.AudioURL;
+  el.src = x.A;
 
-  let yaReportado = false; // evita reportar el fin de ESTE tema más de una vez
-  function reportarUnaVez() {
-    if (yaReportado) return;
-    yaReportado = true;
-    _reportarFinYSincronizar(tema.ID);
+  // Terminó: sigue el próximo del programa, aunque falte un instante
+  let pasado = false;
+  function pasarAlSiguiente() {
+    if (pasado || audioGenId !== miGenId) return;
+    pasado = true;
+    detenerVU();
+    const sig = prog.find(y => y.ini > x.ini && ahoraRadio() < finDe(y));
+    const antes = sig ? sig.ini - ahoraRadio() : 0;
+    if (antes > 1500 && antes < 9000) { // vamos adelantados: una pausa corta y seguimos a la par
+      pasado = false;
+      setTimeout(pasarAlSiguiente, antes - 500);
+    } else if (sig && antes < 9000) {
+      const i = prog.indexOf(sig);
+      temaIni = sig.ini;
+      renderTemaActual(sig, i);
+      actualizarCopilotoParaTema(sig, i);
+      renderCola(prog.slice(i + 1, i + 6));
+      reproducirAudio(sig);
+      clearTimeout(cambioTimer);
+      cambioTimer = setTimeout(alCambiarTema, Math.max(300, finDe(sig) - ahoraRadio() + 50));
+    } else {
+      consultar();
+    }
   }
   function actualizarDuracion() {
     if (audioGenId !== miGenId || !el.duration || isNaN(el.duration)) return;
@@ -353,8 +326,8 @@ function reproducirAudio(tema, offsetSeg) {
     // en la pantalla de bloqueo / notificaciones (como cualquier app de música).
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title:  tema.Titulo   || 'El Manijero Radio',
-        artist: tema.Orquesta || 'Radio en vivo',
+        title:  x.T  || 'El Manijero Radio',
+        artist: x.O || 'Radio en vivo',
         album:  'El Manijero · Tango 24hs',
         artwork: [
           { src: 'https://res.cloudinary.com/dwgwbdtud/image/upload/v1781838389/zcl7vri8xmrryanv6s2l.png', sizes: '512x512', type: 'image/png' }
@@ -370,8 +343,8 @@ function reproducirAudio(tema, offsetSeg) {
       navigator.mediaSession.setActionHandler('previoustrack', null);
       navigator.mediaSession.setActionHandler('nexttrack', null);
     }
-    // Cortina: fade y al terminar → reportar fin y sincronizar
-    if (esCortina(tema) && cortinaGainNode && audioCtx) {
+    // Cortina: 45 segundos con entrada y salida suaves
+    if (esCortina(x) && cortinaGainNode && audioCtx) {
       const now      = audioCtx.currentTime;
       const restante = Math.max(0, CORTINA_DURACION_SEG - offsetSeg);
       const fadeIn   = Math.min(CORTINA_FADE_SEG, restante);
@@ -384,28 +357,20 @@ function reproducirAudio(tema, offsetSeg) {
       cortinaGainNode.gain.setValueAtTime(1, now + fadeOutAt);
       cortinaGainNode.gain.exponentialRampToValueAtTime(0.0001, now + fadeOutAt + CORTINA_FADE_SEG);
 
-     setTimeout(function () {
-        if (audioGenId !== miGenId) return;
-        detenerVU();
-        reportarUnaVez();
-      }, restante * 1000);
+      setTimeout(pasarAlSiguiente, restante * 1000);
     }
   }, { once: true, signal: oyentesTema.signal });
 
-  // Tema terminó naturalmente → reportar fin y sincronizar
- el.addEventListener('ended', function () {
-    if (audioGenId !== miGenId) return;
-    detenerVU();
-    reportarUnaVez();
-  }, opc);
-
+  // Fin del tema
+  el.addEventListener('ended', pasarAlSiguiente, opc);
+  // Un tema que no carga: se reintenta una vez y si no, se espera al próximo
   el.addEventListener('error', function () {
     if (audioGenId !== miGenId) return;
-    console.warn('Error de audio:', tema.Titulo);
+    console.warn('Error de audio:', x.T);
     detenerVU();
-    reportarUnaVez();
+    if (!x.reintento) { x.reintento = true; setTimeout(function () { if (audioGenId === miGenId) reproducirAudio(x); }, 3000); }
   }, opc);
-   
+
   el.addEventListener('timeupdate', function () {
     if (audioGenId !== miGenId || !el.duration) return;
     const pct = (el.currentTime / el.duration) * 100;
@@ -422,68 +387,6 @@ function reproducirAudio(tema, offsetSeg) {
   });
 }
 
-// Le avisa al backend que el tema terminó (idempotente del lado del backend)
-// y después sincroniza con reintentos.
-async function _reportarFinYSincronizar(idTemaFinalizado, intento) {
-  intento = intento || 0;
-  try {
-    const res  = await fetch(GAS_URL + '?action=avanzarTema&ID=' + encodeURIComponent(idTemaFinalizado) + '&_ts=' + Date.now());
-    const data = await res.json();
-
-    if (!data.ok && data.error === 'lock_ocupado' && intento < 6) {
-      // El backend está generando una tanda (puede tardar hasta ~18s con IA).
-      // Reintentamos en vez de caer al polling normal con datos viejos.
-      setTimeout(() => _reportarFinYSincronizar(idTemaFinalizado, intento + 1), 3000);
-      return;
-    }
-
-    if (data.ok && data.estadoActual && data.estadoActual.ID) {
-      idSonandoActual = data.estadoActual.ID;
-      let idx = biblioteca.findIndex(t => t.ID === data.estadoActual.ID);
-
-      if (idx === -1) {
-        await refrescarBiblioteca();
-        idx = biblioteca.findIndex(t => t.ID === data.estadoActual.ID);
-      }
-
-      if (idx !== -1 && estadoPanel === 'playing') {
-        indexActual = idx;
-        _inicioTemaMs = Date.now();
-        _ultimoCambioLocalMs = Date.now(); // marca: "yo ya avancé, no me pisen por unos segundos"
-        reproducirAudio(biblioteca[idx], 0); // ya sabemos que arranca en 0, sin pedirlo de nuevo
-        renderTemaActual(biblioteca[idx], idx);
-        renderCola(biblioteca.slice(idx + 1, idx + 6));
-        actualizarCopilotoParaTema(biblioteca[idx], idx);
-        return;
-      }
-    }
-  } catch(e) {
-    console.warn('Error reportando fin de tema:', e.message);
-  }
-  _intentarSincronizar(0); // fallback: solo si algo de arriba falló
-}
-
-// Reintenta sincronizar hasta 5 veces con backoff
-function _intentarSincronizar(intento) {
-  if (estadoPanel !== 'playing') return;
-  if (intento >= 5) {
-    console.warn('No se pudo sincronizar después de 5 intentos');
-    return;
-  }
-
-  sincronizarConBackend().then(function () {
-    // Si después de sincronizar el ID no cambió → el backend todavía
-    // no avanzó → reintentamos en unos segundos
-    setTimeout(function () {
-      if (estadoPanel !== 'playing') return;
-      // Verificar si el audio ya está corriendo (sincronizarConBackend lo arrancó)
-      if (!audioEl || audioEl.paused || audioEl.ended) {
-        _intentarSincronizar(intento + 1);
-      }
-    }, 3000 + intento * 2000);
-  });
-}
-
 function detenerAudio() {
   audioGenId++;
   if (oyentesTema) { oyentesTema.abort(); oyentesTema = null; }
@@ -492,29 +395,7 @@ function detenerAudio() {
     audioEl.removeAttribute('src');
     audioEl.load();
   }
-  _temaSonandoID = null;
-}
-
-// ══════════════════════════════════════════════════════════════════════════
-// POLLING — mantiene sincronía aunque no pase nada
-// ══════════════════════════════════════════════════════════════════════════
-
-async function refrescarBiblioteca() {
-  try {
-    const res  = await fetch(GAS_URL + '?action=getBiblioteca');
-    const data = await res.json();
-    if (!Array.isArray(data) || !data.length) return;
-    biblioteca = data;
-    renderCola(biblioteca.slice(indexActual + 1, indexActual + 6));
-    actualizarContadorTemas();
-  } catch(e) { console.warn('Error refrescando biblioteca:', e); }
-}
-
-function iniciarPolling() {
-  if (pollingTimer) return;
-  pollingTimer = setInterval(function () {
-    sincronizarConBackend();
-  }, POLLING_MS);
+  sonandoIni = 0;
 }
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -523,7 +404,19 @@ function iniciarPolling() {
 
 let chatPanelAbierto     = false;
 let chatMensajesNoLeidos = 0;
-let _ultimoChatCount     = 0;
+let _ultimoChatTs         = 0;
+function chatVisible() { return chatPanelAbierto || window.innerWidth >= 1100; }
+
+// Identifica a este aparato (no a la persona) para frenar a los que inundan
+const miId = (function () {
+  let id = '';
+  try { id = localStorage.getItem('manijero_id') || ''; } catch (e) {}
+  if (!id) {
+    id = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    try { localStorage.setItem('manijero_id', id); } catch (e) {}
+  }
+  return id;
+})();
 
 function toggleChatFlotante() {
   const panel = document.getElementById('chat-panel-flotante');
@@ -531,7 +424,9 @@ function toggleChatFlotante() {
   chatPanelAbierto = !chatPanelAbierto;
   panel.style.display = chatPanelAbierto ? 'flex' : 'none';
   if (modal) modal.style.display = 'none';
+  programarConsulta();
   if (chatPanelAbierto) {
+    consultar();
     chatMensajesNoLeidos = 0;
     actualizarBadgeChat();
     const lista = document.getElementById('chat-lista');
@@ -550,123 +445,121 @@ function actualizarBadgeChat() {
   }
 }
 
+// ── Pedir un tango: se busca y se elige de lo que hay cargado ──
+let catalogo = null;
+
 function abrirPedirTema() {
-  const modal = document.getElementById('modal-pedido');
-  if (modal) modal.style.display = 'flex';
+  document.getElementById('modal-pedido').style.display = 'flex';
+  const input = document.getElementById('pedido-valor');
+  input.value = '';
+  input.focus();
+  buscarPedido();
+  if (catalogo) return;
+  fetch(GAS_URL + '?action=getCatalogo')
+    .then(r => r.json())
+    .then(function (d) {
+      if (!Array.isArray(d)) throw new Error('catálogo');
+      catalogo = d.map(t => ({ id: t[0], t: t[1], o: t[2], g: t[3], b: sinTildes(t[1] + ' ' + t[2] + ' ' + t[3]) }));
+      buscarPedido();
+    })
+    .catch(function () { avisoPedido('No se pudo cargar la lista. Cerrá y probá de nuevo.'); });
 }
 
-function cerrarPedirTema() {
-  const modal = document.getElementById('modal-pedido');
-  if (modal) modal.style.display = 'none';
+function cerrarPedirTema() { document.getElementById('modal-pedido').style.display = 'none'; }
+function sinTildes(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+function avisoPedido(msg) {
+  const d = document.createElement('div');
+  d.className = 'pedido-aviso';
+  d.textContent = msg;
+  document.getElementById('pedido-lista').replaceChildren(d);
 }
 
-function enviarPedido() {
-  const input   = document.getElementById('pedido-valor');
-  const usuario = document.getElementById('chat-usuario');
-  const valor   = (input ? input.value : '').trim();
-  const user    = (usuario ? usuario.value : '') || 'Oyente';
-  if (!valor) return;
-  _enviarMensajeChat(user, 'Pedido: ' + valor, function () {
+function buscarPedido() {
+  if (!catalogo) { avisoPedido('Buscando los tangos…'); return; }
+  const palabras = sinTildes(document.getElementById('pedido-valor').value).split(/\s+/).filter(Boolean);
+  if (!palabras.length) { avisoPedido('Hay ' + catalogo.length.toLocaleString('es-AR') + ' temas para elegir. Escribí el nombre o la orquesta.'); return; }
+  const hay = catalogo.filter(t => palabras.every(p => t.b.includes(p)));
+  if (!hay.length) { avisoPedido('No lo tenemos. Probá con otro nombre o con la orquesta.'); return; }
+  const lista = document.getElementById('pedido-lista');
+  lista.replaceChildren.apply(lista, hay.slice(0, 40).map(function (t) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pedido-tema';
+    const n = document.createElement('span'), o = document.createElement('small');
+    n.textContent = t.t;
+    o.textContent = t.o + (t.g === 'Tango' ? '' : ' · ' + t.g);
+    b.append(n, o);
+    b.onclick = function () { enviarPedido(t); };
+    return b;
+  }));
+}
+
+function nombreOyente() { return (document.getElementById('chat-usuario').value || '').trim() || 'Oyente'; }
+
+function enviarPedido(t) {
+  enviarAlServidor({ action: 'pedirTema', id: t.id }, function (d) {
     cerrarPedirTema();
-    if (input) input.value = '';
-    mostrarToast('Tu pedido ya está en el chat');
+    mostrarToast(d.msj);
   });
 }
 
 function enviarChat() {
-  const input   = document.getElementById('chat-input');
-  const usuario = document.getElementById('chat-usuario');
-  if (!input) return;
-  const msg  = (input.value || '').trim();
-  const user = (usuario ? usuario.value : '') || 'Oyente';
-  if (!msg) return;
-  _enviarMensajeChat(user, msg, function () { input.value = ''; });
-}
-
-let _enviandoChat = false;
-function _enviarMensajeChat(usuario, mensaje, alLlegar) {
-  if (_enviandoChat) return;
-  _enviandoChat = true;
   const input = document.getElementById('chat-input');
-  if (input) input.disabled = true;
-
-  fetch(GAS_URL, {
-    method:  'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body:    JSON.stringify({ action: 'enviarChat', usuario, mensaje }),
-  })
-    .then(r => r.json())
-    .then(function (data) {
-      _enviandoChat = false;
-      if (input) input.disabled = false;
-      if (data.ok === false || data.error) throw new Error(data.error || 'rechazado');
-      if (alLlegar) alLlegar();
-      if (data.respuestaIA) mostrarRespuestaIA(data.respuestaIA);
-      cargarChat();
-    })
-    .catch(function () {
-      _enviandoChat = false;
-      if (input) input.disabled = false;
-      mostrarToast('No se pudo enviar. Probá de nuevo.');
-    });
+  const msg = (input.value || '').trim();
+  if (msg) enviarAlServidor({ action: 'enviarChat', mensaje: msg }, function () { input.value = ''; });
 }
 
-function mostrarRespuestaIA(texto) {
-  const wrap    = document.getElementById('chat-ia-respuesta');
-  const textoEl = document.getElementById('chat-ia-texto');
-  if (!wrap || !textoEl) return;
-  textoEl.textContent = texto;
-  wrap.style.display  = 'flex';
-  setTimeout(function () { wrap.style.display = 'none'; }, 12000);
+let _enviando = false;
+function enviarAlServidor(datos, alLlegar) {
+  if (_enviando) return;
+  _enviando = true;
+  document.body.classList.add('enviando');
+  datos.usuario = nombreOyente();
+  datos.cid = miId;
+  fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos) })
+    .then(r => r.json())
+    .then(function (d) {
+      if (!d.ok) { mostrarToast(d.msj || 'No se pudo enviar. Probá de nuevo.'); return; }
+      if (d.chat) recibirChat(d.chat);
+      alLlegar(d);
+    })
+    .catch(function () { mostrarToast('No se pudo enviar. Probá de nuevo.'); })
+    .then(function () { _enviando = false; document.body.classList.remove('enviando'); });
 }
 
-function cargarChat() {
-  fetch(GAS_URL + '?action=getChat&limite=30')
-    .then(r => r.json())
-    .then(function (data) {
-      if (!Array.isArray(data)) return;
-      const countAntes = _ultimoChatCount;
-      renderChat(data);
-      const nuevos = _ultimoChatCount - countAntes;
-      if (nuevos > 0 && !chatPanelAbierto) {
-        chatMensajesNoLeidos += nuevos;
-        actualizarBadgeChat();
-      }
-    })
-    .catch(function () {});
+function recibirChat(mensajes) {
+  mensajes = mensajes.slice().sort((a, b) => a.ts - b.ts);
+  const ultimo = mensajes.length ? mensajes[mensajes.length - 1].ts : 0;
+  if (_ultimoChatTs && !chatVisible()) {
+    chatMensajesNoLeidos += mensajes.filter(m => m.ts > _ultimoChatTs).length;
+    actualizarBadgeChat();
+  }
+  if (ultimo === _ultimoChatTs && ultimo) return;
+  _ultimoChatTs = ultimo || 1;
+  renderChat(mensajes);
 }
 
 function renderChat(mensajes) {
   const lista = document.getElementById('chat-lista');
-  if (!lista) return;
-  if (!mensajes.length) {
-    lista.innerHTML = '<div class="chat-vacio">Sé el primero en saludar 🎵</div>';
-    _ultimoChatCount = 0;
-    return;
-  }
-  _ultimoChatCount = mensajes.length;
-  // El más nuevo abajo, como en cualquier chat
-  mensajes = mensajes.slice().sort(function (a, b) { return new Date(a.Timestamp) - new Date(b.Timestamp); });
+  if (!mensajes.length) { lista.innerHTML = '<div class="chat-vacio">Sé el primero en saludar 🎵</div>'; return; }
+  const abajo = lista.scrollHeight - lista.scrollTop - lista.clientHeight < 80;
   lista.innerHTML = mensajes.map(function (m) {
-    const ts    = m.Timestamp
-      ? new Date(m.Timestamp).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
-      : '';
-    const tipo  = String(m.Tipo || '').toUpperCase();
-    const crudo = String(m.MensajeTraducido || m.MensajeOriginal || '');
-    const esPedido = tipo === 'PEDIDO' || /^pedido:/i.test(crudo);
-    const badge = esPedido      ? '<span class="chat-badge pedido">pedido</span>'
-                : tipo === 'DEDICATORIA' ? '<span class="chat-badge dedic">dedicatoria</span>'
-                : '';
-    const texto = escapeHtml(crudo.replace(/^pedido:\s*/i, ''));
-    return '<div class="chat-item' + (esPedido ? ' es-pedido' : '') + '">' +
-      '<span class="chat-user">' + escapeHtml(m.Usuario || 'anon') + '</span>' +
-      '<span class="chat-ts">'   + ts + '</span>' +
-      badge +
-      '<div class="chat-msg">'   + texto + '</div>' +
-      '</div>';
+    return '<div class="chat-item' + (m.p ? ' es-pedido' : '') + '">' +
+      '<span class="chat-user">' + escapeHtml(m.u) + '</span>' +
+      '<span class="chat-ts">' + hora(m.ts) + '</span>' +
+      (m.p ? '<span class="chat-badge pedido">pidió</span>' : '') +
+      '<div class="chat-msg">' + escapeHtml(m.m) + '</div></div>';
   }).join('');
-  lista.scrollTop = lista.scrollHeight;
+  if (abajo) lista.scrollTop = lista.scrollHeight;
 }
+
+function renderPendientes(p) {
+  const el = document.getElementById('pedidos-espera');
+  el.style.display = p.length ? 'block' : 'none';
+  el.textContent = p.length ? 'En espera: ' + p.slice(0, 3).map(x => x.t).join(' · ') + (p.length > 3 ? ' y ' + (p.length - 3) + ' más' : '') : '';
+}
+
+function hora(ms) { return new Date(ms).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false }); }
 
 function escapeHtml(s) {
   return String(s)
@@ -674,107 +567,54 @@ function escapeHtml(s) {
     .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function iniciarChatPolling() {
-  if (chatTimer) return;
-  cargarChat();
-  chatTimer = setInterval(cargarChat, CHAT_POLLING_MS);
-}
-
 // ══════════════════════════════════════════════════════════════════════════
 // RENDER UI
 // ══════════════════════════════════════════════════════════════════════════
 
-function renderBibliotecaCargada() {
-  setEl('now-name', 'El Manijero Radio');
-  setEl('now-orq',  biblioteca.length + ' temas listos');
-  setEl('now-year', '');
-  setCopiloto('Radio lista. Tocá "Escuchar" para sumarte.');
-  renderCola(biblioteca.slice(0, 5));
-  actualizarContadorTemas();
-  actualizarLiveBadge();
-  setEl('badge-temas', biblioteca.length + ' temas');
-}
-
-function renderTemaActual(tema, index) {
-  setEl('now-name', tema.Titulo   || '—');
-  setEl('now-orq',  tema.Orquesta ? 'Orquesta ' + tema.Orquesta : '—');
-  setEl('now-year',
-    (tema.Anio   || '') +
-    (tema.Genero ? ' · ' + tema.Genero : '') +
-    (tema.Estilo ? ' · ' + tema.Estilo : '')
-  );
-  setEl('m-tanda-sub', (tema.Genero || '') + (tema.Orquesta ? ' · ' + tema.Orquesta : ''));
-
-  // Posición GLOBAL en toda la biblioteca (única fuente: el badge del header)
-  setEl('badge-temas', (index + 1) + ' / ' + biblioteca.length);
-  setEl('badge-sub',   esCortina(tema) ? 'Cortina' : 'En la biblioteca');
-
-  // Posición DENTRO de la tanda actual (única fuente: el contador de la tarjeta "Ahora")
-  actualizarContadorTemas();
-
-  setEl('time-total', '—');
+function renderTemaActual(x, i) {
+  setEl('now-name', esCortina(x) ? 'Cortina' : x.T);
+  setEl('now-orq',  esCortina(x) ? 'Enseguida volvemos con otra tanda' : x.O);
+  setEl('now-year', x.por ? 'A pedido de ' + x.por : '');
+  setEl('time-total', fmt(x.D));
   setEl('meta-lufs', '—');
-
-  let html = '<span class="chip ch-' + (tema.Genero || '').toLowerCase() + '">' + (tema.Genero || '?') + '</span>';
-  if (tema.Estilo && !esCortina(tema)) html += '<span class="chip ch-gold">' + tema.Estilo + '</span>';
-  if (tema.Anio)                       html += '<span class="chip ch-gold">' + tema.Anio + '</span>';
-  if (!esCortina(tema))                html += '<span class="chip ch-green">✓ Audio</span>';
-
   const chips = document.getElementById('now-chips');
-  if (chips) chips.innerHTML = html;
-}
+  chips.innerHTML = '<span class="chip ch-' + x.G.toLowerCase() + '">' + escapeHtml(x.G) + '</span>' +
+    (x.por ? '<span class="chip ch-gold">Pedido</span>' : '');
 
-function actualizarContadorTemas() {
-  const tema = biblioteca[indexActual];
-  if (!tema) {
-    setEl('m-tanda', '0 / 0');
-    return;
-  }
-  if (esCortina(tema)) { setEl('m-tanda', 'Cortina'); return; }
-  const pt = calcularPosEnTanda();
-  setEl('m-tanda', pt.pos + ' / ' + pt.total);
-}
-
-function calcularPosEnTanda() {
-  let pos = 1;
-  for (let i = indexActual - 1; i >= 0; i--) {
-    if (esCortina(biblioteca[i])) break;
-    pos++;
-  }
-  let total = pos;
-  for (let j = indexActual + 1; j < biblioteca.length; j++) {
-    if (esCortina(biblioteca[j])) break;
-    total++;
-  }
-  return { pos, total };
+  // Lugar dentro de la tanda
+  let a = i, b = i;
+  while (a > 0 && !esCortina(prog[a - 1])) a--;
+  while (b < prog.length - 1 && !esCortina(prog[b])) b++;
+  const total = (esCortina(prog[b]) ? b : b + 1) - a;
+  setEl('m-tanda', esCortina(x) ? 'Cortina' : (i - a + 1) + ' / ' + total);
+  setEl('m-tanda-sub', esCortina(x) ? '' : x.G + (prog.slice(a, a + total).every(y => y.O === x.O) ? ' · ' + x.O : ''));
+  setEl('badge-temas', hora(ahoraRadio()));
 }
 
 function renderCola(temas) {
-  const lista = document.getElementById('queue-list');
-  if (!lista) return;
-  if (!temas.length) {
-    lista.innerHTML = '<div class="q-item"><div class="q-info"><div class="q-track">Cola vacía</div></div></div>';
-    return;
-  }
-  lista.innerHTML = temas.map(function (t, i) {
-    const esNext = i === 0;
-    const num    = indexActual + i + 2;
-    return '<div class="q-item ' + (esNext ? 'q-next' : '') + '">' +
-      (esNext ? '<svg class="ti q-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>' : '<span class="q-num">' + num + '</span>') +
-      '<div class="q-info">' +
-        '<div class="q-track">' + (t.Titulo || '—') + ' · ' + (t.Orquesta || '—') + '</div>' +
-        '<div class="q-orq">'  + (t.Duracion || '') + ' · ' + (t.Estilo || '') + '</div>' +
-      '</div>' +
-      '<span class="chip ch-' + (t.Genero || '').toLowerCase() + '">' + (t.Genero || '') + '</span>' +
-      '</div>';
-  }).join('');
+  document.getElementById('queue-list').innerHTML = temas.map(function (x, k) {
+    return '<div class="q-item ' + (k ? '' : 'q-next') + '">' +
+      (k ? '<span class="q-num">' + hora(x.ini) + '</span>' : '<svg class="ti q-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>') +
+      '<div class="q-info"><div class="q-track">' + escapeHtml(esCortina(x) ? 'Cortina' : x.T) + '</div>' +
+      '<div class="q-orq">' + escapeHtml(esCortina(x) ? 'pausa entre tandas' : x.O + (x.por ? ' · pedido de ' + x.por : '')) + '</div></div>' +
+      '<span class="chip ch-' + x.G.toLowerCase() + '">' + escapeHtml(x.G) + '</span></div>';
+  }).join('') || '<div class="q-item"><div class="q-info"><div class="q-track">Preparando la próxima tanda…</div></div></div>';
+}
+
+function renderHistorial(i) {
+  const l = prog.slice(0, i).filter(x => !esCortina(x)).reverse();
+  document.getElementById('historial-lista').innerHTML = l.map(x =>
+    '<div class="historial-item"><span class="historial-ts">' + hora(x.ini) + '</span>' +
+    '<div class="historial-info"><div class="historial-titulo">' + escapeHtml(x.T) + '</div>' +
+    '<div class="historial-orq">' + escapeHtml(x.O) + '</div></div></div>').join('') ||
+    '<div class="historial-item"><span class="historial-ts">—</span><div class="historial-info"><div class="historial-titulo" style="color:var(--crema3);">Recién arrancamos</div></div></div>';
 }
 
 function actualizarBotones() {
   const b = document.getElementById('btn-escuchar');
   if (!b) return;
   const sonando = estadoPanel === 'playing';
-  b.disabled = !biblioteca.length;
+  b.disabled = !prog.length;
   b.classList.toggle('sonando', sonando);
   b.innerHTML = '<svg class="ti" aria-hidden="true"><use href="#i-player-' + (sonando ? 'stop' : 'play') + '"></use></svg> <span>' +
     (sonando ? 'Dejar de escuchar' : 'Escuchar') + '</span>';
@@ -785,7 +625,7 @@ function actualizarLiveBadge() {
   if (!b) return;
   if (estadoPanel === 'playing') {
     b.innerHTML = '<div class="live-dot"></div><span>EN VIVO</span>';
-  } else if (biblioteca.length) {
+  } else if (prog.length) {
     b.innerHTML = '<div class="live-dot" style="background:#c9a84c;animation:none;box-shadow:none"></div><span>Listo</span>';
   } else {
     b.innerHTML = '<div class="live-dot" style="background:#555;animation:none"></div><span>Conectando…</span>';
@@ -841,18 +681,15 @@ function actualizarCopilotoParaTema(tema, index) {
   if (esCortina(tema)) {
     copilotoPool = COPILOTO_MENSAJES_CORTINA;
   } else {
-    const g = String(tema.Genero || '').trim().toLowerCase();
+    const g = String(tema.G || '').trim().toLowerCase();
     if (g === 'vals')         copilotoPool = COPILOTO_MENSAJES_VALS;
     else if (g === 'milonga') copilotoPool = COPILOTO_MENSAJES_MILONGA;
     else                      copilotoPool = COPILOTO_MENSAJES_TANGO;
   }
   copilotoIdx = 0;
   setCopiloto(copilotoPool[0]);
-  const sig = biblioteca[index + 1];
-  if (sig) {
-    const genSig = esCortina(sig) ? 'Cortina' : (sig.Genero || 'Tango');
-    setEl('rec-proxima', genSig + (sig.Orquesta ? ' · ' + sig.Orquesta : ''));
-  }
+  const sig = prog[index + 1];
+  if (sig) setEl('rec-proxima', esCortina(sig) ? 'Cortina y cambio de tanda' : sig.T + ' · ' + sig.O);
 }
 
 function iniciarCopilotoRotativo() {
@@ -974,7 +811,7 @@ function initKnobs() {
 // HELPERS
 // ══════════════════════════════════════════════════════════════════════════
 
-function esCortina(t) { return String(t.Genero || '').trim().toLowerCase() === 'cortina'; }
+function esCortina(t) { return String(t.G || '').trim().toLowerCase() === 'cortina'; }
 function fmt(seg) { const s = Math.max(0, Math.floor(seg)); return Math.floor(s / 60) + ':' + (s % 60).toString().padStart(2, '0'); }
 function setEl(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }
 function activarRing(on) { const r = document.querySelector('.album-spinning-ring'); if (r) r.classList[on ? 'add' : 'remove']('active'); }
@@ -1017,4 +854,4 @@ function updateClock() {
   setEl('evento-fecha', dias[now.getDay()] + ' ' + now.getDate() + ' ' + meses[now.getMonth()]);
 }
 
-console.log('El Manijero Radio v2.3 · listo');
+console.log('El Manijero Radio v3 · lista');

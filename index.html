@@ -56,11 +56,6 @@
       </div>
 
       <div class="topbar-right">
-        <!-- Posición global en la biblioteca (distinto del contador de tanda, que vive en la tarjeta "Ahora") -->
-        <div class="tanda-badge" id="tanda-badge">
-          <div class="tanda-badge-num"><svg class="ti" aria-hidden="true"><use href="#i-radio"></use></svg> <span id="badge-temas">— temas</span></div>
-          <div class="tanda-badge-sub" id="badge-sub">Radio global</div>
-        </div>
       </div>
     </header>
 
@@ -177,7 +172,7 @@
         <!-- Historial últimas horas -->
         <div style="margin-top:14px;">
           <div class="card-eyebrow" style="margin-bottom:8px;">
-            <svg class="ti" style="font-size:11px;" aria-hidden="true"><use href="#i-history"></use></svg> Última hora
+            <svg class="ti" style="font-size:11px;" aria-hidden="true"><use href="#i-history"></use></svg> Recién sonaron
           </div>
           <div id="historial-lista" class="historial-lista">
             <div class="historial-item">
@@ -282,17 +277,12 @@
             <div class="chat-vacio">Sé el primero en saludar…</div>
           </div>
 
-          <!-- Respuesta IA El Manijero -->
-          <div id="chat-ia-respuesta" class="chat-ia-respuesta" style="display:none">
-            <img src="https://res.cloudinary.com/dwgwbdtud/image/upload/v1781831795/z8prgersqwl3z0njcjp1.png"
-                 class="chat-ia-avatar" alt="El Manijero" />
-            <div class="chat-ia-burbuja" id="chat-ia-texto"></div>
-          </div>
+          <div id="pedidos-espera" class="pedidos-espera" style="display:none"></div>
 
           <!-- Botones rápidos -->
           <div class="chat-f-acciones">
             <button class="chat-accion-btn" onclick="abrirPedirTema()">
-              <svg class="ti" aria-hidden="true"><use href="#i-music"></use></svg> Pedir un tema
+              <svg class="ti" aria-hidden="true"><use href="#i-music"></use></svg> Pedir un tango
             </button>
           </div>
 
@@ -301,7 +291,7 @@
               id="chat-input"
               type="text"
               placeholder="Saludá, comentá, pedí un tango…"
-              maxlength="280"
+              maxlength="200"
               onkeydown="if(event.key==='Enter') enviarChat()"
             >
             <button class="chat-send-btn" aria-label="Enviar" onclick="enviarChat()">
@@ -314,21 +304,13 @@
         <div id="modal-pedido" class="modal-pedido" style="display:none">
           <div class="modal-pedido-inner">
             <div class="modal-pedido-header">
-              <span><svg class="ti" aria-hidden="true"><use href="#i-music"></use></svg> Pedir un tema</span>
+              <span><svg class="ti" aria-hidden="true"><use href="#i-music"></use></svg> Pedir un tango</span>
               <button onclick="cerrarPedirTema()"><svg class="ti" aria-hidden="true"><use href="#i-x"></use></svg></button>
             </div>
             <div class="modal-pedido-body">
-              <label>Nombre del tema o la orquesta</label>
-              <input id="pedido-valor" type="text" placeholder="Ej: La Cumparsita · Di Sarli…" maxlength="120">
-              <div class="modal-pedido-nota">
-                El Manijero lo tiene en cuenta para la próxima tanda.
-              </div>
-            </div>
-            <div class="modal-pedido-footer">
-              <button class="modal-btn-cancelar" onclick="cerrarPedirTema()">Cancelar</button>
-              <button class="modal-btn-enviar" onclick="enviarPedido()">
-                <svg class="ti" aria-hidden="true"><use href="#i-send"></use></svg> Pedir
-              </button>
+              <label for="pedido-valor">Buscá por nombre o por orquesta</label>
+              <input id="pedido-valor" type="search" autocomplete="off" placeholder="Ej: Malena · Di Sarli…" maxlength="60" oninput="buscarPedido()">
+              <div id="pedido-lista" class="pedido-lista"></div>
             </div>
           </div>
         </div>
@@ -353,46 +335,6 @@
   </div><!-- /#app -->
 
   <script src="panel.js"></script>
-
-  <script>
-    /* ── Historial: carga al inicio y cada 2 minutos ── */
-    function cargarHistorial() {
-      fetch(GAS_URL + '?action=getHistorial&limite=12')
-        .then(function(r) { return r.json(); })
-        .then(function(data) {
-          const lista = document.getElementById('historial-lista');
-          if (!lista) return;
-          if (!Array.isArray(data) || !data.length) {
-            lista.innerHTML =
-              '<div class="historial-item">' +
-              '<span class="historial-ts">—</span>' +
-              '<div class="historial-info"><div class="historial-titulo" style="color:var(--crema3);">Sin historial aún</div></div>' +
-              '</div>';
-            return;
-          }
-          lista.innerHTML = data.map(function(t) {
-            const ts = t.Timestamp
-              ? new Date(t.Timestamp).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })
-              : '—';
-            const genero = String(t.Genero || '').toLowerCase();
-            return '<div class="historial-item">' +
-              '<span class="historial-ts">' + ts + '</span>' +
-              '<div class="historial-info">' +
-                '<div class="historial-titulo">' + (t.Titulo || '—') + '</div>' +
-                '<div class="historial-orq">' + (t.Orquesta || '') + (t.Genero ? ' · ' + t.Genero : '') + '</div>' +
-              '</div>' +
-              '<span class="chip ch-' + genero + '" style="flex-shrink:0;font-size:8px;">' + (t.Genero || '') + '</span>' +
-              '</div>';
-          }).join('');
-        })
-        .catch(function() {});
-    }
-
-    document.addEventListener('DOMContentLoaded', function() {
-      setTimeout(cargarHistorial, 4000);
-      setInterval(cargarHistorial, 120000);
-    });
-  </script>
 
 </body>
 </html>
