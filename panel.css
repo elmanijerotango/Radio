@@ -912,3 +912,4 @@ svg.ti { width: 1.35em; height: 1.35em; flex-shrink: 0; vertical-align: -0.3em; 
 .pedidos-espera { padding: 8px 14px; font-size: 12px; color: var(--oro-claro); border-top: 0.5px solid var(--border-soft); flex-shrink: 0; }
 body.enviando .pedido-lista, body.enviando .chat-send-btn { opacity: 0.5; pointer-events: none; }
 .now-year { color: var(--oro-claro); }
+.q-item .q-num { width: auto; min-width: 38px; flex-shrink: 0; }

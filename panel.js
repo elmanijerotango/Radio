@@ -588,7 +588,8 @@ function renderTemaActual(x, i) {
   const total = (esCortina(prog[b]) ? b : b + 1) - a;
   setEl('m-tanda', esCortina(x) ? 'Cortina' : (i - a + 1) + ' / ' + total);
   setEl('m-tanda-sub', esCortina(x) ? '' : x.G + (prog.slice(a, a + total).every(y => y.O === x.O) ? ' · ' + x.O : ''));
-  setEl('badge-temas', hora(ahoraRadio()));
+  const sig = prog[i + 1];
+  setEl('rec-proxima', !sig ? 'Preparando la próxima tanda…' : esCortina(sig) ? 'Cortina y cambio de tanda' : sig.T + ' · ' + sig.O);
 }
 
 function renderCola(temas) {
@@ -688,8 +689,6 @@ function actualizarCopilotoParaTema(tema, index) {
   }
   copilotoIdx = 0;
   setCopiloto(copilotoPool[0]);
-  const sig = prog[index + 1];
-  if (sig) setEl('rec-proxima', esCortina(sig) ? 'Cortina y cambio de tanda' : sig.T + ' · ' + sig.O);
 }
 
 function iniciarCopilotoRotativo() {
