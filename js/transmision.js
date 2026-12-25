@@ -89,24 +89,34 @@ async function txTraer(t, x, salto, dur) {
     try { largo = Number((await fetch(x.A, { method: 'HEAD', signal: t.corte.signal })).headers.get('content-length')); } catch (e) {}
     desde = Math.floor((largo || x.D * 20000) * salto / x.D);
   }
-  let leido = desde, fallas = 0, alineado = false, junta = new Uint8Array(0), tope = Infinity, pegado = 0;
+  let leido = desde, fallas = 0, alineado = false, junta = new Uint8Array(0), puesto = 0, lleno = false;
+  // Pasa solo cuadros de audio enteros: las etiquetas y restos del archivo se descartan
   const pegar = async function (todo) {
+    let i = 0;
     if (!alineado) {
-      const i = mp3Inicio(junta, desde === 0);
+      i = mp3Inicio(junta, desde === 0);
       if (i < 0) { if (todo) throw new Error('audio ilegible'); return; }
-      if (dur) tope = Math.floor(mp3Kbps(junta, i) * 125 * dur);
-      junta = junta.slice(i);
       alineado = true;
     }
-    let n = todo ? junta.length : junta.length - 128;
-    if (todo && n >= 128 && junta[n - 128] === 84 && junta[n - 127] === 65 && junta[n - 126] === 71) n -= 128; // etiqueta final
-    n = Math.min(n, tope - pegado);
-    if (n <= 0) return;
+    const sale = new Uint8Array(junta.length);
+    let n = 0, seg = 0;
+    while (i < junta.length - 4) {
+      const f = mp3Cuadro(junta, i);
+      const fin = i + f;
+      if (f && fin + 4 > junta.length) { if (!todo || fin > junta.length) break; }
+      else if (!f || !(mp3Cuadro(junta, fin) || mp3Etiqueta(junta, fin))) { i++; continue; }
+      if (dur && puesto + seg >= dur) { lleno = true; break; }
+      sale.set(junta.subarray(i, fin), n);
+      n += f;
+      seg += mp3Seg(junta, i);
+      i = fin;
+    }
+    junta = junta.slice(i);
+    if (!n) return;
     const inicio = txFin(t);
-    await txAgregar(t, junta.slice(0, n));
-    if (!pegado) t.segs.push({ x: x, desde: inicio, salto: salto, dur: dur });
-    pegado += n;
-    junta = junta.slice(n);
+    await txAgregar(t, sale.slice(0, n));
+    if (!puesto) t.segs.push({ x: x, desde: inicio, salto: salto, dur: dur });
+    puesto += seg;
     if (!t.seg) txLatido(t);
   };
   for (;;) {
@@ -122,8 +132,8 @@ async function txTraer(t, x, salto, dur) {
         leido += p.value.length;
         const j = new Uint8Array(junta.length + p.value.length);
         j.set(junta); j.set(p.value, junta.length); junta = j;
-        if (junta.length >= (pegado ? 131072 : 24576)) await pegar(false);
-        if (pegado >= tope) { lector.cancel(); return; }
+        if (junta.length >= (puesto ? 131072 : 24576)) await pegar(false);
+        if (lleno) { lector.cancel(); return; }
       }
       break;
     } catch (e) {
@@ -186,7 +196,11 @@ function mp3Cuadro(b, i) {
   const hz = [44100, 48000, 32000][f] / (v === 3 ? 1 : v === 2 ? 2 : 4);
   return Math.floor((v === 3 ? 144000 : 72000) * (v === 3 ? MP3_KBPS1 : MP3_KBPS2)[k] / hz) + ((b[i + 2] >> 1) & 1);
 }
-function mp3Kbps(b, i) { return (((b[i + 1] >> 3) & 3) === 3 ? MP3_KBPS1 : MP3_KBPS2)[b[i + 2] >> 4]; }
+function mp3Seg(b, i) { // cuánto dura el cuadro
+  const v = (b[i + 1] >> 3) & 3, hz = [44100, 48000, 32000][(b[i + 2] >> 2) & 3] / (v === 3 ? 1 : v === 2 ? 2 : 4);
+  return (v === 3 ? 1152 : 576) / hz;
+}
+function mp3Etiqueta(b, i) { const e = String.fromCharCode(b[i], b[i + 1], b[i + 2]); return e === 'TAG' || e === 'APE' || e === 'LYR'; }
 function mp3Inicio(b, desdeCero) {
   let i = 0;
   if (desdeCero && b[0] === 73 && b[1] === 68 && b[2] === 51) i = 10 + (b[6] << 21 | b[7] << 14 | b[8] << 7 | b[9]);
