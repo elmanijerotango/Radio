@@ -1,0 +1,63 @@
+/* El Manijero · lo que se ve: tema actual, cola, recién sonaron */
+
+function renderTemaActual(x, i) {
+  setEl('now-name', esCortina(x) ? 'Cortina' : x.T);
+  setEl('now-orq',  esCortina(x) ? 'Enseguida volvemos con otra tanda' : x.O);
+  setEl('now-year', x.por ? 'A pedido de ' + x.por : '');
+  setEl('time-total', fmt(x.D));
+  setEl('meta-lufs', '—');
+  const chips = document.getElementById('now-chips');
+  chips.innerHTML = '<span class="chip ch-' + x.G.toLowerCase() + '">' + escapeHtml(x.G) + '</span>' +
+    (x.por ? '<span class="chip ch-gold">Pedido</span>' : '');
+
+  // Lugar dentro de la tanda
+  let a = i, b = i;
+  while (a > 0 && !esCortina(prog[a - 1])) a--;
+  while (b < prog.length - 1 && !esCortina(prog[b])) b++;
+  const total = (esCortina(prog[b]) ? b : b + 1) - a;
+  setEl('m-tanda', esCortina(x) ? 'Cortina' : (i - a + 1) + ' / ' + total);
+  setEl('m-tanda-sub', esCortina(x) ? '' : x.G + (prog.slice(a, a + total).every(y => y.O === x.O) ? ' · ' + x.O : ''));
+  const sig = prog[i + 1];
+  setEl('rec-proxima', !sig ? 'Preparando la próxima tanda…' : esCortina(sig) ? 'Cortina y cambio de tanda' : sig.T + ' · ' + sig.O);
+}
+
+function renderCola(temas) {
+  document.getElementById('queue-list').innerHTML = temas.map(function (x, k) {
+    return '<div class="q-item ' + (k ? '' : 'q-next') + '">' +
+      (k ? '<span class="q-num">' + hora(x.ini) + '</span>' : '<svg class="ti q-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>') +
+      '<div class="q-info"><div class="q-track">' + escapeHtml(esCortina(x) ? 'Cortina' : x.T) + '</div>' +
+      '<div class="q-orq">' + escapeHtml(esCortina(x) ? 'pausa entre tandas' : x.O + (x.por ? ' · pedido de ' + x.por : '')) + '</div></div>' +
+      '<span class="chip ch-' + x.G.toLowerCase() + '">' + escapeHtml(x.G) + '</span></div>';
+  }).join('') || '<div class="q-item"><div class="q-info"><div class="q-track">Preparando la próxima tanda…</div></div></div>';
+}
+
+function renderHistorial(i) {
+  const l = prog.slice(0, i).filter(x => !esCortina(x)).reverse();
+  document.getElementById('historial-lista').innerHTML = l.map(x =>
+    '<div class="historial-item"><span class="historial-ts">' + hora(x.ini) + '</span>' +
+    '<div class="historial-info"><div class="historial-titulo">' + escapeHtml(x.T) + '</div>' +
+    '<div class="historial-orq">' + escapeHtml(x.O) + '</div></div></div>').join('') ||
+    '<div class="historial-item"><span class="historial-ts">—</span><div class="historial-info"><div class="historial-titulo" style="color:var(--crema3);">Recién arrancamos</div></div></div>';
+}
+
+function actualizarBotones() {
+  const b = document.getElementById('btn-escuchar');
+  if (!b) return;
+  const sonando = estadoPanel === 'playing';
+  b.disabled = !prog.length;
+  b.classList.toggle('sonando', sonando);
+  b.innerHTML = '<svg class="ti" aria-hidden="true"><use href="#i-player-' + (sonando ? 'stop' : 'play') + '"></use></svg> <span>' +
+    (sonando ? 'Dejar de escuchar' : 'Escuchar') + '</span>';
+}
+
+function actualizarLiveBadge() {
+  const b = document.getElementById('live-badge-inline');
+  if (!b) return;
+  if (estadoPanel === 'playing') {
+    b.innerHTML = '<div class="live-dot"></div><span>EN VIVO</span>';
+  } else if (prog.length) {
+    b.innerHTML = '<div class="live-dot" style="background:#c9a84c;animation:none;box-shadow:none"></div><span>Listo</span>';
+  } else {
+    b.innerHTML = '<div class="live-dot" style="background:#555;animation:none"></div><span>Conectando…</span>';
+  }
+}

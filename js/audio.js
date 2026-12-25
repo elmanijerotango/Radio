@@ -1,0 +1,241 @@
+/* El Manijero · reproductor: sonido, graves, agudos y cortinas (reutilizable) */
+
+// ── Web Audio API ──────────────────────────────────────────────────────────
+let audioCtx        = null;
+let sourceNode      = null;
+let bassFilter      = null;
+let trebleFilter    = null;
+let gainNode        = null;
+let cortinaGainNode = null;
+let analyserNode    = null;
+let audioEl         = null;
+
+let oyentesTema  = null; // corta los avisos del tema anterior
+
+function initAudioContext() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  gainNode = audioCtx.createGain();
+  gainNode.gain.value = knobValue / 100;
+
+  bassFilter = audioCtx.createBiquadFilter();
+  bassFilter.type = 'lowshelf';
+  bassFilter.frequency.value = 200;
+  bassFilter.gain.value = ((bassValue - 50) / 50) * 15;
+
+  trebleFilter = audioCtx.createBiquadFilter();
+  trebleFilter.type = 'highshelf';
+  trebleFilter.frequency.value = 4000;
+  trebleFilter.gain.value = ((trebleValue - 50) / 50) * 15;
+
+  cortinaGainNode = audioCtx.createGain();
+  cortinaGainNode.gain.value = 1;
+
+  analyserNode = audioCtx.createAnalyser();
+  analyserNode.fftSize = 256;
+  analyserNode.smoothingTimeConstant = 0.8;
+
+  bassFilter.connect(trebleFilter);
+  trebleFilter.connect(gainNode);
+  gainNode.connect(cortinaGainNode);
+  cortinaGainNode.connect(analyserNode);
+  analyserNode.connect(audioCtx.destination);
+}
+
+function conectarAudioEl(el) {
+  if (!audioCtx) initAudioContext();
+  if (sourceNode) return; // un solo reproductor, se conecta una sola vez
+  sourceNode = audioCtx.createMediaElementSource(el);
+  sourceNode.connect(bassFilter);
+}
+
+function iniciarVU() {
+  if (vuTimer) return;
+  const data = new Uint8Array(analyserNode ? analyserNode.frequencyBinCount : 0);
+  vuTimer = setInterval(function () {
+    if (!analyserNode) return;
+    analyserNode.getByteFrequencyData(data);
+    const avg = data.reduce((a, b) => a + b, 0) / data.length;
+    const db  = avg > 0 ? (20 * Math.log10(avg / 255)).toFixed(1) : '-∞';
+    setEl('meta-lufs', db + ' dB');
+  }, 80);
+}
+
+function detenerVU() {
+  if (vuTimer) { clearInterval(vuTimer); vuTimer = null; }
+  setEl('meta-lufs', '—');
+}
+
+// Un solo botón, como cualquier radio: escuchar o no escuchar.
+// Al volver a escuchar se entra a lo que está al aire en ese momento.
+function alternarEscucha() {
+  if (estadoPanel === 'playing') dejarDeEscuchar();
+  else escuchar();
+}
+
+function escuchar() {
+  if (estadoPanel === 'playing' || indiceActual() < 0) return;
+  estadoPanel = 'playing';
+  sonandoIni = 0;
+  alCambiarTema();
+  actualizarCopilotoParaTema(prog[indiceActual()], indiceActual());
+  actualizarBotones();
+  actualizarLiveBadge();
+}
+
+function dejarDeEscuchar() {
+  estadoPanel = 'stopped';
+  detenerAudio();
+  detenerVU();
+  activarRing(false);
+  resetProgressUI();
+  actualizarBotones();
+  actualizarLiveBadge();
+  setCopiloto('La radio sigue al aire. Cuando quieras, tocá "Escuchar" y te sumás.');
+}
+
+function reproducirAudio(x) {
+  sonandoIni = x.ini;
+  // Los primeros segundos no se saltean: es la demora normal de carga
+  let offsetSeg = (ahoraRadio() - x.ini) / 1000;
+  if (offsetSeg < 4) offsetSeg = 0;
+
+  const miGenId = ++audioGenId;
+
+  // Siempre el mismo reproductor: el celular lo habilita una vez, con el toque
+  // en "Escuchar", y después deja pasar los temas siguientes.
+  if (!audioEl) {
+    audioEl = new Audio();
+    audioEl.crossOrigin = 'anonymous';
+    audioEl.preload = 'auto';
+  }
+  if (oyentesTema) oyentesTema.abort();
+  oyentesTema = new AbortController();
+  const opc = { signal: oyentesTema.signal };
+  const el = audioEl;
+  try { conectarAudioEl(el); } catch(e) { console.warn('Web Audio no disponible:', e); }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  el.src = x.A;
+
+  // Terminó: sigue el próximo del programa, aunque falte un instante
+  let pasado = false;
+  function pasarAlSiguiente() {
+    if (pasado || audioGenId !== miGenId) return;
+    pasado = true;
+    detenerVU();
+    const sig = prog.find(y => y.ini > x.ini && ahoraRadio() < finDe(y));
+    const antes = sig ? sig.ini - ahoraRadio() : 0;
+    if (antes > 1500 && antes < 9000) { // vamos adelantados: una pausa corta y seguimos a la par
+      pasado = false;
+      setTimeout(pasarAlSiguiente, antes - 500);
+    } else if (sig && antes < 9000) {
+      const i = prog.indexOf(sig);
+      temaIni = sig.ini;
+      renderTemaActual(sig, i);
+      actualizarCopilotoParaTema(sig, i);
+      renderCola(prog.slice(i + 1, i + 6));
+      reproducirAudio(sig);
+      clearTimeout(cambioTimer);
+      cambioTimer = setTimeout(alCambiarTema, Math.max(300, finDe(sig) - ahoraRadio() + 50));
+    } else {
+      consultar();
+    }
+  }
+  function actualizarDuracion() {
+    if (audioGenId !== miGenId || !el.duration || isNaN(el.duration)) return;
+    setEl('time-total', fmt(Math.floor(el.duration)));
+  }
+  el.addEventListener('loadedmetadata', function () {
+    actualizarDuracion();
+    if (offsetSeg > 0 && el.duration && offsetSeg < el.duration) el.currentTime = offsetSeg;
+  }, opc);
+  el.addEventListener('durationchange', actualizarDuracion, opc);
+
+  el.addEventListener('playing', function () {
+    if (audioGenId !== miGenId) return;
+
+    if (cortinaGainNode) {
+      cortinaGainNode.gain.cancelScheduledValues(audioCtx.currentTime);
+      cortinaGainNode.gain.setValueAtTime(1, audioCtx.currentTime);
+    }
+
+    resetProgressUI();
+    activarRing(true);
+    iniciarVU();
+     
+    // Media Session API: declara esta reproducción ante el SO para que
+    // siga sonando con pantalla bloqueada y muestre controles nativos
+    // en la pantalla de bloqueo / notificaciones (como cualquier app de música).
+    if ('mediaSession' in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title:  x.T  || 'El Manijero Radio',
+        artist: x.O || 'Radio en vivo',
+        album:  'El Manijero · Tango 24hs',
+        artwork: [
+          { src: 'https://res.cloudinary.com/dwgwbdtud/image/upload/v1781838389/zcl7vri8xmrryanv6s2l.png', sizes: '512x512', type: 'image/png' }
+        ]
+      });
+
+      navigator.mediaSession.setActionHandler('play', function () {
+        escuchar();
+      });
+      navigator.mediaSession.setActionHandler('pause', function () {
+        if (estadoPanel === 'playing') dejarDeEscuchar();
+      });
+      navigator.mediaSession.setActionHandler('previoustrack', null);
+      navigator.mediaSession.setActionHandler('nexttrack', null);
+    }
+    // Cortina: 45 segundos con entrada y salida suaves
+    if (esCortina(x) && cortinaGainNode && audioCtx) {
+      const now      = audioCtx.currentTime;
+      const restante = Math.max(0, CORTINA_DURACION_SEG - offsetSeg);
+      const fadeIn   = Math.min(CORTINA_FADE_SEG, restante);
+      const fadeOutAt = Math.max(0, restante - CORTINA_FADE_SEG);
+
+      if (offsetSeg < CORTINA_FADE_SEG) {
+        cortinaGainNode.gain.setValueAtTime(0.0001, now);
+        cortinaGainNode.gain.exponentialRampToValueAtTime(1, now + fadeIn);
+      }
+      cortinaGainNode.gain.setValueAtTime(1, now + fadeOutAt);
+      cortinaGainNode.gain.exponentialRampToValueAtTime(0.0001, now + fadeOutAt + CORTINA_FADE_SEG);
+
+      setTimeout(pasarAlSiguiente, restante * 1000);
+    }
+  }, { once: true, signal: oyentesTema.signal });
+
+  // Fin del tema
+  el.addEventListener('ended', pasarAlSiguiente, opc);
+  // Un tema que no carga: se reintenta una vez y si no, se espera al próximo
+  el.addEventListener('error', function () {
+    if (audioGenId !== miGenId) return;
+    console.warn('Error de audio:', x.T);
+    detenerVU();
+    if (!x.reintento) { x.reintento = true; setTimeout(function () { if (audioGenId === miGenId) reproducirAudio(x); }, 3000); }
+  }, opc);
+
+  el.addEventListener('timeupdate', function () {
+    if (audioGenId !== miGenId || !el.duration) return;
+    const pct = (el.currentTime / el.duration) * 100;
+    const pf  = document.getElementById('progress-fill');
+    if (pf) pf.style.width = pct.toFixed(1) + '%';
+    setEl('time-current', fmt(el.currentTime));
+  }, opc);
+
+  // Se pide reproducir acá mismo, dentro del toque de la persona
+  el.play().catch(function (err) {
+    if (audioGenId !== miGenId) return;
+    console.warn('Error reproduciendo:', err);
+    if (err && err.name === 'NotAllowedError') dejarDeEscuchar();
+  });
+}
+
+function detenerAudio() {
+  audioGenId++;
+  if (oyentesTema) { oyentesTema.abort(); oyentesTema = null; }
+  if (audioEl) {
+    audioEl.pause();
+    audioEl.removeAttribute('src');
+    audioEl.load();
+  }
+  sonandoIni = 0;
+}

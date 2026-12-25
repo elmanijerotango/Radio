@@ -114,10 +114,6 @@ html, body {
 .evento-meta { font-size: 11px; color: var(--crema3); margin-top: 2px; display: flex; align-items: center; justify-content: center; gap: 6px; }
 .sep-dot { color: var(--oro); opacity: 0.5; }
 
-.tanda-badge { text-align: right; background: var(--oro-dim); border: 0.5px solid var(--oro-border); border-radius: 8px; padding: 5px 11px; flex-shrink: 0; }
-.tanda-badge-num { font-family: 'Oswald', sans-serif; font-size: 11px; color: var(--oro-claro); letter-spacing: 1px; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
-.tanda-badge-sub { font-size: 10px; color: var(--crema3); margin-top: 1px; white-space: nowrap; }
-
 .live-badge {
   display: flex; align-items: center; gap: 7px;
   background: var(--rojo-dim); border: 0.5px solid var(--rojo-border);
@@ -131,23 +127,6 @@ html, body {
 /* ═══════════════════════════════════════════════════════════ CONTROLES */
 .controles-milonga { padding: 0; }
 .controles-wrap { display: flex; align-items: center; gap: 0.5rem; padding: 0.4rem 0; border-bottom: 0.5px solid var(--border-soft); flex-wrap: wrap; }
-
-.btn-control {
-  display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.55rem 1.2rem;
-  border-radius: 4px; font-family: 'Oswald', sans-serif; font-size: 12px; font-weight: 400;
-  letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border: 1px solid transparent;
-  transition: all 0.15s; line-height: 1; white-space: nowrap;
-}
-.btn-control:disabled { opacity: 0.28; cursor: not-allowed; }
-.btn-control:not(:disabled):hover  { transform: translateY(-1px); }
-.btn-control:not(:disabled):active { transform: translateY(0); }
-
-.btn-play { background: linear-gradient(135deg, var(--rojo-oscuro), var(--rojo)); color: var(--crema); border-color: var(--rojo-claro); box-shadow: 0 2px 12px rgba(139,26,26,0.4), inset 0 1px 0 rgba(255,255,255,0.08); }
-.btn-play:not(:disabled):hover { box-shadow: 0 4px 20px rgba(139,26,26,0.6); }
-.btn-pause { background: rgba(201,146,74,0.08); color: var(--crema2); border-color: var(--oro-border); }
-.btn-pause:not(:disabled):hover { background: var(--oro-dim); color: var(--oro-claro); }
-.btn-stop { background: rgba(255,255,255,0.04); color: var(--crema3); border-color: rgba(255,255,255,0.1); }
-.btn-stop:not(:disabled):hover { background: rgba(255,255,255,0.07); color: var(--crema2); }
 
 .carga-estado { font-size: 11px; color: var(--crema3); margin-left: 0.5rem; font-style: italic; }
 
@@ -209,7 +188,6 @@ html, body {
 .ch-milonga { background: rgba(239,193,74,0.12);  color: var(--amarillo); border-color: rgba(239,193,74,0.3); }
 .ch-cortina { background: rgba(255,255,255,0.04); color: var(--crema3);  border-color: rgba(255,255,255,0.1); }
 .ch-gold    { background: var(--oro-dim);          color: var(--oro-claro); border-color: var(--oro-border); }
-.ch-green   { background: var(--verde-dim);        color: var(--verde);   border-color: var(--verde-border); }
 
 .progress-wrap { margin: 4px 0 8px; }
 .progress-bg { height: 2px; background: var(--border-soft); border-radius: 2px; overflow: hidden; }
@@ -304,10 +282,6 @@ html, body {
 .rec-label { font-family: 'Oswald', sans-serif; font-size: 8px; letter-spacing: 2px; color: var(--crema3); text-transform: uppercase; margin-bottom: 2px; }
 .rec-val { font-family: 'Playfair Display', serif; font-size: 14px; font-style: italic; color: var(--crema); }
 
-.aj-label { font-family: 'Oswald', sans-serif; font-size: 8px; letter-spacing: 2px; color: var(--crema3); text-transform: uppercase; margin-bottom: 6px; }
-.aj-chips { display: flex; gap: 5px; flex-wrap: wrap; }
-.aj-chip { font-family: 'Oswald', sans-serif; font-size: 9px; letter-spacing: 1px; padding: 2px 7px; background: var(--bg-deep); border: 0.5px solid var(--border); border-radius: 3px; color: var(--crema3); white-space: nowrap; }
-
 /* ══════════════════════════════════════════════════════════════ AUDIO */
 .knobs-row { display: flex; justify-content: space-around; gap: 8px; margin-bottom: 8px; }
 .knob-wrap { text-align: center; }
@@ -324,7 +298,6 @@ html, body {
 .chat-ts { font-size: 9px; color: var(--crema3); flex-shrink: 0; }
 .chat-badge { font-family: 'Oswald', sans-serif; font-size: 8px; letter-spacing: 1px; padding: 1px 5px; border-radius: 2px; text-transform: uppercase; flex-shrink: 0; }
 .chat-badge.pedido { background: var(--oro-dim); color: var(--oro-claro); border: 0.5px solid var(--oro-border); }
-.chat-badge.dedic  { background: var(--rojo-dim); color: #E87070; border: 0.5px solid var(--rojo-border); }
 .chat-msg { width: 100%; color: var(--crema2); font-family: 'Inter', sans-serif; font-size: 12px; line-height: 1.45; font-style: italic; }
 .chat-vacio { color: var(--crema3); font-size: 12px; text-align: center; padding: 16px 0; font-family: 'Playfair Display', serif; font-style: italic; }
 .chat-send-btn {
@@ -580,33 +553,6 @@ html, body {
   min-height: 0;
 }
 
-/* Respuesta IA */
-.chat-ia-respuesta {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 10px 14px;
-  background: var(--rojo-dim);
-  border-top: 0.5px solid var(--rojo-border);
-  flex-shrink: 0;
-  animation: ia-fade-in 0.4s ease;
-}
-.chat-ia-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--oro-border);
-  object-fit: cover;
-  flex-shrink: 0;
-  filter: sepia(20%);
-}
-.chat-ia-burbuja {
-  font-size: 12px;
-  color: var(--crema2);
-  font-style: italic;
-  line-height: 1.5;
-}
-
 /* Botones de acción rápida */
 .chat-f-acciones {
   display: flex;
@@ -720,42 +666,6 @@ html, body {
   transition: border-color .2s;
 }
 .modal-pedido-body input:focus { border-color: var(--oro-border); }
-.modal-pedido-nota {
-  font-size: 11px;
-  color: var(--crema3);
-  font-style: italic;
-}
-.modal-pedido-footer {
-  display: flex;
-  gap: 8px;
-  padding: 12px 18px 16px;
-  justify-content: flex-end;
-}
-.modal-btn-cancelar {
-  background: none;
-  border: 0.5px solid var(--border);
-  border-radius: 4px;
-  color: var(--crema3);
-  font-family: 'Oswald', sans-serif;
-  font-size: 11px;
-  letter-spacing: 1px;
-  padding: 7px 16px;
-  cursor: pointer;
-}
-.modal-btn-enviar {
-  background: linear-gradient(135deg, var(--rojo-oscuro), var(--rojo));
-  border: 1px solid var(--rojo-claro);
-  border-radius: 4px;
-  color: var(--crema);
-  font-family: 'Oswald', sans-serif;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  padding: 7px 18px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
 
 @media (max-width: 540px) {
   .chat-flotante { bottom: 16px; right: 16px; }

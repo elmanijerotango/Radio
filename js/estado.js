@@ -1,0 +1,22 @@
+/* El Manijero · datos compartidos por todas las piezas */
+
+const GAS_URL         = 'https://script.google.com/macros/s/AKfycbw1x9KMW1ZH3QBmVk_dickovUFfNmeHo7IcJtGeNq8RITfBFaKG83jkG8tbm7wxQMxEsQ/exec';
+const CORTINA_DURACION_SEG = 45;
+const CORTINA_FADE_SEG     = 2.5;
+const COPILOTO_ROTACION_MS = 12000;
+
+// ── Estado ─────────────────────────────────────────────────────────────────
+let prog          = [];     // programa: { ID, T, O, G, A, D, ini, por }
+let relojDif      = 0;      // diferencia entre el reloj del servidor y el de este aparato
+let temaIni       = 0;      // inicio del tema que está en pantalla
+let sonandoIni    = 0;      // inicio del tema que está saliendo por el parlante
+let cadaSeg       = 15;
+let fallos        = 0;
+let estadoPanel   = 'idle'; // idle · playing · stopped
+let audioGenId    = 0;
+
+// ── Timers ─────────────────────────────────────────────────────────────────
+let consultaTimer = null;
+let cambioTimer   = null;
+let vuTimer       = null;
+let copilotoTimer = null;

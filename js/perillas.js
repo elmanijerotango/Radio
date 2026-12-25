@@ -1,0 +1,105 @@
+/* El Manijero · perillas que siguen el dedo (reutilizable) */
+
+// ── Knobs ──────────────────────────────────────────────────────────────────
+let knobValue    = 72;
+let bassValue    = 50;
+let trebleValue  = 50;
+let knobDragging = null;
+
+function drawKnobGeneric(canvasId, value, dbMin, dbMax, dbOutId, fmtDb) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const W = canvas.width, H = canvas.height;
+  const ctx = canvas.getContext('2d');
+  const cx = W / 2, cy = H / 2;
+  const r = W * 0.38, lw = W * 0.075;
+  ctx.clearRect(0, 0, W, H);
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0.75 * Math.PI, 2.25 * Math.PI);
+  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.stroke();
+  const grad = ctx.createLinearGradient(cx - r, cy, cx + r, cy);
+  grad.addColorStop(0, '#5C0E0E'); grad.addColorStop(1, '#C9924A');
+  ctx.beginPath();
+  ctx.arc(cx, cy, r, 0.75 * Math.PI, (0.75 + (value / 100) * 1.5) * Math.PI);
+  ctx.strokeStyle = grad; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.stroke();
+  const angle = (0.75 + (value / 100) * 1.5) * Math.PI;
+  ctx.beginPath();
+  ctx.arc(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r, lw * 0.7, 0, Math.PI * 2);
+  ctx.fillStyle = '#E8B870'; ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx, cy, r * 0.42, 0, Math.PI * 2);
+  ctx.fillStyle = '#1A1008'; ctx.fill();
+  ctx.strokeStyle = 'rgba(201,146,74,0.2)'; ctx.lineWidth = 1; ctx.stroke();
+  const db = dbMin + (value / 100) * (dbMax - dbMin);
+  if (dbOutId) setEl(dbOutId, fmtDb(db));
+}
+
+function drawKnobVol(value)    { drawKnobGeneric('knob-canvas',        value, -40, 12, 'knob-db',   v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB'); }
+function drawKnobBass(value)   { drawKnobGeneric('knob-bass-canvas',   value, -15, 15, 'bass-db',   v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB'); }
+function drawKnobTreble(value) { drawKnobGeneric('knob-treble-canvas', value, -15, 15, 'treble-db', v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB'); }
+
+function aplicarKnob(tipo, value) {
+  if (tipo === 'vol') {
+    knobValue = value; drawKnobVol(value);
+    if (gainNode) gainNode.gain.value = value / 100;
+  } else if (tipo === 'bass') {
+    bassValue = value; drawKnobBass(value);
+    if (bassFilter) bassFilter.gain.value = ((value - 50) / 50) * 15;
+  } else if (tipo === 'treble') {
+    trebleValue = value; drawKnobTreble(value);
+    if (trebleFilter) trebleFilter.gain.value = ((value - 50) / 50) * 15;
+  }
+}
+
+// La perilla sigue al dedo alrededor del círculo.
+function bindKnob(canvasId, tipo, getValue) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  function poner(v) {
+    v = Math.max(0, Math.min(100, v));
+    aplicarKnob(tipo, v);
+    canvas.setAttribute('aria-valuenow', Math.round(v));
+  }
+  function valorEn(e) {
+    const r = canvas.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    if (Math.hypot(dx, dy) < 6) return null; // justo en el centro no hay dirección
+    // 0° = arranque del arco (abajo a la izquierda), 270° = final (abajo a la derecha)
+    const g = (Math.atan2(dy, dx) * 180 / Math.PI - 135 + 720) % 360;
+    if (g > 270) return g > 315 ? 0 : 100; // hueco de abajo: se queda en la punta más cercana
+    return g / 2.7;
+  }
+  canvas.addEventListener('pointerdown', function (e) {
+    knobDragging = tipo;
+    canvas.setPointerCapture(e.pointerId);
+    const v = valorEn(e);
+    if (v !== null) poner(v);
+    e.preventDefault();
+    canvas.focus({ preventScroll: true });
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (knobDragging !== tipo) return;
+    const v = valorEn(e);
+    // Sin saltos de mínimo a máximo al cruzar por abajo
+    if (v === null || Math.abs(v - getValue()) > 50) return;
+    poner(v);
+  });
+  function soltar() { if (knobDragging === tipo) knobDragging = null; }
+  canvas.addEventListener('pointerup', soltar);
+  canvas.addEventListener('pointercancel', soltar);
+  canvas.addEventListener('keydown', function (e) {
+    const paso = { ArrowUp: 4, ArrowRight: 4, ArrowDown: -4, ArrowLeft: -4 }[e.key];
+    if (!paso) return;
+    poner(getValue() + paso);
+    e.preventDefault();
+  });
+  canvas.setAttribute('aria-valuenow', Math.round(getValue()));
+}
+
+function initKnobs() {
+  drawKnobVol(knobValue); drawKnobBass(bassValue); drawKnobTreble(trebleValue);
+  bindKnob('knob-canvas',        'vol',    () => knobValue);
+  bindKnob('knob-bass-canvas',   'bass',   () => bassValue);
+  bindKnob('knob-treble-canvas', 'treble', () => trebleValue);
+}
