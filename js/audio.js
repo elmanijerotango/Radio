@@ -35,18 +35,14 @@ function initAudioContext() {
   analyserNode.fftSize = 256;
   analyserNode.smoothingTimeConstant = 0.8;
 
-  bassFilter.connect(trebleFilter);
-  trebleFilter.connect(gainNode);
-  gainNode.connect(cortinaGainNode);
-  cortinaGainNode.connect(analyserNode);
-  analyserNode.connect(audioCtx.destination);
+  armarSonido();
 }
 
 function conectarAudioEl(el) {
   if (!audioCtx) initAudioContext();
   if (sourceNode) return; // un solo reproductor, se conecta una sola vez
   sourceNode = audioCtx.createMediaElementSource(el);
-  sourceNode.connect(bassFilter);
+  sourceNode.connect(sonido.entrada);
 }
 
 function iniciarVU() {

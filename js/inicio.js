@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function () {
   updateClock();
   setInterval(updateClock, 30000);
   initKnobs();
+  initSonido();
   actualizarBotones();
   mostrarEstadoCarga('Conectando con la radio…');
   consultar();

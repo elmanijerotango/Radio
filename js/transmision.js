@@ -90,6 +90,7 @@ async function txTraer(t, x, salto, dur) {
     desde = Math.floor((largo || x.D * 20000) * salto / x.D);
   }
   let leido = desde, fallas = 0, alineado = false, junta = new Uint8Array(0), puesto = 0, lleno = false;
+  const muestra = []; // pedacitos del tema para medir su volumen
   // Pasa solo cuadros de audio enteros: las etiquetas y restos del archivo se descartan
   const pegar = async function (todo) {
     let i = 0;
@@ -117,6 +118,8 @@ async function txTraer(t, x, salto, dur) {
     await txAgregar(t, sale.slice(0, n));
     if (!puesto) t.segs.push({ x: x, desde: inicio, salto: salto, dur: dur });
     puesto += seg;
+    const p = puesto + salto;
+    if (muestra.length < 9 && (dur || (salto > 90 && muestra.length < 4) || (p > 12 && p < 26) || (p > 55 && p < 69) || (p > 98 && p < 112))) muestra.push(sale.slice(0, n));
     if (!t.seg) txLatido(t);
   };
   for (;;) {
@@ -133,7 +136,7 @@ async function txTraer(t, x, salto, dur) {
         const j = new Uint8Array(junta.length + p.value.length);
         j.set(junta); j.set(p.value, junta.length); junta = j;
         if (junta.length >= (puesto ? 131072 : 24576)) await pegar(false);
-        if (lleno) { lector.cancel(); return; }
+        if (lleno) { lector.cancel(); break; }
       }
       break;
     } catch (e) {
@@ -142,7 +145,11 @@ async function txTraer(t, x, salto, dur) {
       if (tx !== t) throw e;
     }
   }
-  await pegar(true);
+  if (!lleno) await pegar(true);
+  // Se mide sin apuro: el tema suele estar cargado mucho antes de sonar
+  const todo = new Uint8Array(muestra.reduce((a, m) => a + m.length, 0));
+  muestra.reduce(function (a, m) { todo.set(m, a); return a + m.length; }, 0);
+  medirNivel(x.ID, todo).then(function () { if (tx === t && t.seg && t.seg.x === x) emparejar(x.ID, true); });
 }
 
 async function txAgregar(t, datos) {
@@ -172,6 +179,7 @@ function txLatido(t) {
     sonandoIni = s.x.ini;
     t.segs = t.segs.filter(y => y.desde >= s.desde);
     anunciarTema(s.x);
+    emparejar(s.x.ID, !(s.x.ID in nivelesTemas));
     alCambiarTema();
     const i = prog.findIndex(y => y.ini === s.x.ini);
     if (i >= 0) actualizarCopilotoParaTema(s.x, i);
