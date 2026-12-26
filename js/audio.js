@@ -121,7 +121,7 @@ function anunciarTema(x) {
   if ('mediaSession' in navigator) {
     navigator.mediaSession.metadata = new MediaMetadata({
       title:  x.T  || 'El Manijero Radio',
-      artist: x.O || 'Radio en vivo',
+      artist: x.O + (x.por ? ' · Pedido por ' + x.por : '') || 'Radio en vivo',
       album:  'El Manijero · Tango 24hs',
       artwork: [
         { src: 'https://res.cloudinary.com/dwgwbdtud/image/upload/v1781838389/zcl7vri8xmrryanv6s2l.png', sizes: '512x512', type: 'image/png' }

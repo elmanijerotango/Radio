@@ -24,15 +24,16 @@ function mostrarToast(msg) {
     t = document.createElement('div');
     t.id = 'manijero-toast';
     t.style.cssText =
-      'position:fixed;bottom:24px;right:24px;background:#1A1008;color:#C9924A;' +
+      'position:fixed;top:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);pointer-events:none;text-align:center;background:#1A1008;color:#C9924A;' +
       'border:1px solid rgba(201,146,74,0.4);border-radius:6px;padding:10px 18px;' +
-      'font-size:13px;z-index:9999;opacity:0;transition:opacity .3s;' +
-      'font-family:Oswald,sans-serif;letter-spacing:1px';
+      'font-size:15px;z-index:9999;opacity:0;transition:opacity .3s;' +
+      'font-family:Inter,sans-serif';
     document.body.appendChild(t);
   }
   t.textContent   = msg;
   t.style.opacity = '1';
-  setTimeout(function () { t.style.opacity = '0'; }, 4000);
+  clearTimeout(t._irse);
+  t._irse = setTimeout(function () { t.style.opacity = '0'; }, 5000);
 }
 
 function updateClock() {

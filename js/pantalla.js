@@ -1,9 +1,18 @@
 /* El Manijero · lo que se ve: tema actual, cola, recién sonaron */
 
+// Quién lo pidió y para quién
+function pintarPedido(x) {
+  setEl('now-year', x.por ? 'Pedido por ' + x.por : '');
+  const ds = dedicatoriasDe(x), el = document.getElementById('now-dedic');
+  el.style.display = ds.length ? 'block' : 'none';
+  el.textContent = ds.length ? DEDIC + ' ' + ds.map(textoDedicatoria).join(' · ') : '';
+  el.classList.toggle('para-mi', ds.some(esParaMi));
+}
+
 function renderTemaActual(x, i) {
   setEl('now-name', esCortina(x) ? 'Cortina' : x.T);
   setEl('now-orq',  esCortina(x) ? 'Enseguida volvemos con otra tanda' : x.O);
-  setEl('now-year', x.por ? 'A pedido de ' + x.por : '');
+  pintarPedido(x);
   setEl('time-total', fmt(x.D));
   setEl('meta-lufs', '—');
   const chips = document.getElementById('now-chips');
@@ -26,7 +35,8 @@ function renderCola(temas) {
     return '<div class="q-item ' + (k ? '' : 'q-next') + '">' +
       (k ? '<span class="q-num">' + hora(x.ini) + '</span>' : '<svg class="ti q-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>') +
       '<div class="q-info"><div class="q-track">' + escapeHtml(esCortina(x) ? 'Cortina' : x.T) + '</div>' +
-      '<div class="q-orq">' + escapeHtml(esCortina(x) ? 'pausa entre tandas' : x.O + (x.por ? ' · pedido de ' + x.por : '')) + '</div></div>' +
+      '<div class="q-orq">' + escapeHtml(esCortina(x) ? 'pausa entre tandas' : x.O + (x.por ? ' · pedido por ' + x.por : '')) + '</div>' +
+      dedicatoriasDe(x).map(d => '<div class="q-dedic">' + DEDIC + ' ' + escapeHtml(textoDedicatoria(d)) + '</div>').join('') + '</div>' +
       '<span class="chip ch-' + x.G.toLowerCase() + '">' + escapeHtml(x.G) + '</span></div>';
   }).join('') || '<div class="q-item"><div class="q-info"><div class="q-track">Preparando la próxima tanda…</div></div></div>';
 }

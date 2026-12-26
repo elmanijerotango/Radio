@@ -51,6 +51,12 @@ function actualizarCopilotoParaTema(tema, index) {
     else                      copilotoPool = COPILOTO_MENSAJES_TANGO;
   }
   copilotoIdx = 0;
+  if (tema.por) {
+    const ds = dedicatoriasDe(tema), mia = ds.find(esParaMi);
+    setCopiloto(mia ? 'Este tango es para vos, ' + mia.para + '. Te lo dedica ' + mia.u + (mia.texto ? ': "' + mia.texto + '"' : '.')
+      : 'Este lo pidió ' + tema.por + (ds.length ? '. ' + ds.map(textoDedicatoria).join(' · ') : '.'));
+    return;
+  }
   setCopiloto(copilotoPool[0]);
 }
 

@@ -836,3 +836,18 @@ body.enviando .pedido-lista, body.enviando .chat-send-btn { opacity: 0.5; pointe
 .limpiar-btn[aria-pressed="true"] { border-color: var(--oro); } .limpiar-btn[aria-pressed="true"] .llave { background: var(--oro); } .limpiar-btn[aria-pressed="true"] .llave::after { transform: translateX(20px); }
 .modo-btn:focus-visible, .limpiar-btn:focus-visible { outline: 2px solid var(--oro-claro); outline-offset: 2px; }
 @media (max-width: 480px) { .modos-row { grid-template-columns: 1fr 1fr; } }
+
+/* ═══ Pedidos con alias y dedicatoria ═══ */
+.now-year { font-size: 13px; }
+.now-dedic { font-family: 'Playfair Display', serif; font-style: italic; font-size: 15px; line-height: 1.4; color: var(--crema); margin-bottom: 8px; overflow-wrap: anywhere; }
+.now-dedic.para-mi { padding: 8px 10px; border-left: 2px solid var(--oro); background: var(--oro-dim); border-radius: 4px; }
+.q-dedic, .chat-dedic { font-size: 12px; font-style: italic; color: var(--oro-claro); margin-top: 2px; overflow-wrap: anywhere; }
+.chat-dedic { width: 100%; font-size: 13px; }
+.pedido-elegido { padding: 10px 12px; margin-bottom: 12px; border: 1px solid var(--oro-border); border-radius: 6px; background: var(--oro-dim); }
+.pedido-elegido span { display: block; font-size: 16px; color: var(--crema); } .pedido-elegido small { font-size: 12px; color: var(--crema3); }
+#pedido-paso2 label { display: block; margin: 10px 0 5px; }
+#pedido-paso2 input { width: 100%; }
+.pedido-botones { display: flex; gap: 8px; margin-top: 16px; }
+.pedido-botones button { flex: 1; min-height: 46px; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 15px; color: var(--crema); border: 1px solid var(--border); background: transparent; }
+.pedido-botones .pedido-enviar { background: linear-gradient(135deg, var(--rojo-oscuro), var(--rojo)); border-color: var(--rojo-claro); }
+body.enviando .pedido-enviar { opacity: 0.5; pointer-events: none; }

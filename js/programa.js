@@ -69,6 +69,7 @@ function alCambiarTema() {
     renderTemaActual(x, i);
     if (estadoPanel === 'playing' && !enVivo) actualizarCopilotoParaTema(x, i);
   }
+  pintarPedido(x);
   renderCola(prog.slice(i + 1, i + 6));
   renderHistorial(i);
   if (enVivo) return; // la transmisión avisa sola cuando cambia
