@@ -8,7 +8,7 @@ function doGet(e) {
   try {
     const p = (e && e.parameter) || {};
     const a = String(p.action || '');
-    if (a === 'getRadio') return rvTexto(rvRadio());
+    if (a === 'getRadio') { rvPresente(p.id, p.e === '1'); return rvTexto(rvRadio()); }
     if (a === 'getCatalogo') return rvTexto(rvCatalogoPublico());
     // Páginas viejas que quedaron abiertas
     if (a === 'getEstadoRadio' || a === 'avanzarTema') return ok(rvViejoEstado(a, p.ID));
@@ -34,6 +34,29 @@ function rvTexto(s) { return ContentService.createTextOutput(s).setMimeType(Cont
 // ── Respuesta compartida ──
 function rvInvalidar() { CacheService.getScriptCache().remove('rv_resp'); }
 
+// ── Cuántos están escuchando ──
+// Cada aparato avisa al consultar. Se reparte en grupos para que muchos avisos
+// juntos no se pisen, y el que deja de avisar se borra solo.
+const RV_GRUPOS = 8, RV_PRESENTE_MS = 210000;
+function rvPresente(id, escucha) {
+  id = String(id || '').replace(/[^a-z0-9]/gi, '').slice(-10);
+  if (id.length < 4) return;
+  let n = 0;
+  for (let i = 0; i < id.length; i++) n = (n * 31 + id.charCodeAt(i)) % 9973;
+  const cache = CacheService.getScriptCache(), k = 'rv_p' + (n % RV_GRUPOS), t = Date.now();
+  const g = JSON.parse(cache.get(k) || '{}');
+  if (escucha ? t - (g[id] || 0) < 10000 : !g[id]) return;
+  Object.keys(g).forEach(x => { if (t - g[x] > RV_PRESENTE_MS) delete g[x]; });
+  if (escucha) g[id] = t; else delete g[id];
+  try { cache.put(k, JSON.stringify(g), 300); } catch (e) {}
+}
+function rvOyentes() {
+  const ks = [], t = Date.now();
+  for (let i = 0; i < RV_GRUPOS; i++) ks.push('rv_p' + i);
+  const v = CacheService.getScriptCache().getAll(ks);
+  return Object.keys(v).reduce((s, k) => { const g = JSON.parse(v[k]); return s + Object.keys(g).filter(x => t - g[x] <= RV_PRESENTE_MS).length; }, 0);
+}
+
 function rvRadio() {
   const cache = CacheService.getScriptCache();
   const ahora = Date.now();
@@ -53,7 +76,7 @@ function rvRadio() {
     cache.put('rv_turno', '1', 6); // uno solo rearma; el resto recibe la última armada
     let prog = rvLeer('rv_prog', []);
     if (rvFin(prog) - ahora < 60000) { rvAsegurar(r ? 1 : 8000); prog = rvLeer('rv_prog', []); }
-    r = { hecho: ahora, cuerpo: JSON.stringify({ ok: true, prog: prog, chat: rvChat(), pend: rvLeer('rv_pedidos', []).map(p => ({ t: p.t, por: p.por })) }) };
+    r = { hecho: ahora, cuerpo: JSON.stringify({ ok: true, oy: rvOyentes(), prog: prog, chat: rvChat(), pend: rvLeer('rv_pedidos', []).map(p => ({ t: p.t, por: p.por })) }) };
     cache.put('rv_resp', JSON.stringify(r), 300);
   }
   return '{"ahora":' + Date.now() + ',"cada":' + cada + ',' + r.cuerpo.slice(1);
@@ -128,6 +151,12 @@ function rvPedir(b) {
       pend.push({ id: id, t: t[1].slice(0, 60), uno: u, por: u });
     }
     rvGuardar('rv_pedidos', pend);
+    const para = rvLimpio(b.para, 24), texto = rvLimpio(b.texto, 80);
+    if ((para || texto) && !/https?:|www\./i.test(texto)) {
+      const ded = rvLeer('rv_dedic', {}); // aparte de los pedidos, para no llenar el casillero
+      ded[id] = (ded[id] || []).concat({ u: u, para: para || 'todos', texto: texto }).slice(-3);
+      rvGuardar('rv_dedic', ded);
+    }
   } finally { lock.releaseLock(); }
   if (b.cid) cache.put(clave, '1', 600);
   rvAnotar(u, t[1] + ' · ' + t[2], 'PEDIDO');

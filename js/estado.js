@@ -11,6 +11,7 @@ let relojDif      = 0;      // diferencia entre el reloj del servidor y el de es
 let temaIni       = 0;      // inicio del tema que está en pantalla
 let sonandoIni    = 0;      // inicio del tema que está saliendo por el parlante
 let cadaSeg       = 15;
+let oyentes       = 0;      // cuántos están escuchando ahora
 let fallos        = 0;
 let estadoPanel   = 'idle'; // idle · playing · stopped
 let audioGenId    = 0;

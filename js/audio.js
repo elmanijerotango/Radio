@@ -72,6 +72,7 @@ function alternarEscucha() {
 function escuchar() {
   if (estadoPanel === 'playing' || indiceActual() < 0) return;
   estadoPanel = 'playing';
+  setTimeout(consultar, 1500); // avisa que hay un oyente más
   sonandoIni = 0;
   alCambiarTema();
   actualizarCopilotoParaTema(prog[indiceActual()], indiceActual());
@@ -81,6 +82,7 @@ function escuchar() {
 
 function dejarDeEscuchar() {
   estadoPanel = 'stopped';
+  setTimeout(consultar, 1500); // y que se fue
   detenerAudio();
   detenerVU();
   activarRing(false);

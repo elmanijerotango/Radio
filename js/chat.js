@@ -137,7 +137,7 @@ async function enviarPedido() {
   if (!t || !exigirAlias('pedido-alias')) return;
   const limpiar = id => document.getElementById(id).value.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
   const para = limpiar('pedido-para').replace(/:/g, ''), texto = limpiar('pedido-dedicatoria');
-  const d = await enviarAlServidor({ action: 'pedirTema', id: t.id });
+  const d = await enviarAlServidor({ action: 'pedirTema', id: t.id, para: para, texto: texto });
   if (!d) return;
   cerrarPedirTema();
   mostrarToast(d.msj);
@@ -189,6 +189,7 @@ function leerDedicatoria(m) {
 function textoDedicatoria(d) { return 'Para ' + d.para + (d.texto ? ': ' + d.texto : ''); }
 function dedicatoriasDe(x) {
   if (!x.por) return [];
+  if (x.ded) return x.ded;
   const t = claveTema(x.T);
   return dedicatorias.filter(d => d.t === t && d.ts < x.ini + 60000 && d.ts > x.ini - 6 * 3600000).slice(-3);
 }

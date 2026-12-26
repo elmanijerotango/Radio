@@ -14,6 +14,6 @@ function resetDiario() {
 }
 function resetTotal() {
   resetDiario();
-  ['rv_prog', 'rv_pedidos', 'rv_estado'].forEach(k => PropertiesService.getScriptProperties().deleteProperty(k));
+  ['rv_prog', 'rv_pedidos', 'rv_dedic', 'rv_estado'].forEach(k => PropertiesService.getScriptProperties().deleteProperty(k));
   rvAsegurar(20000);
 }

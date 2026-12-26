@@ -137,10 +137,15 @@ function rvArmarTanda() {
   if (cor) est.cor = est.cor.concat(cor.n).slice(-20);
   rvGuardar('rv_estado', est);
   rvGuardar('rv_pedidos', pend);
+  const todas = rvLeer('rv_dedic', {}), ded = {}, quedan = {};
+  Object.keys(por).forEach(id => { if (todas[id]) ded[id] = todas[id]; });
+  pend.forEach(p => { if (todas[p.id]) quedan[p.id] = todas[p.id]; });
+  if (Object.keys(todas).length) rvGuardar('rv_dedic', quedan);
 
   const salida = elegidos.map(t => {
     const x = { ID: t.ID, T: t.T, O: t.O, G: t.G, A: t.A, D: Math.round((t.D || rvMedir(t)) * 10) / 10 };
     if (por[t.ID]) x.por = por[t.ID];
+    if (ded[t.ID]) x.ded = ded[t.ID];
     return x;
   });
   if (cor) salida.push({ ID: cor.ID, T: cor.T, O: cor.O, G: 'Cortina', A: cor.A, D: RV_CORTINA_SEG });

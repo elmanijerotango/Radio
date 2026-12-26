@@ -12,7 +12,7 @@ async function consultar() {
   clearTimeout(consultaTimer);
   const salida = Date.now();
   try {
-    const res = await fetch(GAS_URL + '?action=getRadio');
+    const res = await fetch(GAS_URL + '?action=getRadio&id=' + miId + '&e=' + (estadoPanel === 'playing' ? 1 : 0));
     const d = await res.json();
     if (!d.ok) throw new Error(d.error || 'sin datos');
     fallos = 0;
@@ -22,6 +22,8 @@ async function consultar() {
     if (!prog.length || Math.abs(dif - relojDif) > 2500) relojDif = dif;
     const primera = !prog.length;
     prog = d.prog || [];
+    oyentes = d.oy || 0;
+    pintarOyentes();
     if (d.chat) recibirChat(d.chat);
     renderPendientes(d.pend || []);
     mostrarEstadoCarga(prog.length ? null : 'La radio está arrancando…');

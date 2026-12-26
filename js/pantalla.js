@@ -1,5 +1,13 @@
 /* El Manijero · lo que se ve: tema actual, cola, recién sonaron */
 
+// Cuenta a los que tocaron "Escuchar", pidan o no pidan temas
+function pintarOyentes() {
+  const n = oyentes;
+  setEl('oyentes-txt', !oyentes ? 'En vivo para oyentes de todo el mundo'
+    : n === 1 ? (estadoPanel === 'playing' ? 'Abriste la pista: sos el primero' : '1 persona escuchando ahora')
+    : n.toLocaleString('es-AR') + ' personas escuchando ahora');
+}
+
 // Quién lo pidió y para quién
 function pintarPedido(x) {
   setEl('now-year', x.por ? 'Pedido por ' + x.por : '');
