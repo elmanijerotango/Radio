@@ -75,7 +75,9 @@ const VOZ_FRASES = {
   "grela-d": "Ahora mandan las guitarras... Roberto Grela. Escuchá qué lindo.",
   "arranque-d": "Tango de nuestra época. Ellos son... El Arranque.",
   "chicana-d": "Ahora algo distinto... con mucha calle. La Chicana.",
-  "mayor-d": "Esto es para escuchar con ganas. El Sexteto Mayor."
+  "mayor-d": "Esto es para escuchar con ganas. El Sexteto Mayor.",
+  "reyes-d": "Puro ritmo, eh. Ahora vienen... Los Reyes del Tango.",
+  "abasto-d": "Ellas son... Las del Abasto. Dale volumen."
 };
 const vozSiempre = /[?&]voz=1/.test(location.search); // para probar: habla en todos los temas
 const vozAudios = {};
