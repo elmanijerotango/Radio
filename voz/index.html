@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Prueba de voz · El Manijero</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#0E0B09;color:#EDE0C4;font:16px/1.5 Inter,sans-serif;min-height:100vh;padding:28px 18px;display:flex;justify-content:center}
+main{width:100%;max-width:460px}h1,h2{font-family:'Playfair Display',serif;line-height:1.25}h1{font-size:28px;margin-bottom:6px}p{color:#C4B49A}
+h2{font-size:20px;color:#E8B870;margin:28px 0 10px}
+button{font:600 16px Inter,sans-serif;color:#EDE0C4;cursor:pointer;border-radius:12px;border:1px solid rgba(201,146,74,.35);background:rgba(201,146,74,.08);min-height:52px;padding:10px 14px}
+button:focus-visible{outline:2px solid #E8B870;outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+.esc{display:block;width:100%;text-align:left;margin-bottom:10px;padding:14px 16px}.esc small{display:block;font-weight:400;color:#C4B49A;font-size:14px}
+.esc.on{background:#5C0E0E;border-color:#D4504A}.fila{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fila .on{background:#C9924A;color:#0E0B09}
+#est{min-height:52px;margin-top:22px;padding:14px 16px;border-top:1px solid rgba(201,146,74,.25);color:#E8B870}
+</style></head><body><main>
+<h1>El Manijero al aire</h1><p>Página de prueba. La radio sigue igual, esto va aparte.</p>
+<h2>Escuchá</h2>
+<button class="esc" data-e="0" disabled>De día, charlando<small>Termina Di Sarli y presenta a Troilo</small></button>
+<button class="esc" data-e="1" disabled>De madrugada, una dedicatoria<small>Termina Troilo y lee lo que pidió Marta</small></button>
+<h2>¿Cuánto baja la música cuando hablás?</h2>
+<div class="fila"><button data-n="0.4">Poco</button><button data-n="0.24" class="on">Medio</button><button data-n="0.13">Mucho</button></div>
+<div id="est" role="status" aria-live="polite">Cargando la música…</div>
+</main><script>
+const C='https://res.cloudinary.com/h2fsftox/video/upload/';
+const URLS={bahia:C+'v1783555285/Carlos_Di_Sarli_BAHIA_BLANCA.mp3',guardia:C+'v1783555772/Anibal_Troilo_A_La_Guardia_Nueva.mp3',amanecer:C+'v1783555383/Carlos_Di_Sarli_El_Amanecer.mp3',charla:'charla.mp3',madrugada:'madrugada.mp3'};
+const ESC=[{a:'bahia',b:'guardia',v:'charla',na:'Bahía Blanca · Carlos Di Sarli',nb:'A la Guardia Nueva · Aníbal Troilo'},{a:'guardia',b:'amanecer',v:'madrugada',na:'A la Guardia Nueva · Aníbal Troilo',nb:'El Amanecer · Carlos Di Sarli'}];
+const est=document.getElementById('est'),btns=[...document.querySelectorAll('.esc')];
+const ac=new (window.AudioContext||window.webkitAudioContext)();let B={},vivo=null,nivel=.24,turno=0;
+// Volumen parejo entre discos, y dónde empieza y termina de verdad cada uno
+function medir(b){const d=b.getChannelData(0),h=Math.floor(b.sampleRate/20),e=[];for(let i=0;i+h<d.length;i+=h){let s=0;for(let k=i;k<i+h;k+=4)s+=d[k]*d[k];e.push(Math.sqrt(s*4/h));}
+  const ord=[...e].sort((x,y)=>x-y),alto=ord[Math.floor(ord.length*.8)],um=alto*.04;let i=0,f=e.length-1;while(i<f&&e[i]<um)i++;while(f>i&&e[f]<um)f--;return{b,ini:Math.max(0,i*.05-.05),fin:(f+1)*.05,g:Math.min(4,.14/alto)};}
+async function cargar(){try{await Promise.all(Object.entries(URLS).map(async([k,u])=>{const r=await fetch(u);if(!r.ok)throw 0;B[k]=medir(await ac.decodeAudioData(await r.arrayBuffer()));}));
+  btns.forEach(b=>b.disabled=false);est.textContent='Listo. Tocá una de las dos.';}catch(e){est.textContent='No pude cargar la música. Actualizá la página.';}}
+function parar(){turno++;if(vivo){vivo.f.forEach(s=>{try{s.stop()}catch(e){}});vivo.t.forEach(clearTimeout);vivo=null}btns.forEach(b=>b.classList.remove('on'));}
+async function tocar(i){parar();const mio=turno;await ac.resume();if(mio!==turno)return;const s=ESC[i],A=B[s.a],N=B[s.b],V=B[s.v],t0=ac.currentTime+.15;
+  const sal=ac.createDynamicsCompressor();sal.threshold.value=-4;sal.ratio.value=12;const an=ac.createAnalyser();sal.connect(an);an.connect(ac.destination);
+  const f=(x,cuando,desde,dur)=>{const n=ac.createBufferSource(),g=ac.createGain();n.buffer=x.b;g.gain.value=x.g;n.connect(g);n.start(cuando,desde,dur);return[n,g]};
+  const desdeA=Math.max(A.ini,A.fin-16),durA=A.fin-desdeA,tB=t0+durA+.25,tV=tB+1.6,durV=V.fin-V.ini,fin=tV+durV+22;
+  const [na,ga]=f(A,t0,desdeA,durA);ga.gain.setValueAtTime(0,t0);ga.gain.linearRampToValueAtTime(A.g,t0+1.2);ga.connect(sal);
+  // El tema nuevo arranca suave, queda de colchón mientras se habla y después sube
+  const [nb,gb]=f(N,tB,N.ini,fin-tB);const duck=ac.createGain();gb.connect(duck);duck.connect(sal);
+  duck.gain.setValueAtTime(.75,tB);duck.gain.setValueAtTime(.75,tV-.9);duck.gain.linearRampToValueAtTime(nivel,tV);duck.gain.setValueAtTime(nivel,tV+durV+.1);duck.gain.linearRampToValueAtTime(1,tV+durV+2.2);duck.gain.setValueAtTime(1,fin-3);duck.gain.linearRampToValueAtTime(0,fin);
+  const [nv,gv]=f(V,tV,V.ini,durV);gv.gain.value=V.g*1.25;gv.connect(sal);
+  const ms=t=>(t-ac.currentTime)*1000;vivo={i,f:[na,nb,nv],an,tB,tV,durV,fin,t:[setTimeout(()=>est.textContent='Al aire: El Manijero, con '+s.nb+' de fondo',ms(tV)),setTimeout(()=>est.textContent='Sonando: '+s.nb,ms(tV+durV)),setTimeout(()=>{parar();est.textContent='Listo. Probá la otra o cambiá cuánto baja la música.'},ms(fin))]};
+  btns[i].classList.add('on');est.textContent='Sonando: '+s.na+'. En unos segundos habla El Manijero.';}
+btns.forEach(b=>b.onclick=()=>{const i=+b.dataset.e;if(vivo&&vivo.i===i){parar();est.textContent='Frenado.';}else tocar(i);});
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-n]').forEach(x=>x.classList.toggle('on',x===b));nivel=+b.dataset.n;if(vivo)tocar(vivo.i);});
+cargar();
+</script></body></html>
