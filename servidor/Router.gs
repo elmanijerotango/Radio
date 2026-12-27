@@ -8,7 +8,7 @@ function doGet(e) {
   try {
     const p = (e && e.parameter) || {};
     const a = String(p.action || '');
-    if (a === 'getRadio') { rvPresente(p.id, p.e === '1'); return rvTexto(rvRadio()); }
+    if (a === 'getRadio') { rvPresente(p.id, p.e === '1'); if (p.n === '1') rvSumarEscucha(p.id); return rvTexto(rvRadio()); }
     if (a === 'getCatalogo') return rvTexto(rvCatalogoPublico());
     // Páginas viejas que quedaron abiertas
     if (a === 'getEstadoRadio' || a === 'avanzarTema') return ok(rvViejoEstado(a, p.ID));
@@ -50,6 +50,24 @@ function rvPresente(id, escucha) {
   if (escucha) g[id] = t; else delete g[id];
   try { cache.put(k, JSON.stringify(g), 300); } catch (e) {}
 }
+// ── Cuántas veces tocaron "Escuchar" ── un casillero por hora, durante 7 días
+function rvSumarEscucha(id) {
+  const cache = CacheService.getScriptCache(), k = 'rv_n' + rvLimpio(id, 40), hora = Math.floor(Date.now() / 3600000);
+  if (!id || cache.get(k)) return;
+  cache.put(k, '1', 15); // prender y apagar varias veces seguidas cuenta una sola
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return;
+  try {
+    const h = rvLeer('rv_escuchas', {});
+    h[hora] = (h[hora] || 0) + 1;
+    Object.keys(h).forEach(x => { if (Number(x) <= hora - 168) delete h[x]; });
+    rvGuardar('rv_escuchas', h);
+  } finally { lock.releaseLock(); }
+}
+function rvEscuchas(horas) {
+  const h = rvLeer('rv_escuchas', {}), desde = Math.floor(Date.now() / 3600000) - horas;
+  return Object.keys(h).reduce((s, x) => s + (Number(x) > desde ? h[x] : 0), 0);
+}
 function rvOyentes() {
   const ks = [], t = Date.now();
   for (let i = 0; i < RV_GRUPOS; i++) ks.push('rv_p' + i);
@@ -76,7 +94,7 @@ function rvRadio() {
     cache.put('rv_turno', '1', 6); // uno solo rearma; el resto recibe la última armada
     let prog = rvLeer('rv_prog', []);
     if (rvFin(prog) - ahora < 60000) { rvAsegurar(r ? 1 : 8000); prog = rvLeer('rv_prog', []); }
-    r = { hecho: ahora, cuerpo: JSON.stringify({ ok: true, oy: rvOyentes(), prog: prog, chat: rvChat(), pend: rvLeer('rv_pedidos', []).map(p => ({ t: p.t, por: p.por })) }) };
+    r = { hecho: ahora, cuerpo: JSON.stringify({ ok: true, oy: rvOyentes(), h24: rvEscuchas(24), d7: rvEscuchas(168), prog: prog, chat: rvChat(), pend: rvLeer('rv_pedidos', []).map(p => ({ t: p.t, por: p.por })) }) };
     cache.put('rv_resp', JSON.stringify(r), 300);
   }
   return '{"ahora":' + Date.now() + ',"cada":' + cada + ',' + r.cuerpo.slice(1);

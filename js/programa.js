@@ -10,9 +10,10 @@ function indiceActual() {
 
 async function consultar() {
   clearTimeout(consultaTimer);
-  const salida = Date.now();
+  const salida = Date.now(), suma = sumarEscucha;
+  sumarEscucha = false;
   try {
-    const res = await fetch(GAS_URL + '?action=getRadio&id=' + miId + '&e=' + (estadoPanel === 'playing' ? 1 : 0));
+    const res = await fetch(GAS_URL + '?action=getRadio&id=' + miId + '&e=' + (estadoPanel === 'playing' ? 1 : 0) + (suma ? '&n=1' : ''));
     const d = await res.json();
     if (!d.ok) throw new Error(d.error || 'sin datos');
     fallos = 0;
@@ -23,6 +24,7 @@ async function consultar() {
     const primera = !prog.length;
     prog = d.prog || [];
     oyentes = d.oy || 0;
+    escuchas = { dia: d.h24 || 0, semana: d.d7 || 0 };
     pintarOyentes();
     if (d.chat) recibirChat(d.chat);
     renderPendientes(d.pend || []);
@@ -33,6 +35,7 @@ async function consultar() {
     actualizarLiveBadge();
   } catch (e) {
     fallos++;
+    if (suma) sumarEscucha = true;
     console.warn('No se pudo consultar:', e.message);
     if (!prog.length) mostrarEstadoCarga(fallos < 6 ? 'Reconectando…' : 'No se pudo conectar. Seguimos intentando…');
   }

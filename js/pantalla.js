@@ -1,11 +1,19 @@
 /* El Manijero · lo que se ve: tema actual, cola, recién sonaron */
 
-// Cuenta a los que tocaron "Escuchar", pidan o no pidan temas
+// Números reales. Cada uno aparece recién cuando pasa su mínimo;
+// agregando ?numeros=1 a la dirección se ven siempre.
+const MINIMOS = { ahora: 5, dia: 20, semana: 50 };
+const verNumeros = /[?&]numeros=1/.test(location.search);
 function pintarOyentes() {
-  const n = oyentes;
-  setEl('oyentes-txt', !oyentes ? 'En vivo para oyentes de todo el mundo'
-    : n === 1 ? (estadoPanel === 'playing' ? 'Abriste la pista: sos el primero' : '1 persona escuchando ahora')
-    : n.toLocaleString('es-AR') + ' personas escuchando ahora');
+  const n = v => v.toLocaleString('es-AR'), va = (v, min) => verNumeros || v >= min;
+  setEl('oyentes-txt', va(oyentes, MINIMOS.ahora)
+    ? n(oyentes) + (oyentes === 1 ? ' persona' : ' personas') + ' escuchando ahora' : 'En vivo para oyentes de todo el mundo');
+  const l = [];
+  if (va(escuchas.dia, MINIMOS.dia)) l.push(n(escuchas.dia) + ' en 24 hs');
+  if (va(escuchas.semana, MINIMOS.semana)) l.push(n(escuchas.semana) + ' en 7 días');
+  const el = document.getElementById('escuchas-txt');
+  el.style.display = l.length ? 'block' : 'none';
+  el.textContent = 'Veces que la pusieron: ' + l.join(' · ');
 }
 
 // Quién lo pidió y para quién

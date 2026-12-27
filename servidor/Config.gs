@@ -43,6 +43,8 @@ function menuEstado() {
   const x = prog.filter(y => y.ini <= t).pop();
   SpreadsheetApp.getUi().alert('Suena: ' + (x ? x.T + ' · ' + x.O : 'nada') +
     '\nProgramado por delante: ' + Math.max(0, Math.round((rvFin(prog) - t) / 60000)) + ' min' +
-    '\nPedidos en espera: ' + rvLeer('rv_pedidos', []).length +
+    '\n\nEscuchando ahora: ' + rvOyentes() +
+    '\nTocaron Escuchar: ' + rvEscuchas(24) + ' veces en 24 hs · ' + rvEscuchas(168) + ' en 7 días' +
+    '\n\nPedidos en espera: ' + rvLeer('rv_pedidos', []).length +
     '\n\nTemas: ' + Object.keys(n).map(k => k + ' ' + n[k]).join(' · '));
 }

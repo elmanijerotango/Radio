@@ -852,3 +852,5 @@ body.enviando .pedido-lista, body.enviando .chat-send-btn { opacity: 0.5; pointe
 .pedido-botones .pedido-enviar { background: linear-gradient(135deg, var(--rojo-oscuro), var(--rojo)); border-color: var(--rojo-claro); }
 body.enviando .pedido-enviar { opacity: 0.5; pointer-events: none; }
 #oyentes-txt { font-size: 14px; color: var(--crema); }
+#escuchas-txt { width: 100%; padding-left: 26px; font-size: 13px; color: var(--crema3); }
+.ia-inline { flex-wrap: wrap; }

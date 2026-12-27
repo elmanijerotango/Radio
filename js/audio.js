@@ -72,6 +72,7 @@ function alternarEscucha() {
 function escuchar() {
   if (estadoPanel === 'playing' || indiceActual() < 0) return;
   estadoPanel = 'playing';
+  sumarEscucha = true;
   setTimeout(consultar, 1500); // avisa que hay un oyente más
   sonandoIni = 0;
   alCambiarTema();
