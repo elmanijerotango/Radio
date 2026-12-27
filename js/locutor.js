@@ -54,7 +54,28 @@ const VOZ_FRASES = {
   "biagi-n": "Ahora viene un piano que no te deja quieto... Manos Brujas. Rodolfo Biagi.",
   "deangelis-d": "Con esta orquesta se enamoró medio Buenos Aires. Alfredo De Angelis.",
   "deangelis-n": "Para bailar bien juntitos... La próxima tanda es de Alfredo De Angelis.",
-  "dagostino-d": "Dos Ángeles, una sola orquesta. D'Agostino... y Vargas. Escuchá cómo canta este hombre."
+  "dagostino-d": "Dos Ángeles, una sola orquesta. D'Agostino... y Vargas. Escuchá cómo canta este hombre.",
+  "dagostino-n": "Bajito... sin apuro. Ahora vienen los dos Ángeles. D'Agostino y Vargas.",
+  "fresedo-d": "Ahora, un poco de finura. El pibe de La Paternal... Osvaldo Fresedo.",
+  "fresedo-n": "Para esta hora de la noche... algo suave. Osvaldo Fresedo.",
+  "canaro-d": "Este viene de lejos, eh. De cuando el tango era joven. Francisco Canaro.",
+  "canaro-n": "Una tanda de las de antes... Francisco Canaro.",
+  "tanturi-d": "Se viene el cantor de los cien barrios porteños. Alberto Castillo... con la orquesta de Tanturi.",
+  "tanturi-n": "Ahora, a la pista... Ricardo Tanturi, y la voz de Alberto Castillo.",
+  "colortango-d": "Si te gusta Pugliese... esto te va a gustar. Color Tango. Escuchá.",
+  "racciatti-d": "Cruzamos el charco un ratito. Desde Uruguay... Donato Racciatti.",
+  "sassone-d": "Esta orquesta suena a teatro, a luces... a noche grande. Florindo Sassone.",
+  "gobbi-d": "El violín romántico del tango. Así le decían... Alfredo Gobbi.",
+  "pontier-d": "Bandoneonista y compositor de los grandes. Armando Pontier... y su orquesta.",
+  "merello-d": "Ahora viene una que no le pedía permiso a nadie... Tita Merello.",
+  "komatsu-d": "Escuchá esto. Un bandoneón... que viene de Japón. Ryota Komatsu.",
+  "ledesma-d": "La voz de Argentino Ledesma... con la orquesta de Jorge Dragone. Quedate acá.",
+  "belusi-d": "Ahora, una voz con mucho carácter. Alfredo Belusi.",
+  "laurenz-d": "Uno de los grandes bandoneones de la historia... Pedro Laurenz.",
+  "grela-d": "Ahora mandan las guitarras... Roberto Grela. Escuchá qué lindo.",
+  "arranque-d": "Tango de nuestra época. Ellos son... El Arranque.",
+  "chicana-d": "Ahora algo distinto... con mucha calle. La Chicana.",
+  "mayor-d": "Esto es para escuchar con ganas. El Sexteto Mayor."
 };
 const vozSiempre = /[?&]voz=1/.test(location.search); // para probar: habla en todos los temas
 const vozAudios = {};
