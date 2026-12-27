@@ -42,7 +42,19 @@ const VOZ_FRASES = {
   "quedate-d": "Estás escuchando El Manijero Radio. Tango, las veinticuatro horas. Quedate... que recién empezamos.",
   "dedica-d": "Si estás pensando en alguien... dedicale un tango. Lo pedís en el chat, ponés el nombre... y listo.",
   "pedido-d": "Este no lo elegí yo, eh. Este lo pidieron ustedes. Fijate en la pantalla quién fue.",
-  "pedido-n": "Este tango... lo pidió alguien que está del otro lado. Mirá la pantalla. Quizás... es para vos."
+  "pedido-n": "Este tango... lo pidió alguien que está del otro lado. Mirá la pantalla. Quizás... es para vos.",
+  "noche1-n": "La noche es larga... y la pista está abierta. Quedate conmigo. Ya viene otra tanda.",
+  "noche2-n": "Descansá un ratito... tomá algo. Enseguida seguimos bailando. Acá, en El Manijero.",
+  "noche3-n": "Si no podés dormir... no estás solo. Acá hay música, y estoy yo. Pedime un tango.",
+  "darienzo-n": "Y ahora, milongueros... a buscar pareja. La próxima tanda es de Juan D'Arienzo.",
+  "disarli-n": "La que viene es para caminarla despacio... bien abrazados. Carlos Di Sarli.",
+  "troilo-n": "Cerrá los ojos un segundo... Ahora viene Pichuco. Aníbal Troilo.",
+  "pugliese-n": "A esta hora... no hay nada como esto. Osvaldo Pugliese. Abrazala fuerte.",
+  "biagi-d": "¿Escuchás ese piano? Le decían Manos Brujas... y vas a entender por qué. Rodolfo Biagi.",
+  "biagi-n": "Ahora viene un piano que no te deja quieto... Manos Brujas. Rodolfo Biagi.",
+  "deangelis-d": "Con esta orquesta se enamoró medio Buenos Aires. Alfredo De Angelis.",
+  "deangelis-n": "Para bailar bien juntitos... La próxima tanda es de Alfredo De Angelis.",
+  "dagostino-d": "Dos Ángeles, una sola orquesta. D'Agostino... y Vargas. Escuchá cómo canta este hombre."
 };
 const vozSiempre = /[?&]voz=1/.test(location.search); // para probar: habla en todos los temas
 const vozAudios = {};
