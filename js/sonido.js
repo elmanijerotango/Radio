@@ -54,7 +54,9 @@ function armarSonido() {
   s.limite.threshold.value = -4; s.limite.knee.value = 3; s.limite.ratio.value = 20;
   s.limite.attack.value = 0.002; s.limite.release.value = 0.2;
   s.tope = ganancia(0.84); // compensa lo que el limitador sube solo
-  unir(cortinaGainNode, s.limite, s.tope, gainNode, analyserNode, c.destination);
+  s.baja = ganancia(1); s.voz1 = ganancia(1.15); // la música baja cuando habla El Manijero
+  s.voz1.connect(s.limite);
+  unir(cortinaGainNode, s.baja, s.limite, s.tope, gainNode, analyserNode, c.destination);
   conectarLimpieza();
   aplicarModo(true);
 }

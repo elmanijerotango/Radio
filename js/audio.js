@@ -250,6 +250,7 @@ function reproducirAudio(x) {
     iniciarVU();
      
     anunciarTema(x);
+    vozAlAire(x, offsetSeg);
     // Cortina: 45 segundos con entrada y salida suaves
     if (esCortina(x) && cortinaGainNode && audioCtx) {
       const now      = audioCtx.currentTime;
@@ -292,6 +293,7 @@ function reproducirAudio(x) {
 
 function detenerAudio() {
   audioGenId++;
+  vozCallar();
   txCortar();
   if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
   if (oyentesTema) { oyentesTema.abort(); oyentesTema = null; }
