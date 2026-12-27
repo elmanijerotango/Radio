@@ -52,6 +52,8 @@ html, body {
 .bg-overlay { position: fixed; inset: 0; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; background: #120806 url('../img/salon-compu.jpg') 30% 50% / cover no-repeat; }
 .bg-overlay canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s; }
 .bg-overlay canvas.listo { opacity: 1; }
+.bg-overlay { overflow: hidden; }
+.bg-overlay .capa { position: absolute; left: 50%; top: 50%; max-width: none; will-change: transform; }
 .bg-overlay::after { content: ''; position: absolute; inset: 0; background: #0c0705; opacity: var(--sombra, 0); }
 @media (max-aspect-ratio: 9/10) { .bg-overlay { background-image: url('../img/salon-celu.jpg'); background-position: 50% 50%; } }
 

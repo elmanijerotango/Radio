@@ -23,7 +23,34 @@
   }
   window.addEventListener('scroll', sombra, { passive: true });
   sombra();
-  if (!gl) return;
+  // Sin aceleración gráfica: las mismas capas, como un teatrito de papel. Cada una se mueve según su distancia
+  function simple() {
+    const LEJOS = { sala: 7.5, arana: 5.5, telon: 2.6, planta: 2.1, alta: 1.7, radio: 1.6, baja: 1.12, cosas: 1.18 };
+    let fotos = [], cual = '', pedido = false;
+    const pintar = function () {
+      pedido = false;
+      const w = caja.clientWidth, h = caja.clientHeight, n = w / h < 0.9 ? 'celu' : 'compu', T = TOMAS[n];
+      if (n !== cual) {
+        cual = n;
+        fotos.forEach(f => f.remove());
+        fotos = CAPAS.map(function (c) { const f = new Image(); f.alt = ''; f.className = 'capa'; f.src = 'img/' + n + '-' + c + '.webp?v=' + V; return f; });
+        Promise.all(fotos.map(f => f.decode())).then(function () { if (cual === n) { caja.append.apply(caja, fotos); pintar(); } }).catch(function () {});
+      }
+      const X = T.hx / MARGEN, Y = T.hy / MARGEN, a = w / h, vx = Math.min(X, Y * a), px = w / 2 / vx;
+      const s = Math.min(1, window.scrollY / (window.innerHeight * 1.15)) * (quieto ? 0.3 : 1), e = s * s * (3 - 2 * s), F = T.fin;
+      const cx = (X - vx) * T.sesgo * (1 - e) + F[3] * e, cy = T.cy * (1 - e);
+      fotos.forEach(function (f, i) {
+        const d = LEJOS[CAPAS[i]], r = d - F[2] * e, k = d / r;
+        f.style.width = 2 * T.hx * px + 'px'; f.style.height = 2 * T.hy * px + 'px';
+        f.style.transform = 'translate(-50%,-50%) translate3d(' + (-(F[0] * e / r + cx) * px).toFixed(1) + 'px,' + ((F[1] * e / r + cy) * px).toFixed(1) + 'px,0) scale(' + k.toFixed(4) + ')';
+      });
+    };
+    const pedir = function () { if (!pedido) { pedido = true; requestAnimationFrame(pintar); } };
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    pintar();
+  }
+  if (!gl) return simple();
 
   function armar() {
     const parte = function (t, s) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); gl.attachShader(prog3, x); };
@@ -121,7 +148,7 @@
 
   function cuadro(t) {
     requestAnimationFrame(cuadro);
-    const meta = quieto ? 0 : Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 1.15))), dt = Math.min(0.1, (t - antes) / 1000);
+    const meta = (quieto ? 0.3 : 1) * Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * 1.15))), dt = Math.min(0.1, (t - antes) / 1000);
     const mueve = Math.abs(meta - p) > 0.0005 || Math.abs(mx - sx) + Math.abs(my - sy) > 0.004;
     // En reposo alcanza con 30 cuadros por segundo; bien abajo de la página no hace falta dibujar
     if (!mueve && (quieto ? visto > 0 : t - antes < 31 || window.scrollY > window.innerHeight * 2)) return;
@@ -132,8 +159,8 @@
     visto = 1;
   }
 
-  try { armar(); } catch (e) { return; }
-  lienzo.addEventListener('webglcontextlost', function () { lienzo.remove(); capas = null; });
+  try { armar(); } catch (e) { return simple(); }
+  lienzo.addEventListener('webglcontextlost', function () { lienzo.remove(); capas = null; simple(); });
   caja.appendChild(lienzo);
   window.addEventListener('resize', medir);
   medir();
