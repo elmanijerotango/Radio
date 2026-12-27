@@ -48,24 +48,19 @@ html, body {
   width: 100%;
 }
 
+/* La escena 3D (sale de Blender). Apaisada en compu, vertical en celular. */
 .bg-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  background-image: url('https://res.cloudinary.com/dwgwbdtud/image/upload/v1781831801/n0xakkqaxikfh0n4xmmk.png');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  filter: brightness(0.99) saturate(1.50);
-  pointer-events: none;
+  position: fixed; inset: -2%; z-index: 0; pointer-events: none;
+  background: #120806 url('../img/salon-compu.jpg') 34% 60% / cover no-repeat;
+  transform: translate3d(var(--px, 0), var(--py, 0), 0); transition: transform 0.6s ease-out;
 }
 .bg-overlay::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(10,8,6,0.55) 0%, rgba(10,8,6,0.35) 40%, rgba(10,8,6,0.55) 100%);
-  pointer-events: none;
+  content: ''; position: absolute; inset: 0; background: #0c0705; opacity: var(--sombra, 0);
 }
+@media (max-aspect-ratio: 9/10) {
+  .bg-overlay { inset: -12% 0 0 0; background-image: url('../img/salon-celu.jpg'); background-position: 45% 50%; }
+}
+@media (prefers-reduced-motion: reduce) { .bg-overlay { transition: none; transform: none; } }
 
 #app {
   position: relative;
@@ -326,14 +321,13 @@ html, body {
   grid-template-columns: 1.05fr 1fr;
   grid-template-rows: auto auto;
   grid-template-areas:
-    "now    tanda"
-    "audio  copil";
+    "tanda  audio"
+    "tanda  copil";
   gap: 0.6rem;
   align-items: start;
   min-width: 0;
 }
 
-.area-now      { grid-area: now; }
 .area-copiloto { grid-area: copil; }
 .area-tanda    { grid-area: tanda; }
 .area-audio    { grid-area: audio; }
@@ -353,15 +347,14 @@ html, body {
   .layout-grid {
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
-      "now    tanda"
-      "audio  copil";
+      "tanda  audio"
+      "tanda  copil";
   }
 }
 
 /* Mobile (<768px): todo apilado en una columna, en el orden pedido */
 @media (max-width: 768px) {
   .layout-grid { display: flex; flex-direction: column; gap: 0.6rem; }
-  .area-now      { order: 1; }
   .area-tanda    { order: 2; }
   .area-audio    { order: 3; }
   .area-copiloto { order: 4; }
@@ -676,15 +669,6 @@ html, body {
 
 @media (min-width: 1100px) {
 
-  html, body { height: 100%; overflow: hidden; }
-
-  #app {
-    height: 100vh;
-    max-height: 100vh;
-    overflow: hidden;
-    padding-bottom: 0.5rem;
-  }
-
   .topbar, .controles-milonga { flex: 0 0 auto; }
 
   /* 3 columnas del mismo ancho, cada una con su propia altura de contenido.
@@ -697,7 +681,7 @@ html, body {
     flex: 1 1 auto;
     min-height: 0;
     gap: 0.6rem;
-    align-items: stretch; /* las 3 columnas ocupan la altura completa disponible */
+    align-items: flex-start;
   }
 
   .col-1, .col-2, .col-3 {
@@ -717,7 +701,6 @@ html, body {
   }
 
   /* Cada tarjeta scrollea su propio contenido si hace falta */
-  .card { overflow-y: auto; }
 
   /* La marca ya está en el header; el cartel del pie (mobile) sobra acá */
   .app-footer { display: none; }
@@ -773,7 +756,7 @@ html, body {
     display: flex !important; /* ignora el toggle de mobile: en desktop siempre está abierto */
     position: static;
     width: 100%;
-    height: 100%;
+    height: 560px;
     max-height: none;
   }
 }
@@ -852,9 +835,26 @@ body.enviando .pedido-enviar { opacity: 0.5; pointer-events: none; }
 .chat-f-titulo .titulo { text-transform: none; letter-spacing: 0; }
 .meta-item { flex-direction: row; gap: 8px; }
 .meta-label { font-size: 12px; }
-@media (min-width: 1100px) {
-  /* En pantallas bajas cada columna se desliza: nada queda cortado sin poder verse */
-  .col-1, .col-2 { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--oro-border) transparent; }
-  .col-1 .card, .col-2 .card { overflow: visible; }
-  .modos-titulo { margin-top: 16px; }
+
+/* ═══ Portada ═══ */
+.portada { min-height: calc(100vh - 150px); min-height: calc(100svh - 150px); display: flex; align-items: flex-end; justify-content: flex-end; }
+.portada-panel { width: 100%; max-width: 470px; display: flex; flex-direction: column; gap: 0.6rem; }
+.portada .controles-wrap { border: 0; padding: 0; }
+.portada .btn-escuchar { width: 100%; min-height: 58px; border-radius: 29px; font-size: 18px; box-shadow: 0 6px 30px rgba(0,0,0,0.55), 0 0 26px rgba(192,57,43,0.35); }
+.portada .btn-escuchar:disabled { opacity: 1; filter: saturate(0.35) brightness(0.75); }
+.portada .btn-escuchar.sonando { background: rgba(24,14,8,0.82); }
+.portada .carga-estado { width: 100%; margin: 0; text-align: center; font-size: 13px; color: var(--crema); text-shadow: 0 1px 6px #000; }
+.topbar { border-bottom: 0; }
+.topbar-left, .topbar-center { text-shadow: 0 1px 10px rgba(0,0,0,0.8); }
+.live-badge { background: rgba(28,8,6,0.72); }
+.card { background: rgba(17,10,7,0.80); }
+@media (max-width: 768px) {
+  /* La radio queda a la vista: el botón arranca justo debajo */
+  .portada { min-height: 0; padding-top: calc(56vh - 100px); padding-top: calc(56svh - 100px); }
+  .portada-panel { max-width: none; }
+  .portada .album-art, .portada .album-placeholder { width: 56px; height: 56px; }
+  .portada .now-inner { margin-bottom: 4px; }
 }
+.topbar-center { justify-self: center; padding: 6px 20px; border-radius: 12px; background: rgba(17,10,7,0.62); }
+.evento-meta { color: var(--crema2); font-size: 12px; }
+@media (max-width: 768px) { .topbar-center { justify-self: start; padding: 4px 12px; } .live-badge-inline { margin-left: 16px; } }

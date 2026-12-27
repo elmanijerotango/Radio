@@ -26,3 +26,15 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 });
+
+// La escena de fondo: se oscurece al bajar, para leer bien, y se mueve apenas con el mouse
+(function () {
+  const f = document.querySelector('.bg-overlay').style;
+  const sombra = () => f.setProperty('--sombra', Math.min(0.62, window.scrollY / (window.innerHeight * 0.9) * 0.62).toFixed(3));
+  window.addEventListener('scroll', sombra, { passive: true });
+  sombra();
+  if (matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) window.addEventListener('pointermove', function (e) {
+    f.setProperty('--px', ((0.5 - e.clientX / window.innerWidth) * 22).toFixed(1) + 'px');
+    f.setProperty('--py', ((0.5 - e.clientY / window.innerHeight) * 12).toFixed(1) + 'px');
+  }, { passive: true });
+})();
