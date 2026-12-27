@@ -138,15 +138,11 @@ html, body {
 }
 .card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--oro-border), transparent); pointer-events: none; }
 
-.card-eyebrow {
-  font-family: 'Oswald', sans-serif; font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
-  color: var(--crema3); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-}
-.eyebrow-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.tanda-genero-inline {
-  font-family: 'Inter', sans-serif; font-size: 10px; letter-spacing: 0; text-transform: none;
-  color: var(--oro-claro); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
+/* Tres niveles: título de sección, subtítulo y texto. Lo más grande es el tema que suena. */
+.titulo { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; line-height: 1.25; color: var(--oro-claro); margin-bottom: 12px; }
+.titulo-fila { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.titulo-fila .titulo, .chat-f-titulo .titulo { margin: 0; }
+.subtitulo { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: var(--crema); margin-bottom: 6px; }
 
 /* ══════════════════════════════════════════════════════════ SONANDO AHORA */
 .now-inner { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 10px; min-width: 0; }
@@ -167,10 +163,12 @@ html, body {
 
 .now-details { flex: 1; min-width: 0; }
 .now-track {
-  font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: var(--crema);
-  line-height: 1.15; letter-spacing: -0.3px; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-family: 'Playfair Display', serif; font-size: 27px; font-weight: 700; color: var(--crema);
+  line-height: 1.15; letter-spacing: -0.3px; margin-bottom: 4px; overflow-wrap: anywhere;
 }
-.now-orq  { font-size: 12px; color: var(--crema2); margin-bottom: 2px; }
+.now-orq  { font-size: 16px; color: var(--crema); margin-bottom: 2px; }
+.now-tanda { font-size: 13px; color: var(--crema2); margin-bottom: 8px; }
+.now-tanda:empty { display: none; }
 .now-year { font-size: 11px; color: var(--crema3); margin-bottom: 7px; }
 
 .audio-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 7px; }
@@ -194,15 +192,17 @@ html, body {
 .progress-fill { height: 2px; background: linear-gradient(90deg, var(--rojo), var(--oro)); border-radius: 2px; transition: width 1s linear; }
 .progress-times { display: flex; justify-content: space-between; font-size: 10px; color: var(--crema3); margin-top: 4px; }
 
-.now-footer { margin-top: 6px; }
-.ia-inline { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--crema3); border-top: 0.5px solid var(--border-soft); padding-top: 8px; }
-.ia-inline .ti { color: var(--oro); font-size: 13px; }
+.now-footer { margin-top: 12px; padding-top: 12px; border-top: 0.5px solid var(--border); }
+.oyentes { font-size: 14px; color: var(--crema2); }
+.oyentes-nums { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.oyentes-nums b { display: block; font-size: 22px; font-weight: 600; line-height: 1.2; color: var(--crema); font-variant-numeric: tabular-nums; }
+.oyentes-nums span { font-size: 13px; color: var(--crema2); }
 
 /* ══════════════════════════════════════════════════════ TANDA / QUEUE */
 .tanda-counter {
-  font-family: 'Oswald', sans-serif; font-size: 11px; color: var(--oro-claro);
+  font-size: 13px; color: var(--oro-claro);
   background: var(--oro-dim); border: 0.5px solid var(--oro-border); border-radius: 20px;
-  padding: 1px 10px; flex-shrink: 0; white-space: nowrap;
+  padding: 3px 12px; flex-shrink: 0; white-space: nowrap;
 }
 
 .queue-list { display: flex; flex-direction: column; gap: 5px; }
@@ -214,10 +214,10 @@ html, body {
 .q-item:hover { border-color: var(--border); }
 .q-next { border-color: var(--rojo-border); background: var(--rojo-dim); }
 .q-arrow { color: var(--rojo-claro); font-size: 13px; flex-shrink: 0; }
-.q-num   { font-size: 11px; color: var(--crema3); width: 14px; text-align: center; flex-shrink: 0; }
+.q-num   { font-size: 13px; color: var(--crema2); width: 14px; text-align: center; flex-shrink: 0; }
 .q-info  { flex: 1; min-width: 0; }
-.q-track { font-size: 12px; color: var(--crema); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.q-orq { font-size: 10px; color: var(--crema3); margin-top: 1px; }
+.q-track { font-size: 15px; color: var(--crema); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.q-orq { font-size: 13px; color: var(--crema2); margin-top: 1px; }
 
 .historial-lista {
   display: flex; flex-direction: column; gap: 4px; max-height: 130px; overflow-y: auto;
@@ -225,10 +225,10 @@ html, body {
 }
 .historial-item { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 0.5px solid var(--border-soft); }
 .historial-item:last-child { border-bottom: none; }
-.historial-ts { font-family: 'Oswald', sans-serif; font-size: 9px; color: var(--crema3); width: 36px; flex-shrink: 0; text-align: right; }
+.historial-ts { font-size: 13px; color: var(--crema3); width: 40px; flex-shrink: 0; text-align: left; }
 .historial-info { flex: 1; min-width: 0; }
-.historial-titulo { font-size: 11px; color: var(--crema); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.historial-orq { font-size: 10px; color: var(--crema3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.historial-titulo { font-size: 14px; color: var(--crema); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.historial-orq { font-size: 13px; color: var(--crema3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* ══════════════════════════════════════════════════════════ COPILOTO */
 .copiloto-inner {
@@ -278,9 +278,6 @@ html, body {
   100% { box-shadow: 0 0 0 8px rgba(201,146,74,0); }
 }
 
-.copiloto-rec { background: var(--rojo-dim); border: 0.5px solid var(--rojo-border); border-radius: 6px; padding: 8px 12px; margin-bottom: 8px; }
-.rec-label { font-family: 'Oswald', sans-serif; font-size: 8px; letter-spacing: 2px; color: var(--crema3); text-transform: uppercase; margin-bottom: 2px; }
-.rec-val { font-family: 'Playfair Display', serif; font-size: 14px; font-style: italic; color: var(--crema); }
 
 /* ══════════════════════════════════════════════════════════════ AUDIO */
 .knobs-row { display: flex; justify-content: space-around; gap: 8px; margin-bottom: 8px; }
@@ -320,8 +317,7 @@ html, body {
 
 /* ══════════════════════════════════════════════════════════════════════════
    LAYOUT GRID
-   Orden lógico de las tarjetas: Audio (arriba) · Sonando ahora · Tanda ·
-   Copiloto (debajo de Tanda). El chat es aparte (ver sección CHAT FLOTANTE
+   Orden: Sonando ahora · Lo que viene · Sonido · El Manijero. El chat es aparte (ver sección CHAT FLOTANTE
    y el bloque DESKTOP FULL-HEIGHT al final del archivo).
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -330,8 +326,8 @@ html, body {
   grid-template-columns: 1.05fr 1fr;
   grid-template-rows: auto auto;
   grid-template-areas:
-    "audio  tanda"
-    "now    copil";
+    "now    tanda"
+    "audio  copil";
   gap: 0.6rem;
   align-items: start;
   min-width: 0;
@@ -357,9 +353,8 @@ html, body {
   .layout-grid {
     grid-template-columns: 1fr 1fr;
     grid-template-areas:
-      "audio  audio"
       "now    tanda"
-      "copil  copil";
+      "audio  copil";
   }
 }
 
@@ -367,8 +362,8 @@ html, body {
 @media (max-width: 768px) {
   .layout-grid { display: flex; flex-direction: column; gap: 0.6rem; }
   .area-now      { order: 1; }
-  .area-audio    { order: 2; }
-  .area-tanda    { order: 3; }
+  .area-tanda    { order: 2; }
+  .area-audio    { order: 3; }
   .area-copiloto { order: 4; }
 }
 
@@ -383,7 +378,7 @@ html, body {
 @media (max-width: 540px) {
   #app { padding: 0.5rem 0.6rem 1rem; gap: 0.55rem; }
   .layout-grid, .card, .queue-list, .q-item { max-width: 100%; overflow: hidden; }
-  .now-track { font-size: 17px; }
+  .now-track { font-size: 24px; }
   .audio-meta { display: none; }
   .controles-wrap { flex-wrap: wrap; gap: 6px; }
   .btn-control { font-size: 11px; padding: 0.5rem 0.8rem; letter-spacing: 1px; }
@@ -396,7 +391,6 @@ html, body {
   .live-badge-inline span { font-size: 9px; }
   .live-badge-inline { padding: 5px 8px; }
 
-  .eyebrow-left { flex-wrap: wrap; }
 }
 
 @media (max-width: 380px) {
@@ -825,7 +819,6 @@ body.enviando .pedido-lista, body.enviando .chat-send-btn { opacity: 0.5; pointe
 .q-item .q-num { width: auto; min-width: 38px; flex-shrink: 0; }
 
 /* ═══ Modos de sonido ═══ */
-.modos-titulo { margin: 28px 0 8px; font-size: 13px; color: var(--crema2, var(--crema)); }
 .modos-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .modo-btn { min-height: 44px; padding: 0 6px; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 13px; color: var(--crema); background: rgba(255,255,255,0.03); border: 1px solid var(--border); }
 .modo-btn[aria-pressed="true"] { background: var(--oro-dim); border-color: var(--oro); color: var(--oro-claro); }
@@ -851,6 +844,17 @@ body.enviando .pedido-lista, body.enviando .chat-send-btn { opacity: 0.5; pointe
 .pedido-botones button { flex: 1; min-height: 46px; border-radius: 8px; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 15px; color: var(--crema); border: 1px solid var(--border); background: transparent; }
 .pedido-botones .pedido-enviar { background: linear-gradient(135deg, var(--rojo-oscuro), var(--rojo)); border-color: var(--rojo-claro); }
 body.enviando .pedido-enviar { opacity: 0.5; pointer-events: none; }
-#oyentes-txt { font-size: 14px; color: var(--crema); }
-#escuchas-txt { width: 100%; padding-left: 26px; font-size: 13px; color: var(--crema3); }
-.ia-inline { flex-wrap: wrap; }
+.ya-sonaron { margin-top: 22px; }
+.modos-titulo { margin: 30px 0 8px; }
+.progress-times { font-size: 13px; color: var(--crema2); }
+.knob-label { font-size: 12px; }
+.knob-db { font-size: 12px; }
+.chat-f-titulo .titulo { text-transform: none; letter-spacing: 0; }
+.meta-item { flex-direction: row; gap: 8px; }
+.meta-label { font-size: 12px; }
+@media (min-width: 1100px) {
+  /* En pantallas bajas cada columna se desliza: nada queda cortado sin poder verse */
+  .col-1, .col-2 { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--oro-border) transparent; }
+  .col-1 .card, .col-2 .card { overflow: visible; }
+  .modos-titulo { margin-top: 16px; }
+}

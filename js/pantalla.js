@@ -5,15 +5,12 @@
 const MINIMOS = { ahora: 5, dia: 20, semana: 50 };
 const verNumeros = /[?&]numeros=1/.test(location.search);
 function pintarOyentes() {
-  const n = v => v.toLocaleString('es-AR'), va = (v, min) => verNumeros || v >= min;
-  setEl('oyentes-txt', va(oyentes, MINIMOS.ahora)
-    ? n(oyentes) + (oyentes === 1 ? ' persona' : ' personas') + ' escuchando ahora' : 'En vivo para oyentes de todo el mundo');
-  const l = [];
-  if (va(escuchas.dia, MINIMOS.dia)) l.push(n(escuchas.dia) + ' en 24 hs');
-  if (va(escuchas.semana, MINIMOS.semana)) l.push(n(escuchas.semana) + ' en 7 días');
-  const el = document.getElementById('escuchas-txt');
-  el.style.display = l.length ? 'block' : 'none';
-  el.textContent = 'Veces que la pusieron: ' + l.join(' · ');
+  const el = document.getElementById('oyentes-txt');
+  const l = [[oyentes, MINIMOS.ahora, 'ahora'], [escuchas.dia, MINIMOS.dia, 'últimas 24 hs'], [escuchas.semana, MINIMOS.semana, 'últimos 7 días']]
+    .filter(x => verNumeros || x[0] >= x[1]);
+  el.classList.toggle('oyentes-nums', l.length > 0);
+  if (!l.length) { el.textContent = 'En vivo para oyentes de todo el mundo'; return; }
+  el.innerHTML = l.map(x => '<div><b>' + x[0].toLocaleString('es-AR') + '</b><span>' + x[2] + '</span></div>').join('');
 }
 
 // Quién lo pidió y para quién
@@ -40,10 +37,11 @@ function renderTemaActual(x, i) {
   while (a > 0 && !esCortina(prog[a - 1])) a--;
   while (b < prog.length - 1 && !esCortina(prog[b])) b++;
   const total = (esCortina(prog[b]) ? b : b + 1) - a;
-  setEl('m-tanda', esCortina(x) ? 'Cortina' : (i - a + 1) + ' / ' + total);
-  setEl('m-tanda-sub', esCortina(x) ? '' : x.G + (prog.slice(a, a + total).every(y => y.O === x.O) ? ' · ' + x.O : ''));
-  const sig = prog[i + 1];
-  setEl('rec-proxima', !sig ? 'Preparando la próxima tanda…' : esCortina(sig) ? 'Cortina y cambio de tanda' : sig.T + ' · ' + sig.O);
+  const lugar = document.getElementById('m-tanda');
+  lugar.style.display = 'block';
+  lugar.textContent = esCortina(x) ? 'Entre tandas' : 'Tema ' + (i - a + 1) + ' de ' + total;
+  const iguales = prog.slice(a, a + total).every(y => y.O === x.O);
+  setEl('m-tanda-sub', esCortina(x) ? '' : 'Tanda de ' + { Tango: 'tangos', Vals: 'valses', Milonga: 'milongas' }[x.G] + (!iguales && prog.slice(a, a + total).some(y => y.por) ? ' con pedidos' : ''));
 }
 
 function renderCola(temas) {

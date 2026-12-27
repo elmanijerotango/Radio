@@ -6,15 +6,13 @@
   <title>El Manijero Radio · Tango 24hs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/radio.css?v=11">
+  <link rel="stylesheet" href="css/radio.css?v=12">
 </head>
 <body>
 
   <!-- Íconos propios: no dependen de ningún servicio externo -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-arrow-right" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M5 12l14 0" /> <path d="M13 18l6 -6" /> <path d="M13 6l6 6" /></symbol>
-<symbol id="i-cpu" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M5 6a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -12" /> <path d="M9 9h6v6h-6l0 -6" /> <path d="M3 10h2" /> <path d="M3 14h2" /> <path d="M10 3v2" /> <path d="M14 3v2" /> <path d="M21 10h-2" /> <path d="M21 14h-2" /> <path d="M14 21v-2" /> <path d="M10 21v-2" /></symbol>
-<symbol id="i-history" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M12 7v5l3 3" /> <path d="M13 20.94a9 9 0 1 0 -4.087 -.49" /> <path d="M4 21h5v-5" /></symbol>
 <symbol id="i-message-circle-2" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1" /></symbol>
 <symbol id="i-music" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M3 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M13 17a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M9 17v-13h10v13" /> <path d="M9 8h10" /></symbol>
 <symbol id="i-player-play" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M7 4v16l13 -8l-13 -8" /></symbol>
@@ -46,7 +44,7 @@
       </div>
 
       <div class="topbar-center">
-        <div class="evento-nombre" id="evento-nombre">El Manijero Radio</div>
+        <h1 class="evento-nombre" id="evento-nombre">El Manijero Radio</h1>
         <div class="evento-meta">
           <span id="evento-fecha">—</span>
           <span class="sep-dot">·</span>
@@ -71,50 +69,15 @@
     <!-- ════════════════════════════════════════ LAYOUT PRINCIPAL -->
     <div class="layout-grid">
 
-      <!-- ═══ COLUMNA 1: Audio + Sonando ahora ═══ -->
+      <!-- ═══ COLUMNA 1: Sonando ahora + Sonido ═══ -->
       <div class="col-1">
-
-        <!-- ④ AUDIO (arriba del reproductor, sin VU meter) -->
-        <div class="card card-audio area-audio">
-          <div class="card-eyebrow">Audio · control</div>
-          <div class="knobs-row">
-            <div class="knob-wrap">
-              <div class="knob-label">VOLUMEN</div>
-              <div class="knob-container">
-                <canvas id="knob-canvas" tabindex="0" role="slider" aria-label="Volumen" aria-valuemin="0" aria-valuemax="100" width="74" height="74"></canvas>
-                <div class="knob-db" id="knob-db">-12.0 dB</div>
-              </div>
-            </div>
-            <div class="knob-wrap">
-              <div class="knob-label">GRAVES</div>
-              <div class="knob-container">
-                <canvas id="knob-bass-canvas" tabindex="0" role="slider" aria-label="Graves" aria-valuemin="0" aria-valuemax="100" width="74" height="74"></canvas>
-                <div class="knob-db" id="bass-db">0.0 dB</div>
-              </div>
-            </div>
-            <div class="knob-wrap">
-              <div class="knob-label">AGUDOS</div>
-              <div class="knob-container">
-                <canvas id="knob-treble-canvas" tabindex="0" role="slider" aria-label="Agudos" aria-valuemin="0" aria-valuemax="100" width="74" height="74"></canvas>
-                <div class="knob-db" id="treble-db">0.0 dB</div>
-              </div>
-            </div>
-          </div>
-          <div class="modos-titulo">¿Dónde estás escuchando?</div>
-          <div class="modos-row">
-            <button type="button" class="modo-btn" data-modo="original">Original</button>
-            <button type="button" class="modo-btn" data-modo="auriculares">Auriculares</button>
-            <button type="button" class="modo-btn" data-modo="celular">Celular</button>
-            <button type="button" class="modo-btn" data-modo="salon">Salón</button>
-          </div>
-          <button type="button" class="limpiar-btn" id="btn-limpiar">
-            <span><b>Limpiar discos viejos</b><small>Menos soplido y ruido de púa</small></span><i class="llave"></i>
-          </button>
-        </div>
 
         <!-- ① SONANDO AHORA -->
         <div class="card card-now area-now">
-          <div class="card-eyebrow">Sonando ahora · Radio global</div>
+          <div class="titulo-fila">
+            <h2 class="titulo">Sonando ahora</h2>
+            <span class="tanda-counter" id="m-tanda" style="display:none"></span>
+          </div>
           <div class="now-inner">
             <div class="album-art">
               <div class="album-placeholder"><svg class="ti" aria-hidden="true"><use href="#i-vinyl"></use></svg></div>
@@ -125,6 +88,7 @@
               <div class="now-orq"   id="now-orq">Conectando con la señal…</div>
               <div class="now-year"  id="now-year">—</div>
               <div id="now-dedic" class="now-dedic" style="display:none"></div>
+              <div class="now-tanda" id="m-tanda-sub"></div>
               <div class="chips"     id="now-chips">
                 <span class="chip ch-cortina">Sin datos aún</span>
               </div>
@@ -149,12 +113,47 @@
           </div>
 
           <div class="now-footer">
-            <div class="ia-inline">
-              <svg class="ti" aria-hidden="true"><use href="#i-cpu"></use></svg>
-              <span id="oyentes-txt" aria-live="polite">En vivo para oyentes de todo el mundo</span>
-              <span id="escuchas-txt" style="display:none"></span>
+            <h3 class="subtitulo">Oyentes</h3>
+            <div id="oyentes-txt" class="oyentes" aria-live="polite">En vivo para oyentes de todo el mundo</div>
+          </div>
+        </div>
+
+        <!-- ② SONIDO -->
+        <div class="card card-audio area-audio">
+          <h2 class="titulo">Sonido</h2>
+          <div class="knobs-row">
+            <div class="knob-wrap">
+              <div class="knob-label">VOLUMEN</div>
+              <div class="knob-container">
+                <canvas id="knob-canvas" tabindex="0" role="slider" aria-label="Volumen" aria-valuemin="0" aria-valuemax="100" width="74" height="74"></canvas>
+                <div class="knob-db" id="knob-db">-12.0 dB</div>
+              </div>
+            </div>
+            <div class="knob-wrap">
+              <div class="knob-label">GRAVES</div>
+              <div class="knob-container">
+                <canvas id="knob-bass-canvas" tabindex="0" role="slider" aria-label="Graves" aria-valuemin="0" aria-valuemax="100" width="74" height="74"></canvas>
+                <div class="knob-db" id="bass-db">0.0 dB</div>
+              </div>
+            </div>
+            <div class="knob-wrap">
+              <div class="knob-label">AGUDOS</div>
+              <div class="knob-container">
+                <canvas id="knob-treble-canvas" tabindex="0" role="slider" aria-label="Agudos" aria-valuemin="0" aria-valuemax="100" width="74" height="74"></canvas>
+                <div class="knob-db" id="treble-db">0.0 dB</div>
+              </div>
             </div>
           </div>
+          <h3 class="subtitulo modos-titulo">¿Dónde estás escuchando?</h3>
+          <div class="modos-row">
+            <button type="button" class="modo-btn" data-modo="original">Original</button>
+            <button type="button" class="modo-btn" data-modo="auriculares">Auriculares</button>
+            <button type="button" class="modo-btn" data-modo="celular">Celular</button>
+            <button type="button" class="modo-btn" data-modo="salon">Salón</button>
+          </div>
+          <button type="button" class="limpiar-btn" id="btn-limpiar">
+            <span><b>Limpiar discos viejos</b><small>Menos soplido y ruido de púa</small></span><i class="llave"></i>
+          </button>
         </div>
 
       </div><!-- /.col-1 -->
@@ -164,13 +163,7 @@
 
       <!-- ③ TANDA ACTUAL: única fuente de la posición dentro de la tanda (X/Y) -->
       <div class="card card-tanda area-tanda">
-        <div class="card-eyebrow">
-          <span class="eyebrow-left">
-            Ahora
-            <span class="tanda-genero-inline" id="m-tanda-sub">—</span>
-          </span>
-          <span class="tanda-counter" id="m-tanda">0 / 0</span>
-        </div>
+        <h2 class="titulo">Lo que viene</h2>
         <div class="queue-list" id="queue-list">
           <div class="q-item">
             <div class="q-info">
@@ -181,10 +174,8 @@
         </div>
 
         <!-- Historial últimas horas -->
-        <div style="margin-top:14px;">
-          <div class="card-eyebrow" style="margin-bottom:8px;">
-            <svg class="ti" style="font-size:11px;" aria-hidden="true"><use href="#i-history"></use></svg> Recién sonaron
-          </div>
+        <div class="ya-sonaron">
+          <h2 class="titulo">Ya sonaron</h2>
           <div id="historial-lista" class="historial-lista">
             <div class="historial-item">
               <span class="historial-ts">—</span>
@@ -237,7 +228,7 @@
 
       <!-- ② COPILOTO (debajo de la sección de tandas) -->
       <div class="card card-copiloto area-copiloto">
-        <div class="card-eyebrow">El Manijero</div>
+        <h2 class="titulo">El Manijero te cuenta</h2>
         <div class="copiloto-inner">
           <img
             src="https://res.cloudinary.com/dwgwbdtud/image/upload/v1781831795/z8prgersqwl3z0njcjp1.png"
@@ -249,12 +240,6 @@
             <div class="ia-text" id="ia-texto">Iniciando la radio. Un momento…</div>
           </div>
         </div>
-
-        <div class="copiloto-rec">
-          <div class="rec-label">Próximo</div>
-          <div class="rec-val" id="rec-proxima">El sistema decide…</div>
-        </div>
-
       </div>
 
       <!-- ⑤ CHAT — en mobile queda flotante (FAB + drawer, sin cambios).
@@ -272,7 +257,7 @@
           <div class="chat-f-header">
             <div class="chat-f-titulo">
               <svg class="ti" aria-hidden="true"><use href="#i-message-circle-2"></use></svg>
-              Chat de la radio
+              <h2 class="titulo">Chat y pedidos</h2>
             </div>
             <button class="chat-f-cerrar" aria-label="Cerrar chat" onclick="toggleChatFlotante()">
               <svg class="ti" aria-hidden="true"><use href="#i-x"></use></svg>
@@ -361,17 +346,17 @@
 
   </div><!-- /#app -->
 
-  <script src="js/estado.js?v=11"></script>
-  <script src="js/comun.js?v=11"></script>
-  <script src="js/perillas.js?v=11"></script>
-  <script src="js/sonido.js?v=11"></script>
-  <script src="js/audio.js?v=11"></script>
-  <script src="js/transmision.js?v=11"></script>
-  <script src="js/programa.js?v=11"></script>
-  <script src="js/pantalla.js?v=11"></script>
-  <script src="js/copiloto.js?v=11"></script>
-  <script src="js/chat.js?v=11"></script>
-  <script src="js/inicio.js?v=11"></script>
+  <script src="js/estado.js?v=12"></script>
+  <script src="js/comun.js?v=12"></script>
+  <script src="js/perillas.js?v=12"></script>
+  <script src="js/sonido.js?v=12"></script>
+  <script src="js/audio.js?v=12"></script>
+  <script src="js/transmision.js?v=12"></script>
+  <script src="js/programa.js?v=12"></script>
+  <script src="js/pantalla.js?v=12"></script>
+  <script src="js/copiloto.js?v=12"></script>
+  <script src="js/chat.js?v=12"></script>
+  <script src="js/inicio.js?v=12"></script>
 
 </body>
 </html>
