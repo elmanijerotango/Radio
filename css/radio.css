@@ -294,66 +294,8 @@ html, body {
 }
 .chat-send-btn:hover { background: rgba(139,26,26,0.3); }
 
-/* ══════════════════════════════════════════════════════════════ FOOTER */
-.app-footer { display: flex; align-items: center; justify-content: center; padding-top: 8px; border-top: 0.5px solid var(--border-soft); margin-top: 2px; }
-.cartelito { display: flex; align-items: center; }
-.cartelito-fallback {
-  flex-direction: column; align-items: center; background: var(--bg-card); border: 0.5px solid var(--oro-border);
-  border-radius: 8px; padding: 8px 16px; text-align: center; box-shadow: var(--shadow-card);
-}
-.cf-titulo { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--oro-claro); letter-spacing: 2px; }
-.cf-sub    { font-family: 'Oswald', sans-serif; font-size: 9px; letter-spacing: 4px; color: var(--crema3); margin-top: 1px; }
-.cf-tag    { font-family: 'Oswald', sans-serif; font-size: 8px; letter-spacing: 3px; color: var(--crema3); margin-top: 3px; border-top: 0.5px solid var(--oro-border); padding-top: 3px; }
-
-/* ══════════════════════════════════════════════════════════════════════════
-   LAYOUT GRID
-   Orden: Sonando ahora · Lo que viene · Sonido · El Manijero. El chat es aparte (ver sección CHAT FLOTANTE
-   y el bloque DESKTOP FULL-HEIGHT al final del archivo).
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-.layout-grid {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  grid-template-rows: auto auto;
-  grid-template-areas:
-    "tanda  audio"
-    "tanda  copil";
-  gap: 0.6rem;
-  align-items: start;
-  min-width: 0;
-}
-
-.area-copiloto { grid-area: copil; }
-.area-tanda    { grid-area: tanda; }
-.area-audio    { grid-area: audio; }
-
-/* Los wrappers de columna (.col-1/.col-2/.col-3) solo existen para el layout
-   de escritorio. En mobile/tablet "desaparecen" con display:contents, así
-   que sus hijos quedan como si fueran hijos directos de .layout-grid —
-   el grid/flex de abajo (order, grid-area) sigue funcionando exactamente
-   igual que antes, sin ningún cambio de comportamiento. */
-.col-1, .col-2, .col-3 { display: contents; }
-
-/* El cartelito de marca duplicado solo se muestra en desktop (ver más abajo) */
-.cartelito-desktop { display: none; }
-
-/* Tablet (<1100px): 2 columnas, chat sigue flotante (no está en el grid) */
-@media (max-width: 1100px) {
-  .layout-grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "tanda  audio"
-      "tanda  copil";
-  }
-}
-
-/* Mobile (<768px): todo apilado en una columna, en el orden pedido */
-@media (max-width: 768px) {
-  .layout-grid { display: flex; flex-direction: column; gap: 0.6rem; }
-  .area-tanda    { order: 2; }
-  .area-audio    { order: 3; }
-  .area-copiloto { order: 4; }
-}
+/* ═══ Los sectores: una sola columna, uno abajo del otro ═══ */
+.layout-grid { display: flex; flex-direction: column; gap: 0.9rem; width: 100%; max-width: 680px; margin: 0 auto; min-width: 0; }
 
 @media (max-width: 768px) {
   .topbar { grid-template-columns: 1fr auto; grid-template-rows: auto auto; }
@@ -386,26 +328,15 @@ html, body {
   .album-art, .album-placeholder { width: 60px; height: 60px; }
 }
 
-/* ══════════════════════════════════════════════════ CHAT FLOTANTE
-   Comportamiento por defecto: mobile y tablet (<1100px).
-   FAB circular + drawer que se abre con toggleChatFlotante() en panel.js.
-   En desktop (≥1100px), el bloque DESKTOP FULL-HEIGHT de más abajo
-   sobrescribe estas reglas para que el chat sea una columna fija.
-   ═══════════════════════════════════════════════════════════════════ */
-
-.chat-flotante {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 1000;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 12px;
-}
+/* ═══ CHAT: un sector más de la columna, con un atajo redondo que baja hasta él ═══ */
+.chat-flotante { width: 100%; }
 
 /* FAB (botón circular) */
 .chat-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1000;
   width: 52px;
   height: 52px;
   border-radius: 50%;
@@ -419,7 +350,6 @@ html, body {
   cursor: pointer;
   box-shadow: 0 4px 20px rgba(139,26,26,0.55), 0 0 0 1px rgba(201,146,74,0.18);
   transition: transform 0.15s, box-shadow 0.15s;
-  position: relative;
   flex-shrink: 0;
 }
 .chat-fab:hover {
@@ -450,8 +380,9 @@ html, body {
 
 /* Panel de chat */
 .chat-panel-flotante {
-  width: 340px;
-  max-height: 520px;
+  width: 100%;
+  height: 560px;
+  max-height: 80vh;
   background: var(--bg-card);
   border: 0.5px solid var(--border-card);
   border-radius: 12px;
@@ -649,112 +580,6 @@ html, body {
 }
 .modal-pedido-body input:focus { border-color: var(--oro-border); }
 
-@media (max-width: 540px) {
-  .chat-flotante { bottom: 16px; right: 16px; }
-  .chat-panel-flotante { width: calc(100vw - 32px); max-height: 70vh; }
-}
-
-/* ══════════════════════════════════════════════════════════════════════════
-   DESKTOP FULL-HEIGHT (≥1100px): sin scroll de página, chat como columna fija.
-   Este es el ÚNICO bloque que agrega la 3ra columna "chat" al grid — si en
-   algún momento se vuelve a tocar el layout, la palabra "chat" tiene que
-   seguir apareciendo en grid-template-areas de ESTE bloque, o el chat queda
-   fuera del grid y colapsa a su tamaño mínimo (el bug que arreglamos ahora).
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-@media (min-width: 1100px) {
-
-  .topbar, .controles-milonga { flex: 0 0 auto; }
-
-  /* 3 columnas del mismo ancho, cada una con su propia altura de contenido.
-     Ninguna columna obliga a las otras a igualar altura (a diferencia de un
-     grid con filas compartidas) — así "Audio + Sonando ahora" no se estira
-     ni se amontona cuando "Tanda" tiene más o menos temas cargados. */
-  .layout-grid {
-    display: flex;
-    flex-direction: row;
-    flex: 1 1 auto;
-    min-height: 0;
-    gap: 0.6rem;
-    align-items: flex-start;
-  }
-
-  .col-1, .col-2, .col-3 {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    flex: 1 1 0;   /* mismo ancho para las 3 */
-    min-width: 0;
-    min-height: 0;
-  }
-
-  .area-now, .area-copiloto, .area-tanda, .area-audio {
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    flex: 0 0 auto; /* cada tarjeta ocupa solo su altura natural, no se estira */
-  }
-
-  /* Cada tarjeta scrollea su propio contenido si hace falta */
-
-  /* La marca ya está en el header; el cartel del pie (mobile) sobra acá */
-  .app-footer { display: none; }
-
-  /* Cartelito de marca, ahora SÍ visible, debajo de la tanda (columna 2).
-     Sin caja ni fondo — el fileteado porteño hace de marco. */
-  .cartelito-desktop {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    padding: 4px 16px 8px;
-    text-align: center;
-    flex: 0 0 auto;
-  }
-
-  .filete-orn {
-     width:300px;
-    height:40px;
-    display: block;
-    margin: 2px 0;
-  }
-
-  /* La ornamentación de abajo es la misma que la de arriba, solo espejada
-     verticalmente — así las volutas "abrazan" el texto por los dos lados. */
-  .filete-orn-bottom { transform: scaleY(-1); }
-
-  /* El rombo central respira con un brillo suave — la "vida" del fileteado */
-  .filete-center {
-    animation: filete-pulso 3s ease-in-out infinite;
-    transform-origin: 150px 20px;
-  }
-  @keyframes filete-pulso {
-    0%, 100% { opacity: 0.55; transform: scale(1);   filter: drop-shadow(0 0 0 rgba(243,214,138,0)); }
-    50%      { opacity: 1;    transform: scale(1.25); filter: drop-shadow(0 0 3px rgba(243,214,138,0.7)); }
-  }
-
-  /* ── Chat: pasa de FAB flotante a columna 3, estirado a toda la altura ── */
-  .col-3 .chat-flotante {
-    flex: 1 1 auto; /* ocupa el resto de la altura de la columna 3, debajo de Copiloto */
-    min-height: 0;
-  }
-
-  .chat-flotante {
-    position: static;
-    width: 100%;
-    align-items: stretch;
-  }
-
-  .chat-fab { display: none; }
-
-  .chat-panel-flotante {
-    display: flex !important; /* ignora el toggle de mobile: en desktop siempre está abierto */
-    position: static;
-    width: 100%;
-    height: 560px;
-    max-height: none;
-  }
-}
 
 /* ═══ Íconos propios ═══ */
 svg.ti { width: 1.35em; height: 1.35em; flex-shrink: 0; vertical-align: -0.3em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -776,7 +601,6 @@ svg.ti { width: 1.35em; height: 1.35em; flex-shrink: 0; vertical-align: -0.3em; 
 .knob-container canvas:active { cursor: grabbing; }
 @media (max-width: 768px) { .btn-escuchar { width: 100%; } }
 
-@media (min-width: 1100px) { .chat-f-cerrar { display: none; } }
 
 /* ═══ Pedidos destacados en el chat ═══ */
 .chat-item.es-pedido { background: var(--oro-dim); border-left: 2px solid var(--oro); border-radius: 4px; padding: 7px 10px; }
@@ -855,3 +679,4 @@ body.enviando .pedido-enviar { opacity: 0.5; pointer-events: none; }
 @media (max-width: 768px) { .topbar-center { justify-self: start; padding: 4px 12px; } .live-badge-inline { margin-left: 16px; } }
 /* Tramo libre para que se vea el vuelo hacia el salón */
 .vuelo { height: 46vh; height: 46svh; pointer-events: none; }
+body.en-chat .chat-fab { display: none; }

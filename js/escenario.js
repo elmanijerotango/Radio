@@ -4,7 +4,7 @@
    Si el equipo no puede, queda la foto de fondo de siempre. */
 (function () {
   const caja = document.querySelector('.bg-overlay'), estilo = caja.style;
-  const CAPAS = ['sala', 'arana', 'telon', 'planta', 'alta', 'radio', 'baja', 'cosas'], V = '4', MARGEN = 1.24;
+  const CAPAS = ['sala', 'arana', 'telon', 'planta', 'alta', 'radio', 'baja', 'cosas'], V = '5', MARGEN = 1.24;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // hx, hy: apertura de la cámara de Blender. gw, gh: grilla de profundidad. fin: hasta dónde vuela (derecha, arriba, adelante, giro)
   const TOMAS = {

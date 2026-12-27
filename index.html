@@ -6,7 +6,7 @@
   <title>El Manijero Radio · Tango 24hs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/radio.css?v=20">
+  <link rel="stylesheet" href="css/radio.css?v=21">
 </head>
 <body>
 
@@ -117,11 +117,34 @@
 
     <div class="vuelo" aria-hidden="true"></div>
 
-    <!-- ════════════════════════════════════════ LAYOUT PRINCIPAL -->
+    <!-- ════════════════════════ SECTORES: uno abajo del otro, en todos los tamaños -->
     <div class="layout-grid">
 
-      <!-- ═══ COLUMNA 1: Sonido ═══ -->
-      <div class="col-1">
+      <!-- ③ TANDA ACTUAL: única fuente de la posición dentro de la tanda (X/Y) -->
+      <div class="card card-tanda area-tanda">
+        <h2 class="titulo">Lo que viene</h2>
+        <div class="queue-list" id="queue-list">
+          <div class="q-item">
+            <div class="q-info">
+              <div class="q-track">Conectando con la radio…</div>
+              <div class="q-orq">los temas aparecerán aquí</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Historial últimas horas -->
+        <div class="ya-sonaron">
+          <h2 class="titulo">Ya sonaron</h2>
+          <div id="historial-lista" class="historial-lista">
+            <div class="historial-item">
+              <span class="historial-ts">—</span>
+              <div class="historial-info">
+                <div class="historial-titulo" style="color:var(--crema3);">Cargando…</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
 
         <!-- ② SONIDO -->
         <div class="card card-audio area-audio">
@@ -161,76 +184,6 @@
           </button>
         </div>
 
-      </div><!-- /.col-1 -->
-
-      <!-- ═══ COLUMNA 2: Tanda actual + cartelito (desktop) ═══ -->
-      <div class="col-2">
-
-      <!-- ③ TANDA ACTUAL: única fuente de la posición dentro de la tanda (X/Y) -->
-      <div class="card card-tanda area-tanda">
-        <h2 class="titulo">Lo que viene</h2>
-        <div class="queue-list" id="queue-list">
-          <div class="q-item">
-            <div class="q-info">
-              <div class="q-track">Conectando con la radio…</div>
-              <div class="q-orq">los temas aparecerán aquí</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Historial últimas horas -->
-        <div class="ya-sonaron">
-          <h2 class="titulo">Ya sonaron</h2>
-          <div id="historial-lista" class="historial-lista">
-            <div class="historial-item">
-              <span class="historial-ts">—</span>
-              <div class="historial-info">
-                <div class="historial-titulo" style="color:var(--crema3);">Cargando…</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-        <!-- Cartelito de marca: SOLO visible en desktop (≥1100px), justo debajo
-             de la tanda actual. Sube/baja con la altura real de esa tarjeta.
-             En mobile/tablet no se muestra acá (la marca ya está en <footer>
-             al final de la página, sin cambios). -->
-   <div class="cartelito-desktop" id="cartelito-desktop">
-          <svg class="filete-orn" viewBox="0 0 300 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <defs>
-              <linearGradient id="fileteGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%"  stop-color="#8a6a2f"/>
-                <stop offset="50%" stop-color="#f3d68a"/>
-                <stop offset="100%" stop-color="#8a6a2f"/>
-                <animateTransform attributeName="gradientTransform" type="translate"
-                  values="-300 0; 300 0; -300 0" dur="6s" repeatCount="indefinite"/>
-              </linearGradient>
-            </defs>
-            <g fill="none" stroke="url(#fileteGrad)" stroke-width="1.6" stroke-linecap="round">
-              <path d="M150,20 C165,5 180,8 190,18 C196,25 205,15 215,19 C224,22 230,30 240,26 C248,23 252,14 262,17 C270,19 276,10 285,14"/>
-              <path d="M150,20 C135,5 120,8 110,18 C104,25 95,15 85,19 C76,22 70,30 60,26 C52,23 48,14 38,17 C30,19 24,10 15,14"/>
-            </g>
-            <path class="filete-center" d="M150,13 L157,20 L150,27 L143,20 Z" fill="url(#fileteGrad)"/>
-          </svg>
-
-          <div class="cf-titulo">EL MANIJERO</div>
-          <div class="cf-sub">RADIO · TANGO 24HS</div>
-          <div class="cf-tag">GLOBAL · SINCRONIZADO</div>
-
-          <svg class="filete-orn filete-orn-bottom" viewBox="0 0 300 40" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <g fill="none" stroke="url(#fileteGrad)" stroke-width="1.6" stroke-linecap="round">
-              <path d="M150,20 C165,5 180,8 190,18 C196,25 205,15 215,19 C224,22 230,30 240,26 C248,23 252,14 262,17 C270,19 276,10 285,14"/>
-              <path d="M150,20 C135,5 120,8 110,18 C104,25 95,15 85,19 C76,22 70,30 60,26 C52,23 48,14 38,17 C30,19 24,10 15,14"/>
-            </g>
-            <path class="filete-center" d="M150,13 L157,20 L150,27 L143,20 Z" fill="url(#fileteGrad)"/>
-          </svg>
-        </div>
-      </div><!-- /.col-2 -->
-
-      <!-- ═══ COLUMNA 3: El Manijero (copiloto) + Chat ═══ -->
-      <div class="col-3">
-
       <!-- ② COPILOTO (debajo de la sección de tandas) -->
       <div class="card card-copiloto area-copiloto">
         <h2 class="titulo">El Manijero te cuenta</h2>
@@ -247,26 +200,22 @@
         </div>
       </div>
 
-      <!-- ⑤ CHAT — en mobile queda flotante (FAB + drawer, sin cambios).
-           En desktop (≥1100px) el CSS lo convierte en columna fija del grid. -->
+      <!-- CHAT Y PEDIDOS -->
       <div id="chat-flotante" class="chat-flotante area-chat">
 
-        <!-- Botón flotante (solo visible en mobile/tablet) -->
-        <button id="chat-fab" class="chat-fab" aria-label="Abrir chat" onclick="toggleChatFlotante()">
+        <!-- Atajo: baja hasta el chat y avisa si hay mensajes nuevos -->
+        <button id="chat-fab" class="chat-fab" aria-label="Ir al chat" onclick="irAlChat()">
           <svg class="ti" aria-hidden="true"><use href="#i-message-circle-2"></use></svg>
           <span class="chat-fab-badge" id="chat-fab-badge" style="display:none">0</span>
         </button>
 
         <!-- Panel de chat -->
-        <div class="chat-panel-flotante" id="chat-panel-flotante" style="display:none">
+        <div class="chat-panel-flotante" id="chat-panel-flotante">
           <div class="chat-f-header">
             <div class="chat-f-titulo">
               <svg class="ti" aria-hidden="true"><use href="#i-message-circle-2"></use></svg>
               <h2 class="titulo">Chat y pedidos</h2>
             </div>
-            <button class="chat-f-cerrar" aria-label="Cerrar chat" onclick="toggleChatFlotante()">
-              <svg class="ti" aria-hidden="true"><use href="#i-x"></use></svg>
-            </button>
           </div>
 
           <div class="chat-f-usuario-wrap">
@@ -334,36 +283,23 @@
 
       </div>
 
-      </div><!-- /.col-3 -->
-
     </div><!-- /.layout-grid -->
-
-    <!-- FOOTER (se oculta en desktop ≥1100px porque ya está la marca en el header) -->
-    <footer class="app-footer">
-      <div class="cartelito">
-        <div class="cartelito-fallback" id="cartelito-fallback" style="display:flex">
-          <div class="cf-titulo">EL MANIJERO</div>
-          <div class="cf-sub">RADIO · TANGO 24HS</div>
-          <div class="cf-tag">GLOBAL · SINCRONIZADO</div>
-        </div>
-      </div>
-    </footer>
 
   </div><!-- /#app -->
 
-  <script src="js/estado.js?v=20"></script>
-  <script src="js/comun.js?v=20"></script>
-  <script src="js/perillas.js?v=20"></script>
-  <script src="js/sonido.js?v=20"></script>
-  <script src="js/audio.js?v=20"></script>
-  <script src="js/transmision.js?v=20"></script>
-  <script src="js/programa.js?v=20"></script>
-  <script src="js/pantalla.js?v=20"></script>
-  <script src="js/copiloto.js?v=20"></script>
-  <script src="js/locutor.js?v=20"></script>
-  <script src="js/chat.js?v=20"></script>
-  <script src="js/inicio.js?v=20"></script>
-  <script src="js/escenario.js?v=20"></script>
+  <script src="js/estado.js?v=21"></script>
+  <script src="js/comun.js?v=21"></script>
+  <script src="js/perillas.js?v=21"></script>
+  <script src="js/sonido.js?v=21"></script>
+  <script src="js/audio.js?v=21"></script>
+  <script src="js/transmision.js?v=21"></script>
+  <script src="js/programa.js?v=21"></script>
+  <script src="js/pantalla.js?v=21"></script>
+  <script src="js/copiloto.js?v=21"></script>
+  <script src="js/locutor.js?v=21"></script>
+  <script src="js/chat.js?v=21"></script>
+  <script src="js/inicio.js?v=21"></script>
+  <script src="js/escenario.js?v=21"></script>
 
 </body>
 </html>

@@ -1,9 +1,9 @@
 /* El Manijero · chat y pedidos */
 
-let chatPanelAbierto     = false;
+let chatALaVista          = false;
 let chatMensajesNoLeidos = 0;
 let _ultimoChatTs         = 0;
-function chatVisible() { return chatPanelAbierto || window.innerWidth >= 1100; }
+function chatVisible() { return chatALaVista; }
 
 // Identifica a este aparato (no a la persona) para frenar a los que inundan
 const miId = (function () {
@@ -16,26 +16,26 @@ const miId = (function () {
   return id;
 })();
 
-function toggleChatFlotante() {
-  const panel = document.getElementById('chat-panel-flotante');
-  const modal = document.getElementById('modal-pedido');
-  chatPanelAbierto = !chatPanelAbierto;
-  panel.style.display = chatPanelAbierto ? 'flex' : 'none';
-  if (modal) modal.style.display = 'none';
-  programarConsulta();
-  if (chatPanelAbierto) {
-    consultar();
-    chatMensajesNoLeidos = 0;
-    actualizarBadgeChat();
-    const lista = document.getElementById('chat-lista');
-    if (lista) lista.scrollTop = lista.scrollHeight;
-  }
+function irAlChat() {
+  document.getElementById('chat-panel-flotante').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
+
+// Mientras el chat está en pantalla se pregunta seguido; si no, se cuentan los mensajes nuevos en el atajo
+new IntersectionObserver(function (v) {
+  const ahora = v[v.length - 1].isIntersecting;
+  if (ahora === chatALaVista) return;
+  chatALaVista = ahora;
+  document.body.classList.toggle('en-chat', ahora);
+  if (!ahora) return programarConsulta();
+  consultar();
+  chatMensajesNoLeidos = 0;
+  actualizarBadgeChat();
+}, { threshold: 0.15 }).observe(document.getElementById('chat-panel-flotante'));
 
 function actualizarBadgeChat() {
   const badge = document.getElementById('chat-fab-badge');
   if (!badge) return;
-  if (chatMensajesNoLeidos > 0 && !chatPanelAbierto) {
+  if (chatMensajesNoLeidos > 0 && !chatALaVista) {
     badge.textContent = chatMensajesNoLeidos > 9 ? '9+' : chatMensajesNoLeidos;
     badge.style.display = 'flex';
   } else {
