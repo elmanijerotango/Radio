@@ -48,19 +48,12 @@ html, body {
   width: 100%;
 }
 
-/* La escena 3D (sale de Blender). Apaisada en compu, vertical en celular. */
-.bg-overlay {
-  position: fixed; inset: -2%; z-index: 0; pointer-events: none;
-  background: #120806 url('../img/salon-compu.jpg') 34% 60% / cover no-repeat;
-  transform: translate3d(var(--px, 0), var(--py, 0), 0); transition: transform 0.6s ease-out;
-}
-.bg-overlay::after {
-  content: ''; position: absolute; inset: 0; background: #0c0705; opacity: var(--sombra, 0);
-}
-@media (max-aspect-ratio: 9/10) {
-  .bg-overlay { inset: -12% 0 0 0; background-image: url('../img/salon-celu.jpg'); background-position: 45% 50%; }
-}
-@media (prefers-reduced-motion: reduce) { .bg-overlay { transition: none; transform: none; } }
+/* La escena 3D (sale de Blender). La foto es el respaldo; el lienzo la reemplaza cuando está listo. */
+.bg-overlay { position: fixed; inset: 0; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; background: #120806 url('../img/salon-compu.jpg') 30% 50% / cover no-repeat; }
+.bg-overlay canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.7s; }
+.bg-overlay canvas.listo { opacity: 1; }
+.bg-overlay::after { content: ''; position: absolute; inset: 0; background: #0c0705; opacity: var(--sombra, 0); }
+@media (max-aspect-ratio: 9/10) { .bg-overlay { background-image: url('../img/salon-celu.jpg'); background-position: 50% 50%; } }
 
 #app {
   position: relative;
@@ -858,3 +851,5 @@ body.enviando .pedido-enviar { opacity: 0.5; pointer-events: none; }
 .topbar-center { justify-self: center; padding: 6px 20px; border-radius: 12px; background: rgba(17,10,7,0.62); }
 .evento-meta { color: var(--crema2); font-size: 12px; }
 @media (max-width: 768px) { .topbar-center { justify-self: start; padding: 4px 12px; } .live-badge-inline { margin-left: 16px; } }
+/* Tramo libre para que se vea el vuelo hacia el salón */
+.vuelo { height: 46vh; height: 46svh; pointer-events: none; }
