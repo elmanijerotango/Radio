@@ -73,7 +73,7 @@ function guPublico() {
     if (t.every(String)) return Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(t.join('')), 'application/x-gzip')).getDataAsString();
   }
   const ayer = Utilities.formatDate(new Date(Date.now() - 86400000), 'America/Argentina/Buenos_Aires', 'yyyy-MM-dd');
-  const s = JSON.stringify({ ok: true, l: guFilas().map(guVer).filter(x => x.k !== 'f' || !x.hasta || x.hasta >= ayer) });
+  const s = JSON.stringify({ ok: true, l: guFilas().map(guVer).filter(x => (x.hasta || (x.fs ? x.fs[x.fs.length - 1][0] : ayer)) >= ayer) });
   try {
     const g = Utilities.base64Encode(Utilities.gzip(Utilities.newBlob(s)).getBytes()), partes = {}; let i = 0;
     for (let j = 0; j < g.length; j += 90000) partes['gu_' + i++] = g.slice(j, j + 90000);
@@ -139,12 +139,18 @@ function guDatos(d) {
   if (!r.Ciudad || !/^[A-Z]{2}$/.test(r.Pais) || !(Math.abs(r.Lat) <= 90) || !(Math.abs(r.Lon) <= 180)) return { msj: 'Elegí la ciudad de la lista.' };
   const hora = s => /^([01]\d|2[0-3]):[0-5]\d$/.test(s) ? s : '', dia = s => /^20\d\d-[01]\d-[0-3]\d$/.test(s) ? s : '';
   if ('mpstc'.indexOf(k) >= 0) {
+    if (Array.isArray(d.fs) && d.fs.length) { // fechas puntuales: [día, desde, hasta]
+      const v = {};
+      o.fs = d.fs.slice(0, 30).map(f => [dia(String(f[0])), hora(String(f[1])), hora(String(f[2] || ''))]).filter(f => f[0] && !v[f[0] + f[1]] && (v[f[0] + f[1]] = 1)).sort();
+      if (!o.fs.length || o.fs.some(f => !f[1])) return { msj: 'Revisá las fechas: cada una lleva día y hora.' };
+    } else {
     o.w = (Array.isArray(d.w) ? d.w : []).map(Number).filter((n, i, a) => n >= 0 && n <= 6 && n % 1 === 0 && a.indexOf(n) === i).sort();
     o.h1 = hora(d.h1); o.h2 = hora(d.h2);
     if (!o.w.length) return { msj: 'Elegí al menos un día.' };
     if (!o.h1) return { msj: 'Falta el horario.' };
+    }
   }
-  if (k === 'f') { o.desde = dia(d.desde); o.hasta = dia(d.hasta) || o.desde; if (!o.desde || o.hasta < o.desde) return { msj: 'Revisá las fechas de inicio y de fin.' }; }
+  if (k === 'f') { o.desde = dia(d.desde); o.hasta = dia(d.hasta) || o.desde; if (!o.desde || o.hasta < o.desde) return { msj: 'Revisá las fechas de inicio y de fin.' }; o.h1 = hora(d.h1); o.h2 = hora(d.h2); if (!o.h1) return { msj: 'Falta la hora de comienzo.' }; }
   if (d.a) o.a = 1;
   if (d.env) o.env = 1;
   if (k === 's') o.cena = d.cena ? 1 : 0;
@@ -177,19 +183,26 @@ function guFoto(s, id) {
 function guBorrarFoto(id) { try { if (id) DriveApp.getFileById(id).setTrashed(true); } catch (e) { Logger.log(e); } }
 
 function guPublicar(b) {
-  const mail = guMail(b.mail), de = guTexto(b.de, 40);
+  // Si ya entró a "Mis publicaciones" con su código, no hace falta otro
+  const q = b.ses ? guQuien({ ses: b.ses }) : null;
+  if (b.ses && !q) return { ok: false, vencio: true, msj: 'Pasó mucho tiempo. Pedí un código nuevo.' };
+  const mail = q ? q.mail : guMail(b.mail), de = guTexto(b.de, 40);
   if (!mail || !de) return { ok: false, msj: 'Faltan tu mail o tu nombre.' };
   const v = guDatos(b.datos); // primero los datos, para no gastar el código si falta algo
   if (!v.r) return { ok: false, msj: v.msj };
   const hoy = new Date().toISOString();
   if (guFilas().filter(x => x.Mail === mail && x.Alta.slice(0, 10) === hoy.slice(0, 10)).length >= GU_POR_DIA) return { ok: false, msj: 'Por hoy ya publicaste bastante. Mañana podés seguir.' };
-  const mal = guConCerrojo(() => { const e = guCodigoBien(mail, b.cod, true); return { ok: !e, msj: e, cod: 1 }; });
+  const mal = q ? { ok: true } : guConCerrojo(() => { const e = guCodigoBien(mail, b.cod, true); return { ok: !e, msj: e, cod: 1 }; });
   if (!mal.ok) return mal;
   const x = v.r, llave = guLlave();
   x.ID = Utilities.getUuid().slice(0, 8);
   guUbicar(x);
   let sinFoto = false;
   if (b.foto) { try { x.Foto = guFoto(b.foto, x.ID); } catch (e) { Logger.log(e); } sinFoto = !x.Foto; }
+  else if (b.fotoDe) { // "Repetir": se copia el flyer de la otra, si es suya
+    const o = guFilas().filter(z => z.ID === String(b.fotoDe) && z.Mail === mail && z.Foto)[0];
+    if (o) { try { const a = DriveApp.getFileById(o.Foto).makeCopy(x.ID + '.jpg'); a.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); x.Foto = a.getId(); } catch (e) { Logger.log(e); } sinFoto = !x.Foto; }
+  }
   Object.assign(x, { Estado: 'ACTIVA', Mail: mail, Publica: de, Llave: guHuella(llave), Alta: hoy, Cambio: hoy });
   const r = guConCerrojo(() => { guEscribir(x); return { ok: true }; });
   if (!r.ok) { guBorrarFoto(x.Foto); return r; }
