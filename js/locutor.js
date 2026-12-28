@@ -85,7 +85,7 @@ function vozElegir(x) {
 }
 
 function vozTraer(f) {
-  if (!vozAudios[f]) vozAudios[f] = fetch('voz/' + f + '.mp3?v=7').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
+  if (!vozAudios[f]) vozAudios[f] = fetch('voz/' + f + '.mp3?v=8').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
     .then(b => new Promise((ok, mal) => audioCtx.decodeAudioData(b, ok, mal)))
     .catch(function (e) { delete vozAudios[f]; throw e; });
   return vozAudios[f];
