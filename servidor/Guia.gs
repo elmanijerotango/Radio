@@ -5,7 +5,7 @@
 
 const GU_HOJA = 'GUIA';
 const GU_COLS = ['ID', 'Estado', 'Tipo', 'Nombre', 'Lugar', 'Ciudad', 'Pais', 'Lat', 'Lon', 'Datos', 'Foto', 'Mail', 'Publica', 'Llave', 'Alta', 'Cambio', 'NoHoy', 'Avisos'];
-const GU_WEB = 'https://elmanijerotango.github.io/Radio/';
+const GU_WEB = 'https://estudiotango.com/';
 const GU_TIPOS = { m: 'Milonga', p: 'Práctica', f: 'Festival o encuentro', s: 'Show', t: 'Teatro', c: 'Clase', r: 'Profesor', e: 'Escuela', z: 'Zapatos', i: 'Indumentaria', l: 'Libros', d: 'Sala de ensayo', v: 'Streaming', x: 'Otro', o: 'Orquesta' };
 const GU_MOTIVOS = ['Ya no existe o cambió', 'Los datos están mal', 'Es publicidad o un engaño'];
 const GU_POR_DIA = 12;        // publicaciones por mail y por día
