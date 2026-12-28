@@ -444,8 +444,8 @@ for i,(x,y,r) in enumerate(((-.56,.72,-8),(-.52,.70,5))):caja('Hojas rev',(.27,.
 nx,ny=90,70;v=[];f=[]
 for j in range(ny+1):
     for i in range(nx+1):
-        u,w=i/nx,j/ny;s=u*.42;ba=max(0,s-.235);x=-.19+min(s,.235)+ .018*sin(min(1,ba/.05)*pi/2);z=Zb+.004+.006*abs(sin(w*9+u*5))*(1 if ba==0 else 0)+.004*sin(u*17+w*4)**2-ba
-        y=.70+w*.25*(1-.18*u)+.02*sin(u*6)+(.012*sin(w*26+u*3) if ba>0 else 0);x+=(.016*sin(w*22+1.5)*min(1,ba/.08) if ba>0 else 0);v.append((x+.06*w*(1-u),y,z))
+        u,w=i/nx,j/ny;s=u*.45;ba=max(0,s-.268);an=min(1,ba/.055);x=-.19+min(s,.268)+.038*sin(an*pi/2);z=Zb+.004+.006*abs(sin(w*9+u*5))*max(0,1-ba/.02)+.004*sin(u*17+w*4)**2-(.036*(1-cos(an*pi/2)) if ba<.055 else ba-.019)
+        y=.70+w*.25*(1-.18*u)+.02*sin(u*6)+(.010*sin(w*26+u*3)*min(1,ba/.08) if ba>0 else 0);x+=(.014*(1+sin(w*22+1.5))*min(1,ba/.10) if ba>0 else 0);v.append((x+.06*w*max(0,1-u*1.7),y,z))
 for j in range(ny):
     for i in range(nx):a=j*(nx+1)+i;f.append((a,a+1,a+nx+2,a+nx+1))
 o=malla('Panuelo',v,f,TERCIO);o.modifiers.new('s','SOLIDIFY').thickness=.0025

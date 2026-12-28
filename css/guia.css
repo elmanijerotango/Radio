@@ -69,3 +69,15 @@ body.tapado { overflow: hidden; } body.tapado .topbar { background: linear-gradi
 .gu .clara .bt { min-height: 54px; font-size: 17px; } .gu .clara .bt.dos { color: #2a120b; border-color: #b98d5a; }
 /* la entrada desde el salón */
 .puerta-bs { display: flex; gap: 8px; } .puerta-bs button { flex: 1; min-height: 48px; border-radius: 24px; border: 1px solid var(--tono-claro); background: none; color: #fff6e4; font: 500 15px Inter, sans-serif; cursor: pointer; } .puerta-bs button:first-child { background: var(--tono); }
+
+/* Orquestas */
+.gu.orq { --rojo: #7d3158; --oro: #e6a9c4; --lin: #54293c; --card: #210f17; --alto: #321723; --bg: #14080d; }
+.gu .oculto { position: absolute; width: 1px; height: 1px; min-height: 0; opacity: 0; } .gu label.bt { position: relative; cursor: pointer; font-size: 16px; } .gu label.bt:focus-within { outline: 2px solid var(--oro); outline-offset: 2px; }
+.gu .vid { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #000; } .gu .vid img { width: 100%; height: 100%; object-fit: cover; }
+.gu button.vid::after { content: ''; position: absolute; inset: 0; margin: auto; width: 68px; height: 68px; border-radius: 50%; background: var(--rojo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 38px no-repeat; }
+.gu #gu-mus, .gu .tms { display: grid; gap: 8px; } .gu h4 { margin: 6px 0 0; font: 600 15px Inter, sans-serif; color: var(--oro); }
+.gu .tm { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; } .gu .tm p { line-height: 1.3; overflow-wrap: anywhere; } .gu .tm small { display: block; font-size: 13px; color: var(--sua); } .gu .tm input { width: 24px; min-height: 24px; accent-color: var(--rojo); }
+.gu .tocar { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--rojo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M8 5v14l11-7z'/%3E%3C/svg%3E") center / 24px no-repeat; } .gu .tocar[aria-pressed=true] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M7 5h4v14H7zM13 5h4v14h-4z'/%3E%3C/svg%3E"); }
+.gu .nt { display: grid; grid-template-columns: 1fr 112px; gap: 8px; } .gu .nt p { grid-column: 1 / -1; } .gu .nt p:empty { display: none; } .gu .nt.ya { opacity: .6; } .gu .ck input { flex: none; }
+/* primero las orquestas, después el mapa */
+.gu.orq .an { display: flex; flex-direction: column; } .gu.orq .mapa { order: 1; margin-top: 24px; flex: none; }

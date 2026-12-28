@@ -28,11 +28,14 @@ function armar(L, celu) {
   const K = L.slice(), R = celu ? 3.5 : 3.0, cp = celu ? [0, -.22] : [.16, 0], f = celu ? 52 : 44;
   // Vuelta completa a la pareja, entre las paradas 6 y 8
   for (let i = 0; i <= 12; i++) K.push([6 + i / 6, orbita(A0 + i * 30, R - .25 * Math.sin(i / 12 * Math.PI), 1.42 + .22 * Math.sin(i / 12 * Math.PI * 2)), CEN, f, cp]);
-  // De la pista a la consola: se pasa por el costado y se gira para quedar del lado del DJ
-  K.push([8.3, sal(5.2, -1.9, 1.6), sal(7.6, -2.6, 1.0), f + 4, cp]);
-  K.push([8.6, sal(6.1, -5.0, 1.7), sal(8.7, -4.4, .98), f + 4, cp]);
-  if (celu) K.push([9, sal(9.45, -6.55, 1.92), sal(8.72, -3.95, .98), 62, [0, -.20]], [9.6, sal(9.02, -5.32, 1.62), sal(8.50, -4.60, 1.0), 54, [0, -.22]]);
-  else K.push([9, sal(9.62, -6.15, 1.78), sal(8.62, -3.6, .98), 48, [.20, 0]], [9.6, sal(8.98, -5.26, 1.46), sal(8.50, -4.60, 1.0), 44, [.24, .02]]);
+  // De la pista al escenario: se gira hacia el fondo y se pasea frente a los instrumentos
+  K.push([8.4, sal(3.3, -.9, 1.6), sal(6.4, -3.9, 1.2), f + 4, cp]);
+  if (celu) K.push([9, sal(4.35, .1, 1.75), sal(4.3, -8, 1.12), 56, [0, -.24]], [9.5, sal(4.95, -3.7, 1.5), sal(4.78, -7.7, 1.08), 54, [0, -.24]]);
+  else K.push([9, sal(4.3, -3.3, 1.6), sal(4.2, -8, 1.30), 46, [.26, .02]], [9.5, sal(5.35, -5.15, 1.45), sal(5.0, -7.7, 1.12), 44, [.26, .02]]);
+  // Del escenario a la consola: se pasa por el costado y se gira para quedar del lado del DJ
+  K.push([9.75, sal(7.0, -6.3, 1.72), sal(8.6, -4.9, 1.0), f + 6, cp]);
+  if (celu) K.push([10, sal(9.45, -6.55, 1.92), sal(8.72, -3.95, .98), 62, [0, -.20]], [10.6, sal(9.02, -5.32, 1.62), sal(8.50, -4.60, 1.0), 54, [0, -.22]]);
+  else K.push([10, sal(9.62, -6.15, 1.78), sal(8.62, -3.6, .98), 48, [.20, 0]], [10.6, sal(8.98, -5.26, 1.46), sal(8.50, -4.60, 1.0), 44, [.24, .02]]);
   return K;
 }
 const RUTA = { compu: armar(COMPU, false), celu: armar(CELU, true) };

@@ -15,7 +15,7 @@ for o in sc.objects:
         if d.bevel_depth<.0013:d.bevel_resolution=0
 bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get()
 ARQ=('Piso','Techo','Viga','Viga2','Pared','Pilastra','Zocalo','Capitel','Guarda','Cornisa','Derrame','Alfeizar','Tablero','Losa','Columna','Tarima')
-MADERAS={'Boiserie':1.6,'Madera mesa':.9,'Madera radio':.9,'Parquet':2.48,'Madera oscura':1.6}
+MADERAS={'Boiserie':1.6,'Madera mesa':.9,'Madera radio':.9,'Parquet':2.48,'Barniz':.55,'Madera oscura':1.6}
 def linaje(o):
     n=[]
     while o:n.append(o.name.split('.')[0]);o=o.parent
@@ -40,7 +40,9 @@ for o in list(sc.objects):
     if not len(m.polygons):continue
     esarq=zona=='salon' and n0 in ARQ and mn in MADERAS
     giro=[q for q in L if q.startswith('GIRA') or q.startswith('AGUJA')]
+    nuevo=n0=='Panuelo' or any(q in('CONTRABAJO','BANDONEON','VIOLIN','NUEVO1','NUEVO2') for q in L)
     if n0=='Pareja':clave='pareja'
+    elif nuevo:clave='nuevo'
     elif giro:clave='mueve_'+giro[0]
     elif n0=='Piso':clave='piso'
     elif n0=='Muro':clave='muro'
@@ -49,7 +51,7 @@ for o in list(sc.objects):
     else:clave='metal' if mn in('Oro','Laton viejo','Cromo calido','Oro logo','Espejo','Hierro') else 'mate'
     if not esarq and clave not in('pareja','vidrio'):
         # las caras grandes se parten para que la luz tenga detalle (en unidades del mundo)
-        s=abs(mw.to_scale().x);cortar(m,(.06 if zona!='salon' else .16 if n0=='Muro' else .42 if mn!='Terciopelo' else 9)/s)
+        s=abs(mw.to_scale().x);cortar(m,(.06 if nuevo or zona!='salon' else .16 if n0=='Muro' else .42 if mn!='Terciopelo' else 9)/s)
     m.calc_loop_triangles();nv=len(m.vertices);nl=len(m.loops);nt=len(m.loop_triangles)
     co=np.empty(nv*3,np.float32);m.vertices.foreach_get('co',co);co=co.reshape(-1,3);li=np.empty(nl,np.int32);m.loops.foreach_get('vertex_index',li)
     no=np.empty(nl*3,np.float32);m.corner_normals.foreach_get('vector',no);no=no.reshape(-1,3);tl=np.empty(nt*3,np.int32);m.loop_triangles.foreach_get('loops',tl)
@@ -109,6 +111,7 @@ def solo_sel(o):
     o.select_set(True);bpy.context.view_layer.objects.active=o
 r.bake.use_pass_direct=True;r.bake.use_pass_indirect=True;r.bake.use_pass_color=False;cy.use_adaptive_sampling=False;cy.sample_clamp_indirect=3
 SOLO=os.environ.get('SOLO','').split(',') if os.environ.get('SOLO') else None
+if SOLO==['nuevo']:luz('L orquesta','AREA',(4.6,-4.9,3.6),150,(1,.72,.46),1.4,rot=(52,0,180))
 GRIS=mat('Gris',(.5,.5,.5),rug=1)
 for k,ob in obj.items():
     if k in('arq','piso','vidrio') or (SOLO and k not in SOLO):continue
@@ -118,7 +121,7 @@ for k,ob in obj.items():
         for i in range(len(old)):me.materials[i]=GRIS
     elif k!='pareja':
         for i,q in enumerate(old):
-            if q.name=='Cromo calido' or q.name=='Oro':me.materials[i]=GRIS
+            if (k=='nuevo' and q.name.split('.')[0] in('Laton viejo','Hierro')) or q.name=='Cromo calido' or q.name=='Oro':me.materials[i]=GRIS
     solo_sel(ob);r.bake.target='VERTEX_COLORS';cy.samples=int(256*Q);lados=[]
     for lado in(1,-1):
         me.normals_split_custom_set_from_vertices((B[k]['N']*lado).tolist());bpy.ops.object.bake(type='DIFFUSE')

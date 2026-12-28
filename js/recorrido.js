@@ -5,12 +5,14 @@ const Recorrido = (function () {
   // lugar: cuántas pantallas hay que bajar para llegar. t: parada de la cámara (ver js/fuente/camino.js). hasta: el panel queda fijo hasta ahí
   const PARADAS = [
     { id: 'sonido', lugar: 0, t: 0 }, { id: 'sonando', lugar: 0.8, t: 1 }, { id: 'viene', lugar: 1.6, t: 2 }, { id: 'chat', lugar: 2.7, t: 4.4 },
-    { lugar: 3.7, t: 5.55 }, { id: 'guia', lugar: 4.3, t: 6, hasta: 6.5 }, { lugar: 6.9, t: 8 }, { id: 'tdj', lugar: 8.5, t: 9, hasta: 9.8 }, { lugar: 9.3, t: 9.6 }
+    { lugar: 3.7, t: 5.55 }, { id: 'guia', lugar: 4.3, t: 6, hasta: 6.5 }, { lugar: 6.9, t: 8 },
+    { id: 'orquestas', lugar: 8, t: 9, hasta: 9 }, { lugar: 9, t: 9.5 }, { id: 'tdj', lugar: 10.4, t: 10, hasta: 11.7 }, { lugar: 11.2, t: 10.6 }
   ];
   const SECCIONES = [
     { id: 'radio', nombre: 'El Manijero Radio', desde: 0, lugar: 0 },
     { id: 'guia', nombre: 'El Manijero Guía', desde: 3.55, lugar: 4.5 },
-    { id: 'tdj', nombre: 'El Manijero Tango DJ', desde: 7.5, lugar: 8.7 }
+    { id: 'orquestas', nombre: 'El Manijero Orquestas', desde: 7.2, lugar: 8.2 },
+    { id: 'tdj', nombre: 'El Manijero Tango DJ', desde: 9.6, lugar: 10.6 }
   ];
   const FIN = PARADAS[PARADAS.length - 1].lugar, tramo = document.getElementById('tramo'), regla = document.getElementById('regla');
   const paneles = [...document.querySelectorAll('.panel')].map(el => ({ el, p: PARADAS.find(x => x.id === el.dataset.parada) }));

@@ -630,6 +630,7 @@ body.enviando .pedido-enviar { opacity: 0.5; pointer-events: none; }
 /* ═══ Barra de arriba: no se va nunca ═══ */
 :root { --tono: #8B1A1A; --tono-claro: #E8B870; --barra: 74px; }
 body[data-seccion="guia"] { --tono: #8a5a12; --tono-claro: #f3cf86; }
+body[data-seccion="orquestas"] { --tono: #7d3158; --tono-claro: #e6a9c4; }
 body[data-seccion="tdj"] { --tono: #0f6b52; --tono-claro: #86e6c4; }
 #app { position: static; padding: 0; max-width: none; display: block; }
 .topbar {
@@ -683,13 +684,13 @@ body[data-parada="chat"] .chat-fab, body:not([data-seccion="radio"]) .chat-fab {
   .topbar { grid-template-columns: 1fr auto; grid-template-rows: auto auto auto; grid-template-areas: "izq der" "centro centro" "nav nav"; gap: 6px; padding: 8px 10px 14px; }
   .topbar-left { flex-wrap: nowrap; } .topbar-right { display: flex; } .logo-img { height: 36px; } .live-badge-inline { margin-left: 4px; padding: 4px 9px; } .live-badge-inline span { font-size: 10px; }
   .topbar-center { justify-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 14px; text-align: left; } .evento-nombre { font-size: 13px; letter-spacing: 1.2px; } .evento-meta { font-size: 11px; white-space: nowrap; flex-shrink: 0; }
-  .accesos { position: static; transform: none; grid-area: nav; justify-content: stretch; } .acceso { flex: 1; padding: 0 6px; min-height: 34px; font-size: 12px; letter-spacing: 1px; }
+  .accesos { position: static; transform: none; grid-area: nav; justify-content: stretch; } .acceso { flex: 1 0 auto; padding: 0 8px; min-height: 36px; font-size: 12px; letter-spacing: .6px; }
   .btn-arriba { min-height: 36px; padding: 0 14px; font-size: 12px; }
   .paneles { left: 10px; right: 10px; width: auto; top: auto; bottom: 12px; height: 54vh; height: 54svh; }
   .panel { top: auto; bottom: 0; transform: translateY(var(--corre, 0px)); }
   .panel .album-art, .panel .album-placeholder { width: 52px; height: 52px; } .panel .now-inner { margin-bottom: 2px; } .now-track { font-size: 21px; }
   .chat-panel-flotante { height: 54svh; } .chat-fab { bottom: calc(54svh + 22px); right: 12px; width: 46px; height: 46px; font-size: 19px; }
-  body[data-parada="guia"] .paneles, body[data-parada="tdj"] .paneles { height: 40svh; }
+  body[data-parada="guia"] .paneles, body[data-parada="orquestas"] .paneles, body[data-parada="tdj"] .paneles { height: 40svh; }
 }
 @media (max-height: 640px) and (min-width: 769px) { .accesos { top: 70px; } .paneles { top: 112px; bottom: 10px; } }
 

@@ -46,11 +46,15 @@ def pieza(z,nombre,mat,P,N,F,luz=None,uv=None,uv2=None,M=None):
     if uv is not None:d['U']=uv[u]
     if uv2 is not None:d['V']=uv2[u]
     zonas[z].append(d)
-CONUV=('Boiserie','Madera mesa','Madera radio','Parquet','Madera oscura','Vinilo','Etiqueta','Vumetro')
+CONUV=('Barniz','Boiserie','Madera mesa','Madera radio','Parquet','Madera oscura','Vinilo','Etiqueta','Vumetro')
 giros={}
-for k in('mate','muro','metal','vidrio','pareja','mueve_GIRA1','mueve_GIRA2','mueve_AGUJA1','mueve_AGUJA2'):
+for k in('mate','nuevo','muro','metal','vidrio','pareja','mueve_GIRA1','mueve_GIRA2','mueve_AGUJA1','mueve_AGUJA2'):
     d=np.load(H+k+'.npz',allow_pickle=True);P,N,U,F,ix,ns=d['P'],d['N'],d['U'],d['F'],d['ix'],[str(x) for x in d['ns']]
+    if k=='mate': # donde la guarda atravesaba el telon del fondo quedaron sombras: se rellenan con las vecinas
+        ay=np.array([-.54464,.83867,0]);ax=np.array([.83867,.54464,0]);w=P@ay-(1.2*.54464+.3*.83867);q=P@ax+1.2*.83867-.3*.54464;t=np.unique(F[ix==ns.index('Terciopelo')]);m=np.zeros(len(P),bool);m[t]=True;m&=(w<-8.6)&(q>.6)&(q<7.4)&(abs(P[:,2]-1.14)<.24);l=d['luz'].astype(float);l[m]=np.nan;print('sombras',m.sum());d=dict(d);d['luz']=l
     luz=limpiar(d['luz'],F) if len(d['luz']) else None
+    if k=='mate' and os.path.exists(H+'nuevo.npz'): # el panuelo viejo se cambia por el nuevo
+        c=P[F].mean(1);t=ns.index('Terciopelo');q=(ix==t)&(c[:,0]>-.3)&(c[:,0]<.35)&(c[:,1]>.9)&(c[:,1]<1.45)&(c[:,2]<.9)&(c[:,2]>.5);print('panuelo viejo',q.sum());F,ix=F[~q],ix[~q]
     if k=='mate':
         for m,n in enumerate(ns):
             if n in CAJAS or n.startswith('Tapa'):
@@ -68,6 +72,8 @@ for k in('arq','piso'):
     d=dict(np.load(H+k+'.npz',allow_pickle=True));li=np.load(H+k+'_li.npy');u2=np.load(H+k+'_uv2.npy');P,N,U=d['P'][li],d['N'][li],d['U'][li];F=np.arange(len(li)).reshape(-1,3)
     ky=np.concatenate([d['P'][li]*5000,N*100,U*4000,u2*8192],1).round().astype(np.int64);_,i,inv=np.unique(ky,axis=0,return_index=True,return_inverse=True);inv=inv.reshape(-1);F=inv[F];P,N,U,u2=P[i],N[i],U[i],u2[i]
     c=P[F].mean(1);yl=-.54464*(c[:,0]+1.2)+.83867*(c[:,1]-.3);sur=(np.ptp(-.54464*P[F][:,:,0]+.83867*P[F][:,:,1],axis=1)<.002)&(np.abs(yl+9)<.004)&(np.abs(np.cross(P[F[:,1]]-P[F[:,0]],P[F[:,2]]-P[F[:,0]])).max(1)>20)
+    if k=='arq': # la guarda de la pared asomaba por el telon del escenario: se la mete contra la pared
+        ax=np.array([.83867,.54464,0]);ay=np.array([-.54464,.83867,0]);pt=P[F]@ax;g=(abs(c[:,2]-1.14)<.07)&(abs(yl+8.95)<.08)&(np.ptp(pt,axis=1)>1);vv=np.unique(F[g]);w=P[vv]@ay-(1.2*.54464+.3*.83867);print('guarda',g.sum(),w.min(),w.max());P=P.copy();P[vv]-=np.maximum(w+8.997,0)[:,None]*ay
     print(k,'pared vieja',sur.sum())
     for m,n in enumerate(d['ns']):
         q=(d['ix']==m)&~sur

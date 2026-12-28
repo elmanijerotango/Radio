@@ -123,3 +123,5 @@ for o in bpy.data.objects:
         for q in o.data.vertices:
             if q.co.z>.03:q.co.z=.056;q.co.x*=1.02;q.co.y*=1.02
 bpy.context.view_layer.update()
+SILLA_B,SILLA_V,VIO=172,196,14
+exec(compile(open(os.path.join(DIR,'instrumentos.py'),encoding='utf-8').read(),'instrumentos.py','exec'))

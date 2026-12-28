@@ -10,6 +10,7 @@ const B = '3d/', V = '?v=' + (window.VERSION_3D || 1);
 // color, metal, aspereza, brillo de laca, luz propia. dos: colores de la veta. felpa: borde aterciopelado
 const MAT = {
   'Madera radio': { dos: [[.055, .012, .004], [.24, .065, .018]], r: .22, laca: .8 }, 'Madera mesa': { dos: [[.07, .017, .006], [.25, .075, .024]], r: .25, laca: .5 },
+  'Barniz': { dos: [[.085, .014, .003], [.25, .055, .010]], r: .22, laca: .8 }, 'Barniz claro': { c: [.45, .22, .08], r: .35 }, 'Fuelle': { c: [.10, .008, .01], r: .6 },
   'Boiserie': { dos: [[.05, .014, .007], [.17, .05, .019]], r: .38 }, 'Madera oscura': { c: [.022, .008, .005], r: .4 },
   'Oro': { c: [.95, .56, .2], m: 1, r: .2 }, 'Laton viejo': { c: [.55, .29, .1], m: 1, r: .33 }, 'Cromo calido': { c: [.86, .68, .48], m: 1, r: .17 }, 'Hierro': { c: [.12, .06, .03], m: .8, r: .4 },
   'Espejo': { c: [.30, .23, .17], m: 1, r: .06 }, 'Oro logo': { c: [1, .58, .2], m: .6, r: .42, e: [.55, .275, .077] },
@@ -199,8 +200,13 @@ export async function crear(caja, avance) {
   u.etiqueta = etiqueta();
   sumar(await mallas[1], 'mesa'); sumar(await mallas[0], 'pista'); sumar(await mallas[2], 'pista'); sumar(await mallas[3], 'dj');
 
-  // La ciudad, detrás de las ventanas
   const giro = 33 * Math.PI / 180, sal = (x, y, z) => new T.Vector3(x * Math.cos(giro) - y * Math.sin(giro) - 1.2, z, -(x * Math.sin(giro) + y * Math.cos(giro) + .3));
+  // Sombra suave en la tarima, debajo de los instrumentos
+  [[5.95, -7.72, .42, .34], [4.35, -7.68, .36, .34], [5.12, -7.44, .36, .34]].forEach(function (q) {
+    const m = new T.Mesh(new T.PlaneGeometry(2 * q[2], 2 * q[3]), new T.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec2 v; void main() { v = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 v; void main() { float r = length(v); gl_FragColor = vec4(0., 0., 0., .62 * pow(max(0., 1. - r), 1.3)); }' }));
+    m.rotation.set(-Math.PI / 2, 0, giro); m.position.copy(sal(q[0], q[1], .386)); m.renderOrder = 1; esc.add(m);
+  });
+  // La ciudad, detrás de las ventanas
   const ciu = new T.Mesh(new T.PlaneGeometry(192, 24), new T.ShaderMaterial({ uniforms: { t: { value: u.ciudad } }, vertexShader: 'varying vec2 v; void main() { v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 v; uniform sampler2D t; void main() { gl_FragColor = vec4(pow(texture2D(t, vec2(v.x * 3. - 1., v.y)).rgb, vec3(2.4)) * 8., 1.);\n#include <tonemapping_fragment>\ngl_FragColor.rgb = pow(gl_FragColor.rgb, vec3(1.25)) * 1.05;\n#include <colorspace_fragment>\n}' }));
   ciu.position.copy(sal(4, 8.2 + 24, 5)); ciu.rotation.y = giro; esc.add(ciu);
 
