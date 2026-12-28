@@ -2,8 +2,10 @@
 import { crear } from './salon3d.js';
 const caja = document.querySelector('.bg-overlay'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, forzar = /[?&]3d=1/.test(location.search);
 
+// En qué punto del recorrido se sacó cada foto (lo escribe viaje.py)
+const FOTOS_T = [0.0,0.072,0.206,0.378,0.564,0.743,0.891,0.985,1.042,1.159,1.321,1.505,1.689,1.849,1.963,2.018,2.116,2.266,2.446,2.633,2.803,2.934,3.002,3.079,3.215,3.388,3.575,3.753,3.898,3.988,4.047,4.167,4.331,4.516,4.699,4.857,4.967,5.029,5.095,5.162,5.229,5.296,5.363,5.43,5.497,5.566,5.648,5.73,5.812,5.895,5.977,6.06,6.144,6.228,6.312,6.397,6.481,6.565,6.649,6.733,6.817,6.901,6.986,7.07,7.154,7.238,7.322,7.406,7.49,7.575,7.659,7.743,7.827,7.911,7.995,8.064,8.133,8.201,8.27,8.338,8.406,8.475,8.543,8.611,8.68,8.748,8.816,8.885,8.953,9.026,9.108,9.19,9.272,9.354,9.436,9.518,9.6];
 function conFotos() {
-  const FOTOS = 97, V = '?v=' + (window.VERSION_3D || 1), foto = document.createElement('canvas'), g = foto.getContext('2d'), L = []; let modo = '', p = -1, ultima = null;
+  const FOTOS = FOTOS_T.length, V = '?v=' + (window.VERSION_3D || 1), foto = document.createElement('canvas'), g = foto.getContext('2d'), L = []; let modo = '', p = -1, ultima = null;
   foto.setAttribute('aria-hidden', 'true'); caja.append(foto);
   function traer(i) { if (!L[i]) { const f = L[i] = new Image(); f.onload = () => { f.lista = 1; ultima = null; }; f.src = 'img/viaje/' + modo + '-' + String(i).padStart(2, '0') + '.webp' + V; } return L[i]; }
   function medir() {
@@ -16,7 +18,8 @@ function conFotos() {
   (function cuadro() {
     requestAnimationFrame(cuadro);
     if (document.body.classList.contains('tapado')) return;
-    const meta = Recorrido.lugar() / Recorrido.FIN * (FOTOS - 1); p = p < 0 ? meta : p + (meta - p) * 0.16;
+    const c = Recorrido.camara(); let n = 0; while (n < FOTOS - 2 && c > FOTOS_T[n + 1]) n++;
+    const meta = n + Math.max(0, Math.min(1, (c - FOTOS_T[n]) / (FOTOS_T[n + 1] - FOTOS_T[n]))); p = p < 0 ? meta : p + (meta - p) * 0.16;
     let i = Math.round(p); for (let d = 0; d < FOTOS && !(L[i] && L[i].lista); d++) i = Math.max(0, Math.min(FOTOS - 1, Math.round(p) + (d % 2 ? -1 : 1) * Math.ceil(d / 2)));
     const f = L[i]; if (!f || !f.lista || f === ultima) return; ultima = f;
     const k = Math.max(foto.width / f.width, foto.height / f.height), w = f.width * k, h = f.height * k; g.drawImage(f, (foto.width - w) / 2, (foto.height - h) / 2, w, h); foto.classList.add('listo');

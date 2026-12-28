@@ -6,7 +6,7 @@
   <title>El Manijero Radio · Tango 24hs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/radio.css?v=30">
+  <link rel="stylesheet" href="css/radio.css?v=40">
   <link rel="stylesheet" href="css/guia.css?v=2">
 </head>
 <body>
@@ -71,16 +71,55 @@
     <!-- ═══════════════ SECTORES: todos en el mismo lugar, uno reemplaza al otro al bajar -->
     <main class="paneles">
 
-      <section class="panel" data-parada="sonando">
-<section class="controles-milonga">
+      <section class="panel" data-parada="sonido">
+        <div class="controles-milonga">
       <div class="controles-wrap">
         <button id="btn-escuchar" class="btn-escuchar" onclick="alternarEscucha()" disabled>
           <svg class="ti" aria-hidden="true"><use href="#i-player-play"></use></svg> <span>Escuchar</span>
         </button>
         <div id="carga-estado" class="carga-estado" style="display:none"></div>
+        <button type="button" class="ahora-corto" id="ahora-corto" data-ir="sonando" hidden></button>
       </div>
-    </section>
-        <!-- ① SONANDO AHORA -->
+    </div>
+        <div class="card card-audio area-audio">
+          <h2 class="titulo">Sonido</h2>
+          <div class="knobs-row">
+            <div class="knob-wrap">
+              <div class="knob-label">VOLUMEN</div>
+              <div class="knob-container">
+                <canvas id="knob-canvas" tabindex="0" role="slider" aria-label="Volumen" aria-valuemin="0" aria-valuemax="100" width="74" height="74"></canvas>
+                <div class="knob-db" id="knob-db">-12.0 dB</div>
+              </div>
+            </div>
+            <div class="knob-wrap">
+              <div class="knob-label">GRAVES</div>
+              <div class="knob-container">
+                <canvas id="knob-bass-canvas" tabindex="0" role="slider" aria-label="Graves" aria-valuemin="0" aria-valuemax="100" width="74" height="74"></canvas>
+                <div class="knob-db" id="bass-db">0.0 dB</div>
+              </div>
+            </div>
+            <div class="knob-wrap">
+              <div class="knob-label">AGUDOS</div>
+              <div class="knob-container">
+                <canvas id="knob-treble-canvas" tabindex="0" role="slider" aria-label="Agudos" aria-valuemin="0" aria-valuemax="100" width="74" height="74"></canvas>
+                <div class="knob-db" id="treble-db">0.0 dB</div>
+              </div>
+            </div>
+          </div>
+          <h3 class="subtitulo modos-titulo">¿Dónde estás escuchando?</h3>
+          <div class="modos-row">
+            <button type="button" class="modo-btn" data-modo="original">Original</button>
+            <button type="button" class="modo-btn" data-modo="auriculares">Auriculares</button>
+            <button type="button" class="modo-btn" data-modo="celular">Celular</button>
+            <button type="button" class="modo-btn" data-modo="salon">Salón</button>
+          </div>
+          <button type="button" class="limpiar-btn" id="btn-limpiar">
+            <span><b>Limpiar discos viejos</b><small>Menos soplido y ruido de púa</small></span><i class="llave"></i>
+          </button>
+        </div>
+      </section>
+      <section class="panel" data-parada="sonando">
+<!-- ① SONANDO AHORA -->
         <div class="card card-now area-now">
           <div class="titulo-fila">
             <h2 class="titulo">Sonando ahora</h2>
@@ -138,11 +177,7 @@
             </div>
           </div>
         </div>
-      </div>
-      </section>
-      <section class="panel" data-parada="sonaron">
-        <!-- Historial últimas horas -->
-        <div class="card ya-sonaron">
+        <div class="ya-sonaron">
           <h2 class="titulo">Ya sonaron</h2>
           <div id="historial-lista" class="historial-lista">
             <div class="historial-item">
@@ -153,51 +188,9 @@
             </div>
           </div>
         </div>
-      </section>
-      <section class="panel" data-parada="sonido">
-        <!-- ② SONIDO -->
-        <div class="card card-audio area-audio">
-          <h2 class="titulo">Sonido</h2>
-          <div class="knobs-row">
-            <div class="knob-wrap">
-              <div class="knob-label">VOLUMEN</div>
-              <div class="knob-container">
-                <canvas id="knob-canvas" tabindex="0" role="slider" aria-label="Volumen" aria-valuemin="0" aria-valuemax="100" width="74" height="74"></canvas>
-                <div class="knob-db" id="knob-db">-12.0 dB</div>
-              </div>
-            </div>
-            <div class="knob-wrap">
-              <div class="knob-label">GRAVES</div>
-              <div class="knob-container">
-                <canvas id="knob-bass-canvas" tabindex="0" role="slider" aria-label="Graves" aria-valuemin="0" aria-valuemax="100" width="74" height="74"></canvas>
-                <div class="knob-db" id="bass-db">0.0 dB</div>
-              </div>
-            </div>
-            <div class="knob-wrap">
-              <div class="knob-label">AGUDOS</div>
-              <div class="knob-container">
-                <canvas id="knob-treble-canvas" tabindex="0" role="slider" aria-label="Agudos" aria-valuemin="0" aria-valuemax="100" width="74" height="74"></canvas>
-                <div class="knob-db" id="treble-db">0.0 dB</div>
-              </div>
-            </div>
-          </div>
-          <h3 class="subtitulo modos-titulo">¿Dónde estás escuchando?</h3>
-          <div class="modos-row">
-            <button type="button" class="modo-btn" data-modo="original">Original</button>
-            <button type="button" class="modo-btn" data-modo="auriculares">Auriculares</button>
-            <button type="button" class="modo-btn" data-modo="celular">Celular</button>
-            <button type="button" class="modo-btn" data-modo="salon">Salón</button>
-          </div>
-          <button type="button" class="limpiar-btn" id="btn-limpiar">
-            <span><b>Limpiar discos viejos</b><small>Menos soplido y ruido de púa</small></span><i class="llave"></i>
-          </button>
-        </div>
-      </section>
-      <section class="panel" data-parada="manijero">
-      <!-- ② COPILOTO (debajo de la sección de tandas) -->
-      <div class="card card-copiloto area-copiloto">
-        <h2 class="titulo">El Manijero te cuenta</h2>
-        <div class="copiloto-inner">
+        <div class="te-cuenta">
+          <h2 class="titulo">El Manijero te cuenta</h2>
+          <div class="copiloto-inner">
           <img
             src="https://res.cloudinary.com/dwgwbdtud/image/upload/v1781831795/z8prgersqwl3z0njcjp1.png"
             alt="El Manijero"
@@ -207,6 +200,7 @@
           <div class="copiloto-bubble">
             <div class="ia-text" id="ia-texto">Iniciando la radio. Un momento…</div>
           </div>
+        </div>
         </div>
       </div>
       </section>
@@ -318,19 +312,18 @@
   <script>window.VERSION_3D = 1;</script>
   <script src="js/estado.js?v=30"></script>
   <script src="js/comun.js?v=38"></script>
-  <script src="js/perillas.js?v=32"></script>
-  <script src="js/sonido.js?v=33"></script>
-  <script src="js/audio.js?v=33"></script>
-  <script src="js/transmision.js?v=30"></script>
+  <script src="js/perillas.js?v=40"></script>
+  <script src="js/sonido.js?v=40"></script>
+  <script src="js/audio.js?v=40"></script>
+  <script src="js/transmision.js?v=40"></script>
   <script src="js/programa.js?v=38"></script>
-  <script src="js/pantalla.js?v=30"></script>
+  <script src="js/pantalla.js?v=40"></script>
   <script src="js/copiloto.js?v=30"></script>
-  <script src="js/locutor.js?v=38"></script>
-  <script src="js/recorrido.js?v=30"></script>
+  <script src="js/recorrido.js?v=40"></script>
   <script src="js/chat.js?v=38"></script>
   <script src="js/guia.js?v=3"></script>
   <script src="js/inicio.js?v=30"></script>
-  <script type="module" src="js/escenario.js?v=31"></script>
+  <script type="module" src="js/escenario.js?v=40"></script>
 
 </body>
 </html>

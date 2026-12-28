@@ -57,12 +57,9 @@ function armarSonido() {
   s.limite.threshold.value = -4; s.limite.knee.value = 3; s.limite.ratio.value = 20;
   s.limite.attack.value = 0.002; s.limite.release.value = 0.2;
   s.tope = ganancia(0.84); // compensa lo que el limitador sube solo
-  s.baja = ganancia(1); // la música baja cuando habla El Manijero
   s.salida = ganancia(1); // para frenar y retomar sin chasquidos (ver reacomodarSonido)
   s.perillas = ganancia(1); // lugar para lo que suman graves y agudos, así no distorsiona
-  s.voz1 = ganancia(0.92);
-  s.voz1.connect(gainNode);
-  unir(cortinaGainNode, s.perillas, s.limite, s.tope, s.baja, gainNode, analyserNode, s.salida, c.destination);
+  unir(cortinaGainNode, s.perillas, s.limite, s.tope, gainNode, analyserNode, s.salida, c.destination);
   lugarPerillas();
   conectarLimpieza();
   aplicarModo(true);

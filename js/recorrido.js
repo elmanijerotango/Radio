@@ -4,13 +4,13 @@
 const Recorrido = (function () {
   // lugar: cuántas pantallas hay que bajar para llegar. t: parada de la cámara (ver js/fuente/camino.js). hasta: el panel queda fijo hasta ahí
   const PARADAS = [
-    { id: 'sonando', lugar: 0, t: 0 }, { id: 'viene', lugar: 0.8, t: 1 }, { id: 'sonaron', lugar: 1.6, t: 2 }, { id: 'sonido', lugar: 2.4, t: 3 }, { id: 'manijero', lugar: 3.2, t: 4 }, { id: 'chat', lugar: 4, t: 5 },
-    { lugar: 4.9, t: 5.55 }, { id: 'guia', lugar: 5.5, t: 6, hasta: 7.7 }, { lugar: 8.1, t: 8 }, { id: 'tdj', lugar: 9.7, t: 9, hasta: 11 }, { lugar: 10.5, t: 9.6 }
+    { id: 'sonido', lugar: 0, t: 0 }, { id: 'sonando', lugar: 0.8, t: 1 }, { id: 'viene', lugar: 1.6, t: 2 }, { id: 'chat', lugar: 2.7, t: 4.4 },
+    { lugar: 3.7, t: 5.55 }, { id: 'guia', lugar: 4.3, t: 6, hasta: 6.5 }, { lugar: 6.9, t: 8 }, { id: 'tdj', lugar: 8.5, t: 9, hasta: 9.8 }, { lugar: 9.3, t: 9.6 }
   ];
   const SECCIONES = [
     { id: 'radio', nombre: 'El Manijero Radio', desde: 0, lugar: 0 },
-    { id: 'guia', nombre: 'El Manijero Guía', desde: 4.75, lugar: 5.7 },
-    { id: 'tdj', nombre: 'El Manijero Tango DJ', desde: 8.7, lugar: 9.9 }
+    { id: 'guia', nombre: 'El Manijero Guía', desde: 3.55, lugar: 4.5 },
+    { id: 'tdj', nombre: 'El Manijero Tango DJ', desde: 7.5, lugar: 8.7 }
   ];
   const FIN = PARADAS[PARADAS.length - 1].lugar, tramo = document.getElementById('tramo'), regla = document.getElementById('regla');
   const paneles = [...document.querySelectorAll('.panel')].map(el => ({ el, p: PARADAS.find(x => x.id === el.dataset.parada) }));
@@ -24,7 +24,7 @@ const Recorrido = (function () {
   function camara() {
     const y = lugar(); let i = 0;
     while (i < PARADAS.length - 2 && y > PARADAS[i + 1].lugar) i++;
-    const a = PARADAS[i], b = PARADAS[i + 1], u = Math.max(0, Math.min(1, (y - a.lugar) / (b.lugar - a.lugar))), s = i < 5 ? u + (u * u * (3 - 2 * u) - u) * 0.75 : u;
+    const a = PARADAS[i], b = PARADAS[i + 1], u = Math.max(0, Math.min(1, (y - a.lugar) / (b.lugar - a.lugar))), s = i < 3 ? u + (u * u * (3 - 2 * u) - u) * 0.75 : u;
     return a.t + (b.t - a.t) * s;
   }
 

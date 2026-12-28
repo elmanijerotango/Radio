@@ -70,7 +70,11 @@ function bindKnob(canvasId, tipo, getValue) {
     if (g > 270) return g > 315 ? 0 : 100; // hueco de abajo: se queda en la punta más cercana
     return g / 2.7;
   }
+  // Con el dedo: pasar rápido baja la página; apoyar un instante, o arrancar de costado, agarra la perilla
+  let espera = null, ult = null;
+  function agarrar() { clearTimeout(espera); espera = null; knobDragging = tipo; canvas.classList.add('agarrada'); const v = valorEn(ult); if (v !== null) poner(v); }
   canvas.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'touch') { ult = { clientX: e.clientX, clientY: e.clientY, x0: e.clientX, y0: e.clientY }; espera = setTimeout(() => { agarrar(); if (navigator.vibrate) navigator.vibrate(8); }, 130); return; }
     knobDragging = tipo;
     canvas.setPointerCapture(e.pointerId);
     const v = valorEn(e);
@@ -79,13 +83,15 @@ function bindKnob(canvasId, tipo, getValue) {
     canvas.focus({ preventScroll: true });
   });
   canvas.addEventListener('pointermove', function (e) {
+    if (espera) { ult.clientX = e.clientX; ult.clientY = e.clientY; const dx = Math.abs(e.clientX - ult.x0); if (dx > 5 && dx > Math.abs(e.clientY - ult.y0)) agarrar(); }
     if (knobDragging !== tipo) return;
     const v = valorEn(e);
     // Sin saltos de mínimo a máximo al cruzar por abajo
     if (v === null || Math.abs(v - getValue()) > 50) return;
     poner(v);
   });
-  function soltar() { if (knobDragging === tipo) knobDragging = null; }
+  canvas.addEventListener('touchmove', e => { if (knobDragging === tipo && e.cancelable) e.preventDefault(); }, { passive: false });
+  function soltar() { clearTimeout(espera); espera = null; canvas.classList.remove('agarrada'); if (knobDragging === tipo) knobDragging = null; }
   canvas.addEventListener('pointerup', soltar);
   canvas.addEventListener('pointercancel', soltar);
   canvas.addEventListener('keydown', function (e) {

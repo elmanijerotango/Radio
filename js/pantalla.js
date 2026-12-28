@@ -25,6 +25,8 @@ function pintarPedido(x) {
 function renderTemaActual(x, i) {
   setEl('now-name', esCortina(x) ? 'Cortina' : x.T);
   setEl('now-orq',  esCortina(x) ? 'Enseguida volvemos con otra tanda' : x.O);
+  const corto = document.getElementById('ahora-corto'); // en la primera pantalla, abajo del botón
+  corto.hidden = false; corto.textContent = esCortina(x) ? 'Cortina' : x.T + ', ' + x.O;
   pintarPedido(x);
   setEl('time-total', fmt(x.D));
   setEl('meta-lufs', '—');

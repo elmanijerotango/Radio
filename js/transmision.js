@@ -184,7 +184,6 @@ function txLatido(t) {
     const i = prog.findIndex(y => y.ini === s.x.ini);
     if (i >= 0) actualizarCopilotoParaTema(s.x, i);
     if (esCortina(s.x)) desvanecerCortina(s.dur - (ct - s.desde), ct - s.desde < 1); else volumenCortina(1);
-    vozAlAire(s.x, ct - s.desde + s.salto);
   }
   if (s) {
     const va = ct - s.desde + s.salto, total = s.dur || s.x.D;
