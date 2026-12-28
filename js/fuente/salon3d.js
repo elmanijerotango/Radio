@@ -122,7 +122,7 @@ export async function crear(caja, avance) {
   lienzo.setAttribute('aria-hidden', 'true');
   const celu = innerWidth / innerHeight < 0.9;
   const r = new T.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
-  r.toneMapping = T.AgXToneMapping; r.toneMappingExposure = 1.3;
+  r.toneMapping = T.AgXToneMapping; r.toneMappingExposure = 3.3;
   const esc = new T.Scene(), cam = new T.PerspectiveCamera(50, 1, .03, 90), cam2 = new T.PerspectiveCamera();
   esc.background = new T.Color(.012, .005, .003);
   const espejo = new T.Matrix4(), blanco = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); blanco.needsUpdate = true;

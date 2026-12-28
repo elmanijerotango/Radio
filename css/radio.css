@@ -49,10 +49,10 @@ html, body {
 }
 
 /* El salón 3D. La foto es lo que se ve mientras carga */
-.bg-overlay { position: fixed; inset: 0; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; overflow: hidden; background: #120806 url('../img/salon-compu.jpg') 50% 50% / cover no-repeat; }
+.bg-overlay { position: fixed; inset: 0; height: 100vh; height: 100lvh; z-index: 0; pointer-events: none; overflow: hidden; background: #120806 url('../img/salon-compu.jpg?v=3') 50% 50% / cover no-repeat; }
 .bg-overlay canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s; }
 .bg-overlay canvas.listo { opacity: 1; }
-@media (max-aspect-ratio: 9/10) { .bg-overlay { background-image: url('../img/salon-celu.jpg'); } }
+@media (max-aspect-ratio: 9/10) { .bg-overlay { background-image: url('../img/salon-celu.jpg?v=3'); } }
 #regla { position: fixed; top: 0; left: 0; width: 0; height: 100vh; height: 100svh; visibility: hidden; }
 
 #app {

@@ -12,7 +12,7 @@ const Recorrido = (function () {
     { id: 'radio', nombre: 'Estudio Tango Radio', desde: 0, lugar: 0 },
     { id: 'guia', nombre: 'Estudio Tango Guía', desde: 3.55, lugar: 4.5 },
     { id: 'orquestas', nombre: 'Estudio Tango Orquestas', desde: 7.2, lugar: 8.2 },
-    { id: 'tdj', nombre: 'El Manijero · Tango DJ', desde: 9.6, lugar: 10.6 }
+    { id: 'tdj', nombre: 'Estudio Tango DJ', desde: 9.6, lugar: 10.6 }
   ];
   const FIN = PARADAS[PARADAS.length - 1].lugar, tramo = document.getElementById('tramo'), regla = document.getElementById('regla');
   const paneles = [...document.querySelectorAll('.panel')].map(el => ({ el, p: PARADAS.find(x => x.id === el.dataset.parada) }));

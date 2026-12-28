@@ -6,8 +6,8 @@ let bassValue    = 50;
 let trebleValue  = 50;
 let knobDragging = null;
 
-function drawKnobGeneric(canvasId, value, dbMin, dbMax, dbOutId, fmtDb, color) { // color: [arranque, final, punto]
-  color = color || ['#5C0E0E', '#C9924A', '#E8B870'];
+function drawKnobGeneric(canvasId, value, dbMin, dbMax, dbOutId, fmtDb, color) { // color: [arranque, final, punto, centro, fondo del aro]
+  color = color || ['#7d1717', '#c9802a', '#7d1717', '#fffaf0', '#e0c99f'];
   const canvas = document.getElementById(canvasId);
   if (!canvas) return;
   const W = canvas.width, H = canvas.height;
@@ -17,7 +17,7 @@ function drawKnobGeneric(canvasId, value, dbMin, dbMax, dbOutId, fmtDb, color) {
   ctx.clearRect(0, 0, W, H);
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0.75 * Math.PI, 2.25 * Math.PI);
-  ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+  ctx.strokeStyle = color[4];
   ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.stroke();
   const grad = ctx.createLinearGradient(cx - r, cy, cx + r, cy);
   grad.addColorStop(0, color[0]); grad.addColorStop(1, color[1]);
@@ -30,8 +30,8 @@ function drawKnobGeneric(canvasId, value, dbMin, dbMax, dbOutId, fmtDb, color) {
   ctx.fillStyle = color[2]; ctx.fill();
   ctx.beginPath();
   ctx.arc(cx, cy, r * 0.42, 0, Math.PI * 2);
-  ctx.fillStyle = '#1A1008'; ctx.fill();
-  ctx.strokeStyle = 'rgba(201,146,74,0.2)'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = color[3]; ctx.fill();
+  ctx.strokeStyle = color[4]; ctx.lineWidth = 1; ctx.stroke();
   const db = dbMin + (value / 100) * (dbMax - dbMin);
   if (dbOutId) setEl(dbOutId, fmtDb(db));
 }

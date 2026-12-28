@@ -1,0 +1,43 @@
+/* Estudio Tango · versión clara: el salón con más luz y los recuadros en papel crema con letra oscura, para leer al sol.
+   Va último: solo cambia colores. */
+.panel .card, .chat-panel-flotante, .modal-pedido-inner {
+  --crema: #2a1209; --crema2: #54321f; --crema3: #6f4d38; --oro: #96540f; --oro-claro: #84400a; --amarillo: #7a5200; --rojo-claro: #a32020;
+  --border: rgba(110,60,20,.28); --border-soft: rgba(110,60,20,.16); --border-card: rgba(150,84,15,.45); --oro-dim: rgba(196,128,42,.2); --oro-border: rgba(150,84,15,.55); --rojo-dim: rgba(163,32,32,.1); --rojo-border: rgba(163,32,32,.4); --bg-deep: #fffaf0;
+  background: #f8ecd4f5; color: var(--crema); box-shadow: 0 8px 30px rgba(0,0,0,.35);
+}
+.panel .card, .panel .card-pronto { border: 1px solid #e0bd85; } .card::before { display: none; }
+.panel .titulo, .panel .card-pronto .titulo { color: #7d1717; }
+body[data-seccion="guia"] .card-pronto .titulo, body[data-seccion="orquestas"] .card-pronto .titulo, body[data-seccion="tdj"] .card-pronto .titulo { color: var(--tono); }
+.modo-btn, .limpiar-btn, .pedido-tema, .chat-f-input-row input[type="text"], .modal-pedido-body input, .chat-f-usuario-wrap input { background: #fffaf0; border-color: #d3b283; color: #2a1209; }
+.modo-btn[aria-pressed="true"] { background: #7d1717; border-color: #7d1717; color: #fff; }
+.llave { background: #cdb592; } .llave::after { background: #fff; } .limpiar-btn[aria-pressed="true"] .llave { background: #7d1717; }
+.ch-tango { color: #8b1a1a; } .ch-vals { color: #1c6b4c; background: #d5ecdf; } .ch-cortina { background: #ecdcbd; border-color: #d3b283; }
+.progress-bg { height: 4px; background: #e0c99f; } .progress-fill { height: 4px; }
+.album-placeholder { color: #e8b870; } .chat-accion-btn, .chat-send-btn { color: #7d1717; } .btn-escuchar, .pedido-botones .pedido-enviar { color: #fff6e4; }
+.copiloto-avatar { filter: brightness(.62) saturate(1.25); }
+.q-item { background: #fffaf0; } .q-next { background: #f6d9cc; }
+.chat-accion-btn, .pedidos-espera, .meta-val { font-weight: 500; }
+.puerta-bs button { color: #2a1209; border-color: var(--tono); } .puerta-bs button:first-child { color: #fff; }
+.accesos { background: #f8ecd4f2; border-color: #e0bd85; box-shadow: 0 4px 18px rgba(0,0,0,.3); } .acceso { color: #3a1a0d; font-weight: 500; } .acceso:hover { color: #7d1717; } .acceso.activo, .acceso.activo:hover { color: #fff; }
+.live-badge { background: #f8ecd4; border-color: #e0bd85; color: #a32020; font-weight: 500; }
+.topbar { background: linear-gradient(rgba(20,8,5,.78), rgba(20,8,5,.5) 45%, transparent) !important; }
+.maneja, .ahora-corto { color: #fff; font-weight: 500; text-shadow: 0 0 10px #000, 0 1px 3px #000; } .maneja b { color: #ffd796; }
+.evento-meta { color: #fff; } .knob-label { font-weight: 500; }
+
+/* Guía, orquestas y clases */
+.gu { --bg: #f5e9d0; --card: #fffaf0; --alto: #ecdcbb; --ink: #2a1209; --sua: #67452f; --oro: #8a5a12; --rojo: #a32020; --lin: #d8be92; color-scheme: light; }
+.gu.orq { --bg: #f6e9ea; --card: #fffafa; --alto: #f0d9e0; --ink: #2c0f1c; --sua: #6d4354; --oro: #7d3158; --rojo: #7d3158; --lin: #dcb9c7; }
+.gu.pra { --bg: #f3ead4; --card: #fffaf0; --alto: #e2e6d0; --ink: #1d2418; --sua: #4f5a48; --oro: #0b5a44; --rojo: #0f6b52; --lin: #cbc6a2; }
+.gu input, .gu select, .gu textarea, .pra input[type=search] { background: #fff; } .gu .cat[aria-pressed=true] { color: #fff; } .gu .sub .cat[aria-pressed=true] { color: var(--oro); font-weight: 600; }
+.gu .falta, .gu .mio .mot { color: #a32020; } .gu .dia[aria-pressed=true] b { color: #fff; }
+.gu .zo button { background: #fffaf0f2; } .gu .mapa { background: #c9dde0; } .gu .mk span { color: #2a1209; text-shadow: 0 0 4px #fff, 0 0 4px #fff, 0 1px 2px #fff; } .gu .mk b { border-color: #fff; }
+.gu .clara .cab, .gu .clara .cab h2, .gu .clara .cab h3 { color: #fff; }
+.pra .pra-op[aria-pressed=true] small { color: #e2f4ec; } .pra .bt[data-h=repite][aria-pressed=true] { color: #fff; }
+.pra-yo img { box-sizing: border-box; width: 84px; height: 84px; padding: 12px; object-fit: contain; border-radius: 50%; background: #1c0c07; }
+.gu .ops { box-shadow: 0 10px 30px #0004; } .gu .ops button:hover, .gu .ops button.va { color: #fff; } .gu .subir .bt { box-shadow: 0 6px 20px #0005; } .gu dialog::backdrop { background: #1a0a05b0; }
+body.tapado .topbar { background: linear-gradient(#f5e9d0 72%, #f5e9d000) !important; } body.tapado .marca { filter: none; } body.tapado .marca span { color: #96540f; } body.tapado .marca b + b { color: #2a1209; } body.tapado .marca img { filter: brightness(.62) saturate(1.25); }
+
+/* El Manijero va siempre con su logo de cobre sobre fondo oscuro */
+.card-pronto h2.casa { margin: -1.2rem -1.3rem 14px; padding: 14px 1.3rem; background: #1c0c07; border-radius: 9px 9px 0 0; } .card-pronto h2.casa img { display: block; height: auto; width: min(230px, 74%); }
+body.tapado .marca, body.tapado .marca b, body.tapado .marca span { text-shadow: none; } body.tapado .marca { filter: none; }
+.modal-pedido-body label { font-size: 13px !important; letter-spacing: .3px !important; text-transform: none !important; color: #54321f !important; }

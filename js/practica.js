@@ -95,7 +95,7 @@ const Practica = (function () {
     nivel(base);
   }
   let cajaPer = null;
-  const VERDE = ['#0f6b52', '#86e6c4', '#c9f7e6'], signo = v => (v > 0 ? '+' : '') + v.toFixed(0) + ' dB';
+  const VERDE = ['#0f6b52', '#2a9c7b', '#0b5a44', '#fffaf0', '#cfd6bd'], signo = v => (v > 0 ? '+' : '') + v.toFixed(0) + ' dB';
   function dibujarPer() {
     drawKnobGeneric('pra-kv', per.vol, 0, 100, 'pra-kvt', v => Math.round(v) + '%', VERDE); drawKnobGeneric('pra-kb', per.bass, -10, 10, 'pra-kbt', signo, VERDE); drawKnobGeneric('pra-kt', per.treble, -10, 10, 'pra-ktt', signo, VERDE);
     const b = $('[data-h=plano]'); if (b) b.hidden = per.bass === 50 && per.treble === 50;
@@ -195,7 +195,7 @@ const Practica = (function () {
   function inicio(nota) {
     const g = leer(LLAVE), sigue = g && Date.now() - g.c < 43200000 && g.plan && g.plan[g.i] && g.plan.slice(g.i).every(t => !t.mia || Biblioteca.archivo(t.u)), no = Object.keys(noVan).length;
     const op = (a, v, t, d) => '<button class="pra-op" data-' + a + '="' + v + '" aria-pressed="' + (String(gusto[a]) === String(v)) + '">' + t + (d ? '<small>' + d + '</small>' : '') + '</button>';
-    $('#pra-c').innerHTML = (nota ? '<p class="tip" role="status">' + nota + '</p>' : '<div class="pra-yo"><img src="img/manijero.png" alt=""><p>Soy El Manijero, el tango DJ de Estudio Tango. Decime cómo la querés y yo te armo las tandas, con cortina para cambiar de pareja.</p></div>')
+    $('#pra-c').innerHTML = (nota ? '<p class="tip" role="status">' + nota + '</p>' : '<div class="pra-yo"><img src="img/manijero.png" alt="El Manijero"><p>Soy El Manijero, el tango DJ de Estudio Tango. Decime cómo la querés y yo te armo las tandas, con cortina para cambiar de pareja.</p></div>')
       + (sigue ? '<div class="pra-sigue"><p>Te quedó una por la mitad.</p><button class="bt oro" data-h="seguir">Seguir donde estaba</button></div>' : '')
       + '<h3>¿Con qué música?</h3><div class="pra-g dos">' + op('de', 'manijero', 'Con mis tangos', 'Elegidos para bailar') + op('de', 'mia', 'Con tu biblioteca', 'Elegís tu carpeta y te armo las tandas') + '</div>' + (mia() ? suBiblioteca() : '')
       + '<h3>¿Cuánto dura?</h3><div class="pra-g">' + TIEMPOS.map(t => op('min', t[0], t[1])).join('') + '</div><h3>¿Cómo la querés?</h3><div class="pra-g tres">' + Object.keys(ESTILOS).map(k => op('estilo', k, ESTILOS[k].n, ESTILOS[k].d)).join('') + '</div>'
