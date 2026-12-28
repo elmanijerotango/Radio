@@ -289,3 +289,21 @@ function guiaPreparar() {
   const g = Maps.newGeocoder().geocode('Obelisco, Buenos Aires');
   MailApp.sendEmail({ to: guAdmins().join(','), name: 'El Manijero', subject: 'La guía está lista', body: 'Los mails de la guía andan bien. Mapa: ' + g.status });
 }
+
+// Se corre una sola vez a mano: cuatro discos de la Fernández Fierro figuraban como si fueran la orquesta, con el género cambiado
+function arreglarFierro() {
+  const h = getHoja(HOJAS.DESCARGAS), r = h.getDataRange(), v = r.getValues(), k = v[0].map(x => String(x).trim());
+  const o = k.indexOf('Orquesta'), g = k.indexOf('Genero'), t = k.indexOf('Titulo'), ss = SpreadsheetApp.openById(SS_ID), copia = 'DESCARGAS copia 28-12';
+  if (o < 0 || g < 0 || t < 0) throw new Error('No encuentro las columnas');
+  if (!ss.getSheetByName(copia)) h.copyTo(ss).setName(copia).hideSheet();
+  let n = 0;
+  v.forEach((f, i) => {
+    if (!/^(2001 - Envasado en origen|2003 - Destruccion Masiva|2004 - Vivo en Europa|2006 - Mucha Mierda)$/.test(String(f[o]).trim())) return;
+    h.getRange(i + 1, o + 1).setValue('Orquesta Típica Fernández Fierro');
+    h.getRange(i + 1, g + 1).setValue(/^taquito militar/i.test(String(f[t]).trim()) ? 'Milonga' : 'Tango');
+    n++;
+  });
+  SpreadsheetApp.flush();
+  CacheService.getScriptCache().remove('rv_cat');
+  Logger.log('Corregidos: ' + n);
+}
