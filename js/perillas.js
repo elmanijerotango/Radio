@@ -36,8 +36,8 @@ function drawKnobGeneric(canvasId, value, dbMin, dbMax, dbOutId, fmtDb) {
 }
 
 function drawKnobVol(value)    { drawKnobGeneric('knob-canvas',        value, -40, 12, 'knob-db',   v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB'); }
-function drawKnobBass(value)   { drawKnobGeneric('knob-bass-canvas',   value, -15, 15, 'bass-db',   v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB'); }
-function drawKnobTreble(value) { drawKnobGeneric('knob-treble-canvas', value, -15, 15, 'treble-db', v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB'); }
+function drawKnobBass(value)   { drawKnobGeneric('knob-bass-canvas',   value, -10, 10, 'bass-db',   v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB'); }
+function drawKnobTreble(value) { drawKnobGeneric('knob-treble-canvas', value, -10, 10, 'treble-db', v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB'); }
 
 function aplicarKnob(tipo, value) {
   if (tipo === 'vol') {
@@ -45,10 +45,10 @@ function aplicarKnob(tipo, value) {
     if (gainNode) gainNode.gain.value = value / 100;
   } else if (tipo === 'bass') {
     bassValue = value; drawKnobBass(value);
-    if (bassFilter) bassFilter.gain.value = ((value - 50) / 50) * 15;
+    if (bassFilter) { bassFilter.gain.value = ((value - 50) / 50) * 10; lugarPerillas(); }
   } else if (tipo === 'treble') {
     trebleValue = value; drawKnobTreble(value);
-    if (trebleFilter) trebleFilter.gain.value = ((value - 50) / 50) * 15;
+    if (trebleFilter) { trebleFilter.gain.value = ((value - 50) / 50) * 10; lugarPerillas(); }
   }
 }
 

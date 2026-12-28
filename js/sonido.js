@@ -18,7 +18,8 @@ if (!MODOS_SONIDO[sonidoModo]) sonidoModo = 'original';
 function leerGusto(k, defecto) { try { return localStorage.getItem('manijero_' + k) || defecto; } catch (e) { return defecto; } }
 function guardarGusto(k, v) { try { localStorage.setItem('manijero_' + k, v); } catch (e) {} }
 
-// entrada → limpieza → volumen parejo → modo → graves y agudos → cortina → limitador → volumen
+// música: entrada → limpieza → volumen parejo → tono del disco → modo → graves y agudos → cortina → limitador → baja cuando hablan → volumen
+// voz de El Manijero: va aparte, directo al volumen, así las perillas y los modos no la tocan
 function armarSonido() {
   const c = audioCtx, s = sonido = {};
   const ganancia = v => { const g = c.createGain(); g.gain.value = v; return g; };
@@ -33,7 +34,9 @@ function armarSonido() {
   unir(s.limRumor, s.limCuerpo, s.limVoz);
   s.parejo = ganancia(1);
   s.corte = filtro('highpass', 10, 0.7); s.cuerpo = filtro('peaking', 280, 0.7); s.voz = filtro('peaking', 2700, 0.8); s.brillo = filtro('highshelf', 7000);
-  unir(s.parejo, s.corte, s.cuerpo, s.voz, s.brillo);
+  // Corrección propia de cada disco (ver medirTono)
+  s.tono = TONO.map(b => filtro(b.tipo, b.hz, b.q));
+  unir.apply(null, [s.parejo].concat(s.tono, [s.corte, s.cuerpo, s.voz, s.brillo]));
 
   // Amplitud del estéreo
   const parte = c.createChannelSplitter(2), junta = c.createChannelMerger(2);
@@ -54,11 +57,21 @@ function armarSonido() {
   s.limite.threshold.value = -4; s.limite.knee.value = 3; s.limite.ratio.value = 20;
   s.limite.attack.value = 0.002; s.limite.release.value = 0.2;
   s.tope = ganancia(0.84); // compensa lo que el limitador sube solo
-  s.baja = ganancia(1); s.voz1 = ganancia(1.15); // la música baja cuando habla El Manijero
-  s.voz1.connect(s.limite);
-  unir(cortinaGainNode, s.baja, s.limite, s.tope, gainNode, analyserNode, c.destination);
+  s.baja = ganancia(1); // la música baja cuando habla El Manijero
+  s.perillas = ganancia(1); // lugar para lo que suman graves y agudos, así no distorsiona
+  s.voz1 = ganancia(0.92);
+  s.voz1.connect(gainNode);
+  unir(cortinaGainNode, s.perillas, s.limite, s.tope, s.baja, gainNode, analyserNode, c.destination);
+  lugarPerillas();
   conectarLimpieza();
   aplicarModo(true);
+}
+
+// Al subir graves o agudos se baja un poco el total: cambia el color, no la fuerza
+function lugarPerillas() {
+  if (!sonido || !sonido.perillas) return;
+  const g = Math.max(0, bassFilter.gain.value), a = Math.max(0, trebleFilter.gain.value);
+  sonido.perillas.gain.value = Math.pow(10, -(g * 0.6 + a * 0.35) / 20);
 }
 
 function conectarLimpieza() {
@@ -110,12 +123,38 @@ function crearSala(seg) {
   return salas[seg] = b;
 }
 
+// ── Tono de cada disco ──
+// Hay grabaciones empastadas, chillonas o flacas. Se mide el color de cada una y se la acerca, sin exagerar, a un tango bien grabado.
+// ideal: cuánto debería sonar esa zona respecto del centro. baja y sube: lo máximo que se corrige
+const TONO = [
+  { hz: 75, tipo: 'lowshelf', ideal: -9, baja: -6, sube: 3 }, { hz: 170, tipo: 'peaking', q: 0.9, ideal: -3, baja: -6, sube: 3 }, { hz: 420, tipo: 'peaking', q: 0.8, ideal: 0, baja: -4, sube: 2 },
+  { hz: 1100, tipo: 'peaking', q: 0.8, ideal: -2, baja: -4, sube: 4 }, { hz: 2600, tipo: 'peaking', q: 0.8, ideal: -6.5, baja: -4, sube: 5 }, { hz: 6500, tipo: 'highshelf', ideal: -14, baja: -4, sube: 4 }
+];
+const tonosTemas = {};
+async function medirTono(id, a) {
+  const o = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(TONO.length, a.length, a.sampleRate), f = o.createBufferSource(), junta = o.createChannelMerger(TONO.length), uno = o.createGain();
+  uno.channelCount = 1; uno.channelCountMode = 'explicit';
+  f.buffer = a; f.connect(uno);
+  TONO.forEach(function (b, i) {
+    const x = o.createBiquadFilter(), y = o.createBiquadFilter();
+    x.type = y.type = 'bandpass'; x.frequency.value = y.frequency.value = b.hz; x.Q.value = y.Q.value = 1.2;
+    uno.connect(x); x.connect(y); y.connect(junta, 0, i);
+  });
+  junta.connect(o.destination); f.start();
+  const r = await o.startRendering();
+  const db = TONO.map(function (b, i) { const d = r.getChannelData(i); let e = 0; for (let j = 0; j < d.length; j += 2) e += d[j] * d[j]; return 10 * Math.log10(e / (d.length / 2) + 1e-12); });
+  if (Math.max.apply(null, db) < -55) return;
+  const centro = db.reduce((m, v, i) => m + v - TONO[i].ideal, 0) / db.length;
+  tonosTemas[id] = TONO.map((b, i) => Math.max(b.baja, Math.min(b.sube, (centro + b.ideal - db[i]) * 0.7)));
+}
+
 // ── Volumen parejo ──
 // Mide cuánto suena de verdad un tema (como lo oye el oído) con unos segundos de muestra
 async function medirNivel(id, mp3) {
   if (id in nivelesTemas || !audioCtx || mp3.length < 20000) return;
   try {
     const a = await audioCtx.decodeAudioData(mp3.buffer.slice(mp3.byteOffset, mp3.byteOffset + mp3.length));
+    await medirTono(id, a).catch(function () {});
     const o = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(a.numberOfChannels, a.length, a.sampleRate);
     const f = o.createBufferSource(), p = o.createBiquadFilter(), g = o.createBiquadFilter();
     f.buffer = a;
@@ -140,6 +179,8 @@ function emparejar(id, despacio) {
   const g = sonido.parejo.gain, t = audioCtx.currentTime;
   g.cancelScheduledValues(t);
   g.setTargetAtTime(Math.pow(10, (nivelesTemas[id] || 0) / 20), t, despacio ? 1.2 : 0.03);
+  const c = tonosTemas[id] || [];
+  sonido.tono.forEach(function (f, i) { f.gain.cancelScheduledValues(t); f.gain.setTargetAtTime(c[i] || 0, t, despacio ? 1.2 : 0.03); });
 }
 
 // ── Botones ──

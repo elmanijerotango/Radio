@@ -21,12 +21,12 @@ function initAudioContext() {
   bassFilter = audioCtx.createBiquadFilter();
   bassFilter.type = 'lowshelf';
   bassFilter.frequency.value = 200;
-  bassFilter.gain.value = ((bassValue - 50) / 50) * 15;
+  bassFilter.gain.value = ((bassValue - 50) / 50) * 10;
 
   trebleFilter = audioCtx.createBiquadFilter();
   trebleFilter.type = 'highshelf';
   trebleFilter.frequency.value = 4000;
-  trebleFilter.gain.value = ((trebleValue - 50) / 50) * 15;
+  trebleFilter.gain.value = ((trebleValue - 50) / 50) * 10;
 
   cortinaGainNode = audioCtx.createGain();
   cortinaGainNode.gain.value = 1;
