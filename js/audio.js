@@ -14,7 +14,10 @@ let oyentesTema  = null; // corta los avisos del tema anterior
 
 function initAudioContext() {
   if (audioCtx) return;
-  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  // Reserva grande de sonido: aguanta que el teléfono se ocupe de otra cosa (una notificación, abrir una aplicación)
+  const Motor = window.AudioContext || window.webkitAudioContext;
+  try { audioCtx = new Motor({ latencyHint: 0.25 }); } catch (e) { audioCtx = new Motor(); }
+  audioCtx.addEventListener('statechange', cuidarSonido);
   gainNode = audioCtx.createGain();
   gainNode.gain.value = knobValue / 100;
 
@@ -83,6 +86,7 @@ function escuchar() {
 
 function dejarDeEscuchar() {
   estadoPanel = 'stopped';
+  clearTimeout(esperaSonido); pausaPorAviso = false;
   setTimeout(consultar, 1500); // y que se fue
   detenerAudio();
   detenerVU();
@@ -167,6 +171,54 @@ function mostrarProgreso(va, total) {
   setEl('time-total', fmt(total));
 }
 
+// ── Notificaciones y llamadas ──
+// Cuando suena un aviso, el teléfono le saca el sonido a la página un instante. Si la música sigue avanzando mientras tanto,
+// después sale todo junto: ruido y acelerado. Por eso se frena, se vacía y se retoma limpio.
+let ordenando = false, ultimoOrden = 0;
+function reacomodarSonido() {
+  if (ordenando || estadoPanel !== 'playing' || !audioEl || !audioCtx || !sonido || Date.now() - ultimoOrden < 5000) return;
+  ordenando = true; ultimoOrden = Date.now();
+  const g = sonido.salida.gain, el = audioEl, seguir = () => estadoPanel === 'playing' && audioEl === el;
+  g.cancelScheduledValues(audioCtx.currentTime); g.setTargetAtTime(0, audioCtx.currentTime, 0.015);
+  setTimeout(function () {
+    if (seguir()) el.pause();
+    const fin = function () {
+      ordenando = false; marcaRitmo = null;
+      const t = audioCtx.currentTime;
+      g.cancelScheduledValues(t); g.setValueAtTime(0, t); g.linearRampToValueAtTime(1, t + 0.5);
+      if (seguir()) el.play().catch(function () {});
+    };
+    setTimeout(function () { audioCtx.state === 'running' ? fin() : audioCtx.resume().then(fin, fin); }, 250);
+  }, 80);
+}
+let esperaSonido = null;
+function cuidarSonido() {
+  clearTimeout(esperaSonido);
+  if (estadoPanel !== 'playing' || !audioEl) return;
+  if (audioCtx.state === 'running') { if (audioEl.paused || pausaPorAviso) { pausaPorAviso = false; ultimoOrden = 0; reacomodarSonido(); } return; }
+  // Nos sacaron el sonido: la música espera quieta y se prueba volver cada segundo
+  if (!ordenando) { pausaPorAviso = true; audioEl.pause(); }
+  const volver = function () {
+    if (estadoPanel !== 'playing' || audioCtx.state === 'running') return;
+    audioCtx.resume().catch(function () {});
+    esperaSonido = setTimeout(volver, 1000);
+  };
+  esperaSonido = setTimeout(volver, 400);
+}
+let pausaPorAviso = false, marcaRitmo = null, malRitmo = 0;
+// Compara la música con el reloj: si va más rápido o más lento de lo que debe, algo se trabó
+setInterval(function () {
+  if (estadoPanel !== 'playing' || !audioEl || !audioCtx || audioEl.paused || audioEl.readyState < 3 || ordenando || audioCtx.state !== 'running') { marcaRitmo = null; malRitmo = 0; return; }
+  const a = { r: performance.now() / 1000, m: audioEl.currentTime, c: audioCtx.currentTime }, b = marcaRitmo;
+  marcaRitmo = a;
+  if (!b) return;
+  const d = a.r - b.r, musica = (a.m - b.m) / d, motor = (a.c - b.c) / d;
+  if (d < 0.8 || d > 5) return;
+  malRitmo = musica > 1.12 || motor < 0.88 || motor > 1.12 ? malRitmo + 1 : 0;
+  if (malRitmo >= 2) { malRitmo = 0; console.log('Sonido desacomodado, se retoma limpio'); reacomodarSonido(); }
+}, 1000);
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) navigator.mediaDevices.addEventListener('devicechange', function () { setTimeout(reacomodarSonido, 300); });
+
 // Vuelve a entrar a lo que está al aire en este momento
 let ultimoReenganche = 0;
 function reenganchar() {
@@ -184,6 +236,7 @@ let guardiaPos = -1, guardiaMs = 0;
 setInterval(function () {
   if (estadoPanel !== 'playing' || !audioEl) return;
   if (audioEl.currentTime !== guardiaPos) { guardiaPos = audioEl.currentTime; guardiaMs = Date.now(); if (tx) txLatido(tx); return; }
+  if (ordenando || pausaPorAviso) { guardiaMs = Date.now(); return; }
   if (audioEl.paused && document.visibilityState !== 'visible') return;
   if (Date.now() - guardiaMs > 12000) { guardiaMs = Date.now(); reenganchar(); }
 }, 3000);
