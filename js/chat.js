@@ -16,21 +16,20 @@ const miId = (function () {
   return id;
 })();
 
-function irAlChat() {
-  document.getElementById('chat-panel-flotante').scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
+function irAlChat() { Recorrido.ir('chat'); }
 
 // Mientras el chat está en pantalla se pregunta seguido; si no, se cuentan los mensajes nuevos en el atajo
-new IntersectionObserver(function (v) {
-  const ahora = v[v.length - 1].isIntersecting;
+document.addEventListener('parada', function (e) {
+  const ahora = e.detail === 'chat';
   if (ahora === chatALaVista) return;
   chatALaVista = ahora;
-  document.body.classList.toggle('en-chat', ahora);
   if (!ahora) return programarConsulta();
   consultar();
   chatMensajesNoLeidos = 0;
   actualizarBadgeChat();
-}, { threshold: 0.15 }).observe(document.getElementById('chat-panel-flotante'));
+  const lista = document.getElementById('chat-lista');
+  lista.scrollTop = lista.scrollHeight;
+});
 
 function actualizarBadgeChat() {
   const badge = document.getElementById('chat-fab-badge');

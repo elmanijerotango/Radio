@@ -72,6 +72,13 @@ function actualizarBotones() {
   b.classList.toggle('sonando', sonando);
   b.innerHTML = '<svg class="ti" aria-hidden="true"><use href="#i-player-' + (sonando ? 'stop' : 'play') + '"></use></svg> <span>' +
     (sonando ? 'Dejar de escuchar' : 'Escuchar') + '</span>';
+  // El mismo botón, chico, queda siempre a mano en la barra de arriba
+  const a = document.getElementById('btn-arriba');
+  a.disabled = b.disabled;
+  a.classList.toggle('sonando', sonando);
+  a.setAttribute('aria-label', sonando ? 'Dejar de escuchar' : 'Escuchar');
+  a.innerHTML = '<svg class="ti" aria-hidden="true"><use href="#i-player-' + (sonando ? 'stop' : 'play') + '"></use></svg><span>' + (sonando ? '<i>Dejar de escuchar</i><b>Apagar</b>' : 'Escuchar') + '</span>';
+  document.body.classList.toggle('escuchando', sonando);
 }
 
 function actualizarLiveBadge() {
