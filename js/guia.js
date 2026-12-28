@@ -3,7 +3,7 @@
    Sin claves: siempre un código al mail. El servidor está en servidor/Guia.gs
    ABIERTA: mientras sea false, en la web se ve "Muy pronto" y solo entra quien ponga ?guia=1 */
 const Guia = (function () {
-  const ABIERTA = false || /[?&]guia=1/.test(location.search);
+  const ABIERTA = false || /[?&]guia=1/.test(location.search) || /^#editar=/.test(location.hash);
   const V = '?v=1';
   const GRUPOS = {
     Salir: { m: 'Milongas', p: 'Prácticas', f: 'Festivales y encuentros', s: 'Shows', t: 'Teatros' },
