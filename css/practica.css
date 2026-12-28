@@ -12,3 +12,8 @@
 .pra-t { display: flex; justify-content: space-between; font-size: 15px; color: var(--sua); font-variant-numeric: tabular-nums; }
 .pra-bs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; } .pra .pra-bs .bt { min-height: 54px; padding: 0 10px; }
 .pra-l { list-style: none; margin: 0; padding: 0; } .pra-l li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--lin); } .pra-l span { color: var(--sua); font-size: 14px; } .pra .pra-l p { grid-column: 1 / -1; color: var(--sua); font-size: 15px; line-height: 1.4; }
+.pra-g.dos { grid-template-columns: 1fr 1fr; } @media (max-width: 480px) { .pra-g.dos { grid-template-columns: 1fr; } }
+.pra .bs .bt { min-height: 50px; } .pra .pra-an { grid-column: 1 / -1; } .pra .bt[data-h=repite][aria-pressed=true] { background: var(--oro); color: #06281e; border-color: var(--oro); }
+.pra-busca { display: grid; gap: 6px; } .pra-h { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--lin); } .pra-h p { overflow-wrap: anywhere; line-height: 1.3; } .pra-h small { display: block; font-size: 14px; color: var(--sua); } .pra .pra-h .bt { min-height: 44px; padding: 0 14px; font-size: 15px; }
+#pra-tit { font-size: clamp(27px, 6.6vw, 44px); }
+.pra input[type=search] { background: #0a1915; }

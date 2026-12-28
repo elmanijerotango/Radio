@@ -30,3 +30,13 @@ for k,l in list(S.items())+[(o+'|x',l) for o,l in MI.items()]:
         sal.append([r[K('ID')],T,orq.index(o),e,round(d),round(max(.45,min(1,10**((-21-I)/20))),2),u2.replace('https://res.cloudinary.com/h2fsftox/','')])
 json.dump(dict(base='https://res.cloudinary.com/h2fsftox/',orq=orq,cortina='https://res.cloudinary.com/dwgwbdtud/video/upload/v1782434618/lyx8h43hmosyrz2jnjbk.mp3',temas=sal),open('/home/claude/radio/practica/temas.json','w'),ensure_ascii=False,separators=(',',':'))
 print(len(sal),collections.Counter((orq[s[2]],s[3]) for s in sal),'horas',round(sum(s[4] for s in sal)/3600,1))
+# toda la biblioteca, para el buscador
+orq2=[];T2=[]
+for r in H[1:]:
+    g=r[K('Genero')].lower();u=r[K('AudioURL')]
+    if r[K('Activo')].upper()!='SI' or g=='cortina' or 'h2fsftox' not in u:continue
+    o=r[K('Orquesta')];I=-19.8 if u in L else M.get(u);d=float(r[K('DuracionSeg')] or 0) or 180
+    if o not in orq2:orq2.append(o)
+    T=r[K('Titulo')].replace('.mp3','');T=T if not (T.isupper() or T.islower()) else T.capitalize()
+    T2.append([r[K('ID')],T,orq2.index(o),{'milonga':'x','vals':'w'}.get(g,'v'),round(d),round(max(.45,min(1,10**((-21-(I or -19.8))/20))),2),L.get(u,u).replace('https://res.cloudinary.com/h2fsftox/','')])
+json.dump(dict(base='https://res.cloudinary.com/h2fsftox/',orq=orq2,temas=T2),open('/home/claude/radio/practica/todos.json','w'),ensure_ascii=False,separators=(',',':'));print('todos',len(T2))
