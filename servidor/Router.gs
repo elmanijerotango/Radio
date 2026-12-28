@@ -10,6 +10,7 @@ function doGet(e) {
     const a = String(p.action || '');
     if (a === 'getRadio') { rvPresente(p.id, p.e === '1'); if (p.n === '1') rvSumarEscucha(p.id); return rvTexto(rvRadio()); }
     if (a === 'getCatalogo') return rvTexto(rvCatalogoPublico());
+    if (a === 'guia') return rvTexto(guiaGet(p));
     // Páginas viejas que quedaron abiertas
     if (a === 'getEstadoRadio' || a === 'avanzarTema') return ok(rvViejoEstado(a, p.ID));
     if (a === 'getBiblioteca') return ok(rvLeer('rv_prog', []).map(rvViejoTema));
@@ -25,6 +26,7 @@ function doPost(e) {
     const b = JSON.parse(e.postData.contents);
     if (b.action === 'enviarChat') return ok(rvEnviarChat(b));
     if (b.action === 'pedirTema') return ok(rvPedir(b));
+    if (/^g[A-Z]/.test(b.action)) { const r = guiaPost(b); if (r) return ok(r); }
     return error400('Acción desconocida.');
   } catch (err) { Logger.log(err); return error400('No disponible.'); }
 }

@@ -1,0 +1,69 @@
+/* El Manijero · la guía milonguera. Se abre encima del salón, sin cortar la música. Todo cuelga de .gu */
+.gu { --bg: #140907; --card: #22110d; --alto: #30170f; --ink: #f1e5cc; --sua: #c9b698; --oro: #e8b870; --rojo: #a32020; --lin: #54301f; color-scheme: dark; color: var(--ink); font: 16px/1.5 Inter, system-ui, sans-serif; }
+#guia { position: fixed; inset: 0; z-index: 40; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); }
+body.tapado { overflow: hidden; } body.tapado .topbar { background: linear-gradient(#140907 70%, transparent); } body.tapado .chat-fab, body.tapado .bajar { display: none; }
+.gu *, .gu *::before, .gu *::after { box-sizing: border-box; min-width: 0; }
+.gu [hidden] { display: none !important; }
+.gu h2, .gu h3 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.12; margin: 0; font-weight: 700; text-wrap: balance; letter-spacing: 0; text-transform: none; } .gu p { margin: 0; }
+.gu button, .gu input, .gu select, .gu textarea { font: inherit; color: inherit; } .gu button { cursor: pointer; }
+.gu :focus-visible { outline: 2px solid var(--oro); outline-offset: 2px; }
+.gu .an { max-width: 1100px; margin: auto; padding: 132px 16px 110px; }
+@media (max-width: 768px) { .gu .an { padding-top: 166px; } .gu .donde + .bs .bt { flex: 1; padding: 0 8px; font-size: 15px; } }
+.gu #gu-aviso { margin: 8px 0 0; } .gu #gu-aviso:empty { display: none; } .gu #gu-gr { margin-top: 14px; }
+.gu .bt { min-height: 48px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--rojo); color: #fff; font-weight: 600; display: inline-grid; place-content: center; text-decoration: none; text-align: center; }
+.gu .bt.dos { background: none; border: 1px solid var(--lin); color: var(--ink); } .gu .bt.oro { background: none; border: 1px solid var(--oro); color: var(--oro); }
+.gu .bt:disabled { opacity: .55; cursor: default; }
+.gu .bs { display: flex; flex-wrap: wrap; gap: 10px; }
+.gu input, .gu select, .gu textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid var(--lin); border-radius: 10px; background: #1a0c09; font-size: 16px; }
+.gu label, .gu .lb { display: grid; gap: 5px; font-size: 14px; color: var(--sua); }
+.gu .nota { font-size: 14px; color: var(--sua); } .gu .tip { color: var(--oro); font-size: 14px; }
+.gu-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .gu-cab h2 { font-size: clamp(30px, 7vw, 46px); }
+.gu-cab + p { margin: 6px 0 16px; max-width: 34em; }
+.gu .donde { display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px; } .gu .donde > :first-child { grid-column: 1 / -1; }
+@media (min-width: 740px) { .gu .donde { grid-template-columns: 2fr 1.4fr 1fr; } .gu .donde > :first-child { grid-column: auto; } }
+.gu .donde + .bs { margin-top: 12px; }
+.gu .elige { position: relative; }
+.gu .ops { position: absolute; z-index: 5; left: 0; right: 0; top: 100%; margin-top: 4px; max-height: 280px; overflow-y: auto; border: 1px solid var(--oro); border-radius: 10px; background: var(--alto); box-shadow: 0 10px 30px #000a; }
+.gu .ops button { display: block; width: 100%; min-height: 46px; padding: 8px 12px; border: 0; background: none; text-align: left; font-size: 16px; color: var(--ink); } .gu .ops button:hover, .gu .ops button.va { background: var(--rojo); }
+.gu .ops p { padding: 12px; font-size: 14px; }
+.gu .fila { display: flex; gap: 8px; overflow-x: auto; padding: 4px 16px; margin: 8px -16px 0; scrollbar-width: none; } .gu .fila::-webkit-scrollbar { display: none; }
+.gu .cat { flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--lin); background: var(--card); white-space: nowrap; } .gu .cat[aria-pressed=true] { background: var(--oro); color: #241006; border-color: var(--oro); font-weight: 600; }
+.gu .sub .cat { border-radius: 10px; background: none; } .gu .sub .cat[aria-pressed=true] { background: var(--alto); color: var(--oro); }
+.gu .dia { flex: 1 0 62px; min-height: 58px; border-radius: 10px; border: 1px solid var(--lin); background: var(--card); line-height: 1.2; font-size: 14px; } .gu .dia b { display: block; font-size: 19px; } .gu .dia[aria-pressed=true] { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.gu .mapa { position: relative; height: clamp(260px, 42vh, 440px); margin-top: 14px; border: 1px solid var(--lin); border-radius: 12px; overflow: hidden; background: #0e1418; isolation: isolate; }
+.gu .mapa canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; } .gu .mapa > .nota { position: absolute; inset: auto 12px 10px; pointer-events: none; }
+.gu .mk { position: absolute; left: 0; top: 0; border: 0; padding: 0; background: none; display: grid; justify-items: center; width: 44px; margin: -22px 0 0 -22px; }
+.gu .mk b { display: grid; place-content: center; width: 34px; height: 34px; margin-top: 5px; border-radius: 50%; background: var(--rojo); border: 2px solid #ffe2b0; color: #fff; font-size: 14px; }
+.gu .mk span { white-space: nowrap; font-size: 13px; font-weight: 600; text-shadow: 0 0 4px #000, 0 0 4px #000, 0 1px 2px #000; }
+.gu .zo { position: absolute; right: 10px; top: 10px; left: 10px; display: flex; gap: 6px; pointer-events: none; } .gu .zo button { pointer-events: auto; min-width: 44px; min-height: 44px; border: 1px solid var(--lin); border-radius: 10px; background: #22110de6; font-size: 20px; padding: 0 12px; } .gu .zo button:last-child { font-size: 14px; margin-left: auto; }
+.gu .res { margin: 22px 0 4px; } .gu .res h2 { font-size: 26px; }
+.gu .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; margin-top: 14px; }
+.gu .f { display: grid; grid-template-columns: 92px 1fr; text-align: start; padding: 0; border: 1px solid var(--lin); border-radius: 12px; background: var(--card); overflow: hidden; min-height: 138px; }
+.gu .f > img { width: 92px; height: 100%; min-height: 138px; object-fit: cover; }
+.gu .af { display: grid; place-content: center; text-align: center; padding: 8px; font: 700 14px/1.15 'Playfair Display', serif; color: #fff; }
+.gu .f > div:last-child { padding: 12px 14px; display: grid; gap: 3px; align-content: start; } .gu .f h3 { font-size: 19px; overflow-wrap: anywhere; } .gu .f p { font-size: 15px; } .gu .f p.nota { font-size: 14px; }
+.gu .sel { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; } .gu .sel span { font-size: 13px; padding: 2px 8px; border-radius: 6px; background: var(--alto); } .gu .sel .x { background: #7d1717; color: #fff; }
+.gu .f.no h3 { text-decoration: line-through; opacity: .7; }
+.gu .vacio { grid-column: 1 / -1; padding: 34px 18px; border: 1px dashed var(--lin); border-radius: 12px; text-align: center; display: grid; gap: 14px; justify-items: center; }
+.gu .subir { position: fixed; inset-inline: 0; bottom: 16px; display: grid; justify-content: center; pointer-events: none; z-index: 3; } .gu .subir .bt { pointer-events: auto; box-shadow: 0 6px 24px #000a; }
+.gu dialog { border: 1px solid var(--lin); border-radius: 16px; background: var(--card); color: var(--ink); padding: 0; width: min(560px, calc(100% - 20px)); max-height: 92vh; max-height: 92dvh; margin: auto; overscroll-behavior: contain; } .gu dialog::backdrop { background: #000a; }
+.gu .cab { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 12px 12px 18px; position: sticky; top: 0; background: var(--card); border-bottom: 1px solid var(--lin); z-index: 2; } .gu .cab h2 { font-size: 23px; } .gu .cab button { min-width: 44px; min-height: 44px; border: 0; background: var(--alto); border-radius: 10px; padding: 0 14px; }
+.gu .cu, .gu .form { padding: 18px; display: grid; gap: 14px; } .gu .cu h2 { font-size: 30px; overflow-wrap: anywhere; } .gu .cu .af { min-height: 120px; border-radius: 12px; font-size: 26px; } .gu .cu > img { width: 100%; border-radius: 12px; } .gu .cu .texto { white-space: pre-line; overflow-wrap: anywhere; }
+.gu dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 9px 16px; } .gu dt { color: var(--sua); } .gu dd { margin: 0; overflow-wrap: anywhere; } .gu dd a { color: var(--oro); }
+.gu .par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.gu .sem { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; } .gu .sem label { position: relative; display: block; } .gu .sem input { position: absolute; inset: 0; opacity: 0; min-height: 0; } .gu .sem span { display: grid; place-content: center; min-height: 44px; border: 1px solid var(--lin); border-radius: 8px; color: var(--ink); } .gu .sem input:checked + span { background: var(--rojo); border-color: var(--rojo); } .gu .sem input:focus-visible + span { outline: 2px solid var(--oro); }
+.gu fieldset { border: 0; padding: 0; margin: 0; } .gu legend { font-size: 14px; color: var(--sua); padding: 0 0 5px; }
+.gu .prev { max-width: 100%; max-height: 220px; border-radius: 10px; }
+.gu label.ck { display: flex; align-items: center; min-height: 44px; font-size: 16px; color: var(--ink); } .gu .ck input { width: 22px; min-height: 22px; accent-color: var(--rojo); }
+.gu .mal { border: 0; background: none; color: var(--sua); text-decoration: underline; min-height: 44px; font-size: 14px; } .gu .falta { color: #ffb39c; } .gu .falta:empty { display: none; }
+.gu .mots, .gu .ls { display: grid; gap: 10px; }
+.gu .mio { border: 1px solid var(--lin); border-radius: 12px; padding: 14px; display: grid; gap: 10px; } .gu .mio h3 { font-size: 20px; } .gu .mio .bt { min-height: 44px; padding: 0 14px; } .gu .mio.av { border-color: #d4504a; } .gu .mio .mot { color: #ffb39c; }
+.gu .bt.seguro { background: var(--rojo); color: #fff; }
+/* mail y código: tarjeta clara, para que no se pierda */
+.gu dialog.clara { background: #fbf0d9; color: #2a120b; border: 3px solid var(--oro); } .gu .clara .cab { background: var(--oro); border: 0; } .gu .clara .cab button { background: #2a120b; color: #fff; }
+.gu .clara p { font-size: 17px; } .gu .clara label { color: #2a120b; font-size: 16px; font-weight: 600; } .gu .clara .nota { color: #6b4634; font-size: 15px; } .gu .clara .falta { color: #a32020; font-weight: 600; font-size: 16px; }
+.gu .clara input { background: #fff; color: #2a120b; border: 2px solid var(--rojo); min-height: 56px; font-size: 18px; color-scheme: light; } .gu .clara input:focus { outline: 3px solid #a3202055; outline-offset: 1px; }
+.gu .clara input.cod { font-size: 30px; font-weight: 600; letter-spacing: .35em; text-align: center; font-variant-numeric: tabular-nums; }
+.gu .clara .bt { min-height: 54px; font-size: 17px; } .gu .clara .bt.dos { color: #2a120b; border-color: #b98d5a; }
+/* la entrada desde el salón */
+.puerta-bs { display: flex; gap: 8px; } .puerta-bs button { flex: 1; min-height: 48px; border-radius: 24px; border: 1px solid var(--tono-claro); background: none; color: #fff6e4; font: 500 15px Inter, sans-serif; cursor: pointer; } .puerta-bs button:first-child { background: var(--tono); }

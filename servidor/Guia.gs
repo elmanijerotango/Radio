@@ -1,0 +1,291 @@
+/* ═══ El Manijero · Guia.gs · la guía milonguera ═══
+   Sin claves: para publicar o entrar a lo suyo, cada uno recibe un código en el mail.
+   Las publicaciones viven en la hoja GUIA y los flyers en una carpeta de Drive.
+   Quién ve todo (el panel): el mail dueño de este proyecto, o los que figuren en la propiedad guia_admin separados por coma. */
+
+const GU_HOJA = 'GUIA';
+const GU_COLS = ['ID', 'Estado', 'Tipo', 'Nombre', 'Lugar', 'Ciudad', 'Pais', 'Lat', 'Lon', 'Datos', 'Foto', 'Mail', 'Publica', 'Llave', 'Alta', 'Cambio', 'NoHoy', 'Avisos'];
+const GU_WEB = 'https://elmanijerotango.github.io/Radio/';
+const GU_TIPOS = { m: 'Milonga', p: 'Práctica', f: 'Festival o encuentro', s: 'Show', t: 'Teatro', c: 'Clase', r: 'Profesor', e: 'Escuela', z: 'Zapatos', i: 'Indumentaria', l: 'Libros', d: 'Sala de ensayo', v: 'Streaming', x: 'Otro' };
+const GU_MOTIVOS = ['Ya no existe o cambió', 'Los datos están mal', 'Es publicidad o un engaño'];
+const GU_POR_DIA = 12;        // publicaciones por mail y por día
+const GU_CODIGO_SEG = 900;    // cuánto dura un código
+const GU_SESION_SEG = 7200;   // cuánto dura "Mis publicaciones" abierta
+
+function guiaGet(p) {
+  if (p.action === 'guia') return guPublico();
+  return null;
+}
+function guiaPost(b) {
+  switch (b.action) {
+    case 'gCodigo': return guCodigo(b);
+    case 'gPublicar': return guPublicar(b);
+    case 'gEntrar': return guEntrar(b);
+    case 'gCambiar': return guCambiar(b);
+    case 'gAvisar': return guAvisar(b);
+  }
+  return null;
+}
+
+// ── Planilla ──
+function guHoja() {
+  const h = getHojaOCrear(GU_HOJA, GU_COLS);
+  return h;
+}
+function guFilas() {
+  const h = guHoja(), u = h.getLastRow();
+  if (u < 2) return [];
+  return h.getRange(2, 1, u - 1, GU_COLS.length).getDisplayValues().map((f, i) => {
+    const x = { fila: i + 2 };
+    GU_COLS.forEach((c, j) => { x[c] = f[j]; });
+    return x;
+  }).filter(x => x.ID && x.Estado === 'ACTIVA');
+}
+function guEscribir(x) { // con el cerrojo puesto
+  const h = guHoja(), fila = x.fila || h.getLastRow() + 1;
+  if (fila > h.getMaxRows()) h.insertRowsAfter(h.getMaxRows(), 200);
+  h.getRange(fila, 1, 1, GU_COLS.length).setNumberFormat('@').setValues([GU_COLS.map(c => String(x[c] == null ? '' : x[c]))]);
+  SpreadsheetApp.flush();
+  guInvalidar();
+}
+function guConCerrojo(f) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(20000)) return { ok: false, msj: 'Hay mucha gente a la vez. Probá de nuevo en unos segundos.' };
+  try { return f(); } finally { lock.releaseLock(); }
+}
+
+// ── Lo que ve todo el mundo (nunca incluye mails ni llaves) ──
+function guVer(x) {
+  const d = guJson(x.Datos, {});
+  const r = { id: x.ID, k: x.Tipo, n: x.Nombre, l: x.Lugar, c: x.Ciudad, p: x.Pais, y: Number(String(x.Lat).replace(',', '.')), x: Number(String(x.Lon).replace(',', '.')), de: x.Publica };
+  if (x.Foto) r.f = x.Foto;
+  if (x.NoHoy) r.no = x.NoHoy;
+  return Object.assign(d, r);
+}
+function guJson(s, defecto) { try { return JSON.parse(s) || defecto; } catch (e) { return defecto; } }
+function guInvalidar() { CacheService.getScriptCache().remove('gu_n'); }
+function guPublico() {
+  // Todos comparten la misma respuesta, comprimida y en partes porque cada casillero tiene un tope
+  const cache = CacheService.getScriptCache(), n = Number(cache.get('gu_n') || 0);
+  if (n) {
+    const ks = []; for (let i = 0; i < n; i++) ks.push('gu_' + i);
+    const v = cache.getAll(ks), t = ks.map(k => v[k] || '');
+    if (t.every(String)) return Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(t.join('')), 'application/x-gzip')).getDataAsString();
+  }
+  const ayer = Utilities.formatDate(new Date(Date.now() - 86400000), 'America/Argentina/Buenos_Aires', 'yyyy-MM-dd');
+  const s = JSON.stringify({ ok: true, l: guFilas().map(guVer).filter(x => x.k !== 'f' || !x.hasta || x.hasta >= ayer) });
+  try {
+    const g = Utilities.base64Encode(Utilities.gzip(Utilities.newBlob(s)).getBytes()), partes = {}; let i = 0;
+    for (let j = 0; j < g.length; j += 90000) partes['gu_' + i++] = g.slice(j, j + 90000);
+    cache.putAll(partes, 1800); cache.put('gu_n', String(i), 1700);
+  } catch (e) { Logger.log(e); }
+  return s;
+}
+
+// ── Códigos y sesiones ──
+function guMail(s) { s = String(s || '').trim().toLowerCase(); return s.length <= 80 && /^[^\s@<>"',;]+@[^\s@<>"',;]+\.[a-z]{2,}$/.test(s) ? s : ''; }
+function guHuella(s) { return Utilities.base64EncodeWebSafe(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, String(s), Utilities.Charset.UTF_8)).slice(0, 32); }
+function guLlave() { return (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '').slice(0, 40); }
+function guAdmins() {
+  const p = PropertiesService.getScriptProperties().getProperty('guia_admin');
+  if (p) return p.split(',').map(guMail).filter(String);
+  return [guMail(Session.getEffectiveUser().getEmail())].filter(String);
+}
+
+function guCodigo(b) {
+  const mail = guMail(b.mail), cache = CacheService.getScriptCache();
+  if (!mail) return { ok: false, msj: 'Revisá el mail: parece que le falta algo.' };
+  const k = 'gu_c' + guHuella(mail);
+  if (cache.get(k + 'e')) return { ok: false, msj: 'Recién te mandamos uno. Esperá un minuto y pedí otro.' };
+  if (!rvFreno('g', b.cid, 15, 20)) return { ok: false, msj: 'Esperá unos segundos y probá de nuevo.' };
+  // Para entrar a lo suyo solo se manda si ese mail publicó algo; la respuesta es siempre la misma
+  const entra = b.para === 'mis';
+  if (entra && guAdmins().indexOf(mail) < 0 && !guFilas().some(x => x.Mail === mail)) { cache.put(k + 'e', '1', 60); return { ok: true }; }
+  if (MailApp.getRemainingDailyQuota() < 2) return { ok: false, msj: 'Por hoy se nos terminaron los envíos de mail. Probá de nuevo mañana.' };
+  const cod = String(parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 12), 16) % 1000000).padStart(6, '0');
+  MailApp.sendEmail({
+    to: mail, name: 'El Manijero', subject: cod + ' es tu código de El Manijero',
+    body: 'Tu código es ' + cod + '\n\nVence en 15 minutos. Si no lo pediste, no hagas nada.',
+    htmlBody: guCarta('Tu código', '<p style="font-size:38px;font-weight:bold;letter-spacing:8px;margin:18px 0;color:#8b1a1a">' + cod + '</p><p>Ponelo en la guía para ' + (entra ? 'entrar a tus publicaciones' : 'que salga tu publicación') + '. Vence en 15 minutos.</p><p style="color:#6a574c;font-size:14px">Si no lo pediste, no hagas nada.</p>')
+  });
+  cache.put(k, JSON.stringify({ h: guHuella(cod + mail), n: 0 }), GU_CODIGO_SEG);
+  cache.put(k + 'e', '1', 60);
+  return { ok: true };
+}
+function guCodigoBien(mail, cod, gastar) {
+  const cache = CacheService.getScriptCache(), k = 'gu_c' + guHuella(mail), g = guJson(cache.get(k), null);
+  if (!g) return 'Ese código ya venció. Pedí uno nuevo.';
+  if (g.n >= 5) { cache.remove(k); return 'Demasiados intentos. Pedí un código nuevo.'; }
+  if (g.h !== guHuella(String(cod || '').replace(/\D/g, '') + mail)) { g.n++; cache.put(k, JSON.stringify(g), GU_CODIGO_SEG); return 'Ese código no es. Fijate en el último mail que te llegó.'; }
+  if (gastar) cache.remove(k);
+  return '';
+}
+function guSesion(mail) { const s = guLlave(); CacheService.getScriptCache().put('gu_s' + s, mail, GU_SESION_SEG); return s; }
+// Quién es: por la sesión que abrió con el código, o por la llave del botón del mail (sirve solo para esa publicación)
+function guQuien(b) {
+  if (b.ses) { const m = CacheService.getScriptCache().get('gu_s' + String(b.ses).slice(0, 60)); if (m) return { mail: m, admin: guAdmins().indexOf(m) >= 0 }; }
+  if (b.id && b.llave) { const x = guFilas().filter(f => f.ID === String(b.id) && f.Llave && f.Llave === guHuella(b.llave))[0]; if (x) return { solo: x.ID, mail: x.Mail }; }
+  return null;
+}
+
+// ── Publicar ──
+function guTexto(s, n) { return rvLimpio(String(s == null ? '' : s).replace(/^[\s=+@\-]+/, ''), n); } // sin signos al principio, para que la planilla no lo tome como fórmula
+function guDatos(d) {
+  d = d || {};
+  const k = String(d.k || ''), r = { Tipo: k, Nombre: guTexto(d.n, 60), Lugar: guTexto(d.l, 90), Ciudad: guTexto(d.c, 60), Pais: String(d.p || '').toUpperCase().slice(0, 2), Lat: Number(d.y), Lon: Number(d.x) }, o = {};
+  if (!GU_TIPOS[k]) return { msj: 'Elegí qué querés publicar.' };
+  if (r.Nombre.length < 2) return { msj: 'Falta el nombre.' };
+  if (!r.Lugar) return { msj: 'Falta el lugar.' };
+  if (!r.Ciudad || !/^[A-Z]{2}$/.test(r.Pais) || !(Math.abs(r.Lat) <= 90) || !(Math.abs(r.Lon) <= 180)) return { msj: 'Elegí la ciudad de la lista.' };
+  const hora = s => /^([01]\d|2[0-3]):[0-5]\d$/.test(s) ? s : '', dia = s => /^20\d\d-[01]\d-[0-3]\d$/.test(s) ? s : '';
+  if ('mpstc'.indexOf(k) >= 0) {
+    o.w = (Array.isArray(d.w) ? d.w : []).map(Number).filter((n, i, a) => n >= 0 && n <= 6 && n % 1 === 0 && a.indexOf(n) === i).sort();
+    o.h1 = hora(d.h1); o.h2 = hora(d.h2);
+    if (!o.w.length) return { msj: 'Elegí al menos un día.' };
+    if (!o.h1) return { msj: 'Falta el horario.' };
+  }
+  if (k === 'f') { o.desde = dia(d.desde); o.hasta = dia(d.hasta) || o.desde; if (!o.desde || o.hasta < o.desde) return { msj: 'Revisá las fechas de inicio y de fin.' }; }
+  if (d.a) o.a = 1;
+  if (d.env) o.env = 1;
+  if (k === 's') o.cena = d.cena ? 1 : 0;
+  [['j', 60], ['g', 40], ['niv', 20], ['at', 80], ['ig', 80]].forEach(c => { const v = rvLimpio(d[c[0]], c[1]); if (v) o[c[0]] = v; });
+  o.wa = String(d.wa || '').replace(/[^\d+() -]/g, '').slice(0, 24);
+  if (o.wa.replace(/\D/g, '').length < 8) return { msj: 'Falta el WhatsApp de contacto, con código de área.' };
+  const b = String(d.b || '').replace(/[<>\u0000-\u0009\u000b-\u001f]/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 400);
+  if (b) o.b = b;
+  r.Datos = JSON.stringify(o);
+  return { r: r };
+}
+// La ubicación exacta sale de la dirección. Si cae lejos de la ciudad elegida, queda la de la ciudad
+function guUbicar(r) {
+  try {
+    const g = Maps.newGeocoder().setLanguage('es').setRegion(r.Pais.toLowerCase()).geocode(r.Lugar + ', ' + r.Ciudad + ', ' + r.Pais);
+    const p = g && g.status === 'OK' && g.results[0] && g.results[0].geometry.location;
+    if (p && Math.abs(p.lat - r.Lat) < 0.7 && Math.abs(p.lng - r.Lon) < 1) { r.Lat = p.lat.toFixed(5); r.Lon = p.lng.toFixed(5); }
+  } catch (e) { Logger.log(e); }
+}
+function guFoto(s, id) {
+  const m = /^data:image\/jpeg;base64,([A-Za-z0-9+\/=]+)$/.exec(String(s || ''));
+  if (!m || m[1].length > 900000) return '';
+  const by = Utilities.base64Decode(m[1]);
+  if ((by[0] & 255) !== 255 || (by[1] & 255) !== 216) return '';
+  const nom = 'El Manijero - flyers de la guía', it = DriveApp.getFoldersByName(nom), car = it.hasNext() ? it.next() : DriveApp.createFolder(nom);
+  const a = car.createFile(Utilities.newBlob(by, 'image/jpeg', id + '.jpg'));
+  a.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  return a.getId();
+}
+function guBorrarFoto(id) { try { if (id) DriveApp.getFileById(id).setTrashed(true); } catch (e) { Logger.log(e); } }
+
+function guPublicar(b) {
+  const mail = guMail(b.mail), de = guTexto(b.de, 40);
+  if (!mail || !de) return { ok: false, msj: 'Faltan tu mail o tu nombre.' };
+  const v = guDatos(b.datos); // primero los datos, para no gastar el código si falta algo
+  if (!v.r) return { ok: false, msj: v.msj };
+  const hoy = new Date().toISOString();
+  if (guFilas().filter(x => x.Mail === mail && x.Alta.slice(0, 10) === hoy.slice(0, 10)).length >= GU_POR_DIA) return { ok: false, msj: 'Por hoy ya publicaste bastante. Mañana podés seguir.' };
+  const mal = guConCerrojo(() => { const e = guCodigoBien(mail, b.cod, true); return { ok: !e, msj: e, cod: 1 }; });
+  if (!mal.ok) return mal;
+  const x = v.r, llave = guLlave();
+  x.ID = Utilities.getUuid().slice(0, 8);
+  guUbicar(x);
+  let sinFoto = false;
+  if (b.foto) { try { x.Foto = guFoto(b.foto, x.ID); } catch (e) { Logger.log(e); } sinFoto = !x.Foto; }
+  Object.assign(x, { Estado: 'ACTIVA', Mail: mail, Publica: de, Llave: guHuella(llave), Alta: hoy, Cambio: hoy });
+  const r = guConCerrojo(() => { guEscribir(x); return { ok: true }; });
+  if (!r.ok) { guBorrarFoto(x.Foto); return r; }
+  let aviso = false;
+  try {
+    const link = GU_WEB + '#editar=' + x.ID + '.' + llave, e = guEsc;
+    MailApp.sendEmail({
+      to: mail, name: 'El Manijero', subject: 'Ya está en la guía: ' + x.Nombre,
+      body: 'Hola, ' + de + ':\n\n' + x.Nombre + ' ya está en la guía milonguera.\n\nPara editarla o borrarla: ' + link + '\n\nEse link es solo tuyo: no reenvíes este mail.',
+      htmlBody: guCarta('Tu publicación ya está en la guía', '<p>Hola, ' + e(de) + ':</p><p style="font-size:24px;font-weight:bold;margin:14px 0 4px">' + e(x.Nombre) + '</p><p style="margin-top:0">' + e(x.Lugar) + ', ' + e(x.Ciudad) + '</p><p>Ya la puede ver todo el mundo. Si cambia algo, tocá el botón y lo corregís vos.</p><p style="margin:22px 0"><a href="' + link + '" style="background:#a32020;color:#ffffff;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:bold;display:inline-block">Editar o borrar</a></p><p style="color:#6a574c;font-size:14px">El botón es solo tuyo: no reenvíes este mail. Si lo perdés, entrá a la guía y tocá “Mis publicaciones”.</p>')
+    });
+    aviso = true;
+  } catch (e) { Logger.log(e); }
+  return { ok: true, x: guVer(x), aviso: aviso, sinFoto: sinFoto };
+}
+function guEsc(s) { return String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'); }
+function guCarta(titulo, cuerpo) {
+  return '<div style="background:#f3e7d2;padding:24px 12px;font-family:Arial,sans-serif"><div style="max-width:480px;margin:auto;background:#ffffff;border-radius:14px;overflow:hidden;color:#241510;font-size:16px;line-height:1.5"><div style="background:#2a120b;color:#e8b870;padding:16px 22px;font-size:20px;font-weight:bold">El Manijero</div><div style="padding:22px"><p style="font-size:19px;font-weight:bold;margin:0 0 10px">' + titulo + '</p>' + cuerpo + '</div></div></div>';
+}
+
+// ── Mis publicaciones y el panel ──
+function guMias(q) {
+  const l = guFilas().filter(x => q.solo ? x.ID === q.solo : x.Mail === q.mail).map(guVer).reverse();
+  const r = { ok: true, mail: q.mail, l: l };
+  if (q.admin) {
+    r.admin = true;
+    r.todo = guFilas().map(x => Object.assign(guVer(x), { mail: x.Mail, av: guJson(x.Avisos, []).map(a => a.m) })).reverse();
+  }
+  return r;
+}
+function guEntrar(b) {
+  if (b.llave || b.ses) { const q = guQuien(b); return q ? guMias(q) : { ok: false, vencio: true, msj: b.llave ? 'Ese botón ya no sirve: la publicación se borró.' : 'Pasó mucho tiempo. Pedí un código nuevo.' }; }
+  const mail = guMail(b.mail);
+  const r = guConCerrojo(() => { const e = guCodigoBien(mail, b.cod, true); return { ok: !e, msj: e, cod: 1 }; });
+  if (!r.ok) return r;
+  const ses = guSesion(mail);
+  return Object.assign(guMias({ mail: mail, admin: guAdmins().indexOf(mail) >= 0 }), { ses: ses });
+}
+function guCambiar(b) {
+  const q = guQuien(b);
+  if (!q) return { ok: false, vencio: true, msj: 'Pasó mucho tiempo. Pedí un código nuevo.' };
+  const puede = x => x.ID === String(b.cual) && (q.admin || (q.solo ? x.ID === q.solo : x.Mail === q.mail));
+  if (!guFilas().some(puede)) return { ok: false, msj: 'Esa publicación ya no está.' };
+  let v = null, foto = '';
+  if (b.que === 'editar') {
+    v = guDatos(b.datos);
+    if (!v.r) return { ok: false, msj: v.msj };
+    guUbicar(v.r);
+    if (b.foto) { try { foto = guFoto(b.foto, String(b.cual)); } catch (e) { Logger.log(e); } if (!foto) return { ok: false, msj: 'No pudimos guardar el flyer. Probá con otra foto.' }; }
+  }
+  const r = guConCerrojo(() => {
+    const x = guFilas().filter(puede)[0]; // se vuelve a leer: pudo haber cambiado de fila
+    if (!x) return { ok: false, msj: 'Esa publicación ya no está.' };
+    let vieja = '';
+    if (b.que === 'editar') { if (foto) { vieja = x.Foto; x.Foto = foto; } Object.assign(x, v.r); }
+    else if (b.que === 'borrar') { x.Estado = 'BORRADA'; x.Llave = ''; vieja = x.Foto; x.Foto = ''; }
+    else if (b.que === 'nohoy') x.NoHoy = /^20\d\d-\d\d-\d\d$/.test(b.dia) ? b.dia : '';
+    else if (b.que === 'bien' && q.admin) x.Avisos = '';
+    else return { ok: false, msj: 'No se pudo hacer.' };
+    x.Cambio = new Date().toISOString();
+    guEscribir(x);
+    return { ok: true, vieja: vieja };
+  });
+  if (!r.ok) { guBorrarFoto(foto); return r; }
+  guBorrarFoto(r.vieja);
+  return q.solo && b.que === 'borrar' ? { ok: true, mail: q.mail, l: [] } : guMias(q);
+}
+
+// ── "Avisar que algo está mal" ── al dueño le llega un mail por el primer aviso de cada publicación
+function guAvisar(b) {
+  const m = GU_MOTIVOS[Number(b.motivo)], cid = rvLimpio(b.cid, 40);
+  if (!m || !cid) return { ok: false, msj: 'No se pudo enviar.' };
+  if (!rvFreno('v', cid, 10, 20)) return { ok: false, msj: 'Esperá unos segundos y probá de nuevo.' };
+  let nueva = null;
+  const r = guConCerrojo(() => {
+    const x = guFilas().filter(f => f.ID === String(b.id))[0];
+    if (!x) return { ok: false, msj: 'Esa publicación ya no está.' };
+    const a = guJson(x.Avisos, []), yo = guHuella(cid).slice(0, 8);
+    if (a.some(z => z.c === yo) || a.length >= 40) return { ok: true };
+    if (!a.length) nueva = x;
+    a.push({ m: m, c: yo });
+    x.Avisos = JSON.stringify(a);
+    guEscribir(x);
+    return { ok: true };
+  });
+  if (nueva && MailApp.getRemainingDailyQuota() > 25) {
+    try { MailApp.sendEmail({ to: guAdmins().join(','), name: 'El Manijero', subject: 'Avisaron algo en la guía: ' + nueva.Nombre, body: nueva.Nombre + ' (' + nueva.Ciudad + ')\n' + m + '\n\nPara mirarlo, entrá a la guía, tocá "Mis publicaciones" y poné tu mail: ' + GU_WEB + '#guia' }); } catch (e) { Logger.log(e); }
+  }
+  return r;
+}
+
+// Se corre una sola vez a mano: Google pide los permisos de mail, Drive y mapas, y deja la hoja lista
+function guiaPreparar() {
+  guHoja();
+  const it = DriveApp.getFoldersByName('El Manijero - flyers de la guía');
+  if (!it.hasNext()) DriveApp.createFolder('El Manijero - flyers de la guía');
+  const g = Maps.newGeocoder().geocode('Obelisco, Buenos Aires');
+  MailApp.sendEmail({ to: guAdmins().join(','), name: 'El Manijero', subject: 'La guía está lista', body: 'Los mails de la guía andan bien. Mapa: ' + g.status });
+}

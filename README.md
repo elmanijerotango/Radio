@@ -15,6 +15,7 @@ En vivo: https://elmanijerotango.github.io/Radio/
 | `js/audio.js` · `js/perillas.js` | Reproductor y perillas: no dependen de la radio, sirven para los DJ |
 | `js/chat.js` | Chat y pedidos |
 | `js/pantalla.js` · `js/copiloto.js` | Lo que se ve y las frases de El Manijero |
+| `js/guia.js` · `css/guia.css` · `guia/` | La guía milonguera: lista, mapa propio, publicar, "Mis publicaciones" y el panel. Mientras `ABIERTA` sea false solo se ve con `?guia=1` |
 | `cargador/` | Herramienta para subir temas nuevos |
 | `servidor/` | Copia del programa que corre en Google Apps Script. Se edita acá y se pasa al proyecto "Manijero" |
 
@@ -25,6 +26,12 @@ En vivo: https://elmanijerotango.github.io/Radio/
 - Todos reciben la misma respuesta ya armada, y con mucha gente las consultas se espacian solas.
 - La planilla tiene el catálogo (`DESCARGAS`), el chat del día (`CHAT_RADIO`) y el historial (`HISTORIAL_RADIO`).
 - Desde la web no se ve ni se cambia ninguna configuración ni clave.
+
+## La guía
+
+- El servidor es `servidor/Guia.gs`. Sin claves: siempre un código al mail, y un botón en el mail para editar o borrar.
+- Las publicaciones van a la hoja `GUIA` y los flyers a una carpeta de Drive. El panel lo ve el mail dueño del proyecto (o los de la propiedad `guia_admin`).
+- Para ponerla en marcha: pasar `Guia.gs` y `Router.gs` al proyecto, correr `guiaPreparar` una vez y publicar la versión nueva.
 
 ## A dónde vamos
 

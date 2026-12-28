@@ -15,6 +15,7 @@ function conFotos() {
   }
   (function cuadro() {
     requestAnimationFrame(cuadro);
+    if (document.body.classList.contains('tapado')) return;
     const meta = Recorrido.lugar() / Recorrido.FIN * (FOTOS - 1); p = p < 0 ? meta : p + (meta - p) * 0.16;
     let i = Math.round(p); for (let d = 0; d < FOTOS && !(L[i] && L[i].lista); d++) i = Math.max(0, Math.min(FOTOS - 1, Math.round(p) + (d % 2 ? -1 : 1) * Math.ceil(d / 2)));
     const f = L[i]; if (!f || !f.lista || f === ultima) return; ultima = f;
@@ -40,6 +41,7 @@ else crear(caja, function (x) { caja.style.setProperty('--carga', x); }).then(fu
   (function cuadro(ms) {
     if (!vivo) return;
     requestAnimationFrame(cuadro);
+    if (document.body.classList.contains('tapado')) return; // la guía está abierta y tapa el salón
     const meta = Recorrido.camara(), pasa = ms - antes, mueve = Math.abs(meta - t) > 0.0008 || Math.abs(mx - sx) + Math.abs(my - sy) > 0.01;
     if (!mueve && pasa < 31) return;
     const dt = Math.min(0.1, pasa / 1000); antes = ms;
