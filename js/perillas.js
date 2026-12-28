@@ -6,7 +6,8 @@ let bassValue    = 50;
 let trebleValue  = 50;
 let knobDragging = null;
 
-function drawKnobGeneric(canvasId, value, dbMin, dbMax, dbOutId, fmtDb) {
+function drawKnobGeneric(canvasId, value, dbMin, dbMax, dbOutId, fmtDb, color) { // color: [arranque, final, punto]
+  color = color || ['#5C0E0E', '#C9924A', '#E8B870'];
   const canvas = document.getElementById(canvasId);
   if (!canvas) return;
   const W = canvas.width, H = canvas.height;
@@ -19,14 +20,14 @@ function drawKnobGeneric(canvasId, value, dbMin, dbMax, dbOutId, fmtDb) {
   ctx.strokeStyle = 'rgba(255,255,255,0.08)';
   ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.stroke();
   const grad = ctx.createLinearGradient(cx - r, cy, cx + r, cy);
-  grad.addColorStop(0, '#5C0E0E'); grad.addColorStop(1, '#C9924A');
+  grad.addColorStop(0, color[0]); grad.addColorStop(1, color[1]);
   ctx.beginPath();
   ctx.arc(cx, cy, r, 0.75 * Math.PI, (0.75 + (value / 100) * 1.5) * Math.PI);
   ctx.strokeStyle = grad; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.stroke();
   const angle = (0.75 + (value / 100) * 1.5) * Math.PI;
   ctx.beginPath();
   ctx.arc(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r, lw * 0.7, 0, Math.PI * 2);
-  ctx.fillStyle = '#E8B870'; ctx.fill();
+  ctx.fillStyle = color[2]; ctx.fill();
   ctx.beginPath();
   ctx.arc(cx, cy, r * 0.42, 0, Math.PI * 2);
   ctx.fillStyle = '#1A1008'; ctx.fill();
@@ -40,6 +41,7 @@ function drawKnobBass(value)   { drawKnobGeneric('knob-bass-canvas',   value, -1
 function drawKnobTreble(value) { drawKnobGeneric('knob-treble-canvas', value, -10, 10, 'treble-db', v => (v > 0 ? '+' : '') + v.toFixed(1) + ' dB'); }
 
 function aplicarKnob(tipo, value) {
+  if (tipo.startsWith('pra-')) return Practica.perilla(tipo.slice(4), value); // las de clases y prácticas van aparte
   if (tipo === 'vol') {
     knobValue = value; drawKnobVol(value);
     if (gainNode) gainNode.gain.value = value / 100;

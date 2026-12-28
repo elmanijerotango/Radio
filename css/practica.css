@@ -17,3 +17,4 @@
 .pra-busca { display: grid; gap: 6px; } .pra-h { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--lin); } .pra-h p { overflow-wrap: anywhere; line-height: 1.3; } .pra-h small { display: block; font-size: 14px; color: var(--sua); } .pra .pra-h .bt { min-height: 44px; padding: 0 14px; font-size: 15px; }
 #pra-tit { font-size: clamp(27px, 6.6vw, 44px); }
 .pra input[type=search] { background: #0a1915; }
+.pra-per { padding: 16px 12px 10px; border: 1px solid var(--lin); border-radius: 16px; background: var(--card); text-align: center; } .pra-per .knobs-row { margin-bottom: 24px; } .pra-per .knob-label { font-size: 13px; color: var(--sua); } .pra-per .knob-db { font-size: 13px; color: var(--ink); } .pra-per .knob-container canvas.agarrada { background: #86e6c422; }

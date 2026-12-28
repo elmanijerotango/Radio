@@ -11,7 +11,7 @@ const Practica = (function () {
     movida: { n: 'Movida', d: 'D’Arienzo, Biagi, Tanturi. Con ritmo.', o: 'mmwvmxmmwmvx' }
   };
   const TIEMPOS = [[60, '1 hora'], [90, '1 hora y media'], [120, '2 horas'], [180, '3 horas']];
-  const el = new Audio(); el.preload = 'auto';
+  const el = new Audio(); el.preload = 'auto'; el.crossOrigin = 'anonymous';
   let raiz = null, datos = null, dentro = false, plan = [], i = -1, sonando = false, bajados = {}, bajando = false, fallos = 0, pedido = 0, repetir = false, todos = null, leyendo = '', carpetaVieja = false;
   let gusto = leer('pra_gusto') || { min: 90, estilo: 'variada', cor: true }; if (!gusto.de) gusto.de = 'manijero'; let nada = 0, noVan = leer('pra_novan') || {};
 
@@ -70,6 +70,43 @@ const Practica = (function () {
     i = 0;
   }
 
+  // ── Perillas ── El volumen va directo. Graves y agudos pasan por el ecualizador, que se arma recién cuando hace falta:
+  // sin él, el teléfono aguanta mejor con la pantalla apagada
+  const PLANO = { vol: 85, bass: 50, treble: 50 };
+  let per = Object.assign({}, PLANO, leer('pra_per')), eco = null, base = 1;
+  const sinVolumen = (() => { const a = new Audio(); a.volume = .5; return a.volume !== .5; })(); // el iPhone no deja tocar el volumen de otra forma
+  const db = v => (v - 50) / 5;
+  function nivel(v) {
+    base = v; const f = v * per.vol / 100;
+    if (eco) { el.volume = 1; const g = Math.max(0, db(per.bass)), a = Math.max(0, db(per.treble)); eco.g.gain.value = f * Math.pow(10, -(g * .6 + a * .35) / 20); } else el.volume = f;
+  }
+  function ecualizador() {
+    const falta = per.bass !== 50 || per.treble !== 50 || (sinVolumen && per.vol !== PLANO.vol);
+    if (!eco && falta && plan.length) {
+      try {
+        const c = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'playback' }), F = (t, h) => { const f = c.createBiquadFilter(); f.type = t; f.frequency.value = h; return f; };
+        eco = { c, b: F('lowshelf', 200), t: F('highshelf', 4000), g: c.createGain(), l: c.createDynamicsCompressor() };
+        eco.l.threshold.value = -3; eco.l.knee.value = 2; eco.l.ratio.value = 20; eco.l.attack.value = .002; eco.l.release.value = .2;
+        c.createMediaElementSource(el).connect(eco.b); eco.b.connect(eco.t); eco.t.connect(eco.g); eco.g.connect(eco.l); eco.l.connect(c.destination);
+        c.addEventListener('statechange', () => { if (sonando && c.state !== 'running') c.resume().catch(() => {}); });
+      } catch (e) { eco = null; }
+    }
+    if (eco) { eco.b.gain.value = db(per.bass); eco.t.gain.value = db(per.treble); if (sonando && eco.c.state !== 'running') eco.c.resume().catch(() => {}); }
+    nivel(base);
+  }
+  let cajaPer = null;
+  const VERDE = ['#0f6b52', '#86e6c4', '#c9f7e6'], signo = v => (v > 0 ? '+' : '') + v.toFixed(0) + ' dB';
+  function dibujarPer() {
+    drawKnobGeneric('pra-kv', per.vol, 0, 100, 'pra-kvt', v => Math.round(v) + '%', VERDE); drawKnobGeneric('pra-kb', per.bass, -10, 10, 'pra-kbt', signo, VERDE); drawKnobGeneric('pra-kt', per.treble, -10, 10, 'pra-ktt', signo, VERDE);
+    const b = $('[data-h=plano]'); if (b) b.hidden = per.bass === 50 && per.treble === 50;
+  }
+  function perilla(q, v) { if (q !== 'vol' && Math.abs(v - 50) < 2.5) v = 50; per[q] = Math.round(v); anotar('pra_per', per); dibujarPer(); ecualizador(); }
+  function ponerPer() { // las mismas tres perillas se mudan de una pantalla a la otra
+    const h = $('#pra-per'); if (!h) return; const nueva = !cajaPer;
+    if (nueva) { cajaPer = document.createElement('div'); const k = (id, n) => '<div class="knob-wrap"><div class="knob-label">' + n + '</div><div class="knob-container"><canvas id="' + id + '" tabindex="0" role="slider" aria-label="' + n + '" aria-valuemin="0" aria-valuemax="100" width="84" height="84"></canvas><div class="knob-db" id="' + id + 't"></div></div></div>'; cajaPer.innerHTML = '<div class="knobs-row">' + k('pra-kv', 'Volumen') + k('pra-kb', 'Graves') + k('pra-kt', 'Agudos') + '</div><button class="mal" data-h="plano" hidden>Volver al sonido original</button>'; }
+    h.append(cajaPer); if (nueva) { bindKnob('pra-kv', 'pra-vol', () => per.vol); bindKnob('pra-kb', 'pra-bass', () => per.bass); bindKnob('pra-kt', 'pra-treble', () => per.treble); } dibujarPer();
+  }
+
   // ── Sonido ──
   async function bajar() {
     if (bajando) return; bajando = true;
@@ -88,9 +125,9 @@ const Practica = (function () {
   function suyo(u) { const f = !bajados[u] && Biblioteca.archivo(u); if (f) bajados[u] = URL.createObjectURL(f); }
   function poner(k, desde) {
     i = k; const t = plan[i]; if (!t) return terminar(true);
-    if (t.mia) suyo(t.u); pedido++; el.volume = t.v; el.src = bajados[t.u] || t.u; if (desde) el.currentTime = desde;
-    tocar(); guardar(); pintar(); setTimeout(bajar, bajados[t.u] ? 0 : 4000);
-    if (t.mia && !t.med && Biblioteca.archivo(t.u)) { t.med = 1; const mio = pedido; Biblioteca.volumen(Biblioteca.archivo(t.u)).then(m => { t.v = m.v; if (mio === pedido && !t.cor) el.volume = m.v; }).catch(() => {}); }
+    if (t.mia) suyo(t.u); pedido++; nivel(t.v); el.src = bajados[t.u] || t.u; if (desde) el.currentTime = desde;
+    ecualizador(); tocar(); guardar(); pintar(); setTimeout(bajar, bajados[t.u] ? 0 : 4000);
+    if (t.mia && !t.med && Biblioteca.archivo(t.u)) { t.med = 1; const mio = pedido; Biblioteca.volumen(Biblioteca.archivo(t.u)).then(m => { t.v = m.v; if (mio === pedido && !t.cor) nivel(m.v); }).catch(() => {}); }
     if (!t.cor) { const y = (leer('pra_ya') || []).filter(x => x !== t.id).concat(t.id).slice(-80); anotar('pra_ya', y); }
     if ('mediaSession' in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({ title: t.t, artist: t.o || 'El Manijero', album: 'El Manijero Tango DJ' });
@@ -99,7 +136,7 @@ const Practica = (function () {
   }
   function tocar() {
     if (typeof estadoPanel !== 'undefined' && estadoPanel === 'playing') dejarDeEscuchar(); // la radio se calla: no suenan las dos
-    sonando = true; const mio = pedido;
+    sonando = true; const mio = pedido; if (eco && eco.c.state !== 'running') eco.c.resume().catch(() => {});
     const p = el.play(); if (p) p.then(() => { fallos = 0; }).catch(e => { if (mio !== pedido) return; if (e.name === 'NotAllowedError') { sonando = false; estado(); } });
     estado();
   }
@@ -141,7 +178,7 @@ const Practica = (function () {
   let marca = 0;
   el.addEventListener('timeupdate', () => {
     const t = plan[i]; if (!t) return;
-    if (t.cor) { const q = CORTINA_SEG - el.currentTime; el.volume = Math.max(0, Math.min(t.v, t.v * q / 4)); if (q <= 0) return saltear(); }
+    if (t.cor) { const q = CORTINA_SEG - el.currentTime; nivel(Math.max(0, Math.min(t.v, t.v * q / 4))); if (q <= 0) return saltear(); }
     if (Date.now() - marca > 5000) { marca = Date.now(); guardar(); }
     if (dentro && $('.pra-barra i')) { const d = t.cor ? CORTINA_SEG : el.duration || t.d; $('.pra-barra i').style.transform = 'scaleX(' + Math.min(1, el.currentTime / d) + ')'; $('#pra-s').textContent = min(el.currentTime); $('#pra-q').textContent = falta(); }
   });
@@ -191,9 +228,9 @@ const Practica = (function () {
     const T = {}; plan.slice(i + 1).forEach(x => { if (!x.cor) (T[x.n] = T[x.n] || []).push(x); });
     const clase = x => x.ult ? 'Para cerrar' : x.e === 'x' ? 'Milongas' : x.e === 'w' ? 'Valses' : 'Tangos', de = plan.filter(x => x.n === t.n && !x.cor);
     $('#pra-c').innerHTML = '<div class="pra-ya"><p class="tip">' + (t.cor ? 'Cambio de pareja' : t.suelto ? 'Lo elegiste vos' : t.ult ? 'El último tango' : clase(t) + ', ' + (de.indexOf(t) + 1) + ' de ' + de.length) + '</p><h3>' + esc(t.cor ? 'Cortina' : t.t) + '</h3><p class="pra-o">' + (t.cor ? 'Ya viene ' + esc((plan[i + 1] || {}).o || '') : esc(t.o)) + '</p><div class="pra-barra"><i></i></div><div class="pra-t"><span id="pra-s">' + min(el.currentTime || 0) + '</span><span id="pra-q">' + falta() + '</span></div>'
-      + '<div class="pra-bs"><button class="bt" data-h="pausa" id="pra-p"></button><button class="bt dos" data-h="saltear">Saltear</button><button class="bt dos" data-h="tanda">Cambiar la tanda</button><button class="bt dos" data-h="repite" aria-pressed="' + repetir + '">Repetir este</button><button class="bt dos pra-an" data-h="nova"' + (t.cor ? ' disabled' : '') + '>No me sirve, que no suene más</button></div></div>' + '<h3>Buscar un tango</h3>' + buscador()
+      + '<div class="pra-bs"><button class="bt" data-h="pausa" id="pra-p"></button><button class="bt dos" data-h="saltear">Saltear</button><button class="bt dos" data-h="tanda">Cambiar la tanda</button><button class="bt dos" data-h="repite" aria-pressed="' + repetir + '">Repetir este</button><button class="bt dos pra-an" data-h="nova"' + (t.cor ? ' disabled' : '') + '>No me sirve, que no suene más</button></div></div>' + '<div id="pra-per" class="pra-per"></div><h3>Buscar un tango</h3>' + buscador()
       + '<h3>Lo que viene</h3><ol class="pra-l">' + Object.values(T).map(l => '<li><b>' + esc(l.every(x => x.o === l[0].o) ? l[0].o : 'Varias orquestas') + '</b><span>' + clase(l[0]) + '</span><p>' + l.map(x => esc(x.t)).join(', ') + '</p></li>').join('') + '</ol><button class="mal" data-h="fin">Terminar</button>';
-    estado();
+    ponerPer(); estado();
   }
   function estado() { puerta(); const b = raiz && $('#pra-p'); if (b) b.textContent = sonando ? 'Pausar' : 'Seguir'; }
   function puerta() { const b = document.getElementById('pra-abrir'); if (b) b.textContent = plan.length ? (sonando ? 'Está sonando: ver' : 'Seguir donde estaba') : 'Para clases y prácticas'; }
@@ -207,6 +244,7 @@ const Practica = (function () {
       cerrar, pausa: () => sonando ? pausar() : tocar(), saltear, tanda: noEstaTanda, nova: noVa, fin: () => { terminar(); raiz.scrollTop = 0; },
       empezar: () => { gusto.cor = $('#pra-cor').checked; anotar('pra_gusto', gusto); if (!mia() && !datos) return; armar(); if (!plan.length) { mostrarToast('No alcanzan los temas para armar tandas.'); return; } poner(0); raiz.scrollTop = 0; $('#pra-tit').focus({ preventScroll: true }); },
       carpeta: () => conBiblioteca(a => Biblioteca.abrirCarpeta(false, a)), vieja: () => conBiblioteca(a => Biblioteca.abrirCarpeta(true, a)),
+      plano: () => { per.bass = per.treble = 50; anotar('pra_per', per); dibujarPer(); ecualizador(); },
       repite: () => { repetir = !repetir; b.setAttribute('aria-pressed', repetir); },
       seguir: () => { const g = leer(LLAVE); plan = g.plan; poner(g.i, g.s); raiz.scrollTop = 0; },
       mandar: async () => { const x = 'No van para bailar:\n' + Object.values(noVan).join('\n'); try { if (navigator.share) await navigator.share({ text: x }); else { await navigator.clipboard.writeText(x); mostrarToast('Lista copiada. Pegala en un mensaje.'); } } catch (er) {} },
@@ -231,5 +269,5 @@ const Practica = (function () {
   // Si ponen la radio, la práctica se pausa
   if (typeof escuchar === 'function') { const antes = window.escuchar; window.escuchar = function () { pausar(); return antes.apply(this, arguments); }; }
   if (location.hash === '#practicar') { history.replaceState(null, '', location.pathname + location.search); addEventListener('DOMContentLoaded', abrir); }
-  return { abrir, pausar, _: () => ({ plan, i, sonando, bajados, el }) };
+  return { abrir, pausar, perilla, _: () => ({ plan, i, sonando, bajados, el, eco, per }) };
 })();
