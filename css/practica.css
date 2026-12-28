@@ -1,0 +1,14 @@
+/* El Manijero · Para practicar. Usa la base de la guía (.gu) con el verde de Tango DJ */
+#practica { position: fixed; inset: 0; z-index: 40; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); }
+.gu.pra { --bg: #06120e; --card: #0d1f19; --alto: #143027; --lin: #24493d; --rojo: #0f6b52; --oro: #86e6c4; --sua: #a9c4b8; }
+.pra .an { max-width: 760px; } .pra #pra-c { display: grid; gap: 14px; margin-top: 8px; } .pra #pra-c > h3 { font-size: 22px; margin-top: 10px; } .pra #pra-tit:focus { outline: 0; }
+.pra-g { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; } @media (min-width: 620px) { .pra-g { grid-template-columns: repeat(4, 1fr); } .pra-g.tres { grid-template-columns: repeat(3, 1fr); } } @media (max-width: 619px) { .pra-g.tres { grid-template-columns: 1fr; } }
+.pra .pra-op { min-height: 54px; padding: 12px 14px; border: 1px solid var(--lin); border-radius: 12px; background: var(--card); font-size: 17px; font-weight: 600; text-align: left; } .pra .pra-op small { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; color: var(--sua); }
+.pra .pra-op[aria-pressed=true] { background: var(--rojo); border-color: var(--oro); color: #fff; } .pra .pra-op[aria-pressed=true] small { color: #dff5ec; }
+.pra .pra-dale { min-height: 60px; font-size: 19px; border-radius: 30px; }
+.pra-sigue, .pra-no { padding: 14px; border: 1px solid var(--lin); border-radius: 12px; display: grid; gap: 10px; }
+.pra-ya { display: grid; gap: 8px; padding: 20px; border: 1px solid var(--lin); border-radius: 16px; background: var(--card); } .pra .pra-ya h3 { font-size: clamp(30px, 8vw, 46px); overflow-wrap: anywhere; } .pra .pra-o { font-size: 19px; }
+.pra-barra { height: 6px; border-radius: 3px; background: var(--alto); overflow: hidden; margin-top: 8px; } .pra-barra i { display: block; height: 100%; background: var(--oro); transform: scaleX(0); transform-origin: left; }
+.pra-t { display: flex; justify-content: space-between; font-size: 15px; color: var(--sua); font-variant-numeric: tabular-nums; }
+.pra-bs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; } .pra .pra-bs .bt { min-height: 54px; padding: 0 10px; }
+.pra-l { list-style: none; margin: 0; padding: 0; } .pra-l li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--lin); } .pra-l span { color: var(--sua); font-size: 14px; } .pra .pra-l p { grid-column: 1 / -1; color: var(--sua); font-size: 15px; line-height: 1.4; }

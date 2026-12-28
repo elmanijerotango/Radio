@@ -215,7 +215,7 @@ const Guia = (function () {
   const min = s => Math.floor(s / 60) + ':' + String(Math.round(s) % 60).padStart(2, '0');
   const uno = new Audio(); let paroRadio = false, sonandoB = null; uno.preload = 'none';
   // La radio espera mientras se mira un video o se escucha un tema, y vuelve sola al cerrar
-  function callarRadio() { if (estadoPanel === 'playing') { paroRadio = true; dejarDeEscuchar(); } }
+  function callarRadio() { if (typeof Practica !== 'undefined') Practica.pausar(); if (estadoPanel === 'playing') { paroRadio = true; dejarDeEscuchar(); } }
   function pararTema() { uno.pause(); if (sonandoB) sonandoB.setAttribute('aria-pressed', 'false'); sonandoB = null; }
   function callar() { pararTema(); $('#gu-fc').querySelectorAll('iframe').forEach(f => f.remove()); if (paroRadio && !raiz.querySelector('dialog[open]')) { paroRadio = false; if (estadoPanel !== 'playing') escuchar(); } }
   uno.addEventListener('ended', () => { const s = sonandoB && sonandoB.closest('.tm').nextElementSibling; pararTema(); if (s && s.querySelector('[data-tema]')) s.querySelector('[data-tema]').click(); });
