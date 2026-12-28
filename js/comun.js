@@ -1,5 +1,12 @@
 /* El Manijero · utilidades: textos, horas, avisos */
 
+/* Discos que en la planilla figuran como si fueran la orquesta, y con el género mal cargado */
+const DISCOS_FIERRO = /^(2001 - Envasado en origen|2003 - Destruccion Masiva|2004 - Vivo en Europa|2006 - Mucha Mierda)$/;
+function corregirTema(orq, titulo, genero) {
+  if (!DISCOS_FIERRO.test(orq)) return [orq, genero];
+  return ['Orquesta Típica Fernández Fierro', /^taquito militar/i.test(titulo) ? 'Milonga' : 'Tango'];
+}
+
 function esCortina(t) { return String(t.G || '').trim().toLowerCase() === 'cortina'; }
 function fmt(seg) { const s = Math.max(0, Math.floor(seg)); return Math.floor(s / 60) + ':' + (s % 60).toString().padStart(2, '0'); }
 function setEl(id, val) { const el = document.getElementById(id); if (el) el.textContent = val; }

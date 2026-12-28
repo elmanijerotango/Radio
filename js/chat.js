@@ -57,7 +57,10 @@ function abrirPedirTema() {
     .then(r => r.json())
     .then(function (d) {
       if (!Array.isArray(d)) throw new Error('catálogo');
-      catalogo = d.map(t => ({ id: t[0], t: t[1], o: t[2], g: t[3], b: sinTildes(t[1] + ' ' + t[2] + ' ' + t[3]) }));
+      catalogo = d.map(function (t) {
+        const [o, g] = corregirTema(t[2], t[1], t[3]);
+        return { id: t[0], t: t[1], o, g, b: sinTildes(t[1] + ' ' + o + ' ' + g) };
+      });
       buscarPedido();
     })
     .catch(function () { avisoPedido('No se pudo cargar la lista. Cerrá y probá de nuevo.'); });

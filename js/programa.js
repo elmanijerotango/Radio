@@ -22,7 +22,7 @@ async function consultar() {
     const dif = d.ahora - (salida + Date.now()) / 2;
     if (!prog.length || Math.abs(dif - relojDif) > 2500) relojDif = dif;
     const primera = !prog.length;
-    prog = d.prog || [];
+    prog = (d.prog || []).map(x => { const [O, G] = corregirTema(x.O, x.T, x.G); return Object.assign(x, { O, G }); });
     oyentes = d.oy || 0;
     escuchas = { dia: d.h24 || 0, semana: d.d7 || 0 };
     pintarOyentes();
