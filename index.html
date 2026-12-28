@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>El Manijero Radio · Tango 24hs</title>
+  <title>Estudio Tango · Radio de tango 24 hs, milongas, orquestas y música para clases</title>
+  <meta name="description" content="Radio de tango las 24 horas, guía mundial de milongas, orquestas para contratar y tandas listas para clases y prácticas. La música la maneja El Manijero.">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Estudio Tango"><meta property="og:title" content="Estudio Tango">
+  <meta property="og:description" content="Radio 24 hs, milongas, orquestas y tandas para clases y prácticas. La música la maneja El Manijero.">
+  <meta property="og:image" content="https://elmanijerotango.github.io/Radio/img/compartir.jpg"><meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icono.png"><link rel="apple-touch-icon" href="img/icono.png"><meta name="theme-color" content="#140907">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/radio.css?v=41">
+  <link rel="stylesheet" href="css/radio.css?v=42">
   <link rel="stylesheet" href="css/guia.css?v=3">
-  <link rel="stylesheet" href="css/practica.css?v=3">
+  <link rel="stylesheet" href="css/practica.css?v=4">
 </head>
 <body>
 
@@ -35,13 +40,7 @@
     <!-- ═══════════════ BARRA: siempre a la vista -->
     <header class="topbar">
       <div class="topbar-left">
-        <img src="https://res.cloudinary.com/dwgwbdtud/image/upload/v1781838389/zcl7vri8xmrryanv6s2l.png"
-          alt="El Manijero" class="logo-img"
-          onerror="this.style.display='none';document.getElementById('logo-fallback').style.display='flex';" />
-        <div class="logo-fallback" id="logo-fallback" style="display:none">
-          <span class="logo-text">El <span class="logo-accent">Manijero</span></span>
-          <span class="logo-sub">RADIO · TANGO 24HS</span>
-        </div>
+        <div class="marca" role="img" aria-label="Estudio Tango, con El Manijero"><img src="img/manijero.png" alt=""><span><b>Estudio</b><b>Tango</b></span></div>
         <!-- Badge EN VIVO pegado al logo, mismo nivel, visible siempre (mobile y desktop) -->
         <div class="live-badge live-badge-inline" id="live-badge-inline">
           <div class="live-dot" style="background:#555;animation:none;box-shadow:none;"></div>
@@ -50,7 +49,7 @@
       </div>
 
       <div class="topbar-center">
-        <h1 class="evento-nombre" id="evento-nombre">El Manijero Radio</h1>
+        <h1 class="evento-nombre" id="evento-nombre">Estudio Tango Radio</h1>
         <div class="evento-meta">
           <span id="evento-fecha">—</span>
           <span class="sep-dot">·</span>
@@ -66,7 +65,7 @@
         <button type="button" class="acceso" data-ir="radio">Radio</button>
         <button type="button" class="acceso" data-ir="guia">Guía</button>
         <button type="button" class="acceso" data-ir="orquestas">Orquestas</button>
-        <button type="button" class="acceso" data-ir="tdj">Tango DJ</button>
+        <button type="button" class="acceso" data-ir="tdj">El Manijero</button>
       </nav>
     </header>
 
@@ -80,6 +79,7 @@
           <svg class="ti" aria-hidden="true"><use href="#i-player-play"></use></svg> <span>Escuchar</span>
         </button>
         <div id="carga-estado" class="carga-estado" style="display:none"></div>
+        <p class="maneja">En la música, <b>El Manijero</b></p>
         <button type="button" class="ahora-corto" id="ahora-corto" data-ir="sonando" hidden></button>
       </div>
     </div>
@@ -133,7 +133,7 @@
               <div class="album-spinning-ring"></div>
             </div>
             <div class="now-details">
-              <div class="now-track" id="now-name">El Manijero Radio</div>
+              <div class="now-track" id="now-name">Estudio Tango Radio</div>
               <div class="now-orq"   id="now-orq">Conectando con la señal…</div>
               <div class="now-year"  id="now-year">—</div>
               <div id="now-dedic" class="now-dedic" style="display:none"></div>
@@ -269,8 +269,8 @@
       </section>
       <section class="panel" data-parada="tdj">
         <div class="card card-pronto">
-          <h2 class="titulo">Tango DJ</h2>
-          <p>Tandas como en la milonga, siempre distintas. Con nuestra música o con la tuya.</p>
+          <div class="casa"><img src="img/manijero.png" alt=""><h2 class="titulo">El Manijero<small>Tango DJ de la casa</small></h2></div>
+          <p>¿Das clases o una práctica? Yo te paso la música: tandas como en la milonga, siempre distintas. Con mis tangos o con los tuyos.</p>
           <div class="puerta-bs"><button type="button" id="pra-abrir">Para clases y prácticas</button></div>
         </div>
       </section>
@@ -323,18 +323,18 @@
   <script src="js/comun.js?v=38"></script>
   <script src="js/perillas.js?v=42"></script>
   <script src="js/sonido.js?v=40"></script>
-  <script src="js/audio.js?v=40"></script>
+  <script src="js/audio.js?v=41"></script>
   <script src="js/transmision.js?v=40"></script>
   <script src="js/programa.js?v=38"></script>
   <script src="js/pantalla.js?v=40"></script>
-  <script src="js/copiloto.js?v=30"></script>
-  <script src="js/recorrido.js?v=41"></script>
+  <script src="js/copiloto.js?v=31"></script>
+  <script src="js/recorrido.js?v=42"></script>
   <script src="js/chat.js?v=38"></script>
-  <script src="js/guia.js?v=5"></script>
+  <script src="js/guia.js?v=6"></script>
   <script src="js/biblioteca.js?v=2"></script>
-  <script src="js/practica.js?v=3"></script>
+  <script src="js/practica.js?v=4"></script>
   <script src="js/inicio.js?v=30"></script>
-  <script type="module" src="js/escenario.js?v=41"></script>
+  <script type="module" src="js/escenario.js?v=42"></script>
 
 </body>
 </html>

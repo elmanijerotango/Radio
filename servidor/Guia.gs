@@ -111,7 +111,7 @@ function guCodigo(b) {
   if (MailApp.getRemainingDailyQuota() < 2) return { ok: false, msj: 'Por hoy se nos terminaron los envíos de mail. Probá de nuevo mañana.' };
   const cod = String(parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 12), 16) % 1000000).padStart(6, '0');
   MailApp.sendEmail({
-    to: mail, name: 'El Manijero', subject: cod + ' es tu código de El Manijero',
+    to: mail, name: 'Estudio Tango', subject: cod + ' es tu código de Estudio Tango',
     body: 'Tu código es ' + cod + '\n\nVence en 15 minutos. Si no lo pediste, no hagas nada.',
     htmlBody: guCarta('Tu código', '<p style="font-size:38px;font-weight:bold;letter-spacing:8px;margin:18px 0;color:#8b1a1a">' + cod + '</p><p>Ponelo en la web para ' + (entra ? 'entrar a tus publicaciones' : 'que salga tu publicación') + '. Vence en 15 minutos.</p><p style="color:#6a574c;font-size:14px">Si no lo pediste, no hagas nada.</p>')
   });
@@ -224,9 +224,9 @@ function guPublicar(b) {
   try {
     const link = GU_WEB + '#editar=' + x.ID + '.' + llave, e = guEsc;
     MailApp.sendEmail({
-      to: mail, name: 'El Manijero', subject: (x.Tipo === 'o' ? 'Ya está publicada: ' : 'Ya está en la guía: ') + x.Nombre,
-      body: 'Hola, ' + de + ':\n\n' + x.Nombre + ' ya está en El Manijero.\n\nPara editarla o borrarla: ' + link + '\n\nEse link es solo tuyo: no reenvíes este mail.',
-      htmlBody: guCarta(x.Tipo === 'o' ? 'Tu orquesta ya está en El Manijero' : 'Tu publicación ya está en la guía', '<p>Hola, ' + e(de) + ':</p><p style="font-size:24px;font-weight:bold;margin:14px 0 4px">' + e(x.Nombre) + '</p><p style="margin-top:0">' + e([x.Lugar, x.Ciudad].filter(String).join(', ')) + '</p><p>Ya la puede ver todo el mundo. Si cambia algo, tocá el botón y lo corregís vos.</p><p style="margin:22px 0"><a href="' + link + '" style="background:#a32020;color:#ffffff;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:bold;display:inline-block">Editar o borrar</a></p><p style="color:#6a574c;font-size:14px">El botón es solo tuyo: no reenvíes este mail. Si lo perdés, entrá a la web y tocá “Mis publicaciones”.</p>')
+      to: mail, name: 'Estudio Tango', subject: (x.Tipo === 'o' ? 'Ya está publicada: ' : 'Ya está en la guía: ') + x.Nombre,
+      body: 'Hola, ' + de + ':\n\n' + x.Nombre + ' ya está en Estudio Tango.\n\nPara editarla o borrarla: ' + link + '\n\nEse link es solo tuyo: no reenvíes este mail.',
+      htmlBody: guCarta(x.Tipo === 'o' ? 'Tu orquesta ya está en Estudio Tango' : 'Tu publicación ya está en la guía', '<p>Hola, ' + e(de) + ':</p><p style="font-size:24px;font-weight:bold;margin:14px 0 4px">' + e(x.Nombre) + '</p><p style="margin-top:0">' + e([x.Lugar, x.Ciudad].filter(String).join(', ')) + '</p><p>Ya la puede ver todo el mundo. Si cambia algo, tocá el botón y lo corregís vos.</p><p style="margin:22px 0"><a href="' + link + '" style="background:#a32020;color:#ffffff;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:bold;display:inline-block">Editar o borrar</a></p><p style="color:#6a574c;font-size:14px">El botón es solo tuyo: no reenvíes este mail. Si lo perdés, entrá a la web y tocá “Mis publicaciones”.</p>')
     });
     aviso = true;
   } catch (e) { Logger.log(e); }
@@ -236,7 +236,7 @@ function guPublicar(b) {
 }
 function guEsc(s) { return String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'); }
 function guCarta(titulo, cuerpo) {
-  return '<div style="background:#f3e7d2;padding:24px 12px;font-family:Arial,sans-serif"><div style="max-width:480px;margin:auto;background:#ffffff;border-radius:14px;overflow:hidden;color:#241510;font-size:16px;line-height:1.5"><div style="background:#2a120b;color:#e8b870;padding:16px 22px;font-size:20px;font-weight:bold">El Manijero</div><div style="padding:22px"><p style="font-size:19px;font-weight:bold;margin:0 0 10px">' + titulo + '</p>' + cuerpo + '</div></div></div>';
+  return '<div style="background:#f3e7d2;padding:24px 12px;font-family:Arial,sans-serif"><div style="max-width:480px;margin:auto;background:#ffffff;border-radius:14px;overflow:hidden;color:#241510;font-size:16px;line-height:1.5"><div style="background:#2a120b;color:#e8b870;padding:16px 22px;font-size:20px;font-weight:bold">Estudio Tango</div><div style="padding:22px"><p style="font-size:19px;font-weight:bold;margin:0 0 10px">' + titulo + '</p>' + cuerpo + '</div></div></div>';
 }
 
 // ── Mis publicaciones y el panel ──
@@ -306,7 +306,7 @@ function guAvisar(b) {
     return { ok: true };
   });
   if (nueva && MailApp.getRemainingDailyQuota() > 25) {
-    try { MailApp.sendEmail({ to: guAdmins().join(','), name: 'El Manijero', subject: 'Avisaron algo en la guía: ' + nueva.Nombre, body: nueva.Nombre + ' (' + nueva.Ciudad + ')\n' + m + '\n\nPara mirarlo, entrá a la guía, tocá "Mis publicaciones" y poné tu mail: ' + GU_WEB + '#guia' }); } catch (e) { Logger.log(e); }
+    try { MailApp.sendEmail({ to: guAdmins().join(','), name: 'Estudio Tango', subject: 'Avisaron algo en la guía: ' + nueva.Nombre, body: nueva.Nombre + ' (' + nueva.Ciudad + ')\n' + m + '\n\nPara mirarlo, entrá a la guía, tocá "Mis publicaciones" y poné tu mail: ' + GU_WEB + '#guia' }); } catch (e) { Logger.log(e); }
   }
   return r;
 }
@@ -317,7 +317,7 @@ function guiaPreparar() {
   const it = DriveApp.getFoldersByName('El Manijero - flyers de la guía');
   if (!it.hasNext()) DriveApp.createFolder('El Manijero - flyers de la guía');
   const g = Maps.newGeocoder().geocode('Obelisco, Buenos Aires');
-  MailApp.sendEmail({ to: guAdmins().join(','), name: 'El Manijero', subject: 'La guía está lista', body: 'Los mails de la guía andan bien. Mapa: ' + g.status });
+  MailApp.sendEmail({ to: guAdmins().join(','), name: 'Estudio Tango', subject: 'La guía está lista', body: 'Los mails de la guía andan bien. Mapa: ' + g.status });
 }
 
 // Se corre a mano: pone en la radio los temas restaurados (restauracion/limpios.json: link viejo -> link limpio). Antes guarda una copia de la planilla

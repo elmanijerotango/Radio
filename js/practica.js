@@ -130,7 +130,7 @@ const Practica = (function () {
     if (t.mia && !t.med && Biblioteca.archivo(t.u)) { t.med = 1; const mio = pedido; Biblioteca.volumen(Biblioteca.archivo(t.u)).then(m => { t.v = m.v; if (mio === pedido && !t.cor) nivel(m.v); }).catch(() => {}); }
     if (!t.cor) { const y = (leer('pra_ya') || []).filter(x => x !== t.id).concat(t.id).slice(-80); anotar('pra_ya', y); }
     if ('mediaSession' in navigator) {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: t.t, artist: t.o || 'El Manijero', album: 'El Manijero Tango DJ' });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: t.t, artist: t.o || 'Estudio Tango', album: 'El Manijero, en Estudio Tango' });
       [['play', tocar], ['pause', pausar], ['nexttrack', saltear], ['previoustrack', null], ['stop', pausar]].forEach(a => { try { navigator.mediaSession.setActionHandler(a[0], a[1]); } catch (e) {} });
     }
   }
@@ -195,13 +195,13 @@ const Practica = (function () {
   function inicio(nota) {
     const g = leer(LLAVE), sigue = g && Date.now() - g.c < 43200000 && g.plan && g.plan[g.i] && g.plan.slice(g.i).every(t => !t.mia || Biblioteca.archivo(t.u)), no = Object.keys(noVan).length;
     const op = (a, v, t, d) => '<button class="pra-op" data-' + a + '="' + v + '" aria-pressed="' + (String(gusto[a]) === String(v)) + '">' + t + (d ? '<small>' + d + '</small>' : '') + '</button>';
-    $('#pra-c').innerHTML = (nota ? '<p class="tip" role="status">' + nota + '</p>' : '<p>Tandas como en la milonga, siempre distintas, con cortina para cambiar de pareja. Elegí y dale play.</p>')
+    $('#pra-c').innerHTML = (nota ? '<p class="tip" role="status">' + nota + '</p>' : '<div class="pra-yo"><img src="img/manijero.png" alt=""><p>Soy El Manijero, el tango DJ de Estudio Tango. Decime cómo la querés y yo te armo las tandas, con cortina para cambiar de pareja.</p></div>')
       + (sigue ? '<div class="pra-sigue"><p>Te quedó una por la mitad.</p><button class="bt oro" data-h="seguir">Seguir donde estaba</button></div>' : '')
-      + '<h3>¿Con qué música?</h3><div class="pra-g dos">' + op('de', 'manijero', 'La de El Manijero', 'Tangos elegidos para bailar') + op('de', 'mia', 'Mi biblioteca', 'Elegís tu carpeta y te armo las tandas') + '</div>' + (mia() ? suBiblioteca() : '')
+      + '<h3>¿Con qué música?</h3><div class="pra-g dos">' + op('de', 'manijero', 'Con mis tangos', 'Elegidos para bailar') + op('de', 'mia', 'Con tu biblioteca', 'Elegís tu carpeta y te armo las tandas') + '</div>' + (mia() ? suBiblioteca() : '')
       + '<h3>¿Cuánto dura?</h3><div class="pra-g">' + TIEMPOS.map(t => op('min', t[0], t[1])).join('') + '</div><h3>¿Cómo la querés?</h3><div class="pra-g tres">' + Object.keys(ESTILOS).map(k => op('estilo', k, ESTILOS[k].n, ESTILOS[k].d)).join('') + '</div>'
       + '<label class="ck"><input type="checkbox" id="pra-cor"' + (gusto.cor ? ' checked' : '') + '>Con cortina entre las tandas, para cambiar de pareja</label><button class="bt pra-dale" data-h="empezar"' + (mia() && Biblioteca.temas().length < 8 ? ' disabled' : '') + '>Armar y empezar</button>'
       + '<h3>¿Buscás uno en particular?</h3>' + buscador()
-      + (no ? '<div class="pra-no"><p class="nota">' + (no === 1 ? 'Marcaste un tema que no va.' : 'Marcaste ' + no + ' temas que no van.') + '</p><div class="bs"><button class="bt dos" data-h="mandar">Mandarle la lista a El Manijero</button><button class="bt dos" data-h="olvidar">Que vuelvan a sonar</button></div></div>' : '');
+      + (no ? '<div class="pra-no"><p class="nota">' + (no === 1 ? 'Marcaste un tema que no va.' : 'Marcaste ' + no + ' temas que no van.') + '</p><div class="bs"><button class="bt dos" data-h="mandar">Mandar la lista</button><button class="bt dos" data-h="olvidar">Que vuelvan a sonar</button></div></div>' : '');
   }
   function suBiblioteca() {
     const l = Biblioteca.temas(), c = k => l.filter(t => k.includes(t.e)).length, compu = 'webkitdirectory' in document.createElement('input') && !/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);

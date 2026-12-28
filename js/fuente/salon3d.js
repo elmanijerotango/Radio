@@ -170,7 +170,7 @@ export async function crear(caja, avance) {
     g.fillStyle = '#7d1414'; g.fillRect(0, 0, 1024, 1024); g.translate(512, 512);
     const R = 512 * .052 / .15 ; // radio de la etiqueta dentro de la textura
     g.strokeStyle = '#e8b870'; g.lineWidth = 3; g.beginPath(); g.arc(0, 0, R * .93, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, R * .2, 0, 7); g.stroke();
-    g.fillStyle = '#f0cf90'; g.textAlign = 'center'; g.font = '700 30px "Playfair Display", Georgia, serif'; g.fillText('El Manijero', 0, -R * .42);
+    g.fillStyle = '#f0cf90'; g.textAlign = 'center'; g.font = '700 30px "Playfair Display", Georgia, serif'; g.fillText('Estudio Tango', 0, -R * .42);
     g.font = '500 19px Oswald, sans-serif'; g.fillText('T A N G O   D J', 0, R * .50); g.font = '400 13px Oswald, sans-serif'; g.fillText('33 ⅓ RPM', 0, R * .72); g.fillText('LADO A', -R * .55, 5); g.fillText('ESTÉREO', R * .56, 5);
     const t = new T.CanvasTexture(c); t.anisotropy = aniso; return t;
   }

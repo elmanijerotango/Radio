@@ -18,3 +18,4 @@
 #pra-tit { font-size: clamp(27px, 6.6vw, 44px); }
 .pra input[type=search] { background: #0a1915; }
 .pra-per { padding: 16px 12px 10px; border: 1px solid var(--lin); border-radius: 16px; background: var(--card); text-align: center; } .pra-per .knobs-row { margin-bottom: 24px; } .pra-per .knob-label { font-size: 13px; color: var(--sua); } .pra-per .knob-db { font-size: 13px; color: var(--ink); } .pra-per .knob-container canvas.agarrada { background: #86e6c422; }
+.pra-yo { display: flex; gap: 14px; align-items: center; } .pra-yo img { height: 62px; width: auto; flex: none; }
