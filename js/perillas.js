@@ -7,7 +7,7 @@ let trebleValue  = 50;
 let knobDragging = null;
 
 function drawKnobGeneric(canvasId, value, dbMin, dbMax, dbOutId, fmtDb, color) { // color: [arranque, final, punto, centro, fondo del aro]
-  color = color || ['#7d1717', '#c9802a', '#7d1717', '#fffaf0', '#e0c99f'];
+  color = color || ['#e08a2e', '#ffd994', '#fff3d6', '#f3d9a4', 'rgba(0,0,0,.38)'];
   const canvas = document.getElementById(canvasId);
   if (!canvas) return;
   const W = canvas.width, H = canvas.height;

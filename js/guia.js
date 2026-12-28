@@ -482,10 +482,10 @@ const Guia = (function () {
     const S = d3.select(cv).call(z), pide = () => { r = r || requestAnimationFrame(() => { r = 0; dibujar(); }); }, va = (f, a, ms) => (quieto ? S : S.transition().duration(ms || 700)).call(f, a);
     function dibujar() {
       const d = devicePixelRatio || 1, b = base() * t.k / 1000;
-      cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.setTransform(b * d, 0, 0, b * d, t.x * d, t.y * d); cx.lineWidth = .8 / b; cx.strokeStyle = '#b79a6e';
-      P.forEach(p => { cx.fillStyle = p.hay ? '#e2a27c' : '#f4e7cb'; cx.fill(p.t); cx.stroke(p.t); });
+      cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); cx.setTransform(b * d, 0, 0, b * d, t.x * d, t.y * d); cx.lineWidth = .8 / b; cx.strokeStyle = '#573508';
+      P.forEach(p => { cx.fillStyle = p.hay ? '#c4602e' : '#c4964c'; cx.fill(p.t); cx.stroke(p.t); });
       cx.setTransform(d, 0, 0, d, 0, 0); const [x, y] = pt(yo);
-      if (+F.km) { const R = +F.km / 40075 * base() * t.k / Math.cos(yo.y * Math.PI / 180); cx.beginPath(); cx.arc(x, y, R, 0, 7); cx.fillStyle = '#a3202018'; cx.fill(); cx.strokeStyle = '#a32020'; cx.lineWidth = 1.5; cx.stroke(); }
+      if (+F.km) { const R = +F.km / 40075 * base() * t.k / Math.cos(yo.y * Math.PI / 180); cx.beginPath(); cx.arc(x, y, R, 0, 7); cx.fillStyle = '#fff3d626'; cx.fill(); cx.strokeStyle = '#fff3d6'; cx.lineWidth = 1.5; cx.stroke(); }
       cx.beginPath(); cx.arc(x, y, 5, 0, 7); cx.fillStyle = '#a32020'; cx.fill(); cx.strokeStyle = '#fff'; cx.lineWidth = 2; cx.stroke();
       poner();
     }

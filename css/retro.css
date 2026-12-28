@@ -1,0 +1,42 @@
+/* Estudio Tango · colores plenos de los años 40: bordó, mostaza, ciruela y verde botella, letra crema y filete dorado.
+   Va último: solo cambia colores. */
+.panel .card, .chat-panel-flotante, .modal-pedido-inner {
+  --fondo: #651813; --hondo: #4a0f0c; --filete: #dba24a;
+  --crema: #fff3d6; --crema2: #f6ddb0; --crema3: #ecca97; --oro: #ffc766; --oro-claro: #ffd994; --amarillo: #ffd66b; --rojo-claro: #ffb09a;
+  --border: rgba(255,206,130,.4); --border-soft: rgba(255,206,130,.24); --border-card: var(--filete); --oro-dim: rgba(255,199,102,.16); --oro-border: rgba(255,199,102,.6); --rojo-dim: rgba(255,150,120,.16); --rojo-border: rgba(255,176,154,.5); --bg-deep: var(--hondo);
+  background: var(--fondo); color: var(--crema);
+}
+body[data-seccion="guia"] .panel .card { --fondo: #6f4510; --hondo: #523108; } body[data-seccion="orquestas"] .panel .card { --fondo: #5c2342; --hondo: #43162f; --filete: #e0a3bd; } body[data-seccion="tdj"] .panel .card { --fondo: #12493a; --hondo: #0b3428; }
+/* filete doble, como los carteles viejos */
+.panel .card { border: 2px solid var(--filete); border-radius: 12px; box-shadow: inset 0 0 0 4px var(--fondo), inset 0 0 0 5px color-mix(in srgb, var(--filete) 55%, transparent), 0 8px 26px rgba(0,0,0,.45); } .card::before { display: none; }
+.panel .titulo, .panel .card-pronto .titulo { color: var(--oro-claro); }
+.modo-btn, .limpiar-btn, .pedido-tema { background: var(--hondo); border-color: rgba(255,206,130,.5); color: #fff3d6; }
+.modo-btn[aria-pressed="true"] { background: #f3d08c; border-color: #f3d08c; color: #3a120a; font-weight: 600; }
+.limpiar-btn small, .limpiar-btn span span { color: #f6ddb0; }
+.llave { background: rgba(255,226,170,.35); } .llave::after { background: #fff3d6; } .limpiar-btn[aria-pressed="true"] .llave { background: #dd9a35; }
+.chat-f-input-row input[type="text"], .modal-pedido-body input, .chat-f-usuario-wrap input { background: #fbeccb; border-color: #dba24a; color: #2a1209; }
+.chat-f-input-row input::placeholder, .modal-pedido-body input::placeholder { color: #7a5a3e; }
+.modal-pedido-body label { font-size: 13px !important; letter-spacing: .3px !important; text-transform: none !important; color: #f6ddb0 !important; }
+.ch-tango { color: #ffc4b4; } .ch-vals { color: #b9efd3; } .ch-cortina { color: #f6ddb0; border-color: rgba(255,206,130,.4); }
+.progress-bg { height: 4px; background: rgba(0,0,0,.35); } .progress-fill { height: 4px; background: linear-gradient(90deg, #e08a2e, #ffd994); }
+.chat-accion-btn, .chat-send-btn, .pedidos-espera, .meta-val, .knob-label { font-weight: 500; } .chat-send-btn { color: #ffd994; }
+.puerta-bs button { color: #fff3d6; border: 1.5px solid #f3d08c; } .puerta-bs button:first-child { background: #f3d08c; color: #33130a; font-weight: 600; }
+.accesos { background: #2b0d08; border-color: #dba24a; box-shadow: 0 4px 16px rgba(0,0,0,.4); } .acceso { color: #fbe6bd; font-weight: 500; } .acceso:hover { color: #fff; } .acceso.activo, .acceso.activo:hover { color: #fff; }
+.live-badge { background: #2b0d08; border-color: #dba24a; color: #ffd994; font-weight: 500; }
+.topbar { background: linear-gradient(rgba(20,8,5,.78), rgba(20,8,5,.5) 45%, transparent) !important; }
+.maneja, .ahora-corto { color: #fff; font-weight: 500; text-shadow: 0 0 10px #000, 0 1px 3px #000; } .maneja b { color: #ffd796; } .evento-meta { color: #fff; }
+
+/* Guía, orquestas y clases */
+.gu { --bg: #573508; --card: #6f4510; --alto: #87571a; --ink: #fff3d6; --sua: #f5dcae; --oro: #ffd077; --rojo: #a02a1a; --lin: #b98a3f; }
+.gu.orq { --bg: #471731; --card: #5c2342; --alto: #743457; --ink: #fff0ee; --sua: #f2cdd9; --oro: #ffc0d6; --rojo: #ad4577; --lin: #a3607f; }
+.gu.pra { --bg: #0c382c; --card: #12493a; --alto: #1b604d; --ink: #fff6de; --sua: #cfe6d2; --oro: #ffd077; --rojo: #a5561a; --lin: #4b8d73; }
+.gu input, .gu select, .gu textarea, .pra input[type=search] { background: #fbeccb; color: #2a1209; color-scheme: light; border-color: #dba24a; } .gu input::placeholder, .gu textarea::placeholder { color: #75563c; opacity: 1; }
+.gu .falta, .gu .mio .mot { color: #ffc9b5; } .gu .clara .falta { color: #a32020; }
+.gu .mapa { background: #33200a; } .gu .zo button { background: #573508f2; } .gu.orq .zo button { background: #471731f2; }
+.gu .mk b { border-color: #ffe2b0; }
+.gu .ops button.va, .gu .ops button:hover { color: #fff; } .gu dialog::backdrop { background: #140805c0; }
+.pra .pra-op[aria-pressed=true] small { color: #ffeccd; } .pra-yo img { box-sizing: border-box; width: 84px; height: 84px; padding: 12px; object-fit: contain; border-radius: 50%; background: #1c0c07; border: 2px solid #dba24a; }
+body.tapado .topbar { background: linear-gradient(#2b0d08 78%, #2b0d0800) !important; }
+
+/* El Manijero va siempre con su logo de cobre sobre fondo oscuro */
+.card-pronto h2.casa { margin: -1.2rem -1.3rem 14px; padding: 14px 1.3rem; background: #1c0c07; border-radius: 9px 9px 0 0; border-bottom: 2px solid #dba24a; } .card-pronto h2.casa img { display: block; height: auto; width: min(230px, 74%); }

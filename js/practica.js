@@ -95,7 +95,7 @@ const Practica = (function () {
     nivel(base);
   }
   let cajaPer = null;
-  const VERDE = ['#0f6b52', '#2a9c7b', '#0b5a44', '#fffaf0', '#cfd6bd'], signo = v => (v > 0 ? '+' : '') + v.toFixed(0) + ' dB';
+  const VERDE = ['#e08a2e', '#ffd994', '#fff3d6', '#f3d9a4', 'rgba(0,0,0,.38)'], signo = v => (v > 0 ? '+' : '') + v.toFixed(0) + ' dB';
   function dibujarPer() {
     drawKnobGeneric('pra-kv', per.vol, 0, 100, 'pra-kvt', v => Math.round(v) + '%', VERDE); drawKnobGeneric('pra-kb', per.bass, -10, 10, 'pra-kbt', signo, VERDE); drawKnobGeneric('pra-kt', per.treble, -10, 10, 'pra-ktt', signo, VERDE);
     const b = $('[data-h=plano]'); if (b) b.hidden = per.bass === 50 && per.treble === 50;
