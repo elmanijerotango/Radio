@@ -386,3 +386,17 @@ function ponerLimpios() {
   CacheService.getScriptCache().remove('rv_cat');
   Logger.log('Cambiados: ' + n + ' de ' + Object.keys(mapa).length);
 }
+
+// Se corre a mano: saca de la radio los temas que están cortados al final. No borra nada: para volver a ponerlos, SI en la columna Activo
+function sacarCortados() {
+  const ids = ['Juan_DArienzo_De_Puro_Curda', 'Juan_DArienzo_Garronero', 'Juan_DArienzo_Tango_8_30s', 'Donato_Racciatti_Murga_De_Pibes'];
+  const h = getHoja(HOJAS.DESCARGAS), v = h.getDataRange().getValues(), k = v[0].map(x => String(x).trim()), a = k.indexOf('Activo'), d = k.indexOf('ID');
+  if (a < 0 || d < 0) throw new Error('No encuentro las columnas');
+  const copia = 'DESCARGAS antes de cortados', ss = SpreadsheetApp.openById(SS_ID);
+  if (!ss.getSheetByName(copia)) h.copyTo(ss).setName(copia).hideSheet();
+  let n = 0;
+  v.forEach((f, i) => { if (i && ids.indexOf(String(f[d]).trim()) >= 0) { h.getRange(i + 1, a + 1).setValue('NO'); n++; } });
+  SpreadsheetApp.flush();
+  CacheService.getScriptCache().remove('rv_cat');
+  Logger.log('Sacados: ' + n + '. Quedan: ' + rvCatalogo().length + '. En la programación de ahora: ' + rvLeer('rv_prog', []).filter(x => ids.indexOf(x.ID) >= 0 && x.ini > Date.now()).length);
+}
