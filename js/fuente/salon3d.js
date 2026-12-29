@@ -228,11 +228,11 @@ export async function crear(caja, avance) {
   });
   cam.layers.enable(1); cam2.layers.set(0);
 
-  let ancho = 0, altoPx = 0, calidad = 1;
+  let ancho = 0, altoPx = 0, calidad = 1, nitido = false;
   function medir() {
-    const w = caja.clientWidth, h = caja.clientHeight, d = Math.min(devicePixelRatio || 1, celu ? 1.6 : 1.5) * calidad;
+    const w = caja.clientWidth, h = caja.clientHeight, dp = devicePixelRatio || 1, d = celu ? (nitido ? Math.min(dp, 2.6) : Math.max(Math.min(dp, 1.5), Math.min(dp, 2.2) * calidad)) : Math.min(dp, 1.5) * calidad;
     r.setPixelRatio(d); r.setSize(w, h, false); ancho = w; altoPx = h * d;
-    const k = Math.min(1, (celu ? 420 : 640) / Math.max(w * d, h * d) * 1.2); rt.setSize(Math.round(w * d * k), Math.round(h * d * k));
+    const k = Math.min(1, (celu ? 520 : 640) / Math.max(w * d, h * d) * 1.2); rt.setSize(Math.round(w * d * k), Math.round(h * d * k));
     comun.alto.value = 2.8; halo.material.uniforms.h.value = altoPx;
     cam.aspect = w / h;
   }
@@ -263,5 +263,5 @@ export async function crear(caja, avance) {
     r.render(esc, cam);
   }
   medir();
-  return { lienzo, medir, pose, dibujar, r, esc, cam, bajarCalidad() { if (calidad > .5) { calidad *= .8; medir(); return true; } return false; } };
+  return { lienzo, medir, pose, dibujar, r, esc, cam, enfocar(si) { if (si !== nitido) { nitido = si; vuelta = 0; medir(); } }, bajarCalidad() { if (calidad > (celu ? .7 : .5)) { calidad *= .8; medir(); return true; } return false; } };
 }

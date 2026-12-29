@@ -10,6 +10,7 @@ function drawKnobGeneric(canvasId, value, dbMin, dbMax, dbOutId, fmtDb, color) {
   color = color || ['#e08a2e', '#ffd994', '#fff3d6', '#f3d9a4', 'rgba(0,0,0,.38)'];
   const canvas = document.getElementById(canvasId);
   if (!canvas) return;
+  if (!canvas.dataset.lado) { const l = canvas.width, n = Math.max(1, Math.min(3, window.devicePixelRatio || 1)); canvas.dataset.lado = l; canvas.style.width = canvas.style.height = l + 'px'; canvas.width = canvas.height = Math.round(l * n); }   // nítida en cualquier pantalla
   const W = canvas.width, H = canvas.height;
   const ctx = canvas.getContext('2d');
   const cx = W / 2, cy = H / 2;
@@ -31,7 +32,7 @@ function drawKnobGeneric(canvasId, value, dbMin, dbMax, dbOutId, fmtDb, color) {
   ctx.beginPath();
   ctx.arc(cx, cy, r * 0.42, 0, Math.PI * 2);
   ctx.fillStyle = color[3]; ctx.fill();
-  ctx.strokeStyle = color[4]; ctx.lineWidth = 1; ctx.stroke();
+  ctx.strokeStyle = color[4]; ctx.lineWidth = W / 74; ctx.stroke();
   const db = dbMin + (value / 100) * (dbMax - dbMin);
   if (dbOutId) setEl(dbOutId, fmtDb(db));
 }

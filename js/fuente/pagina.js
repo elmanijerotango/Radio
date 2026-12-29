@@ -10,7 +10,7 @@ function conFotos() {
   foto.setAttribute('aria-hidden', 'true'); caja.append(foto);
   function traer(i) { if (!L[i]) { const f = L[i] = new Image(); f.onload = () => { f.lista = 1; ultima = null; }; f.src = 'img/viaje/' + modo + '-' + String(i).padStart(2, '0') + '.webp' + V; } return L[i]; }
   function medir() {
-    const w = caja.clientWidth, h = caja.clientHeight, m = enCelu() ? 'celu' : 'compu'; foto.width = w; foto.height = h; ultima = null;
+    const w = caja.clientWidth, h = caja.clientHeight, m = enCelu() ? 'celu' : 'compu'; const n = Math.min(devicePixelRatio || 1, 2); foto.width = Math.round(w * n); foto.height = Math.round(h * n); ultima = null; p = -1;
     if (m === modo) return; modo = m; L.length = 0; FOTOS = m === 'celu' ? 161 : FOTOS_T.length;
     // Primero salteadas y después todas, para que el viaje ande enseguida
     let q = []; [8, 4, 2, 1].forEach(s => { for (let i = 0; i < FOTOS; i += s) if (!q.includes(i)) q.push(i); });
@@ -44,9 +44,9 @@ function hay3d() {
 
 if (!hay3d()) conFotos();
 else crear(caja, function (x) { caja.style.setProperty('--carga', x); }).then(function (s) {
-  let t = Recorrido.camara(), mx = 0, my = 0, sx = 0, sy = 0, antes = 0, vivo = true, suma = 0, vistos = 0;
+  let t = Recorrido.camara(), mx = 0, my = 0, sx = 0, sy = 0, antes = 0, vivo = true, suma = 0, vistos = 0, quietos = 0;
   caja.append(s.lienzo); s.medir(); s.pose(t, 1, 0, 0); s.dibujar(0); requestAnimationFrame(() => { s.lienzo.classList.add('listo'); caja.classList.add('lista'); });
-  addEventListener('resize', s.medir);
+  addEventListener('resize', function () { s.medir(); quietos = 0; });
   s.lienzo.addEventListener('webglcontextlost', function (e) { e.preventDefault(); vivo = false; s.lienzo.remove(); conFotos(); });
   if (!quieto && !enCelu()) {   // en el celular la cámara no se mueve con la inclinación
     if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
@@ -57,10 +57,13 @@ else crear(caja, function (x) { caja.style.setProperty('--carga', x); }).then(fu
     requestAnimationFrame(cuadro);
     if (document.body.classList.contains('tapado')) return; // la guía está abierta y tapa el salón
     const meta = Recorrido.camara(), pasa = ms - antes, movil = enCelu(), mueve = Math.abs(meta - t) > (movil ? 0.00001 : 0.0008) || Math.abs(mx - sx) + Math.abs(my - sy) > 0.01;
+    // En el celular, apenas la cámara se detiene la imagen pasa a la máxima nitidez; después solo se redibuja si hay discos girando a la vista
+    if (movil && !mueve) { quietos++; if (quietos === 4) { s.enfocar(true); s.pose(t, 0, 0, 0); s.dibujar(ms); } if (quietos < 5 || t < 6.3) return; }
+    else if (movil) { quietos = 0; s.enfocar(false); }
     if (!mueve && pasa < 31) return;
     const dt = Math.min(0.1, pasa / 1000); antes = ms;
     // Si el equipo no llega, se baja un poco la definición en vez de trabarse. Si ni así alcanza en un celular, pasa a las fotos
-    if (mueve && pasa < 400) { vistos++; suma += pasa; if (vistos >= 24) { const cada = suma / vistos; if (cada > (movil ? 25 : 34) && !s.bajarCalidad() && movil && cada > 55) { vivo = false; s.lienzo.remove(); conFotos(); return; } vistos = suma = 0; } }
+    if (mueve && pasa < 400) { vistos++; suma += pasa; if (vistos >= 24) { const cada = suma / vistos; if (cada > (movil ? 25 : 34) && !s.bajarCalidad() && movil && cada > 95) { vivo = false; s.lienzo.remove(); conFotos(); return; } vistos = suma = 0; } }
     if (movil) { t = meta; s.pose(t, 0, 0, 0); s.dibujar(ms); return; }
     const k = 1 - Math.exp(-dt * 7); t += (meta - t) * k; sx += (mx - sx) * k * 0.4; sy += (my - sy) * k * 0.4;
     s.pose(t, quieto ? 0 : 1, sx, sy); s.dibujar(ms);
