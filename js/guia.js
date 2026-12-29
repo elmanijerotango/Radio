@@ -18,7 +18,7 @@ const Guia = (function () {
   const VIAJA = ['Toca en su ciudad y alrededores', 'Viaja por su país', 'Viaja por todo el mundo'];
   const MOTIVOS = ['Ya no existe o cambió', 'Los datos están mal', 'Es publicidad o un engaño'];
   // Qué campos se piden según lo que se publica
-  const CAMPOS = { agenda: 'mpstc', horas: 'mpstcf', festival: 'f', milonga: 'mp', show: 's', clase: 'c', local: 'ezildv', tienda: 'zil', precio: 'mpfstcred', lugar: 'mpfstcrezildvx', orquesta: 'o' };
+  const CAMPOS = { agenda: 'mpstc', horas: 'mpstcf', festival: 'f', milonga: 'mp', show: 's', clase: 'c', local: 'ezildv', tienda: 'zil', precio: 'mpfstcred', lugar: 'mpfstcrezildx', orquesta: 'o' };
   const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
 
   let modo = 'guia', sale = ''; // sale: filtro de las orquestas
@@ -67,7 +67,7 @@ const Guia = (function () {
     try {
       const r = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ cid: miId }, d)) });
       const j = await r.json();
-      return j.ok ? j : { ok: false, msj: j.msj || 'No se pudo hacer. Probá de nuevo en un rato.', vencio: j.vencio };
+      return j.ok ? j : { ok: false, msj: j.msj || 'No se pudo hacer. Probá de nuevo en un rato.', vencio: j.vencio, lleno: j.lleno };
     } catch (e) { return { ok: false, msj: 'No hay conexión. Probá de nuevo.' }; }
   }
   // Mientras espera, el botón lo dice y no se puede tocar dos veces
@@ -107,7 +107,7 @@ const Guia = (function () {
 <label data-v="orquesta">Link de un video tocando<input name="v1" maxlength="190" placeholder="El link de YouTube"></label><label data-v="orquesta">Otro video, si quieren<input name="v2" maxlength="190"></label>
 <label data-v="lugar">Lugar y dirección<input name="l" required maxlength="90" placeholder="Club Sur, San Martín 123"></label>
 <div class="lb elige"><label for="gu-pc">Ciudad (elegila de la lista)</label><input id="gu-pc" autocomplete="off" required placeholder="Empezá a escribir"><div class="ops" hidden></div></div>
-<label>WhatsApp de contacto, lo ve todo el mundo<input name="wa" type="tel" required maxlength="24" placeholder="+54 343 555 0100"></label><label>Instagram o web<input name="ig" maxlength="80"></label>
+<label>WhatsApp de contacto, lo ve todo el mundo<input name="wa" type="tel" required maxlength="24" placeholder="Con código de área" autocomplete="tel"></label><p class="nota" id="gu-wa" role="status"></p><label><span id="gu-lw">Instagram o web</span><input name="ig" maxlength="80"></label>
 <label>Descripción<textarea name="b" rows="3" maxlength="400"></textarea></label><p class="falta" role="alert"></p><button class="bt ppal"></button></form>
 <form class="form" data-p="mail"><p></p><label>Tu mail<input name="mail" type="email" required autocomplete="email" maxlength="80"></label><label class="solo-pub">Tu nombre<input name="de" maxlength="40" autocomplete="name"></label><p class="falta" role="alert"></p><button class="bt">Mandame el código</button><button class="bt dos solo-pub" type="button" data-h="atras">Volver</button></form>
 <form class="form" data-p="codigo"><p></p><label>Código de 6 números<input name="cod" class="cod" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code"></label><p class="nota">¿No llega? Fijate en correo no deseado.</p><p class="falta" role="alert"></p><button class="bt"></button><button class="bt dos" type="button" data-h="otro">Usar otro mail o pedir otro código</button></form>
@@ -126,11 +126,35 @@ const Guia = (function () {
     f.k.addEventListener('change', campos); f.modo.addEventListener('change', campos);
     $('#gu-fs').addEventListener('click', e => { if (e.target.closest('[data-quita]')) { e.target.closest('.una').remove(); verQuitar(); } });
     f.foto.addEventListener('change', async () => { const a = f.foto.files[0]; fotoNueva = ''; falta(''); if (a) { try { fotoNueva = await achicar(a); } catch (e) { f.foto.value = ''; falta('Esa imagen no se puede abrir. Probá con otra.'); } } verPrevia(fotoNueva); });
-    elegirCiudad($('#gu-pc'), c => { f.ciudad = c; });
+    elegirCiudad($('#gu-pc'), c => { f.ciudad = c; verWa(); });
+    f.wa.addEventListener('focus', traerTel); f.wa.addEventListener('input', verWa);
     f.addEventListener('submit', enviarDatos);
     $('[data-p=mail]').addEventListener('submit', e => { e.preventDefault(); mandarCodigo(); });
     $('[data-p=codigo]').addEventListener('submit', confirmar);
     $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+  }
+
+  // El WhatsApp: cada uno lo escribe como sabe y queda con el código de su país (en Argentina, con el 9)
+  let tel = null;
+  function traerTel() { if (!tel) tel = new Promise((si, no) => { const s = document.createElement('script'); s.src = 'guia/telefonos.js' + V; s.onload = () => si(window.libphonenumber); s.onerror = () => { tel = null; no(); }; document.head.append(s); }).then(l => { setTimeout(verWa); return l; }, () => null); return tel; }
+  function numero(t, p, lib) {
+    t = String(t || '').trim(); const cod = lib.getCountryCallingCode(p || 'AR'), d = t.replace(/\D/g, '').replace(/^(00)?521(\d{10})$/, '52$2'); // México ya no lleva el 1
+    const lee = z => { try { const n = lib.parsePhoneNumber(z, p || 'AR'); return n && n.isValid() ? n : null; } catch (e) { return null; } };
+    let n = /^\s*(\+|00)/.test(t) ? lee('+' + d.replace(/^00/, '')) : lee(d);
+    if (!n && !/^\s*(\+|00)/.test(t) && d.startsWith(cod)) n = lee('+' + d); // puso el código del país sin el +
+    if (!n && /^\s*\+0?/.test(t)) n = lee(d.replace(/^0*/, '0')) || lee(d); // un + de más
+    if (!n) return '';
+    let x = n.number;
+    if (/^\+54(?!9)/.test(x)) x = '+549' + x.slice(3);
+    let v = x; try { v = lib.parsePhoneNumber(x).formatInternational(); } catch (e) {}
+    return v;
+  }
+  async function verWa() {
+    const f = $('[data-p=datos]'), a = $('#gu-wa'), t = f.wa.value; if (t.replace(/\D/g, '').length < 6) { a.textContent = ''; return; }
+    const lib = await traerTel(); if (!lib || t !== f.wa.value) return;
+    if (!f.ciudad && !/^\s*(\+|00)/.test(t)) { a.textContent = 'Elegí tu ciudad y le ponemos el código del país.'; return; }
+    const n = numero(t, f.ciudad && f.ciudad.p, lib);
+    a.innerHTML = n ? 'Te van a escribir al <b>' + esc(n) + '</b>. <a target="_blank" rel="noopener" href="https://wa.me/' + n.replace(/\D/g, '') + '">Probalo</a>' : 'Ese número no parece completo. Va con código de área.';
   }
 
   // Lista de ciudades del mundo: se baja una sola vez, cuando hace falta
@@ -202,7 +226,7 @@ const Guia = (function () {
     const filas = [['Horario', x.w && horario(x)], ['Días', x.w && (x.w.length === 7 ? 'Todos los días' : [1, 2, 3, 4, 5, 6, 0].filter(d => x.w.includes(d)).map(d => DIAS[d]).join(', '))], ['Comienza', x.desde && corta(x.desde) + (x.h1 ? ', ' + x.h1 : '')], ['Termina', x.desde && (x.hasta !== x.desde || x.h2) && corta(x.hasta) + (x.h2 ? ', ' + x.h2 : '')], ['Fechas', x.fs && (quedan(x).length ? quedan(x).map(f => corta(f[0]) + ', ' + hs(f[1], f[2])).join('\n') : 'Ya pasó')], ['Atención', x.at], ['Clase', x.a && 'Hay clase antes'], ['Música', x.j], ['Cena', x.k === 's' && (x.cena ? 'Incluida' : 'No incluida')], ['Nivel', x.niv], ['Envíos', x.env && 'Sí'], ['Precio', x.g], ['Lugar', x.l], ['Ciudad', donde(x) + ', ' + pais(x.p)]].filter(f => f[1]).map(f => '<dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd>').join('')
       + '<dt>WhatsApp</dt><dd><a target="_blank" rel="noopener" href="https://wa.me/' + wa + '">' + esc(x.wa) + '</a></dd>' + (ig ? '<dt>Web o redes</dt><dd>' + (web ? '<a target="_blank" rel="noopener nofollow" href="' + esc(web) + '">' + esc(ig) + '</a>' : esc(ig)) + '</dd>' : '') + '<dt>Publicado por</dt><dd>' + esc(x.de) + '</dd>';
     $('#gu-fk').textContent = UNO[x.k];
-    $('#gu-fc').innerHTML = (nota ? '<p class="tip" role="status">' + esc(nota) + '</p>' : '') + flyer(x, 1000) + '<h2>' + esc(x.n) + '</h2>' + (x.no === iso(hoy()) ? '<div class="sel"><span class="x">Hoy no se hace</span></div>' : '') + (x.b ? '<p class="texto">' + esc(x.b) + '</p>' : '') + '<dl>' + filas + '</dl><div class="par"><a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.l + ', ' + x.c + ', ' + pais(x.p)) + '">Ver mapa</a><button class="bt dos" data-c="' + esc(x.id) + '">Compartir</button></div><div class="mots" data-x="' + esc(x.id) + '"><button class="mal" data-h="mal">Avisar que algo está mal</button></div>';
+    $('#gu-fc').innerHTML = (nota ? '<p class="tip" role="status">' + esc(nota) + '</p>' : '') + flyer(x, 1000) + '<h2>' + esc(x.n) + '</h2>' + (x.no === iso(hoy()) ? '<div class="sel"><span class="x">Hoy no se hace</span></div>' : '') + (x.b ? '<p class="texto">' + esc(x.b) + '</p>' : '') + '<dl>' + filas + '</dl><div class="par">' + (x.k === 'v' && web ? '<a class="bt" target="_blank" rel="noopener nofollow" href="' + esc(web) + '">Ver la transmisión</a>' : x.l ? '<a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.l + ', ' + x.c + ', ' + pais(x.p)) + '">Ver mapa</a>' : '') + '<button class="bt dos" data-c="' + esc(x.id) + '">Compartir</button></div><div class="mots" data-x="' + esc(x.id) + '"><button class="mal" data-h="mal">Avisar que algo está mal</button></div>';
     const d = $('#gu-ficha'); if (!d.open) d.showModal(); d.scrollTop = 0;
   }
   async function compartir(id) {
@@ -298,7 +322,7 @@ const Guia = (function () {
   function falta(t) { const p = $('#gu-pub form:not([hidden]) .falta'); if (p) { p.textContent = t || ''; if (t) p.scrollIntoView({ block: 'center' }); } }
   function campos() { const k = $('[data-p=datos]').k.value; const ag = tiene('agenda', k), m = $('[data-p=datos]').modo.value;
     $$('[data-v]').forEach(e => { e.hidden = !tiene(e.dataset.v, k) || (ag && !!e.dataset.modo && e.dataset.modo !== m); });
-    const o = k === 'o'; $('#gu-que').hidden = o && deOrq(); $('[data-p=datos]').l.required = !o; $('[data-p=datos]').v1.required = o;
+    const o = k === 'o'; $('#gu-que').hidden = o && deOrq(); $('[data-p=datos]').l.required = tiene('lugar', k); const vivo = k === 'v'; $('#gu-lw').textContent = vivo ? 'Link para verlo' : 'Instagram o web'; $('[data-p=datos]').ig.required = vivo; $('[data-p=datos]').ig.maxLength = vivo ? 190 : 80; $('[data-p=datos]').v1.required = o;
     $('#gu-ln').textContent = o ? 'Nombre de la orquesta' : 'Nombre'; $('#gu-lf').textContent = o ? 'Foto de la orquesta' : 'Flyer o foto';
     $('#gu-h1').textContent = k === 'f' ? 'Comienza a las' : 'Desde las'; $('#gu-h2').textContent = k === 'f' ? 'Cierra a las' : 'Hasta las';
     if (ag && m === 'fs' && !$('#gu-fs').children.length) otraFecha(); }
@@ -310,7 +334,7 @@ const Guia = (function () {
   }
   function verQuitar() { const l = [...$('#gu-fs').children]; l.forEach(u => { u.querySelector('[data-quita]').hidden = l.length < 2; }); }
   function verPrevia(src) { const i = $('.prev'); i.hidden = !src; if (src) i.src = src; }
-  function limpiar() { const f = $('[data-p=datos]'); f.reset(); f.ciudad = null; $('#gu-pc').setCustomValidity(''); fotoNueva = ''; editando = null; repite = null; listo = null; $('#gu-fs').textContent = ''; verPrevia(''); campos(); f.querySelector('.ppal').textContent = 'Publicar'; }
+  function limpiar() { const f = $('[data-p=datos]'); f.reset(); f.ciudad = null; $('#gu-pc').setCustomValidity(''); fotoNueva = ''; editando = null; repite = null; listo = null; $('#gu-fs').textContent = ''; verPrevia(''); $('#gu-wa').textContent = ''; campos(); f.querySelector('.ppal').textContent = 'Publicar'; }
   function achicar(a) {
     return new Promise((si, no) => {
       const u = URL.createObjectURL(a), i = new Image();
@@ -327,8 +351,8 @@ const Guia = (function () {
       i.src = u;
     });
   }
-  function leerDatos() {
-    const f = $('[data-p=datos]'), k = f.k.value, v = n => f[n].value.trim(), d = { k, n: v('n'), l: v('l'), wa: v('wa'), ig: v('ig'), b: v('b') }, c = f.ciudad;
+  async function leerDatos() {
+    const f = $('[data-p=datos]'), k = f.k.value, v = n => f[n].value.trim(), d = { k, n: v('n'), l: tiene('lugar', k) ? v('l') : '', wa: v('wa'), ig: v('ig'), b: v('b') }, c = f.ciudad;
     if (!c) return falta('Elegí la ciudad de la lista.');
     Object.assign(d, { c: c.n, p: c.p, y: c.y, x: c.x });
     if (tiene('agenda', k) && f.modo.value === 'fs') {
@@ -347,13 +371,15 @@ const Guia = (function () {
       d.l = ''; d.fo = v('fo'); d.vi = +v('vi'); d.vs = [v('v1'), v('v2')].filter(Boolean).map(u => /^https?:\/\//i.test(u) ? u.replace(/^http:/i, 'https:') : 'https://' + u);
       if (!d.vs.length || d.vs.some(u => !/^https:\/\/[\w-]+(\.[\w-]+)+\/\S+$/.test(u))) return falta('Revisá el link del video: copialo entero desde YouTube.');
     }
-    if (d.wa.replace(/\D/g, '').length < 8) return falta('Poné el WhatsApp con código de área.');
+    if (k === 'v' && !/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(d.ig) && !/^@[\w.]{2,30}$/.test(d.ig)) return falta('Poné el link donde se ve la transmisión.');
+    const lib = await traerTel(); if (!lib) return falta('Se cortó la conexión. Probá de nuevo.');
+    d.wa = numero(d.wa, d.p, lib); if (!d.wa) return falta('Revisá el WhatsApp: va completo, con código de área. Si es de otro país, empezá con + y el código.');
     return d;
   }
   async function enviarDatos(e) {
     e.preventDefault(); falta('');
-    const d = leerDatos(); if (!d) return;
-    const b = $('[data-p=datos] .ppal');
+    const b = $('[data-p=datos] .ppal'); if (b.disabled) return;
+    const d = await leerDatos(); if (!d) return;
     if (!editando) {
       listo = { datos: d, foto: fotoNueva, fotoDe: fotoNueva ? '' : repite || '' };
       if (!quien.ses) return pedirMail('publicar');
@@ -377,6 +403,13 @@ const Guia = (function () {
   async function mandarCodigo() {
     const f = $('[data-p=mail]'), mail = f.mail.value.trim().toLowerCase(); falta('');
     const r = await esperando(f.querySelector('.bt'), 'Enviando…', () => pedir({ action: 'gCodigo', mail, para: destino }));
+    if (r.lleno && destino !== 'mis') { // hoy no quedan mails: se guarda y la confirma mañana desde el mail
+      const e = await esperando(f.querySelector('.bt'), 'Guardando…', () => pedir({ action: 'gEspera', mail, de: f.de.value.trim(), datos: listo.datos, foto: listo.foto }));
+      if (!e.ok) return falta(e.msj);
+      guardar('gu_mail', mail); guardar('gu_de', f.de.value.trim()); limpiar();
+      $('[data-p=mis]').innerHTML = '<p class="tip" role="status">Ya la guardamos, no hace falta cargarla de nuevo.</p><p>Hoy hubo muchas publicaciones. Mañana te llega un mail a ' + esc(mail) + ' con un botón: lo tocás y sale en la guía.</p><button class="bt" data-h="salir">Listo</button>';
+      return paso('mis', 'Falta un toque');
+    }
     if (!r.ok) return falta(r.msj);
     guardar('gu_mail', mail); if (f.de.value.trim()) guardar('gu_de', f.de.value.trim());
     const c = $('[data-p=codigo]'); c.cod.value = '';
@@ -401,7 +434,7 @@ const Guia = (function () {
     F.grupo = Object.keys(GRUPOS).find(g => GRUPOS[g][r.x.k]); F.tipo = o ? '' : r.x.k; sale = ''; $('#gu-q').value = '';
     if (r.x.w || r.x.fs) { const n = [0, 1, 2, 3, 4, 5, 6].find(i => seHace(r.x, iso(mas(i)))); F.dia = n === undefined ? MAS : n; }
     ir({ n: r.x.c, p: r.x.p, y: r.x.y, x: r.x.x }, o ? 'mundo' : 100);
-    abrirFicha(r.x.id, (o ? 'Listo, la orquesta ya está publicada.' : 'Listo, ya está en la guía.') + (r.aviso ? ' Te mandamos un mail con el botón para editarla.' : '') + (r.sinFoto ? ' La foto no se pudo guardar: probá subirla desde “Mis publicaciones”.' : ''));
+    abrirFicha(r.x.id, (o ? 'Listo, la orquesta ya está publicada.' : 'Listo, ya está en la guía.') + ' Para cambiarla o borrarla, entrá a “Mis publicaciones” con tu mail.' + (r.sinFoto ? ' La foto no se pudo guardar: probá subirla desde “Mis publicaciones”.' : ''));
   }
 
   // ── Mis publicaciones y el panel del dueño ──
@@ -430,7 +463,7 @@ const Guia = (function () {
     if (x.niv) f.niv.value = x.niv; f.a.checked = !!x.a; f.cena.checked = !!x.cena; f.env.checked = !!x.env;
     f.querySelectorAll('[name=w]').forEach(i => { i.checked = !!x.w && x.w.includes(+i.value); });
     f.ciudad = { n: x.c, p: x.p, y: x.y, x: x.x }; $('#gu-pc').value = x.c + ', ' + pais(x.p);
-    if (x.f) verPrevia(foto(x.f, 600));
+    if (x.f) verPrevia(foto(x.f, 600)); verWa();
     if (copia) { f.desde.value = f.hasta.value = ''; f.querySelector('button.ppal').textContent = 'Publicar'; paso('datos', 'Repetir'); return; }
     f.querySelector('button.ppal').textContent = 'Guardar cambios'; paso('datos', 'Editar');
   }
@@ -450,6 +483,13 @@ const Guia = (function () {
     quien = { id, llave }; mias(r);
   }
 
+  async function confirmarLlave(id, llave) {
+    paso('mis', 'Tu publicación'); $('[data-p=mis]').innerHTML = '<p>Publicando…</p>';
+    const r = await pedir({ action: 'gConfirmar', id, llave });
+    if (!r.ok) { $('[data-p=mis]').innerHTML = '<p>' + esc(r.msj) + '</p>'; return; }
+    datos = datos.filter(x => x.id !== r.x.id); salio(r);
+  }
+
   // ── Botones ──
   function tocar(e) {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
@@ -463,7 +503,7 @@ const Guia = (function () {
       ampliar: () => { F.km = 'mundo'; $('#gu-km').value = 'mundo'; $('#gu-q').value = ''; pintar(); encuadre(); },
       publicar: () => { const f = $('[data-p=datos]'); if (editando || repite || (f.k.value === 'o') !== deOrq()) { limpiar(); f.k.value = deOrq() ? 'o' : 'm'; } campos(); f.querySelector('.ppal').textContent = 'Publicar'; paso('datos', deOrq() ? 'Sumar mi orquesta' : 'Publicar en la guía'); },
       amias: () => { if (subiendo) return falta('Todavía se está subiendo.'); if (mio && quien.ses) mias(mio); else pedir(Object.assign({ action: 'gEntrar' }, pase())).then(r => r.ok ? mias(r) : otraVez(r.msj)); },
-      mias: () => quien.ses && mio ? pedir({ action: 'gEntrar', ses: quien.ses }).then(r => r.ok ? mias(r) : otraVez(r.msj)) : pedirMail('mis'),
+      mias: () => quien.ses ? pedir({ action: 'gEntrar', ses: quien.ses }).then(r => r.ok ? mias(r) : otraVez(r.msj)) : pedirMail('mis'),
       atras: () => paso('datos'), masfecha: () => { otraFecha(); $('#gu-fs').lastElementChild.querySelector('input').focus(); }, otro: () => pedirMail(destino),
       mal: () => { b.parentElement.innerHTML = '<p>¿Qué pasa?</p>' + MOTIVOS.map((m, i) => '<button class="bt dos" data-mo="' + i + '">' + m + '</button>').join(''); }
     }[d.h] || (() => {}))();
@@ -543,7 +583,7 @@ const Guia = (function () {
   document.querySelectorAll('.acceso').forEach(b => b.addEventListener('click', () => { if (dentro) { history.replaceState(null, '', location.pathname + location.search); tapar(); } }));
 
   (function empezar() {
-    const h = location.hash, ed = /^#editar=([\w-]{4,20})\.(\w{20,80})$/.exec(h), una = /^#(?:guia|orquesta)-([\w-]{4,20})$/.exec(h);
+    const h = location.hash, ed = /^#(?:editar|confirmar)=([\w-]{4,20})\.(\w{20,80})$/.exec(h), una = /^#(?:guia|orquesta)-([\w-]{4,20})$/.exec(h);
     if (ed) history.replaceState(null, '', location.pathname + location.search); // que la llave no quede en la barra
     if (!ABIERTA) return;
     const p = document.getElementById('guia-puerta');
@@ -551,7 +591,7 @@ const Guia = (function () {
     const [a, c] = p.querySelectorAll('button'); a.addEventListener('click', () => abrir()); c.addEventListener('click', () => abrir(true));
     document.getElementById('orq-abrir').addEventListener('click', () => abrir(false, 'orquestas'));
     const cual = /^#orquesta/.test(h) ? 'orquestas' : 'guia';
-    if (ed || una || h === '#guia' || h === '#orquestas') { if (history.state && history.state.guia) history.replaceState(null, ''); history.replaceState(null, '', location.pathname + location.search); addEventListener('DOMContentLoaded', () => abrir(false, cual).then(() => { if (ed) entrarConLlave(ed[1], ed[2]); else if (una) { const x = datos.find(z => z.id === una[1]); if (x) abrirFicha(x.id); else mostrarToast('Esa publicación ya no está.'); } })); }
+    if (ed || una || h === '#guia' || h === '#orquestas') { if (history.state && history.state.guia) history.replaceState(null, ''); history.replaceState(null, '', location.pathname + location.search); addEventListener('DOMContentLoaded', () => abrir(false, cual).then(() => { if (ed) (h.startsWith('#confirmar') ? confirmarLlave : entrarConLlave)(ed[1], ed[2]); else if (una) { const x = datos.find(z => z.id === una[1]); if (x) abrirFicha(x.id); else mostrarToast('Esa publicación ya no está.'); } })); }
   })();
   return { abrir, cerrar, traer };
 })();

@@ -10,7 +10,9 @@ const GU_TIPOS = { m: 'Milonga', p: 'Práctica', f: 'Festival o encuentro', s: '
 const GU_MOTIVOS = ['Ya no existe o cambió', 'Los datos están mal', 'Es publicidad o un engaño'];
 const GU_POR_DIA = 12;        // publicaciones por mail y por día
 const GU_CODIGO_SEG = 900;    // cuánto dura un código
-const GU_SESION_SEG = 7200;   // cuánto dura "Mis publicaciones" abierta
+const GU_SESION_SEG = 21600;  // cuánto dura "Mis publicaciones" abierta: mientras dura, publicar otra no gasta mails
+const GU_MAILS_RESERVA = 6;   // los últimos mails del día quedan para entrar a "Mis publicaciones"
+const GU_ESPERAS = 400;       // cuántas pueden quedar guardadas esperando mail
 
 function guiaGet(p) {
   if (p.action === 'guia') return guPublico();
@@ -21,6 +23,8 @@ function guiaPost(b) {
   switch (b.action) {
     case 'gCodigo': return guCodigo(b);
     case 'gPublicar': return guPublicar(b);
+    case 'gEspera': return guEspera(b);
+    case 'gConfirmar': return guConfirmar(b);
     case 'gEntrar': return guEntrar(b);
     case 'gCambiar': return guCambiar(b);
     case 'gAvisar': return guAvisar(b);
@@ -38,14 +42,15 @@ function guHoja() {
   const h = getHojaOCrear(GU_HOJA, GU_COLS);
   return h;
 }
-function guFilas() {
+function guFilas() { return guLeer().filter(x => x.Estado === 'ACTIVA'); }
+function guLeer() {
   const h = guHoja(), u = h.getLastRow();
   if (u < 2) return [];
   return h.getRange(2, 1, u - 1, GU_COLS.length).getDisplayValues().map((f, i) => {
     const x = { fila: i + 2 };
     GU_COLS.forEach((c, j) => { x[c] = f[j]; });
     return x;
-  }).filter(x => x.ID && x.Estado === 'ACTIVA');
+  }).filter(x => x.ID);
 }
 function guEscribir(x) { // con el cerrojo puesto
   const h = guHoja(), fila = x.fila || h.getLastRow() + 1;
@@ -78,6 +83,7 @@ function guPublico() {
     const v = cache.getAll(ks), t = ks.map(k => v[k] || '');
     if (t.every(String)) return Utilities.ungzip(Utilities.newBlob(Utilities.base64Decode(t.join('')), 'application/x-gzip')).getDataAsString();
   }
+  guMandarEsperas();
   const ayer = Utilities.formatDate(new Date(Date.now() - 86400000), 'America/Argentina/Buenos_Aires', 'yyyy-MM-dd');
   const mu = {}; oqFilas().forEach(t => { mu[t.Ficha] = (mu[t.Ficha] || 0) + 1; }); // cuántos temas tiene cada orquesta
   const s = JSON.stringify({ ok: true, l: guFilas().map(guVer).map(x => { if (x.k === 'o' && mu[x.id]) x.mu = mu[x.id]; return x; }).filter(x => (x.hasta || (x.fs ? x.fs[x.fs.length - 1][0] : ayer)) >= ayer) });
@@ -108,7 +114,9 @@ function guCodigo(b) {
   // Para entrar a lo suyo solo se manda si ese mail publicó algo; la respuesta es siempre la misma
   const entra = b.para === 'mis';
   if (entra && guAdmins().indexOf(mail) < 0 && !guFilas().some(x => x.Mail === mail)) { cache.put(k + 'e', '1', 60); return { ok: true }; }
-  if (MailApp.getRemainingDailyQuota() < 2) return { ok: false, msj: 'Por hoy se nos terminaron los envíos de mail. Probá de nuevo mañana.' };
+  const quedan = MailApp.getRemainingDailyQuota();
+  if (!entra && quedan < GU_MAILS_RESERVA) return { ok: false, lleno: true, msj: 'Por hoy se nos terminaron los envíos de mail. Cerrá la web, volvé a entrar y la guardamos.' };
+  if (quedan < 1) return { ok: false, msj: 'Por hoy se nos terminaron los envíos de mail. Probá de nuevo mañana.' };
   const cod = String(parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 12), 16) % 1000000).padStart(6, '0');
   MailApp.sendEmail({
     to: mail, name: 'Estudio Tango', subject: cod + ' es tu código de Estudio Tango',
@@ -142,7 +150,7 @@ function guDatos(d) {
   const k = String(d.k || ''), r = { Tipo: k, Nombre: guTexto(d.n, 60), Lugar: guTexto(d.l, 90), Ciudad: guTexto(d.c, 60), Pais: String(d.p || '').toUpperCase().slice(0, 2), Lat: Number(d.y), Lon: Number(d.x) }, o = {};
   if (!GU_TIPOS[k]) return { msj: 'Elegí qué querés publicar.' };
   if (r.Nombre.length < 2) return { msj: 'Falta el nombre.' };
-  if (!r.Lugar && k !== 'o') return { msj: 'Falta el lugar.' };
+  if (!r.Lugar && k !== 'o' && k !== 'v') return { msj: 'Falta el lugar.' };
   if (!r.Ciudad || !/^[A-Z]{2}$/.test(r.Pais) || !(Math.abs(r.Lat) <= 90) || !(Math.abs(r.Lon) <= 180)) return { msj: 'Elegí la ciudad de la lista.' };
   const hora = s => /^([01]\d|2[0-3]):[0-5]\d$/.test(s) ? s : '', dia = s => /^20\d\d-[01]\d-[0-3]\d$/.test(s) ? s : '';
   if ('mpstc'.indexOf(k) >= 0) {
@@ -167,9 +175,11 @@ function guDatos(d) {
   if (d.a) o.a = 1;
   if (d.env) o.env = 1;
   if (k === 's') o.cena = d.cena ? 1 : 0;
-  [['j', 60], ['g', 40], ['niv', 20], ['at', 80], ['ig', 80]].forEach(c => { const v = rvLimpio(d[c[0]], c[1]); if (v) o[c[0]] = v; });
-  o.wa = String(d.wa || '').replace(/[^\d+() -]/g, '').slice(0, 24);
-  if (o.wa.replace(/\D/g, '').length < 8) return { msj: 'Falta el WhatsApp de contacto, con código de área.' };
+  [['j', 60], ['g', 40], ['niv', 20], ['at', 80], ['ig', k === 'v' ? 190 : 80]].forEach(c => { const v = rvLimpio(d[c[0]], c[1]); if (v) o[c[0]] = v; });
+  if (k === 'v' && !o.ig) return { msj: 'Falta el link donde se ve la transmisión.' };
+  o.wa = String(d.wa || '').trim().replace(/[^\d+() -]/g, '').slice(0, 24);
+  if (!/^\+[1-9]/.test(o.wa) || o.wa.replace(/\D/g, '').length < 8) return { msj: 'El WhatsApp va con + y el código de tu país. En Argentina: +54 9 y el código de área.' };
+  o.wa = o.wa.replace(/^\+54\s*(?!\s*9)/, '+54 9 '); // sin el 9, WhatsApp abre otro número
   const b = String(d.b || '').replace(/[<>\u0000-\u0009\u000b-\u001f]/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, 400);
   if (b) o.b = b;
   r.Datos = JSON.stringify(o);
@@ -208,7 +218,7 @@ function guPublicar(b) {
   if (guFilas().filter(x => x.Mail === mail && x.Alta.slice(0, 10) === hoy.slice(0, 10)).length >= GU_POR_DIA) return { ok: false, msj: 'Por hoy ya publicaste bastante. Mañana podés seguir.' };
   const mal = q ? { ok: true } : guConCerrojo(() => { const e = guCodigoBien(mail, b.cod, true); return { ok: !e, msj: e, cod: 1 }; });
   if (!mal.ok) return mal;
-  const x = v.r, llave = guLlave();
+  const x = v.r;
   x.ID = Utilities.getUuid().slice(0, 8);
   guUbicar(x);
   let sinFoto = false;
@@ -217,22 +227,65 @@ function guPublicar(b) {
     const o = guFilas().filter(z => z.ID === String(b.fotoDe) && z.Mail === mail && z.Foto)[0];
     if (o) { try { const a = DriveApp.getFileById(o.Foto).makeCopy(x.ID + '.jpg'); a.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); x.Foto = a.getId(); } catch (e) { Logger.log(e); } sinFoto = !x.Foto; }
   }
-  Object.assign(x, { Estado: 'ACTIVA', Mail: mail, Publica: de, Llave: guHuella(llave), Alta: hoy, Cambio: hoy });
+  Object.assign(x, { Estado: 'ACTIVA', Mail: mail, Publica: de, Llave: '', Alta: hoy, Cambio: hoy });
   const r = guConCerrojo(() => { guEscribir(x); return { ok: true }; });
   if (!r.ok) { guBorrarFoto(x.Foto); return r; }
-  let aviso = false;
-  try {
-    const link = GU_WEB + '#editar=' + x.ID + '.' + llave, e = guEsc;
-    MailApp.sendEmail({
-      to: mail, name: 'Estudio Tango', subject: (x.Tipo === 'o' ? 'Ya está publicada: ' : 'Ya está en la guía: ') + x.Nombre,
-      body: 'Hola, ' + de + ':\n\n' + x.Nombre + ' ya está en Estudio Tango.\n\nPara editarla o borrarla: ' + link + '\n\nEse link es solo tuyo: no reenvíes este mail.',
-      htmlBody: guCarta(x.Tipo === 'o' ? 'Tu orquesta ya está en Estudio Tango' : 'Tu publicación ya está en la guía', '<p>Hola, ' + e(de) + ':</p><p style="font-size:24px;font-weight:bold;margin:14px 0 4px">' + e(x.Nombre) + '</p><p style="margin-top:0">' + e([x.Lugar, x.Ciudad].filter(String).join(', ')) + '</p><p>Ya la puede ver todo el mundo. Si cambia algo, tocá el botón y lo corregís vos.</p><p style="margin:22px 0"><a href="' + link + '" style="background:#a32020;color:#ffffff;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:bold;display:inline-block">Editar o borrar</a></p><p style="color:#6a574c;font-size:14px">El botón es solo tuyo: no reenvíes este mail. Si lo perdés, entrá a la web y tocá “Mis publicaciones”.</p>')
-    });
-    aviso = true;
-  } catch (e) { Logger.log(e); }
-  const s = { ok: true, x: guVer(x), aviso: aviso, sinFoto: sinFoto };
-  if (x.Tipo === 'o' && !q) s.ses = guSesion(mail); // para seguir de largo con la música, sin otro código
+  const s = { ok: true, x: guVer(x), sinFoto: sinFoto };
+  if (!q) s.ses = guSesion(mail); // para publicar otra, corregir o subir música sin gastar otro código
   return s;
+}
+
+// ── Cuando se terminan los mails del día ── la publicación queda guardada, sin salir a la guía,
+// y apenas vuelve a haber mails le llega un botón para confirmarla
+function guEspera(b) {
+  const mail = guMail(b.mail), de = guTexto(b.de, 40);
+  if (!mail || !de) return { ok: false, msj: 'Faltan tu mail o tu nombre.' };
+  if (MailApp.getRemainingDailyQuota() >= GU_MAILS_RESERVA) return { ok: false, msj: 'Ya volvió a haber mails. Tocá otra vez para recibir el código.' };
+  if (!rvFreno('w', b.cid, 10, 20)) return { ok: false, msj: 'Esperá unos segundos y probá de nuevo.' };
+  const v = guDatos(b.datos);
+  if (!v.r) return { ok: false, msj: v.msj };
+  const hay = guLeer().filter(x => x.Estado === 'ESPERA');
+  if (hay.length >= GU_ESPERAS || hay.filter(x => x.Mail === mail).length >= 3) return { ok: false, msj: 'Por hoy no entra ninguna más. Probá mañana.' };
+  const x = v.r, hoy = new Date().toISOString();
+  x.ID = Utilities.getUuid().slice(0, 8);
+  guUbicar(x);
+  if (b.foto) { try { x.Foto = guFoto(b.foto, x.ID); } catch (e) { Logger.log(e); } }
+  Object.assign(x, { Estado: 'ESPERA', Mail: mail, Publica: de, Llave: '', Alta: hoy, Cambio: hoy });
+  const r = guConCerrojo(() => { guEscribir(x); return { ok: true }; });
+  if (!r.ok) guBorrarFoto(x.Foto);
+  return r;
+}
+function guMandarEsperas() { // se llama sola cada tanto, cuando alguien mira la guía
+  const cache = CacheService.getScriptCache();
+  if (cache.get('gu_esp')) return;
+  cache.put('gu_esp', '1', 600);
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(500)) return;
+  try {
+    const l = guLeer().filter(x => x.Estado === 'ESPERA'); let q = l.length ? MailApp.getRemainingDailyQuota() - 30 : 0;
+    l.slice(0, 8).forEach(x => {
+      if (q-- <= 0) return;
+      const llave = guLlave(), link = GU_WEB + '#confirmar=' + x.ID + '.' + llave;
+      x.Estado = 'CONFIRMAR'; x.Llave = guHuella(llave); guEscribir(x);
+      try {
+        MailApp.sendEmail({
+          to: x.Mail, name: 'Estudio Tango', subject: 'Confirmá tu publicación: ' + x.Nombre,
+          body: 'Hola, ' + x.Publica + ':\n\n' + x.Nombre + ' está guardada. Para que salga en Estudio Tango, entrá acá: ' + link + '\n\nSi no la cargaste vos, no hagas nada.',
+          htmlBody: guCarta('Tu publicación está guardada', '<p>Hola, ' + guEsc(x.Publica) + ':</p><p style="font-size:24px;font-weight:bold;margin:14px 0 4px">' + guEsc(x.Nombre) + '</p><p>Tocá el botón y sale en la guía.</p><p style="margin:22px 0"><a href="' + link + '" style="background:#a32020;color:#ffffff;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:bold;display:inline-block">Publicar</a></p><p style="color:#6a574c;font-size:14px">Si no la cargaste vos, no hagas nada.</p>')
+        });
+      } catch (e) { Logger.log(e); x.Estado = 'ESPERA'; x.Llave = ''; guEscribir(x); }
+    });
+  } catch (e) { Logger.log(e); } finally { lock.releaseLock(); }
+}
+function guConfirmar(b) {
+  const r = guConCerrojo(() => {
+    const x = guLeer().filter(f => f.ID === String(b.id) && f.Llave && f.Llave === guHuella(b.llave))[0];
+    if (!x || (x.Estado !== 'CONFIRMAR' && x.Estado !== 'ACTIVA')) return { ok: false, msj: 'Ese botón ya no sirve: la publicación se borró.' };
+    if (x.Estado === 'CONFIRMAR') { x.Estado = 'ACTIVA'; x.Alta = x.Cambio = new Date().toISOString(); guEscribir(x); }
+    return { ok: true, x: guVer(x), mail: x.Mail };
+  });
+  if (r.ok) { r.ses = guSesion(r.mail); delete r.mail; }
+  return r;
 }
 function guEsc(s) { return String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'); }
 function guCarta(titulo, cuerpo) {

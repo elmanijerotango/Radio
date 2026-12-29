@@ -99,3 +99,4 @@ html.pasos .panel { transform: none; transition: opacity .55s ease .12s, visibil
 .maneja { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 6px; }
 .ig-tdj { display: flex; justify-content: center; margin-top: 10px; min-height: 44px; font-size: 16px; }
 @media (max-width: 768px) and (max-height: 680px) { .maneja { display: none; } }
+#gu-wa { margin: -4px 0 2px; } #gu-wa:empty { display: none; } #gu-wa a, #gu-wa b { color: #ffd796; }
