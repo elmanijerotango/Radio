@@ -266,6 +266,7 @@ Es publicidad o un engaño ¦ It's spam or a scam ¦ C'est de la pub ou une arna
 y {n} fechas más ¦ and {n} more dates ¦ et {n} autres dates ¦ e mais {n} datas ¦ e altre {n} date
 y una fecha más ¦ and one more date ¦ et une autre date ¦ e mais uma data ¦ e un'altra data
 Sin confirmar hace más de un mes ¦ Not confirmed for over a month ¦ Pas confirmée depuis plus d'un mois ¦ Sem confirmar há mais de um mês ¦ Non confermata da più di un mese
+Sin confirmar todavía ¦ Not confirmed yet ¦ Pas encore confirmée ¦ Ainda sem confirmar ¦ Non ancora confermata
 Confirmada hoy ¦ Confirmed today ¦ Confirmée aujourd'hui ¦ Confirmada hoje ¦ Confermata oggi
 Confirmada hace 1 día ¦ Confirmed yesterday ¦ Confirmée hier ¦ Confirmada ontem ¦ Confermata ieri
 Confirmada hace {n} días ¦ Confirmed {n} days ago ¦ Confirmée il y a {n} jours ¦ Confirmada há {n} dias ¦ Confermata {n} giorni fa

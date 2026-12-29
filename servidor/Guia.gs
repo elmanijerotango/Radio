@@ -72,7 +72,8 @@ function guVer(x) {
   const r = { id: x.ID, k: x.Tipo, n: x.Nombre, l: x.Lugar, c: x.Ciudad, p: x.Pais, y: Number(String(x.Lat).replace(',', '.')), x: Number(String(x.Lon).replace(',', '.')), de: x.Publica };
   if (x.Foto) r.f = x.Foto;
   const no = guNo(x); if (no.length) r.no = no;
-  if ('mpc'.indexOf(x.Tipo) >= 0 && d.w) r.cf = x.Confirmada || x.Alta;
+  if ('mpc'.indexOf(x.Tipo) >= 0 && x.Confirmada === 'NO') r.sc = 1; // la cargamos nosotros y su organizador todavía no la confirmó
+  else if ('mpc'.indexOf(x.Tipo) >= 0 && d.w) r.cf = x.Confirmada || x.Alta;
   return Object.assign(d, r);
 }
 // Fechas en que no se hace. Las que ya pasaron no cuentan, y se van de la planilla en el próximo cambio.
