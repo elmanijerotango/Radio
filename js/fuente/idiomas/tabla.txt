@@ -1,552 +1,552 @@
-# castellano ¦ inglés ¦ francés ¦ portugués. {n} número, {x} nombre que no se traduce, {t} pedacito que también se traduce
+# castellano ¦ inglés ¦ francés ¦ portugués ¦ italiano. {n} número, {x} nombre que no se traduce, {t} pedacito que también se traduce
 ## Portada
-Estudio Tango · Radio de tango 24 hs, milongas, orquestas y música para clases ¦ Estudio Tango · 24/7 tango radio, milongas, orchestras and music for classes ¦ Estudio Tango · Radio tango 24h/24, milongas, orchestres et musique pour les cours ¦ Estudio Tango · Rádio de tango 24 horas, milongas, orquestras e música para aulas
-Radio de tango las 24 horas, guía mundial de milongas, orquestas para contratar y tandas listas para clases y prácticas. La música la maneja El Manijero. ¦ 24-hour tango radio, a worldwide milonga guide, orchestras to hire and ready-made tandas for classes and practicas. Music by El Manijero. ¦ Radio tango 24h/24, guide mondial des milongas, orchestres à engager et tandas prêtes pour les cours et les prácticas. La musique, c'est El Manijero. ¦ Rádio de tango 24 horas, guia mundial de milongas, orquestras para contratar e tandas prontas para aulas e práticas. A música é com El Manijero.
-Secciones ¦ Sections ¦ Rubriques ¦ Seções
-Estudio Tango, con El Manijero ¦ Estudio Tango, with El Manijero ¦ Estudio Tango, avec El Manijero ¦ Estudio Tango, com El Manijero
-Guía ¦ Guide ¦ Guide ¦ Guia
-Orquestas ¦ Orchestras ¦ Orchestres ¦ Orquestras
-Estudio Tango Radio ¦ Estudio Tango Radio ¦ Estudio Tango Radio ¦ Estudio Tango Rádio
-Estudio Tango Guía ¦ Estudio Tango Guide ¦ Estudio Tango Guide ¦ Estudio Tango Guia
-Estudio Tango Orquestas ¦ Estudio Tango Orchestras ¦ Estudio Tango Orchestres ¦ Estudio Tango Orquestras
-Conectando… ¦ Connecting… ¦ Connexion… ¦ Conectando…
-EN VIVO ¦ LIVE ¦ EN DIRECT ¦ AO VIVO
-Listo ¦ Ready ¦ Prêt ¦ Pronto
-Escuchar ¦ Listen ¦ Écouter ¦ Ouvir
-Dejar de escuchar ¦ Stop listening ¦ Arrêter ¦ Parar de ouvir
-Apagar ¦ Stop ¦ Arrêter ¦ Desligar
-En la música, ¦ On music, ¦ À la musique, ¦ Na música,
-Instagram de El Manijero ¦ El Manijero on Instagram ¦ Instagram d'El Manijero ¦ Instagram de El Manijero
-Sonido ¦ Sound ¦ Son ¦ Som
-VOLUMEN ¦ VOLUME ¦ VOLUME ¦ VOLUME
-GRAVES ¦ BASS ¦ GRAVES ¦ GRAVES
-AGUDOS ¦ TREBLE ¦ AIGUS ¦ AGUDOS
-Volumen ¦ Volume ¦ Volume ¦ Volume
-Graves ¦ Bass ¦ Graves ¦ Graves
-Agudos ¦ Treble ¦ Aigus ¦ Agudos
-¿Dónde estás escuchando? ¦ How are you listening? ¦ Tu écoutes sur quoi ? ¦ Onde você está ouvindo?
-Original ¦ Original ¦ Original ¦ Original
-Auriculares ¦ Earphones ¦ Écouteurs ¦ Fones
-Celular ¦ Phone ¦ Portable ¦ Celular
-Salón ¦ Hall ¦ Salle ¦ Salão
-Limpiar discos viejos ¦ Clean up old records ¦ Nettoyer les vieux disques ¦ Limpar discos antigos
-Menos soplido y ruido de púa ¦ Less hiss and needle noise ¦ Moins de souffle et de craquements ¦ Menos chiado e ruído de agulha
-Sonando ahora ¦ Now playing ¦ À l'antenne ¦ Tocando agora
-Conectando con la señal… ¦ Connecting to the signal… ¦ Connexion au signal… ¦ Conectando ao sinal…
-Sin datos aún ¦ No data yet ¦ Pas encore de données ¦ Ainda sem dados
-NIVEL ¦ LEVEL ¦ NIVEAU ¦ NÍVEL
-Después ¦ Up next ¦ Ensuite ¦ Depois
-Oyentes ¦ Listeners ¦ Auditeurs ¦ Ouvintes
-En vivo para oyentes de todo el mundo ¦ Live for listeners all over the world ¦ En direct pour les auditeurs du monde entier ¦ Ao vivo para ouvintes do mundo todo
-ahora ¦ now ¦ maintenant ¦ agora
-últimas 24 hs ¦ last 24 hours ¦ dernières 24 h ¦ últimas 24 h
-últimos 7 días ¦ last 7 days ¦ 7 derniers jours ¦ últimos 7 dias
-Lo que viene ¦ Coming up ¦ À suivre ¦ O que vem
-Conectando con la radio… ¦ Connecting to the radio… ¦ Connexion à la radio… ¦ Conectando à rádio…
-los temas aparecerán aquí ¦ tracks will show up here ¦ les morceaux s'afficheront ici ¦ as músicas vão aparecer aqui
-Ya sonaron ¦ Already played ¦ Déjà passés ¦ Já tocaram
-Cargando… ¦ Loading… ¦ Chargement… ¦ Carregando…
-El Manijero te cuenta ¦ El Manijero says ¦ El Manijero te raconte ¦ El Manijero conta
-Iniciando la radio. Un momento… ¦ Starting the radio. One moment… ¦ La radio démarre. Un instant… ¦ Iniciando a rádio. Um momento…
-Chat y pedidos ¦ Chat and requests ¦ Chat et demandes ¦ Chat e pedidos
-Cerrar el chat ¦ Close chat ¦ Fermer le chat ¦ Fechar o chat
-Ir al chat ¦ Go to chat ¦ Aller au chat ¦ Ir para o chat
-Tu alias ¦ Your nickname ¦ Ton pseudo ¦ Seu apelido
-El que quieras ¦ Any you like ¦ Celui que tu veux ¦ O que você quiser
-Sé el primero en saludar… ¦ Be the first to say hello… ¦ Sois le premier à dire bonjour… ¦ Seja o primeiro a dar um oi…
-Sé el primero en saludar 🎵 ¦ Be the first to say hello 🎵 ¦ Sois le premier à dire bonjour 🎵 ¦ Seja o primeiro a dar um oi 🎵
-Pedir un tango ¦ Request a tango ¦ Demander un tango ¦ Pedir um tango
-Saludá, comentá, pedí un tango… ¦ Say hi, comment, request a tango… ¦ Salue, commente, demande un tango… ¦ Dê um oi, comente, peça um tango…
-Enviar ¦ Send ¦ Envoyer ¦ Enviar
-Agenda milonguera ¦ Milonga guide ¦ Agenda des milongas ¦ Agenda de milongas
-Milongas, clases, shows y todo el mundo del tango, cerca tuyo. ¦ Milongas, classes, shows and the whole world of tango, near you. ¦ Milongas, cours, spectacles et tout le monde du tango, près de chez toi. ¦ Milongas, aulas, shows e todo o mundo do tango, perto de você.
-Muy pronto ¦ Coming soon ¦ Bientôt ¦ Em breve
-Abrir la guía ¦ Open the guide ¦ Ouvrir le guide ¦ Abrir o guia
-Cerca mío ¦ Near me ¦ Près de moi ¦ Perto de mim
-Escuchalas, mirá sus videos y contratalas para tu milonga o tu festival. ¦ Listen to them, watch their videos and book them for your milonga or festival. ¦ Écoute-les, regarde leurs vidéos et engage-les pour ta milonga ou ton festival. ¦ Ouça, veja os vídeos e contrate para a sua milonga ou o seu festival.
-Ver las orquestas ¦ See the orchestras ¦ Voir les orchestres ¦ Ver as orquestras
-El tango DJ de la casa. ¿Das clases o una práctica? Yo te paso la música ¦ The house tango DJ. Do you teach or run a practica? I'll play the music for you ¦ Le tango DJ de la maison. Tu donnes des cours ou une práctica ? Je te passe la musique ¦ O tango DJ da casa. Você dá aulas ou uma prática? Eu cuido da música
-: tandas como en la milonga, siempre distintas. Con mis tangos o con los tuyos ¦ : tandas just like at a milonga, always different. With my tangos or yours ¦ : des tandas comme à la milonga, toujours différentes. Avec mes tangos ou les tiens ¦ : tandas como na milonga, sempre diferentes. Com os meus tangos ou com os seus
-Para clases y prácticas ¦ For classes and practicas ¦ Pour les cours et les prácticas ¦ Para aulas e práticas
-Buscá por nombre o por orquesta ¦ Search by title or orchestra ¦ Cherche par titre ou par orchestre ¦ Busque por nome ou por orquestra
-Ej: Malena · Di Sarli… ¦ E.g. Malena · Di Sarli… ¦ Ex. : Malena · Di Sarli… ¦ Ex.: Malena · Di Sarli…
-¿A quién se lo dedicás? (opcional) ¦ Who is it for? (optional) ¦ À qui le dédies-tu ? (facultatif) ¦ Para quem você dedica? (opcional)
-Un nombre o un alias ¦ A name or nickname ¦ Un nom ou un pseudo ¦ Um nome ou apelido
-Mensaje (opcional) ¦ Message (optional) ¦ Message (facultatif) ¦ Mensagem (opcional)
-Ej: por aquella noche en Sunderland ¦ E.g. for that night at Sunderland ¦ Ex. : pour cette nuit au Sunderland ¦ Ex.: por aquela noite no Sunderland
-Elegir otro ¦ Choose another ¦ En choisir un autre ¦ Escolher outro
-Pedirlo ¦ Request it ¦ Le demander ¦ Pedir
+Estudio Tango · Radio de tango 24 hs, milongas, orquestas y música para clases ¦ Estudio Tango · 24/7 tango radio, milongas, orchestras and music for classes ¦ Estudio Tango · Radio tango 24h/24, milongas, orchestres et musique pour les cours ¦ Estudio Tango · Rádio de tango 24 horas, milongas, orquestras e música para aulas ¦ Estudio Tango · Radio di tango 24 ore su 24, milonghe, orchestre e musica per le lezioni
+Radio de tango las 24 horas, guía mundial de milongas, orquestas para contratar y tandas listas para clases y prácticas. La música la maneja El Manijero. ¦ 24-hour tango radio, a worldwide milonga guide, orchestras to hire and ready-made tandas for classes and practicas. Music by El Manijero. ¦ Radio tango 24h/24, guide mondial des milongas, orchestres à engager et tandas prêtes pour les cours et les prácticas. La musique, c'est El Manijero. ¦ Rádio de tango 24 horas, guia mundial de milongas, orquestras para contratar e tandas prontas para aulas e práticas. A música é com El Manijero. ¦ Radio di tango 24 ore su 24, guida mondiale delle milonghe, orchestre da ingaggiare e tande pronte per lezioni e pratiche. La musica è di El Manijero.
+Secciones ¦ Sections ¦ Rubriques ¦ Seções ¦ Sezioni
+Estudio Tango, con El Manijero ¦ Estudio Tango, with El Manijero ¦ Estudio Tango, avec El Manijero ¦ Estudio Tango, com El Manijero ¦ Estudio Tango, con El Manijero
+Guía ¦ Guide ¦ Guide ¦ Guia ¦ Guida
+Orquestas ¦ Orchestras ¦ Orchestres ¦ Orquestras ¦ Orchestre
+Estudio Tango Radio ¦ Estudio Tango Radio ¦ Estudio Tango Radio ¦ Estudio Tango Rádio ¦ Estudio Tango Radio
+Estudio Tango Guía ¦ Estudio Tango Guide ¦ Estudio Tango Guide ¦ Estudio Tango Guia ¦ Estudio Tango Guida
+Estudio Tango Orquestas ¦ Estudio Tango Orchestras ¦ Estudio Tango Orchestres ¦ Estudio Tango Orquestras ¦ Estudio Tango Orchestre
+Conectando… ¦ Connecting… ¦ Connexion… ¦ Conectando… ¦ Connessione…
+EN VIVO ¦ LIVE ¦ EN DIRECT ¦ AO VIVO ¦ IN DIRETTA
+Listo ¦ Ready ¦ Prêt ¦ Pronto ¦ Pronto
+Escuchar ¦ Listen ¦ Écouter ¦ Ouvir ¦ Ascolta
+Dejar de escuchar ¦ Stop listening ¦ Arrêter ¦ Parar de ouvir ¦ Smetti di ascoltare
+Apagar ¦ Stop ¦ Arrêter ¦ Desligar ¦ Spegni
+En la música, ¦ On music, ¦ À la musique, ¦ Na música, ¦ Alla musica,
+Instagram de El Manijero ¦ El Manijero on Instagram ¦ Instagram d'El Manijero ¦ Instagram de El Manijero ¦ Instagram di El Manijero
+Sonido ¦ Sound ¦ Son ¦ Som ¦ Suono
+VOLUMEN ¦ VOLUME ¦ VOLUME ¦ VOLUME ¦ VOLUME
+GRAVES ¦ BASS ¦ GRAVES ¦ GRAVES ¦ BASSI
+AGUDOS ¦ TREBLE ¦ AIGUS ¦ AGUDOS ¦ ALTI
+Volumen ¦ Volume ¦ Volume ¦ Volume ¦ Volume
+Graves ¦ Bass ¦ Graves ¦ Graves ¦ Bassi
+Agudos ¦ Treble ¦ Aigus ¦ Agudos ¦ Alti
+¿Dónde estás escuchando? ¦ How are you listening? ¦ Tu écoutes sur quoi ? ¦ Onde você está ouvindo? ¦ Dove stai ascoltando?
+Original ¦ Original ¦ Original ¦ Original ¦ Originale
+Auriculares ¦ Earphones ¦ Écouteurs ¦ Fones ¦ Cuffie
+Celular ¦ Phone ¦ Portable ¦ Celular ¦ Telefono
+Salón ¦ Hall ¦ Salle ¦ Salão ¦ Sala
+Limpiar discos viejos ¦ Clean up old records ¦ Nettoyer les vieux disques ¦ Limpar discos antigos ¦ Pulisci i vecchi dischi
+Menos soplido y ruido de púa ¦ Less hiss and needle noise ¦ Moins de souffle et de craquements ¦ Menos chiado e ruído de agulha ¦ Meno fruscio e rumore di puntina
+Sonando ahora ¦ Now playing ¦ À l'antenne ¦ Tocando agora ¦ In onda ora
+Conectando con la señal… ¦ Connecting to the signal… ¦ Connexion au signal… ¦ Conectando ao sinal… ¦ Connessione al segnale…
+Sin datos aún ¦ No data yet ¦ Pas encore de données ¦ Ainda sem dados ¦ Ancora nessun dato
+NIVEL ¦ LEVEL ¦ NIVEAU ¦ NÍVEL ¦ LIVELLO
+Después ¦ Up next ¦ Ensuite ¦ Depois ¦ Dopo
+Oyentes ¦ Listeners ¦ Auditeurs ¦ Ouvintes ¦ Ascoltatori
+En vivo para oyentes de todo el mundo ¦ Live for listeners all over the world ¦ En direct pour les auditeurs du monde entier ¦ Ao vivo para ouvintes do mundo todo ¦ In diretta per ascoltatori di tutto il mondo
+ahora ¦ now ¦ maintenant ¦ agora ¦ ora
+últimas 24 hs ¦ last 24 hours ¦ dernières 24 h ¦ últimas 24 h ¦ ultime 24 ore
+últimos 7 días ¦ last 7 days ¦ 7 derniers jours ¦ últimos 7 dias ¦ ultimi 7 giorni
+Lo que viene ¦ Coming up ¦ À suivre ¦ O que vem ¦ In arrivo
+Conectando con la radio… ¦ Connecting to the radio… ¦ Connexion à la radio… ¦ Conectando à rádio… ¦ Connessione alla radio…
+los temas aparecerán aquí ¦ tracks will show up here ¦ les morceaux s'afficheront ici ¦ as músicas vão aparecer aqui ¦ i brani appariranno qui
+Ya sonaron ¦ Already played ¦ Déjà passés ¦ Já tocaram ¦ Già passati
+Cargando… ¦ Loading… ¦ Chargement… ¦ Carregando… ¦ Caricamento…
+El Manijero te cuenta ¦ El Manijero says ¦ El Manijero te raconte ¦ El Manijero conta ¦ El Manijero ti racconta
+Iniciando la radio. Un momento… ¦ Starting the radio. One moment… ¦ La radio démarre. Un instant… ¦ Iniciando a rádio. Um momento… ¦ La radio si avvia. Un momento…
+Chat y pedidos ¦ Chat and requests ¦ Chat et demandes ¦ Chat e pedidos ¦ Chat e richieste
+Cerrar el chat ¦ Close chat ¦ Fermer le chat ¦ Fechar o chat ¦ Chiudi la chat
+Ir al chat ¦ Go to chat ¦ Aller au chat ¦ Ir para o chat ¦ Vai alla chat
+Tu alias ¦ Your nickname ¦ Ton pseudo ¦ Seu apelido ¦ Il tuo soprannome
+El que quieras ¦ Any you like ¦ Celui que tu veux ¦ O que você quiser ¦ Quello che vuoi
+Sé el primero en saludar… ¦ Be the first to say hello… ¦ Sois le premier à dire bonjour… ¦ Seja o primeiro a dar um oi… ¦ Saluta per primo…
+Sé el primero en saludar 🎵 ¦ Be the first to say hello 🎵 ¦ Sois le premier à dire bonjour 🎵 ¦ Seja o primeiro a dar um oi 🎵 ¦ Saluta per primo 🎵
+Pedir un tango ¦ Request a tango ¦ Demander un tango ¦ Pedir um tango ¦ Chiedi un tango
+Saludá, comentá, pedí un tango… ¦ Say hi, comment, request a tango… ¦ Salue, commente, demande un tango… ¦ Dê um oi, comente, peça um tango… ¦ Saluta, commenta, chiedi un tango…
+Enviar ¦ Send ¦ Envoyer ¦ Enviar ¦ Invia
+Agenda milonguera ¦ Milonga guide ¦ Agenda des milongas ¦ Agenda de milongas ¦ Agenda delle milonghe
+Milongas, clases, shows y todo el mundo del tango, cerca tuyo. ¦ Milongas, classes, shows and the whole world of tango, near you. ¦ Milongas, cours, spectacles et tout le monde du tango, près de chez toi. ¦ Milongas, aulas, shows e todo o mundo do tango, perto de você. ¦ Milonghe, lezioni, spettacoli e tutto il mondo del tango, vicino a te.
+Muy pronto ¦ Coming soon ¦ Bientôt ¦ Em breve ¦ Prossimamente
+Abrir la guía ¦ Open the guide ¦ Ouvrir le guide ¦ Abrir o guia ¦ Apri la guida
+Cerca mío ¦ Near me ¦ Près de moi ¦ Perto de mim ¦ Vicino a me
+Escuchalas, mirá sus videos y contratalas para tu milonga o tu festival. ¦ Listen to them, watch their videos and book them for your milonga or festival. ¦ Écoute-les, regarde leurs vidéos et engage-les pour ta milonga ou ton festival. ¦ Ouça, veja os vídeos e contrate para a sua milonga ou o seu festival. ¦ Ascoltale, guarda i loro video e ingaggiale per la tua milonga o il tuo festival.
+Ver las orquestas ¦ See the orchestras ¦ Voir les orchestres ¦ Ver as orquestras ¦ Vedi le orchestre
+El tango DJ de la casa. ¿Das clases o una práctica? Yo te paso la música ¦ The house tango DJ. Do you teach or run a practica? I'll play the music for you ¦ Le tango DJ de la maison. Tu donnes des cours ou une práctica ? Je te passe la musique ¦ O tango DJ da casa. Você dá aulas ou uma prática? Eu cuido da música ¦ Il tango DJ della casa. Dai lezioni o tieni una pratica? La musica la metto io
+: tandas como en la milonga, siempre distintas. Con mis tangos o con los tuyos ¦ : tandas just like at a milonga, always different. With my tangos or yours ¦ : des tandas comme à la milonga, toujours différentes. Avec mes tangos ou les tiens ¦ : tandas como na milonga, sempre diferentes. Com os meus tangos ou com os seus ¦ : tande come in milonga, sempre diverse. Con i miei tanghi o con i tuoi
+Para clases y prácticas ¦ For classes and practicas ¦ Pour les cours et les prácticas ¦ Para aulas e práticas ¦ Per lezioni e pratiche
+Buscá por nombre o por orquesta ¦ Search by title or orchestra ¦ Cherche par titre ou par orchestre ¦ Busque por nome ou por orquestra ¦ Cerca per titolo o per orchestra
+Ej: Malena · Di Sarli… ¦ E.g. Malena · Di Sarli… ¦ Ex. : Malena · Di Sarli… ¦ Ex.: Malena · Di Sarli… ¦ Es.: Malena · Di Sarli…
+¿A quién se lo dedicás? (opcional) ¦ Who is it for? (optional) ¦ À qui le dédies-tu ? (facultatif) ¦ Para quem você dedica? (opcional) ¦ A chi lo dedichi? (facoltativo)
+Un nombre o un alias ¦ A name or nickname ¦ Un nom ou un pseudo ¦ Um nome ou apelido ¦ Un nome o un soprannome
+Mensaje (opcional) ¦ Message (optional) ¦ Message (facultatif) ¦ Mensagem (opcional) ¦ Messaggio (facoltativo)
+Ej: por aquella noche en Sunderland ¦ E.g. for that night at Sunderland ¦ Ex. : pour cette nuit au Sunderland ¦ Ex.: por aquela noite no Sunderland ¦ Es.: per quella notte al Sunderland
+Elegir otro ¦ Choose another ¦ En choisir un autre ¦ Escolher outro ¦ Scegline un altro
+Pedirlo ¦ Request it ¦ Le demander ¦ Pedir ¦ Chiedilo
 ## Radio
-Enseguida volvemos con otra tanda ¦ Another tanda in a moment ¦ On revient tout de suite avec une autre tanda ¦ Já voltamos com outra tanda
-Pedido ¦ Request ¦ Demande ¦ Pedido
-Pedido por {x} ¦ Requested by {x} ¦ Demandé par {x} ¦ Pedido por {x}
-Entre tandas ¦ Between tandas ¦ Entre deux tandas ¦ Entre tandas
-Tema {n} de {n} ¦ Track {n} of {n} ¦ Morceau {n} sur {n} ¦ Música {n} de {n}
-Tanda de tangos ¦ Tango tanda ¦ Tanda de tangos ¦ Tanda de tangos
-Tanda de valses ¦ Vals tanda ¦ Tanda de valses ¦ Tanda de valsas
-Tanda de milongas ¦ Milonga tanda ¦ Tanda de milongas ¦ Tanda de milongas
-Tanda de tangos con pedidos ¦ Tango tanda with requests ¦ Tanda de tangos avec demandes ¦ Tanda de tangos com pedidos
-Tanda de valses con pedidos ¦ Vals tanda with requests ¦ Tanda de valses avec demandes ¦ Tanda de valsas com pedidos
-Tanda de milongas con pedidos ¦ Milonga tanda with requests ¦ Tanda de milongas avec demandes ¦ Tanda de milongas com pedidos
-pausa entre tandas ¦ break between tandas ¦ pause entre deux tandas ¦ pausa entre tandas
-{x} · pedido por {x} ¦ {x} · requested by {x} ¦ {x} · demandé par {x} ¦ {x} · pedido por {x}
-Preparando la próxima tanda… ¦ Preparing the next tanda… ¦ La prochaine tanda se prépare… ¦ Preparando a próxima tanda…
-Recién arrancamos ¦ We've just started ¦ On vient de commencer ¦ Acabamos de começar
-💌 Para todos ¦ 💌 For everyone ¦ 💌 Pour tous ¦ 💌 Para todos
-💌 Para todos: {x} ¦ 💌 For everyone: {x} ¦ 💌 Pour tous : {x} ¦ 💌 Para todos: {x}
-💌 Para {x} ¦ 💌 For {x} ¦ 💌 Pour {x} ¦ 💌 Para {x}
-💌 {x} te dedicó "{x}" ¦ 💌 {x} dedicated "{x}" to you ¦ 💌 {x} t'a dédié « {x} » ¦ 💌 {x} dedicou "{x}" a você
-No se pudo cargar la lista. Cerrá y probá de nuevo. ¦ The list didn't load. Close this and try again. ¦ La liste ne s'est pas chargée. Ferme et réessaie. ¦ Não deu para carregar a lista. Feche e tente de novo.
-Buscando los tangos… ¦ Looking for the tangos… ¦ On cherche les tangos… ¦ Buscando os tangos…
-Hay {n} temas para elegir. Escribí el nombre o la orquesta. ¦ {n} tracks to choose from. Type a title or an orchestra. ¦ {n} morceaux au choix. Écris le titre ou l'orchestre. ¦ {n} músicas para escolher. Escreva o nome ou a orquestra.
-No lo tenemos. Probá con otro nombre o con la orquesta. ¦ We don't have it. Try another title or the orchestra. ¦ On ne l'a pas. Essaie un autre titre ou l'orchestre. ¦ Não temos. Tente outro nome ou a orquestra.
-Primero poné tu alias, el que quieras ¦ First choose a nickname, any you like ¦ Mets d'abord un pseudo, celui que tu veux ¦ Primeiro coloque um apelido, o que quiser
-El pedido salió, pero la dedicatoria no ¦ Your request went through, but the dedication didn't ¦ La demande est partie, mais pas la dédicace ¦ O pedido foi, mas a dedicatória não
-No se pudo enviar. Probá de nuevo. ¦ It couldn't be sent. Try again. ¦ L'envoi a échoué. Réessaie. ¦ Não deu para enviar. Tente de novo.
-pidió ¦ requested ¦ a demandé ¦ pediu
-dedicó ¦ dedicated ¦ a dédié ¦ dedicou
-En espera: {x} y {n} más ¦ Waiting: {x} and {n} more ¦ En attente : {x} et {n} de plus ¦ Na fila: {x} e mais {n}
-En espera: {x} ¦ Waiting: {x} ¦ En attente : {x} ¦ Na fila: {x}
-Escribí algo primero. ¦ Write something first. ¦ Écris d'abord quelque chose. ¦ Escreva algo primeiro.
-En el chat no se pueden poner links. ¦ Links aren't allowed in the chat. ¦ Les liens ne sont pas autorisés dans le chat. ¦ Não dá para colocar links no chat.
-No encontré ese tema. ¦ I couldn't find that track. ¦ Je n'ai pas trouvé ce morceau. ¦ Não encontrei essa música.
-Ya pediste uno hace un ratito. En 10 minutos podés pedir otro. ¦ You requested one a moment ago. You can ask for another in 10 minutes. ¦ Tu viens d'en demander un. Tu pourras en demander un autre dans 10 minutes. ¦ Você pediu uma agora há pouco. Em 10 minutos pode pedir outra.
-Hay muchos pedidos juntos. Probá de nuevo. ¦ Lots of requests at once. Try again. ¦ Beaucoup de demandes à la fois. Réessaie. ¦ Muitos pedidos ao mesmo tempo. Tente de novo.
-¡Ese ya está por sonar! Quedate escuchando. ¦ That one is about to play! Keep listening. ¦ Celui-là va bientôt passer ! Reste à l'écoute. ¦ Essa já vai tocar! Continue ouvindo.
-Ese acaba de sonar. Elegí otro. ¦ That one just played. Choose another. ¦ Celui-là vient de passer. Choisis-en un autre. ¦ Essa acabou de tocar. Escolha outra.
-La lista de pedidos está llena. Probá más tarde. ¦ The request list is full. Try later. ¦ La liste des demandes est pleine. Réessaie plus tard. ¦ A lista de pedidos está cheia. Tente mais tarde.
-También lo pidió otra persona. ¡Ya viene! ¦ Someone else asked for it too. It's on its way! ¦ Quelqu'un d'autre l'a demandé aussi. Ça arrive ! ¦ Outra pessoa também pediu. Já vem!
-¡Anotado! Va a sonar en una de las próximas tandas. ¦ Got it! It will play in one of the next tandas. ¦ C'est noté ! Il passera dans une des prochaines tandas. ¦ Anotado! Vai tocar em uma das próximas tandas.
-Esperá unos segundos y probá de nuevo. ¦ Wait a few seconds and try again. ¦ Attends quelques secondes et réessaie. ¦ Espere alguns segundos e tente de novo.
-Con este sonido la música puede cortarse al bloquear el teléfono. Para que siga, dejá graves y agudos en 0 y el modo en Original. ¦ With this sound, music may stop when you lock your phone. To keep it playing, leave bass and treble at 0 and the mode on Original. ¦ Avec ce son, la musique peut se couper quand tu verrouilles le téléphone. Pour qu'elle continue, laisse graves et aigus à 0 et le mode sur Original. ¦ Com este som, a música pode parar ao bloquear o celular. Para continuar, deixe graves e agudos em 0 e o modo em Original.
-La radio sigue al aire. Cuando quieras, tocá "Escuchar" y te sumás. ¦ The radio is still on air. Tap "Listen" whenever you like. ¦ La radio continue. Quand tu veux, touche « Écouter ». ¦ A rádio continua no ar. Quando quiser, toque em "Ouvir".
-El teléfono frenó la radio. Tocá "Escuchar" y seguimos. ¦ Your phone stopped the radio. Tap "Listen" to carry on. ¦ Le téléphone a arrêté la radio. Touche « Écouter » et on continue. ¦ O celular parou a rádio. Toque em "Ouvir" e continuamos.
-Radio en vivo ¦ Live radio ¦ Radio en direct ¦ Rádio ao vivo
-Retomando la radio… ¦ Resuming the radio… ¦ La radio reprend… ¦ Retomando a rádio…
-La radio está arrancando… ¦ The radio is starting… ¦ La radio démarre… ¦ A rádio está começando…
-La radio está al aire. Tocá "Escuchar" y sumate. ¦ The radio is on air. Tap "Listen" and join in. ¦ La radio est à l'antenne. Touche « Écouter » et rejoins-nous. ¦ A rádio está no ar. Toque em "Ouvir" e venha junto.
-Reconectando… ¦ Reconnecting… ¦ Reconnexion… ¦ Reconectando…
-No se pudo conectar. Seguimos intentando… ¦ Couldn't connect. Still trying… ¦ Connexion impossible. On réessaie… ¦ Não deu para conectar. Continuamos tentando…
-En el iPhone, el volumen se maneja con los botones del teléfono. ¦ On iPhone, use the phone's buttons for volume. ¦ Sur iPhone, le volume se règle avec les boutons du téléphone. ¦ No iPhone, o volume é ajustado pelos botões do aparelho.
-Tanda en curso. Si querés pedir un tango o mandar un saludo, escribilo en el chat. ¦ Tanda under way. To request a tango or say hello, write in the chat. ¦ Tanda en cours. Pour demander un tango ou passer le bonjour, écris dans le chat. ¦ Tanda no ar. Se quiser pedir um tango ou mandar um oi, escreva no chat.
-¿Sabías que las tandas se arman por orquesta para que las parejas reconozcan el estilo? ¦ Did you know tandas are built around one orchestra so couples can recognise the style? ¦ Savais-tu que les tandas se font par orchestre pour que les couples reconnaissent le style ? ¦ Sabia que as tandas são montadas por orquestra para os casais reconhecerem o estilo?
-Cambiamos a vals. Un respiro romántico entre tandas de tango. ¦ Switching to vals. A romantic breather between tango tandas. ¦ On passe au vals. Une respiration romantique entre deux tandas de tango. ¦ Agora é vals. Um respiro romântico entre tandas de tango.
-Vals en el aire. Ritmo de 3/4, ideal para los giros. ¦ Vals on air. 3/4 time, perfect for giros. ¦ Vals à l'antenne. Rythme à 3/4, idéal pour les giros. ¦ Vals no ar. Compasso 3/4, ideal para os giros.
-Milonga arriba. Acá se acelera todo. ¦ Milonga time. Everything speeds up here. ¦ Place à la milonga. Ici, tout s'accélère. ¦ Hora da milonga. Aqui tudo acelera.
-Tanda de milonga: el contrapunto más movido de la noche. ¦ Milonga tanda: the liveliest moment of the night. ¦ Tanda de milonga : le moment le plus vif de la nuit. ¦ Tanda de milonga: o momento mais animado da noite.
-Cortina. 45 segundos para que las parejas se separen — así se respeta el código milonguero. ¦ Cortina. 45 seconds for couples to part — that's the milonga code. ¦ Cortina. 45 secondes pour que les couples se séparent — c'est le code de la milonga. ¦ Cortina. 45 segundos para os casais se separarem — é o código da milonga.
-Pausa corta entre tandas. Aprovechá para pedir tu próximo tango en el chat. ¦ Short break between tandas. A good time to request your next tango in the chat. ¦ Petite pause entre deux tandas. Profites-en pour demander ton prochain tango dans le chat. ¦ Pausa curta entre tandas. Aproveite para pedir seu próximo tango no chat.
-En unos segundos volvemos con más tango. ¦ Back in a few seconds with more tango. ¦ On revient dans quelques secondes avec plus de tango. ¦ Em alguns segundos voltamos com mais tango.
-¿Querés escuchar algo en especial? Pedilo en el chat. ¦ Want to hear something special? Ask in the chat. ¦ Envie d'écouter quelque chose en particulier ? Demande dans le chat. ¦ Quer ouvir algo especial? Peça no chat.
-El Manijero arma las tandas automáticamente, como en una milonga real. ¦ El Manijero builds the tandas automatically, like at a real milonga. ¦ El Manijero compose les tandas automatiquement, comme dans une vraie milonga. ¦ El Manijero monta as tandas automaticamente, como numa milonga de verdade.
-Radio sincronizada: todos los conectados escuchan el mismo tema al mismo tiempo. ¦ One radio, in sync: everyone hears the same track at the same time. ¦ Radio synchronisée : tout le monde écoute le même morceau au même moment. ¦ Rádio sincronizada: todos ouvem a mesma música ao mesmo tempo.
-Este tango es para vos, {x}. Te lo dedica {x} ¦ This tango is for you, {x}. Dedicated by {x} ¦ Ce tango est pour toi, {x}. Dédié par {x} ¦ Este tango é para você, {x}. Dedicado por {x}
-Este lo pidió {x} ¦ Requested by {x} ¦ Demandé par {x} ¦ Pedido por {x}
-Este lo pidió {x}. Para {x} ¦ Requested by {x}. For {x} ¦ Demandé par {x}. Pour {x} ¦ Pedido por {x}. Para {x}
-Idioma / Language ¦ Language ¦ Langue ¦ Idioma
+Enseguida volvemos con otra tanda ¦ Another tanda in a moment ¦ On revient tout de suite avec une autre tanda ¦ Já voltamos com outra tanda ¦ Torniamo subito con un'altra tanda
+Pedido ¦ Request ¦ Demande ¦ Pedido ¦ Richiesta
+Pedido por {x} ¦ Requested by {x} ¦ Demandé par {x} ¦ Pedido por {x} ¦ Chiesto da {x}
+Entre tandas ¦ Between tandas ¦ Entre deux tandas ¦ Entre tandas ¦ Tra una tanda e l'altra
+Tema {n} de {n} ¦ Track {n} of {n} ¦ Morceau {n} sur {n} ¦ Música {n} de {n} ¦ Brano {n} di {n}
+Tanda de tangos ¦ Tango tanda ¦ Tanda de tangos ¦ Tanda de tangos ¦ Tanda di tanghi
+Tanda de valses ¦ Vals tanda ¦ Tanda de valses ¦ Tanda de valsas ¦ Tanda di vals
+Tanda de milongas ¦ Milonga tanda ¦ Tanda de milongas ¦ Tanda de milongas ¦ Tanda di milonghe
+Tanda de tangos con pedidos ¦ Tango tanda with requests ¦ Tanda de tangos avec demandes ¦ Tanda de tangos com pedidos ¦ Tanda di tanghi con richieste
+Tanda de valses con pedidos ¦ Vals tanda with requests ¦ Tanda de valses avec demandes ¦ Tanda de valsas com pedidos ¦ Tanda di vals con richieste
+Tanda de milongas con pedidos ¦ Milonga tanda with requests ¦ Tanda de milongas avec demandes ¦ Tanda de milongas com pedidos ¦ Tanda di milonghe con richieste
+pausa entre tandas ¦ break between tandas ¦ pause entre deux tandas ¦ pausa entre tandas ¦ pausa tra le tande
+{x} · pedido por {x} ¦ {x} · requested by {x} ¦ {x} · demandé par {x} ¦ {x} · pedido por {x} ¦ {x} · chiesto da {x}
+Preparando la próxima tanda… ¦ Preparing the next tanda… ¦ La prochaine tanda se prépare… ¦ Preparando a próxima tanda… ¦ Prepariamo la prossima tanda…
+Recién arrancamos ¦ We've just started ¦ On vient de commencer ¦ Acabamos de começar ¦ Abbiamo appena iniziato
+💌 Para todos ¦ 💌 For everyone ¦ 💌 Pour tous ¦ 💌 Para todos ¦ 💌 Per tutti
+💌 Para todos: {x} ¦ 💌 For everyone: {x} ¦ 💌 Pour tous : {x} ¦ 💌 Para todos: {x} ¦ 💌 Per tutti: {x}
+💌 Para {x} ¦ 💌 For {x} ¦ 💌 Pour {x} ¦ 💌 Para {x} ¦ 💌 Per {x}
+💌 {x} te dedicó "{x}" ¦ 💌 {x} dedicated "{x}" to you ¦ 💌 {x} t'a dédié « {x} » ¦ 💌 {x} dedicou "{x}" a você ¦ 💌 {x} ti ha dedicato "{x}"
+No se pudo cargar la lista. Cerrá y probá de nuevo. ¦ The list didn't load. Close this and try again. ¦ La liste ne s'est pas chargée. Ferme et réessaie. ¦ Não deu para carregar a lista. Feche e tente de novo. ¦ Non è stato possibile caricare la lista. Chiudi e riprova.
+Buscando los tangos… ¦ Looking for the tangos… ¦ On cherche les tangos… ¦ Buscando os tangos… ¦ Cerchiamo i tanghi…
+Hay {n} temas para elegir. Escribí el nombre o la orquesta. ¦ {n} tracks to choose from. Type a title or an orchestra. ¦ {n} morceaux au choix. Écris le titre ou l'orchestre. ¦ {n} músicas para escolher. Escreva o nome ou a orquestra. ¦ {n} brani tra cui scegliere. Scrivi il titolo o l'orchestra.
+No lo tenemos. Probá con otro nombre o con la orquesta. ¦ We don't have it. Try another title or the orchestra. ¦ On ne l'a pas. Essaie un autre titre ou l'orchestre. ¦ Não temos. Tente outro nome ou a orquestra. ¦ Non ce l'abbiamo. Prova con un altro titolo o con l'orchestra.
+Primero poné tu alias, el que quieras ¦ First choose a nickname, any you like ¦ Mets d'abord un pseudo, celui que tu veux ¦ Primeiro coloque um apelido, o que quiser ¦ Prima metti un soprannome, quello che vuoi
+El pedido salió, pero la dedicatoria no ¦ Your request went through, but the dedication didn't ¦ La demande est partie, mais pas la dédicace ¦ O pedido foi, mas a dedicatória não ¦ La richiesta è partita, ma la dedica no
+No se pudo enviar. Probá de nuevo. ¦ It couldn't be sent. Try again. ¦ L'envoi a échoué. Réessaie. ¦ Não deu para enviar. Tente de novo. ¦ Non è stato possibile inviare. Riprova.
+pidió ¦ requested ¦ a demandé ¦ pediu ¦ ha chiesto
+dedicó ¦ dedicated ¦ a dédié ¦ dedicou ¦ ha dedicato
+En espera: {x} y {n} más ¦ Waiting: {x} and {n} more ¦ En attente : {x} et {n} de plus ¦ Na fila: {x} e mais {n} ¦ In attesa: {x} e altri {n}
+En espera: {x} ¦ Waiting: {x} ¦ En attente : {x} ¦ Na fila: {x} ¦ In attesa: {x}
+Escribí algo primero. ¦ Write something first. ¦ Écris d'abord quelque chose. ¦ Escreva algo primeiro. ¦ Prima scrivi qualcosa.
+En el chat no se pueden poner links. ¦ Links aren't allowed in the chat. ¦ Les liens ne sont pas autorisés dans le chat. ¦ Não dá para colocar links no chat. ¦ Nella chat non si possono mettere link.
+No encontré ese tema. ¦ I couldn't find that track. ¦ Je n'ai pas trouvé ce morceau. ¦ Não encontrei essa música. ¦ Non ho trovato quel brano.
+Ya pediste uno hace un ratito. En 10 minutos podés pedir otro. ¦ You requested one a moment ago. You can ask for another in 10 minutes. ¦ Tu viens d'en demander un. Tu pourras en demander un autre dans 10 minutes. ¦ Você pediu uma agora há pouco. Em 10 minutos pode pedir outra. ¦ Ne hai chiesto uno poco fa. Tra 10 minuti puoi chiederne un altro.
+Hay muchos pedidos juntos. Probá de nuevo. ¦ Lots of requests at once. Try again. ¦ Beaucoup de demandes à la fois. Réessaie. ¦ Muitos pedidos ao mesmo tempo. Tente de novo. ¦ Ci sono molte richieste insieme. Riprova.
+¡Ese ya está por sonar! Quedate escuchando. ¦ That one is about to play! Keep listening. ¦ Celui-là va bientôt passer ! Reste à l'écoute. ¦ Essa já vai tocar! Continue ouvindo. ¦ Quello sta per passare! Resta in ascolto.
+Ese acaba de sonar. Elegí otro. ¦ That one just played. Choose another. ¦ Celui-là vient de passer. Choisis-en un autre. ¦ Essa acabou de tocar. Escolha outra. ¦ Quello è appena passato. Scegline un altro.
+La lista de pedidos está llena. Probá más tarde. ¦ The request list is full. Try later. ¦ La liste des demandes est pleine. Réessaie plus tard. ¦ A lista de pedidos está cheia. Tente mais tarde. ¦ La lista delle richieste è piena. Riprova più tardi.
+También lo pidió otra persona. ¡Ya viene! ¦ Someone else asked for it too. It's on its way! ¦ Quelqu'un d'autre l'a demandé aussi. Ça arrive ! ¦ Outra pessoa também pediu. Já vem! ¦ L'ha chiesto anche un'altra persona. Sta arrivando!
+¡Anotado! Va a sonar en una de las próximas tandas. ¦ Got it! It will play in one of the next tandas. ¦ C'est noté ! Il passera dans une des prochaines tandas. ¦ Anotado! Vai tocar em uma das próximas tandas. ¦ Segnato! Passerà in una delle prossime tande.
+Esperá unos segundos y probá de nuevo. ¦ Wait a few seconds and try again. ¦ Attends quelques secondes et réessaie. ¦ Espere alguns segundos e tente de novo. ¦ Aspetta qualche secondo e riprova.
+Con este sonido la música puede cortarse al bloquear el teléfono. Para que siga, dejá graves y agudos en 0 y el modo en Original. ¦ With this sound, music may stop when you lock your phone. To keep it playing, leave bass and treble at 0 and the mode on Original. ¦ Avec ce son, la musique peut se couper quand tu verrouilles le téléphone. Pour qu'elle continue, laisse graves et aigus à 0 et le mode sur Original. ¦ Com este som, a música pode parar ao bloquear o celular. Para continuar, deixe graves e agudos em 0 e o modo em Original. ¦ Con questo suono la musica può fermarsi quando blocchi il telefono. Perché continui, lascia bassi e alti a 0 e la modalità su Originale.
+La radio sigue al aire. Cuando quieras, tocá "Escuchar" y te sumás. ¦ The radio is still on air. Tap "Listen" whenever you like. ¦ La radio continue. Quand tu veux, touche « Écouter ». ¦ A rádio continua no ar. Quando quiser, toque em "Ouvir". ¦ La radio è sempre in onda. Quando vuoi, tocca "Ascolta".
+El teléfono frenó la radio. Tocá "Escuchar" y seguimos. ¦ Your phone stopped the radio. Tap "Listen" to carry on. ¦ Le téléphone a arrêté la radio. Touche « Écouter » et on continue. ¦ O celular parou a rádio. Toque em "Ouvir" e continuamos. ¦ Il telefono ha fermato la radio. Tocca "Ascolta" e continuiamo.
+Radio en vivo ¦ Live radio ¦ Radio en direct ¦ Rádio ao vivo ¦ Radio in diretta
+Retomando la radio… ¦ Resuming the radio… ¦ La radio reprend… ¦ Retomando a rádio… ¦ Riprendiamo la radio…
+La radio está arrancando… ¦ The radio is starting… ¦ La radio démarre… ¦ A rádio está começando… ¦ La radio si sta avviando…
+La radio está al aire. Tocá "Escuchar" y sumate. ¦ The radio is on air. Tap "Listen" and join in. ¦ La radio est à l'antenne. Touche « Écouter » et rejoins-nous. ¦ A rádio está no ar. Toque em "Ouvir" e venha junto. ¦ La radio è in onda. Tocca "Ascolta" e unisciti.
+Reconectando… ¦ Reconnecting… ¦ Reconnexion… ¦ Reconectando… ¦ Riconnessione…
+No se pudo conectar. Seguimos intentando… ¦ Couldn't connect. Still trying… ¦ Connexion impossible. On réessaie… ¦ Não deu para conectar. Continuamos tentando… ¦ Connessione non riuscita. Continuiamo a provare…
+En el iPhone, el volumen se maneja con los botones del teléfono. ¦ On iPhone, use the phone's buttons for volume. ¦ Sur iPhone, le volume se règle avec les boutons du téléphone. ¦ No iPhone, o volume é ajustado pelos botões do aparelho. ¦ Su iPhone il volume si regola con i tasti del telefono.
+Tanda en curso. Si querés pedir un tango o mandar un saludo, escribilo en el chat. ¦ Tanda under way. To request a tango or say hello, write in the chat. ¦ Tanda en cours. Pour demander un tango ou passer le bonjour, écris dans le chat. ¦ Tanda no ar. Se quiser pedir um tango ou mandar um oi, escreva no chat. ¦ Tanda in corso. Se vuoi chiedere un tango o mandare un saluto, scrivi nella chat.
+¿Sabías que las tandas se arman por orquesta para que las parejas reconozcan el estilo? ¦ Did you know tandas are built around one orchestra so couples can recognise the style? ¦ Savais-tu que les tandas se font par orchestre pour que les couples reconnaissent le style ? ¦ Sabia que as tandas são montadas por orquestra para os casais reconhecerem o estilo? ¦ Sapevi che le tande si fanno per orchestra, così le coppie riconoscono lo stile?
+Cambiamos a vals. Un respiro romántico entre tandas de tango. ¦ Switching to vals. A romantic breather between tango tandas. ¦ On passe au vals. Une respiration romantique entre deux tandas de tango. ¦ Agora é vals. Um respiro romântico entre tandas de tango. ¦ Passiamo al vals. Un respiro romantico tra le tande di tango.
+Vals en el aire. Ritmo de 3/4, ideal para los giros. ¦ Vals on air. 3/4 time, perfect for giros. ¦ Vals à l'antenne. Rythme à 3/4, idéal pour les giros. ¦ Vals no ar. Compasso 3/4, ideal para os giros. ¦ Vals in onda. Ritmo di 3/4, ideale per i giros.
+Milonga arriba. Acá se acelera todo. ¦ Milonga time. Everything speeds up here. ¦ Place à la milonga. Ici, tout s'accélère. ¦ Hora da milonga. Aqui tudo acelera. ¦ È l'ora della milonga. Qui tutto accelera.
+Tanda de milonga: el contrapunto más movido de la noche. ¦ Milonga tanda: the liveliest moment of the night. ¦ Tanda de milonga : le moment le plus vif de la nuit. ¦ Tanda de milonga: o momento mais animado da noite. ¦ Tanda di milonga: il momento più vivace della notte.
+Cortina. 45 segundos para que las parejas se separen — así se respeta el código milonguero. ¦ Cortina. 45 seconds for couples to part — that's the milonga code. ¦ Cortina. 45 secondes pour que les couples se séparent — c'est le code de la milonga. ¦ Cortina. 45 segundos para os casais se separarem — é o código da milonga. ¦ Cortina. 45 secondi perché le coppie si separino: è il codice della milonga.
+Pausa corta entre tandas. Aprovechá para pedir tu próximo tango en el chat. ¦ Short break between tandas. A good time to request your next tango in the chat. ¦ Petite pause entre deux tandas. Profites-en pour demander ton prochain tango dans le chat. ¦ Pausa curta entre tandas. Aproveite para pedir seu próximo tango no chat. ¦ Breve pausa tra le tande. Approfittane per chiedere il tuo prossimo tango nella chat.
+En unos segundos volvemos con más tango. ¦ Back in a few seconds with more tango. ¦ On revient dans quelques secondes avec plus de tango. ¦ Em alguns segundos voltamos com mais tango. ¦ Tra qualche secondo torniamo con altro tango.
+¿Querés escuchar algo en especial? Pedilo en el chat. ¦ Want to hear something special? Ask in the chat. ¦ Envie d'écouter quelque chose en particulier ? Demande dans le chat. ¦ Quer ouvir algo especial? Peça no chat. ¦ Vuoi ascoltare qualcosa di speciale? Chiedilo nella chat.
+El Manijero arma las tandas automáticamente, como en una milonga real. ¦ El Manijero builds the tandas automatically, like at a real milonga. ¦ El Manijero compose les tandas automatiquement, comme dans une vraie milonga. ¦ El Manijero monta as tandas automaticamente, como numa milonga de verdade. ¦ El Manijero prepara le tande automaticamente, come in una vera milonga.
+Radio sincronizada: todos los conectados escuchan el mismo tema al mismo tiempo. ¦ One radio, in sync: everyone hears the same track at the same time. ¦ Radio synchronisée : tout le monde écoute le même morceau au même moment. ¦ Rádio sincronizada: todos ouvem a mesma música ao mesmo tempo. ¦ Radio sincronizzata: tutti ascoltano lo stesso brano nello stesso momento.
+Este tango es para vos, {x}. Te lo dedica {x} ¦ This tango is for you, {x}. Dedicated by {x} ¦ Ce tango est pour toi, {x}. Dédié par {x} ¦ Este tango é para você, {x}. Dedicado por {x} ¦ Questo tango è per te, {x}. Te lo dedica {x}
+Este lo pidió {x} ¦ Requested by {x} ¦ Demandé par {x} ¦ Pedido por {x} ¦ Questo l'ha chiesto {x}
+Este lo pidió {x}. Para {x} ¦ Requested by {x}. For {x} ¦ Demandé par {x}. Pour {x} ¦ Pedido por {x}. Para {x} ¦ Questo l'ha chiesto {x}. Per {x}
+Idioma / Language ¦ Language ¦ Langue ¦ Idioma ¦ Lingua
 ## Clases y prácticas
-Volver ¦ Back ¦ Retour ¦ Voltar
-Tranquila ¦ Calm ¦ Tranquille ¦ Tranquila
-Variada ¦ Varied ¦ Variée ¦ Variada
-Movida ¦ Lively ¦ Rythmée ¦ Animada
-Di Sarli, D’Agostino, Canaro. Para principiantes o para trabajar el abrazo. ¦ Di Sarli, D’Agostino, Canaro. For beginners or to work on the embrace. ¦ Di Sarli, D’Agostino, Canaro. Pour débutants ou pour travailler l'abrazo. ¦ Di Sarli, D’Agostino, Canaro. Para iniciantes ou para trabalhar o abraço.
-Dos de tango, una de vals, dos de tango, una de milonga. Como en la milonga. ¦ Two tango, one vals, two tango, one milonga. Just like at a milonga. ¦ Deux de tango, une de vals, deux de tango, une de milonga. Comme à la milonga. ¦ Duas de tango, uma de vals, duas de tango, uma de milonga. Como na milonga.
-D’Arienzo, Biagi, Tanturi. Con ritmo. ¦ D’Arienzo, Biagi, Tanturi. With rhythm. ¦ D’Arienzo, Biagi, Tanturi. Avec du rythme. ¦ D’Arienzo, Biagi, Tanturi. Com ritmo.
-1 hora ¦ 1 hour ¦ 1 heure ¦ 1 hora
-1 hora y media ¦ 1½ hours ¦ 1 heure et demie ¦ 1 hora e meia
-2 horas ¦ 2 hours ¦ 2 heures ¦ 2 horas
-3 horas ¦ 3 hours ¦ 3 heures ¦ 3 horas
-Con graves o agudos movidos, la música puede cortarse al bloquear el teléfono. En 0 sigue sonando. ¦ With bass or treble changed, music may stop when you lock your phone. At 0 it keeps playing. ¦ Si tu modifies graves ou aigus, la musique peut se couper quand tu verrouilles le téléphone. À 0, elle continue. ¦ Com graves ou agudos alterados, a música pode parar ao bloquear o celular. Em 0 continua tocando.
-Volver al sonido original ¦ Back to original sound ¦ Revenir au son d'origine ¦ Voltar ao som original
-El Manijero, en Estudio Tango ¦ El Manijero, at Estudio Tango ¦ El Manijero, chez Estudio Tango ¦ El Manijero, no Estudio Tango
-Después de este suena “{x}”. ¦ “{x}” plays after this one. ¦ Après celui-ci : « {x} ». ¦ Depois desta toca “{x}”.
-No quedan tandas distintas para cambiar. ¦ There are no other tandas left to swap. ¦ Il ne reste plus d'autre tanda pour changer. ¦ Não há mais tandas diferentes para trocar.
-Listo, “{x}” no te suena más. ¦ Done, “{x}” won't play again for you. ¦ C'est fait, « {x} » ne passera plus. ¦ Pronto, “{x}” não toca mais para você.
-Terminó. ¡Hasta la próxima! ¦ That's all. See you next time! ¦ C'est fini. À la prochaine ! ¦ Acabou. Até a próxima!
-Se cortó internet. Cuando vuelva, tocá Seguir. ¦ The internet dropped. When it's back, tap Resume. ¦ Internet a coupé. Quand ça revient, touche Reprendre. ¦ A internet caiu. Quando voltar, toque em Continuar.
-Quedan {x} ¦ {x} left ¦ Reste {x} ¦ Faltam {x}
-Soy El Manijero, el tango DJ de Estudio Tango. Decime cómo la querés y yo te armo las tandas, con cortina para cambiar de pareja. ¦ I'm El Manijero, the tango DJ at Estudio Tango. Tell me what you'd like and I'll build the tandas, with a cortina for changing partners. ¦ Je suis El Manijero, le tango DJ d'Estudio Tango. Dis-moi ce que tu veux et je te prépare les tandas, avec une cortina pour changer de partenaire. ¦ Sou El Manijero, o tango DJ do Estudio Tango. Diga como você quer e eu monto as tandas, com cortina para trocar de par.
-Te quedó una por la mitad. ¦ You left one halfway through. ¦ Tu en as laissé une en cours. ¦ Você deixou uma pela metade.
-Seguir donde estaba ¦ Pick up where I was ¦ Reprendre où j'en étais ¦ Continuar de onde parou
-¿Con qué música? ¦ Which music? ¦ Avec quelle musique ? ¦ Com que música?
-Con mis tangos ¦ With my tangos ¦ Avec mes tangos ¦ Com os meus tangos
-Elegidos para bailar ¦ Chosen for dancing ¦ Choisis pour danser ¦ Escolhidos para dançar
-Con tu biblioteca ¦ With your library ¦ Avec ta bibliothèque ¦ Com a sua biblioteca
-Elegís tu carpeta y te armo las tandas ¦ Pick your folder and I'll build the tandas ¦ Choisis ton dossier et je prépare les tandas ¦ Escolha sua pasta e eu monto as tandas
-¿Cuánto dura? ¦ How long? ¦ Combien de temps ? ¦ Quanto tempo dura?
-¿Cómo la querés? ¦ What mood? ¦ Quelle ambiance ? ¦ Como você quer?
-Con cortina entre las tandas, para cambiar de pareja ¦ With a cortina between tandas, for changing partners ¦ Avec une cortina entre les tandas, pour changer de partenaire ¦ Com cortina entre as tandas, para trocar de par
-Armar y empezar ¦ Build it and start ¦ Préparer et commencer ¦ Montar e começar
-¿Buscás uno en particular? ¦ Looking for one in particular? ¦ Tu en cherches un en particulier ? ¦ Procura um em especial?
-Marcaste un tema que no va. ¦ You flagged one track. ¦ Tu as écarté un morceau. ¦ Você marcou uma música que não serve.
-Marcaste {n} temas que no van. ¦ You flagged {n} tracks. ¦ Tu as écarté {n} morceaux. ¦ Você marcou {n} músicas que não servem.
-Mandar la lista ¦ Send the list ¦ Envoyer la liste ¦ Enviar a lista
-Que vuelvan a sonar ¦ Let them play again ¦ Les laisser repasser ¦ Deixar tocar de novo
-Encontré {n} temas: {n} tangos, {n} valses y {n} milongas. ¦ I found {n} tracks: {n} tangos, {n} valses and {n} milongas. ¦ J'ai trouvé {n} morceaux : {n} tangos, {n} valses et {n} milongas. ¦ Encontrei {n} músicas: {n} tangos, {n} valsas e {n} milongas.
-Encontré {n} temas: {n} tangos, {n} valses y {n} milongas, y {n} cortinas. ¦ I found {n} tracks: {n} tangos, {n} valses, {n} milongas and {n} cortinas. ¦ J'ai trouvé {n} morceaux : {n} tangos, {n} valses, {n} milongas et {n} cortinas. ¦ Encontrei {n} músicas: {n} tangos, {n} valsas, {n} milongas e {n} cortinas.
-Son pocos para armar tandas. Elegí una carpeta con más. ¦ That's too few to build tandas. Pick a folder with more. ¦ C'est trop peu pour faire des tandas. Choisis un dossier plus fourni. ¦ É pouco para montar tandas. Escolha uma pasta com mais.
-Usar la misma carpeta de la otra vez ¦ Use the same folder as last time ¦ Utiliser le même dossier que l'autre fois ¦ Usar a mesma pasta da outra vez
-Elegir mi carpeta ¦ Choose my folder ¦ Choisir mon dossier ¦ Escolher minha pasta
-Elegir mis temas ¦ Choose my tracks ¦ Choisir mes morceaux ¦ Escolher minhas músicas
-Tu música no se sube a ningún lado: suena desde tu aparato, aunque no haya internet. ¦ Your music isn't uploaded anywhere: it plays from your device, even offline. ¦ Ta musique n'est envoyée nulle part : elle est lue depuis ton appareil, même sans internet. ¦ Sua música não é enviada a lugar nenhum: toca do seu aparelho, mesmo sem internet.
-Mirando tu música… ¦ Going through your music… ¦ On parcourt ta musique… ¦ Vendo a sua música…
-Mirando tu música: {n} de {n} ¦ Going through your music: {n} of {n} ¦ On parcourt ta musique : {n} sur {n} ¦ Vendo a sua música: {n} de {n}
-Buscando los temas en tu carpeta… ¦ Looking for tracks in your folder… ¦ On cherche les morceaux dans ton dossier… ¦ Buscando as músicas na sua pasta…
-Ahí no encontré música que pueda sonar. ¦ I found no playable music there. ¦ Je n'y ai pas trouvé de musique lisible. ¦ Não encontrei música que possa tocar aí.
-Hay {n} en formato WMA, que el navegador no puede tocar. ¦ {n} are in WMA format, which the browser can't play. ¦ {n} sont au format WMA, que le navigateur ne peut pas lire. ¦ Há {n} em formato WMA, que o navegador não toca.
-No pude abrir esa carpeta. Probá de nuevo. ¦ I couldn't open that folder. Try again. ¦ Je n'ai pas pu ouvrir ce dossier. Réessaie. ¦ Não consegui abrir essa pasta. Tente de novo.
-Nombre u orquesta ¦ Title or orchestra ¦ Titre ou orchestre ¦ Nome ou orquestra
-Buscar un tango ¦ Find a tango ¦ Chercher un tango ¦ Buscar um tango
-{x}, de tu biblioteca ¦ {x}, from your library ¦ {x}, de ta bibliothèque ¦ {x}, da sua biblioteca
-Que siga ¦ Play next ¦ Ensuite ¦ A seguir
-Ahora ¦ Now ¦ Maintenant ¦ Agora
-Empezar con este ¦ Start with this one ¦ Commencer par celui-ci ¦ Começar com este
-No está ese tango. ¦ That tango isn't here. ¦ Ce tango n'y est pas. ¦ Esse tango não está aqui.
-Para cerrar ¦ To close ¦ Pour finir ¦ Para fechar
-Valses ¦ Valses ¦ Valses ¦ Valsas
-Tangos, {n} de {n} ¦ Tangos, {n} of {n} ¦ Tangos, {n} sur {n} ¦ Tangos, {n} de {n}
-Valses, {n} de {n} ¦ Valses, {n} of {n} ¦ Valses, {n} sur {n} ¦ Valsas, {n} de {n}
-Milongas, {n} de {n} ¦ Milongas, {n} of {n} ¦ Milongas, {n} sur {n} ¦ Milongas, {n} de {n}
-Cambio de pareja ¦ Change partners ¦ On change de partenaire ¦ Troca de par
-Lo elegiste vos ¦ Your pick ¦ Ton choix ¦ Você escolheu
-El último tango ¦ The last tango ¦ Le dernier tango ¦ O último tango
-Ya viene {x} ¦ Coming up: {x} ¦ Bientôt : {x} ¦ Já vem {x}
-Saltear ¦ Skip ¦ Passer ¦ Pular
-Cambiar la tanda ¦ Change the tanda ¦ Changer la tanda ¦ Trocar a tanda
-Repetir este ¦ Repeat this one ¦ Répéter celui-ci ¦ Repetir este
-No me sirve, que no suene más ¦ Not for me, never play it again ¦ Pas pour moi, ne plus le passer ¦ Não serve, não tocar mais
-Varias orquestas ¦ Various orchestras ¦ Plusieurs orchestres ¦ Várias orquestras
-Terminar ¦ Finish ¦ Terminer ¦ Terminar
-Pausar ¦ Pause ¦ Pause ¦ Pausar
-Seguir ¦ Resume ¦ Reprendre ¦ Continuar
-Está sonando: ver ¦ Now playing: view ¦ En cours : voir ¦ Está tocando: ver
-¿Seguro? Terminar ¦ Sure? Finish ¦ Sûr ? Terminer ¦ Tem certeza? Terminar
-No alcanzan los temas para armar tandas. ¦ There aren't enough tracks to build tandas. ¦ Il n'y a pas assez de morceaux pour faire des tandas. ¦ Não há músicas suficientes para montar tandas.
-No van para bailar: ¦ Not for dancing: ¦ Pas pour danser : ¦ Não servem para dançar:
-Lista copiada. Pegala en un mensaje. ¦ List copied. Paste it into a message. ¦ Liste copiée. Colle-la dans un message. ¦ Lista copiada. Cole em uma mensagem.
-No pudimos traer los tangos. Fijate si tenés conexión y volvé a entrar. ¦ We couldn't load the tangos. Check your connection and come back in. ¦ On n'a pas pu charger les tangos. Vérifie ta connexion et reviens. ¦ Não deu para carregar os tangos. Veja sua conexão e entre de novo.
-Sin orquesta ¦ No orchestra ¦ Sans orchestre ¦ Sem orquestra
+Volver ¦ Back ¦ Retour ¦ Voltar ¦ Indietro
+Tranquila ¦ Calm ¦ Tranquille ¦ Tranquila ¦ Tranquilla
+Variada ¦ Varied ¦ Variée ¦ Variada ¦ Varia
+Movida ¦ Lively ¦ Rythmée ¦ Animada ¦ Vivace
+Di Sarli, D’Agostino, Canaro. Para principiantes o para trabajar el abrazo. ¦ Di Sarli, D’Agostino, Canaro. For beginners or to work on the embrace. ¦ Di Sarli, D’Agostino, Canaro. Pour débutants ou pour travailler l'abrazo. ¦ Di Sarli, D’Agostino, Canaro. Para iniciantes ou para trabalhar o abraço. ¦ Di Sarli, D’Agostino, Canaro. Per principianti o per lavorare sull'abbraccio.
+Dos de tango, una de vals, dos de tango, una de milonga. Como en la milonga. ¦ Two tango, one vals, two tango, one milonga. Just like at a milonga. ¦ Deux de tango, une de vals, deux de tango, une de milonga. Comme à la milonga. ¦ Duas de tango, uma de vals, duas de tango, uma de milonga. Como na milonga. ¦ Due di tango, una di vals, due di tango, una di milonga. Come in milonga.
+D’Arienzo, Biagi, Tanturi. Con ritmo. ¦ D’Arienzo, Biagi, Tanturi. With rhythm. ¦ D’Arienzo, Biagi, Tanturi. Avec du rythme. ¦ D’Arienzo, Biagi, Tanturi. Com ritmo. ¦ D’Arienzo, Biagi, Tanturi. Con ritmo.
+1 hora ¦ 1 hour ¦ 1 heure ¦ 1 hora ¦ 1 ora
+1 hora y media ¦ 1½ hours ¦ 1 heure et demie ¦ 1 hora e meia ¦ 1 ora e mezza
+2 horas ¦ 2 hours ¦ 2 heures ¦ 2 horas ¦ 2 ore
+3 horas ¦ 3 hours ¦ 3 heures ¦ 3 horas ¦ 3 ore
+Con graves o agudos movidos, la música puede cortarse al bloquear el teléfono. En 0 sigue sonando. ¦ With bass or treble changed, music may stop when you lock your phone. At 0 it keeps playing. ¦ Si tu modifies graves ou aigus, la musique peut se couper quand tu verrouilles le téléphone. À 0, elle continue. ¦ Com graves ou agudos alterados, a música pode parar ao bloquear o celular. Em 0 continua tocando. ¦ Se cambi bassi o alti, la musica può fermarsi quando blocchi il telefono. A 0 continua a suonare.
+Volver al sonido original ¦ Back to original sound ¦ Revenir au son d'origine ¦ Voltar ao som original ¦ Torna al suono originale
+El Manijero, en Estudio Tango ¦ El Manijero, at Estudio Tango ¦ El Manijero, chez Estudio Tango ¦ El Manijero, no Estudio Tango ¦ El Manijero, su Estudio Tango
+Después de este suena “{x}”. ¦ “{x}” plays after this one. ¦ Après celui-ci : « {x} ». ¦ Depois desta toca “{x}”. ¦ Dopo questo c'è “{x}”.
+No quedan tandas distintas para cambiar. ¦ There are no other tandas left to swap. ¦ Il ne reste plus d'autre tanda pour changer. ¦ Não há mais tandas diferentes para trocar. ¦ Non ci sono altre tande da cambiare.
+Listo, “{x}” no te suena más. ¦ Done, “{x}” won't play again for you. ¦ C'est fait, « {x} » ne passera plus. ¦ Pronto, “{x}” não toca mais para você. ¦ Fatto, “{x}” non passerà più per te.
+Terminó. ¡Hasta la próxima! ¦ That's all. See you next time! ¦ C'est fini. À la prochaine ! ¦ Acabou. Até a próxima! ¦ È finita. Alla prossima!
+Se cortó internet. Cuando vuelva, tocá Seguir. ¦ The internet dropped. When it's back, tap Resume. ¦ Internet a coupé. Quand ça revient, touche Reprendre. ¦ A internet caiu. Quando voltar, toque em Continuar. ¦ È caduta la connessione. Quando torna, tocca Riprendi.
+Quedan {x} ¦ {x} left ¦ Reste {x} ¦ Faltam {x} ¦ Restano {x}
+Soy El Manijero, el tango DJ de Estudio Tango. Decime cómo la querés y yo te armo las tandas, con cortina para cambiar de pareja. ¦ I'm El Manijero, the tango DJ at Estudio Tango. Tell me what you'd like and I'll build the tandas, with a cortina for changing partners. ¦ Je suis El Manijero, le tango DJ d'Estudio Tango. Dis-moi ce que tu veux et je te prépare les tandas, avec une cortina pour changer de partenaire. ¦ Sou El Manijero, o tango DJ do Estudio Tango. Diga como você quer e eu monto as tandas, com cortina para trocar de par. ¦ Sono El Manijero, il tango DJ di Estudio Tango. Dimmi come la vuoi e ti preparo le tande, con la cortina per cambiare partner.
+Te quedó una por la mitad. ¦ You left one halfway through. ¦ Tu en as laissé une en cours. ¦ Você deixou uma pela metade. ¦ Ne hai lasciata una a metà.
+Seguir donde estaba ¦ Pick up where I was ¦ Reprendre où j'en étais ¦ Continuar de onde parou ¦ Riprendi da dove eri
+¿Con qué música? ¦ Which music? ¦ Avec quelle musique ? ¦ Com que música? ¦ Con quale musica?
+Con mis tangos ¦ With my tangos ¦ Avec mes tangos ¦ Com os meus tangos ¦ Con i miei tanghi
+Elegidos para bailar ¦ Chosen for dancing ¦ Choisis pour danser ¦ Escolhidos para dançar ¦ Scelti per ballare
+Con tu biblioteca ¦ With your library ¦ Avec ta bibliothèque ¦ Com a sua biblioteca ¦ Con la tua biblioteca
+Elegís tu carpeta y te armo las tandas ¦ Pick your folder and I'll build the tandas ¦ Choisis ton dossier et je prépare les tandas ¦ Escolha sua pasta e eu monto as tandas ¦ Scegli la tua cartella e ti preparo le tande
+¿Cuánto dura? ¦ How long? ¦ Combien de temps ? ¦ Quanto tempo dura? ¦ Quanto dura?
+¿Cómo la querés? ¦ What mood? ¦ Quelle ambiance ? ¦ Como você quer? ¦ Come la vuoi?
+Con cortina entre las tandas, para cambiar de pareja ¦ With a cortina between tandas, for changing partners ¦ Avec une cortina entre les tandas, pour changer de partenaire ¦ Com cortina entre as tandas, para trocar de par ¦ Con la cortina tra le tande, per cambiare partner
+Armar y empezar ¦ Build it and start ¦ Préparer et commencer ¦ Montar e começar ¦ Prepara e inizia
+¿Buscás uno en particular? ¦ Looking for one in particular? ¦ Tu en cherches un en particulier ? ¦ Procura um em especial? ¦ Ne cerchi uno in particolare?
+Marcaste un tema que no va. ¦ You flagged one track. ¦ Tu as écarté un morceau. ¦ Você marcou uma música que não serve. ¦ Hai segnato un brano che non va.
+Marcaste {n} temas que no van. ¦ You flagged {n} tracks. ¦ Tu as écarté {n} morceaux. ¦ Você marcou {n} músicas que não servem. ¦ Hai segnato {n} brani che non vanno.
+Mandar la lista ¦ Send the list ¦ Envoyer la liste ¦ Enviar a lista ¦ Invia la lista
+Que vuelvan a sonar ¦ Let them play again ¦ Les laisser repasser ¦ Deixar tocar de novo ¦ Falli suonare di nuovo
+Encontré {n} temas: {n} tangos, {n} valses y {n} milongas. ¦ I found {n} tracks: {n} tangos, {n} valses and {n} milongas. ¦ J'ai trouvé {n} morceaux : {n} tangos, {n} valses et {n} milongas. ¦ Encontrei {n} músicas: {n} tangos, {n} valsas e {n} milongas. ¦ Ho trovato {n} brani: {n} tanghi, {n} vals e {n} milonghe.
+Encontré {n} temas: {n} tangos, {n} valses y {n} milongas, y {n} cortinas. ¦ I found {n} tracks: {n} tangos, {n} valses, {n} milongas and {n} cortinas. ¦ J'ai trouvé {n} morceaux : {n} tangos, {n} valses, {n} milongas et {n} cortinas. ¦ Encontrei {n} músicas: {n} tangos, {n} valsas, {n} milongas e {n} cortinas. ¦ Ho trovato {n} brani: {n} tanghi, {n} vals, {n} milonghe e {n} cortine.
+Son pocos para armar tandas. Elegí una carpeta con más. ¦ That's too few to build tandas. Pick a folder with more. ¦ C'est trop peu pour faire des tandas. Choisis un dossier plus fourni. ¦ É pouco para montar tandas. Escolha uma pasta com mais. ¦ Sono pochi per fare le tande. Scegli una cartella con più brani.
+Usar la misma carpeta de la otra vez ¦ Use the same folder as last time ¦ Utiliser le même dossier que l'autre fois ¦ Usar a mesma pasta da outra vez ¦ Usa la stessa cartella dell'altra volta
+Elegir mi carpeta ¦ Choose my folder ¦ Choisir mon dossier ¦ Escolher minha pasta ¦ Scegli la mia cartella
+Elegir mis temas ¦ Choose my tracks ¦ Choisir mes morceaux ¦ Escolher minhas músicas ¦ Scegli i miei brani
+Tu música no se sube a ningún lado: suena desde tu aparato, aunque no haya internet. ¦ Your music isn't uploaded anywhere: it plays from your device, even offline. ¦ Ta musique n'est envoyée nulle part : elle est lue depuis ton appareil, même sans internet. ¦ Sua música não é enviada a lugar nenhum: toca do seu aparelho, mesmo sem internet. ¦ La tua musica non viene caricata da nessuna parte: suona dal tuo dispositivo, anche senza internet.
+Mirando tu música… ¦ Going through your music… ¦ On parcourt ta musique… ¦ Vendo a sua música… ¦ Guardo la tua musica…
+Mirando tu música: {n} de {n} ¦ Going through your music: {n} of {n} ¦ On parcourt ta musique : {n} sur {n} ¦ Vendo a sua música: {n} de {n} ¦ Guardo la tua musica: {n} di {n}
+Buscando los temas en tu carpeta… ¦ Looking for tracks in your folder… ¦ On cherche les morceaux dans ton dossier… ¦ Buscando as músicas na sua pasta… ¦ Cerco i brani nella tua cartella…
+Ahí no encontré música que pueda sonar. ¦ I found no playable music there. ¦ Je n'y ai pas trouvé de musique lisible. ¦ Não encontrei música que possa tocar aí. ¦ Lì non ho trovato musica che si possa ascoltare.
+Hay {n} en formato WMA, que el navegador no puede tocar. ¦ {n} are in WMA format, which the browser can't play. ¦ {n} sont au format WMA, que le navigateur ne peut pas lire. ¦ Há {n} em formato WMA, que o navegador não toca. ¦ {n} sono in formato WMA, che il browser non può leggere.
+No pude abrir esa carpeta. Probá de nuevo. ¦ I couldn't open that folder. Try again. ¦ Je n'ai pas pu ouvrir ce dossier. Réessaie. ¦ Não consegui abrir essa pasta. Tente de novo. ¦ Non sono riuscito ad aprire quella cartella. Riprova.
+Nombre u orquesta ¦ Title or orchestra ¦ Titre ou orchestre ¦ Nome ou orquestra ¦ Titolo o orchestra
+Buscar un tango ¦ Find a tango ¦ Chercher un tango ¦ Buscar um tango ¦ Cerca un tango
+{x}, de tu biblioteca ¦ {x}, from your library ¦ {x}, de ta bibliothèque ¦ {x}, da sua biblioteca ¦ {x}, dalla tua biblioteca
+Que siga ¦ Play next ¦ Ensuite ¦ A seguir ¦ Dopo questo
+Ahora ¦ Now ¦ Maintenant ¦ Agora ¦ Ora
+Empezar con este ¦ Start with this one ¦ Commencer par celui-ci ¦ Começar com este ¦ Inizia con questo
+No está ese tango. ¦ That tango isn't here. ¦ Ce tango n'y est pas. ¦ Esse tango não está aqui. ¦ Quel tango non c'è.
+Para cerrar ¦ To close ¦ Pour finir ¦ Para fechar ¦ Per chiudere
+Valses ¦ Valses ¦ Valses ¦ Valsas ¦ Vals
+Tangos, {n} de {n} ¦ Tangos, {n} of {n} ¦ Tangos, {n} sur {n} ¦ Tangos, {n} de {n} ¦ Tanghi, {n} di {n}
+Valses, {n} de {n} ¦ Valses, {n} of {n} ¦ Valses, {n} sur {n} ¦ Valsas, {n} de {n} ¦ Vals, {n} di {n}
+Milongas, {n} de {n} ¦ Milongas, {n} of {n} ¦ Milongas, {n} sur {n} ¦ Milongas, {n} de {n} ¦ Milonghe, {n} di {n}
+Cambio de pareja ¦ Change partners ¦ On change de partenaire ¦ Troca de par ¦ Cambio di partner
+Lo elegiste vos ¦ Your pick ¦ Ton choix ¦ Você escolheu ¦ L'hai scelto tu
+El último tango ¦ The last tango ¦ Le dernier tango ¦ O último tango ¦ L'ultimo tango
+Ya viene {x} ¦ Coming up: {x} ¦ Bientôt : {x} ¦ Já vem {x} ¦ Sta arrivando {x}
+Saltear ¦ Skip ¦ Passer ¦ Pular ¦ Salta
+Cambiar la tanda ¦ Change the tanda ¦ Changer la tanda ¦ Trocar a tanda ¦ Cambia la tanda
+Repetir este ¦ Repeat this one ¦ Répéter celui-ci ¦ Repetir este ¦ Ripeti questo
+No me sirve, que no suene más ¦ Not for me, never play it again ¦ Pas pour moi, ne plus le passer ¦ Não serve, não tocar mais ¦ Non mi va, non farlo più suonare
+Varias orquestas ¦ Various orchestras ¦ Plusieurs orchestres ¦ Várias orquestras ¦ Varie orchestre
+Terminar ¦ Finish ¦ Terminer ¦ Terminar ¦ Termina
+Pausar ¦ Pause ¦ Pause ¦ Pausar ¦ Pausa
+Seguir ¦ Resume ¦ Reprendre ¦ Continuar ¦ Riprendi
+Está sonando: ver ¦ Now playing: view ¦ En cours : voir ¦ Está tocando: ver ¦ Sta suonando: vedi
+¿Seguro? Terminar ¦ Sure? Finish ¦ Sûr ? Terminer ¦ Tem certeza? Terminar ¦ Sicuro? Termina
+No alcanzan los temas para armar tandas. ¦ There aren't enough tracks to build tandas. ¦ Il n'y a pas assez de morceaux pour faire des tandas. ¦ Não há músicas suficientes para montar tandas. ¦ I brani non bastano per fare le tande.
+No van para bailar: ¦ Not for dancing: ¦ Pas pour danser : ¦ Não servem para dançar: ¦ Non vanno per ballare:
+Lista copiada. Pegala en un mensaje. ¦ List copied. Paste it into a message. ¦ Liste copiée. Colle-la dans un message. ¦ Lista copiada. Cole em uma mensagem. ¦ Lista copiata. Incollala in un messaggio.
+No pudimos traer los tangos. Fijate si tenés conexión y volvé a entrar. ¦ We couldn't load the tangos. Check your connection and come back in. ¦ On n'a pas pu charger les tangos. Vérifie ta connexion et reviens. ¦ Não deu para carregar os tangos. Veja sua conexão e entre de novo. ¦ Non è stato possibile caricare i tanghi. Controlla la connessione e rientra.
+Sin orquesta ¦ No orchestra ¦ Sans orchestre ¦ Sem orquestra ¦ Senza orchestra
 ## Guía
-Milongas ¦ Milongas ¦ Milongas ¦ Milongas
-Prácticas ¦ Practicas ¦ Prácticas ¦ Práticas
-Festivales y encuentros ¦ Festivals and encuentros ¦ Festivals et encuentros ¦ Festivais e encontros
-Shows ¦ Shows ¦ Spectacles ¦ Shows
-Teatros ¦ Theatres ¦ Théâtres ¦ Teatros
-Clases ¦ Classes ¦ Cours ¦ Aulas
-Profesores ¦ Teachers ¦ Professeurs ¦ Professores
-Escuelas ¦ Schools ¦ Écoles ¦ Escolas
-Zapatos ¦ Shoes ¦ Chaussures ¦ Sapatos
-Indumentaria ¦ Clothing ¦ Vêtements ¦ Roupas
-Libros ¦ Books ¦ Livres ¦ Livros
-Más ¦ More ¦ Plus ¦ Mais
-Salas de ensayo ¦ Rehearsal rooms ¦ Salles de répétition ¦ Salas de ensaio
-Otros ¦ Other ¦ Autres ¦ Outros
-Salir ¦ Go out ¦ Sortir ¦ Sair
-Aprender ¦ Learn ¦ Apprendre ¦ Aprender
-Comprar ¦ Shop ¦ Acheter ¦ Comprar
-Para salir ¦ Going out ¦ Pour sortir ¦ Para sair
-Para aprender ¦ Learning ¦ Pour apprendre ¦ Para aprender
-Para comprar ¦ Shopping ¦ Pour acheter ¦ Para comprar
-Más tango ¦ More tango ¦ Plus de tango ¦ Mais tango
-Práctica ¦ Practica ¦ Práctica ¦ Prática
-Show ¦ Show ¦ Spectacle ¦ Show
-Teatro ¦ Theatre ¦ Théâtre ¦ Teatro
-Clase ¦ Class ¦ Cours ¦ Aula
-Profesor ¦ Teacher ¦ Professeur ¦ Professor
-Escuela ¦ School ¦ École ¦ Escola
-Sala de ensayo ¦ Rehearsal room ¦ Salle de répétition ¦ Sala de ensaio
-Otro ¦ Other ¦ Autre ¦ Outro
-Orquesta ¦ Orchestra ¦ Orchestre ¦ Orquestra
-Toca en su ciudad y alrededores ¦ Plays in and around its city ¦ Joue dans sa ville et aux alentours ¦ Toca na sua cidade e arredores
-Viaja por su país ¦ Travels within its country ¦ Voyage dans son pays ¦ Viaja pelo seu país
-Viaja por todo el mundo ¦ Travels worldwide ¦ Voyage dans le monde entier ¦ Viaja pelo mundo todo
-Ya no existe o cambió ¦ It no longer exists or has changed ¦ N'existe plus ou a changé ¦ Não existe mais ou mudou
-Los datos están mal ¦ The details are wrong ¦ Les infos sont fausses ¦ Os dados estão errados
-Es publicidad o un engaño ¦ It's spam or a scam ¦ C'est de la pub ou une arnaque ¦ É propaganda ou golpe
-y {n} fechas más ¦ and {n} more dates ¦ et {n} autres dates ¦ e mais {n} datas
-y una fecha más ¦ and one more date ¦ et une autre date ¦ e mais uma data
-Sin confirmar hace más de un mes ¦ Not confirmed for over a month ¦ Pas confirmée depuis plus d'un mois ¦ Sem confirmar há mais de um mês
-Confirmada hoy ¦ Confirmed today ¦ Confirmée aujourd'hui ¦ Confirmada hoje
-Confirmada hace 1 día ¦ Confirmed yesterday ¦ Confirmée hier ¦ Confirmada ontem
-Confirmada hace {n} días ¦ Confirmed {n} days ago ¦ Confirmée il y a {n} jours ¦ Confirmada há {n} dias
-Ya pasó ¦ Already over ¦ Déjà passé ¦ Já passou
-Con clase antes ¦ Class beforehand ¦ Cours avant ¦ Com aula antes
-Con cena ¦ With dinner ¦ Avec dîner ¦ Com jantar
-Sin cena ¦ No dinner ¦ Sans dîner ¦ Sem jantar
-Hace envíos ¦ Ships orders ¦ Livraison possible ¦ Faz entregas
-{n} temas para escuchar ¦ {n} tracks to listen to ¦ {n} morceaux à écouter ¦ {n} músicas para ouvir
-Un tema para escuchar ¦ One track to listen to ¦ Un morceau à écouter ¦ Uma música para ouvir
-Flyer de {x} ¦ Flyer for {x} ¦ Flyer de {x} ¦ Flyer de {x}
-a {n} km ¦ {n} km away ¦ à {n} km ¦ a {n} km
-No se pudo hacer. Probá de nuevo en un rato. ¦ That didn't work. Try again in a while. ¦ Ça n'a pas marché. Réessaie dans un moment. ¦ Não deu certo. Tente de novo daqui a pouco.
-No hay conexión. Probá de nuevo. ¦ No connection. Try again. ¦ Pas de connexion. Réessaie. ¦ Sem conexão. Tente de novo.
-Guía milonguera ¦ Milonga guide ¦ Guide des milongas ¦ Guia de milongas
-Dónde bailar, aprender y vestirse de tango, cerca tuyo o donde viajes. ¦ Where to dance, learn and dress for tango, near you or wherever you travel. ¦ Où danser, apprendre et s'habiller tango, près de chez toi ou en voyage. ¦ Onde dançar, aprender e se vestir de tango, perto de você ou onde viajar.
-Orquestas de tango para tu milonga o tu festival. Miralas, escuchalas y escribiles directo. ¦ Tango orchestras for your milonga or festival. Watch them, listen and write to them directly. ¦ Des orchestres de tango pour ta milonga ou ton festival. Regarde-les, écoute-les et écris-leur directement. ¦ Orquestras de tango para a sua milonga ou festival. Veja, ouça e escreva direto para elas.
-Nombre, ciudad o formación ¦ Name, city or line-up ¦ Nom, ville ou formation ¦ Nome, cidade ou formação
-Milonga, salón, profe, barrio ¦ Milonga, venue, teacher, area ¦ Milonga, salle, prof, quartier ¦ Milonga, salão, professor, bairro
-Buscar ¦ Search ¦ Chercher ¦ Buscar
-Estoy en ¦ I'm in ¦ Je suis à ¦ Estou em
-Hasta ¦ Within ¦ Jusqu'à ¦ Até
-Todo el país ¦ Whole country ¦ Tout le pays ¦ O país todo
-Todo el mundo ¦ Whole world ¦ Le monde entier ¦ O mundo todo
-Usar mi ubicación ¦ Use my location ¦ Utiliser ma position ¦ Usar minha localização
-Mis publicaciones ¦ My listings ¦ Mes annonces ¦ Meus anúncios
-Mapa de la guía ¦ Guide map ¦ Carte du guide ¦ Mapa do guia
-Acercar ¦ Zoom in ¦ Zoomer ¦ Aproximar
-Alejar ¦ Zoom out ¦ Dézoomer ¦ Afastar
-Ver el mundo ¦ See the world ¦ Voir le monde ¦ Ver o mundo
-Cargando el mapa ¦ Loading the map ¦ Chargement de la carte ¦ Carregando o mapa
-No se pudo cargar el mapa. La lista de abajo anda igual. ¦ The map didn't load. The list below still works. ¦ La carte ne s'est pas chargée. La liste ci-dessous marche quand même. ¦ O mapa não carregou. A lista abaixo funciona igual.
-Detalle ¦ Details ¦ Détail ¦ Detalhe
-Cerrar ¦ Close ¦ Fermer ¦ Fechar
-Qué querés publicar ¦ What do you want to list? ¦ Que veux-tu publier ? ¦ O que você quer publicar
-Nombre ¦ Name ¦ Nom ¦ Nome
-Nombre de la orquesta ¦ Orchestra name ¦ Nom de l'orchestre ¦ Nome da orquestra
-Flyer o foto ¦ Flyer or photo ¦ Flyer ou photo ¦ Flyer ou foto
-Foto de la orquesta ¦ Orchestra photo ¦ Photo de l'orchestre ¦ Foto da orquestra
-Vista previa del flyer ¦ Flyer preview ¦ Aperçu du flyer ¦ Prévia do flyer
-Cuándo se hace ¦ When is it held? ¦ Quand a-t-elle lieu ? ¦ Quando acontece
-Todas las semanas ¦ Every week ¦ Toutes les semaines ¦ Toda semana
-Una vez o en fechas puntuales ¦ Once or on specific dates ¦ Une fois ou à des dates précises ¦ Uma vez ou em datas específicas
-Agregar otra fecha ¦ Add another date ¦ Ajouter une date ¦ Adicionar outra data
-Qué días ¦ Which days ¦ Quels jours ¦ Quais dias
-Empieza el ¦ Starts on ¦ Commence le ¦ Começa em
-Termina el ¦ Ends on ¦ Finit le ¦ Termina em
-Desde las ¦ From ¦ De ¦ Das
-Hasta las ¦ Until ¦ À ¦ Até as
-Comienza a las ¦ Starts at ¦ Commence à ¦ Começa às
-Cierra a las ¦ Ends at ¦ Finit à ¦ Termina às
-Hay clase antes ¦ There's a class beforehand ¦ Il y a un cours avant ¦ Tem aula antes
-DJ u orquesta en vivo ¦ DJ or live orchestra ¦ DJ ou orchestre en direct ¦ DJ ou orquestra ao vivo
-¿Quién pasa música? Muchos eligen por el DJ ¦ Who's playing the music? Many people choose by DJ ¦ Qui passe la musique ? Beaucoup choisissent selon le DJ ¦ Quem coloca a música? Muita gente escolhe pelo DJ
-Incluye cena ¦ Dinner included ¦ Dîner inclus ¦ Inclui jantar
-Nivel ¦ Level ¦ Niveau ¦ Nível
-Todos los niveles ¦ All levels ¦ Tous niveaux ¦ Todos os níveis
-Principiantes ¦ Beginners ¦ Débutants ¦ Iniciantes
-Intermedios ¦ Intermediate ¦ Intermédiaires ¦ Intermediários
-Avanzados ¦ Advanced ¦ Avancés ¦ Avançados
-Días y horarios ¦ Days and opening hours ¦ Jours et horaires ¦ Dias e horários
-Lunes a viernes de 10 a 18 ¦ Monday to Friday, 10 to 18 ¦ Lundi à vendredi, 10 h à 18 h ¦ Segunda a sexta, das 10 às 18
-Entrada o precio ¦ Entry or price ¦ Entrée ou prix ¦ Entrada ou preço
-¿Cuánto sale? Es lo primero que preguntan ¦ How much is it? It's the first thing people ask ¦ Combien ça coûte ? C'est la première question ¦ Quanto custa? É a primeira coisa que perguntam
-Monto, gratis o a la gorra ¦ Amount, free or by donation ¦ Montant, gratuit ou au chapeau ¦ Valor, grátis ou contribuição livre
-Formación ¦ Line-up ¦ Formation ¦ Formação
-Sexteto: dos bandoneones, violín, piano… ¦ Sextet: two bandoneons, violin, piano… ¦ Sextuor : deux bandonéons, violon, piano… ¦ Sexteto: dois bandoneons, violino, piano…
-Dónde tocan ¦ Where they play ¦ Où ils jouent ¦ Onde tocam
-Link de un video tocando ¦ Link to a video of you playing ¦ Lien d'une vidéo où vous jouez ¦ Link de um vídeo tocando
-El link de YouTube ¦ The YouTube link ¦ Le lien YouTube ¦ O link do YouTube
-Otro video, si quieren ¦ Another video, if you like ¦ Une autre vidéo, si vous voulez ¦ Outro vídeo, se quiserem
-Lugar y dirección ¦ Venue and address ¦ Lieu et adresse ¦ Local e endereço
-Ciudad (elegila de la lista) ¦ City (pick it from the list) ¦ Ville (choisis-la dans la liste) ¦ Cidade (escolha na lista)
-Empezá a escribir ¦ Start typing ¦ Commence à écrire ¦ Comece a escrever
-WhatsApp de contacto, lo ve todo el mundo ¦ Contact WhatsApp, visible to everyone ¦ WhatsApp de contact, visible par tous ¦ WhatsApp de contato, todo mundo vê
-Con código de área ¦ With area code ¦ Numéro complet ¦ Com DDD
-Te van a escribir al ¦ People will write to ¦ On t'écrira au ¦ Vão te escrever no
-Probalo ¦ Try it ¦ Essaie-le ¦ Teste
-Ese número no parece completo. Va con código de área. ¦ That number looks incomplete. Include the area code. ¦ Ce numéro semble incomplet. Mets-le en entier. ¦ Esse número parece incompleto. Coloque com DDD.
-Elegí tu ciudad y le ponemos el código del país. ¦ Pick your city and we'll add the country code. ¦ Choisis ta ville et on ajoute l'indicatif du pays. ¦ Escolha sua cidade e colocamos o código do país.
-Instagram o web ¦ Instagram or website ¦ Instagram ou site ¦ Instagram ou site
-Descripción ¦ Description ¦ Description ¦ Descrição
-Completar ¦ Fill it in ¦ Compléter ¦ Completar
-Publicar igual ¦ Publish anyway ¦ Publier quand même ¦ Publicar assim mesmo
-Te falta el precio y quién pasa música. Es lo que más preguntan. ¦ The price and who's playing the music are missing. That's what people ask most. ¦ Il manque le prix et qui passe la musique. C'est ce qu'on demande le plus. ¦ Faltam o preço e quem coloca a música. É o que mais perguntam.
-Te falta el precio. Es lo primero que preguntan. ¦ The price is missing. It's the first thing people ask. ¦ Il manque le prix. C'est la première question. ¦ Falta o preço. É a primeira coisa que perguntam.
-Te falta quién pasa música. Muchos eligen por el DJ. ¦ Who's playing the music is missing. Many people choose by DJ. ¦ Il manque qui passe la musique. Beaucoup choisissent selon le DJ. ¦ Falta quem coloca a música. Muita gente escolhe pelo DJ.
-Publicar ¦ Publish ¦ Publier ¦ Publicar
-Tu mail ¦ Your email ¦ Ton e-mail ¦ Seu e-mail
-Tu nombre ¦ Your name ¦ Ton nom ¦ Seu nome
-Mandame el código ¦ Send me the code ¦ Envoie-moi le code ¦ Envie o código
-Código de 6 números ¦ 6-digit code ¦ Code à 6 chiffres ¦ Código de 6 números
-¿No llega? Fijate en correo no deseado. ¦ Not there? Check your spam folder. ¦ Rien reçu ? Regarde dans les indésirables. ¦ Não chegou? Veja no spam.
-Usar otro mail o pedir otro código ¦ Use another email or get a new code ¦ Utiliser un autre e-mail ou demander un autre code ¦ Usar outro e-mail ou pedir outro código
-Elegir los mp3 ¦ Choose the mp3s ¦ Choisir les mp3 ¦ Escolher os mp3
-Disco ¦ Album ¦ Album ¦ Disco
-Año ¦ Year ¦ Année ¦ Ano
-La grabación es nuestra. Regalamos estos temas para que suenen en Estudio Tango, en la radio y en las tandas de El Manijero. ¦ The recording is ours. We give these tracks to be played on Estudio Tango, on the radio and in El Manijero's tandas. ¦ L'enregistrement est à nous. Nous offrons ces morceaux pour qu'ils passent sur Estudio Tango, à la radio et dans les tandas d'El Manijero. ¦ A gravação é nossa. Damos estas músicas para tocarem no Estudio Tango, na rádio e nas tandas de El Manijero.
-Subir ¦ Upload ¦ Envoyer ¦ Enviar
-Volver a mis publicaciones ¦ Back to my listings ¦ Retour à mes annonces ¦ Voltar aos meus anúncios
-Esa imagen no se puede abrir. Probá con otra. ¦ That image can't be opened. Try another. ¦ Impossible d'ouvrir cette image. Essaie avec une autre. ¦ Não dá para abrir essa imagem. Tente outra.
-No está en la lista. Probá con la ciudad más cercana. ¦ Not on the list. Try the nearest city. ¦ Elle n'est pas dans la liste. Essaie la ville la plus proche. ¦ Não está na lista. Tente a cidade mais próxima.
-Elegí la ciudad de la lista. ¦ Pick the city from the list. ¦ Choisis la ville dans la liste. ¦ Escolha a cidade na lista.
-Buscando dónde estás… ¦ Finding where you are… ¦ On cherche où tu es… ¦ Buscando onde você está…
-Este aparato no puede decir dónde está. Elegí tu ciudad arriba. ¦ This device can't tell where it is. Pick your city above. ¦ Cet appareil ne peut pas dire où il est. Choisis ta ville en haut. ¦ Este aparelho não informa onde está. Escolha sua cidade acima.
-Estás cerca de {x}. Te mostramos lo que hay hasta 100 km. ¦ You're near {x}. Here's what's on within 100 km. ¦ Tu es près de {x}. Voici ce qu'il y a jusqu'à 100 km. ¦ Você está perto de {x}. Mostramos o que há até 100 km.
-Mi ubicación ¦ My location ¦ Ma position ¦ Minha localização
-El permiso de ubicación está bloqueado. Elegí tu ciudad arriba. ¦ Location permission is blocked. Pick your city above. ¦ La localisation est bloquée. Choisis ta ville en haut. ¦ A permissão de localização está bloqueada. Escolha sua cidade acima.
-No pudimos ubicarte. Elegí tu ciudad arriba. ¦ We couldn't locate you. Pick your city above. ¦ On n'a pas pu te localiser. Choisis ta ville en haut. ¦ Não deu para localizar você. Escolha sua cidade acima.
-Todas ¦ All ¦ Tous ¦ Todas
-Viajan por su país ¦ Travel within their country ¦ Voyagent dans leur pays ¦ Viajam pelo seu país
-Viajan por el mundo ¦ Travel worldwide ¦ Voyagent dans le monde ¦ Viajam pelo mundo
-Con música ¦ With music ¦ Avec musique ¦ Com música
-Todo ¦ All ¦ Tout ¦ Tudo
-hoy ¦ today ¦ auj. ¦ hoje
-con fecha ¦ dated ¦ datées ¦ com data
-Próximas ¦ Upcoming ¦ À venir ¦ Próximas
-Próximas fechas ¦ Upcoming dates ¦ Prochaines dates ¦ Próximas datas
-1 resultado en todo el mundo ¦ 1 result worldwide ¦ 1 résultat dans le monde ¦ 1 resultado no mundo todo
-{n} resultados en todo el mundo ¦ {n} results worldwide ¦ {n} résultats dans le monde ¦ {n} resultados no mundo todo
-1 resultado en {x} ¦ 1 result in {x} ¦ 1 résultat ({x}) ¦ 1 resultado ({x})
-{n} resultados en {x} ¦ {n} results in {x} ¦ {n} résultats ({x}) ¦ {n} resultados ({x})
-1 resultado a menos de {n} km de {x} ¦ 1 result within {n} km of {x} ¦ 1 résultat à moins de {n} km de {x} ¦ 1 resultado a menos de {n} km de {x}
-{n} resultados a menos de {n} km de {x} ¦ {n} results within {n} km of {x} ¦ {n} résultats à moins de {n} km de {x} ¦ {n} resultados a menos de {n} km de {x}
-Ese día no se hace ¦ Not on that day ¦ Pas ce jour-là ¦ Nesse dia não tem
-Hoy no se hace ¦ Not on today ¦ Pas aujourd'hui ¦ Hoje não tem
-No se hace ¦ Not on ¦ N'a pas lieu ¦ Não tem
-No se hace: {x} ¦ Not on: {x} ¦ N'a pas lieu : {x} ¦ Não tem: {x}
-Acá todavía no hay nada para lo que buscaste. ¦ Nothing here yet for your search. ¦ Rien ici pour le moment pour ta recherche. ¦ Ainda não há nada aqui para a sua busca.
-¿Tocás en una orquesta? La tuya puede ser la primera. ¦ Do you play in an orchestra? Yours could be the first. ¦ Tu joues dans un orchestre ? Le tien peut être le premier. ¦ Você toca em uma orquestra? A sua pode ser a primeira.
-La guía recién arranca. Sumá la primera milonga de tu ciudad. ¦ The guide is just starting. Add your city's first milonga. ¦ Le guide démarre à peine. Ajoute la première milonga de ta ville. ¦ O guia está só começando. Adicione a primeira milonga da sua cidade.
-Buscar en todo el mundo ¦ Search worldwide ¦ Chercher dans le monde entier ¦ Buscar no mundo todo
-Horario ¦ Time ¦ Horaire ¦ Horário
-Días ¦ Days ¦ Jours ¦ Dias
-Todos los días ¦ Every day ¦ Tous les jours ¦ Todos os dias
-Comienza ¦ Starts ¦ Début ¦ Começa
-Termina ¦ Ends ¦ Fin ¦ Termina
-Fechas ¦ Dates ¦ Dates ¦ Datas
-Atención ¦ Open ¦ Ouverture ¦ Atendimento
-Música ¦ Music ¦ Musique ¦ Música
-Cena ¦ Dinner ¦ Dîner ¦ Jantar
-Incluida ¦ Included ¦ Inclus ¦ Incluído
-No incluida ¦ Not included ¦ Non inclus ¦ Não incluído
-Envíos ¦ Shipping ¦ Livraison ¦ Entregas
-Sí ¦ Yes ¦ Oui ¦ Sim
-Precio ¦ Price ¦ Prix ¦ Preço
-Lugar ¦ Venue ¦ Lieu ¦ Local
-Ciudad ¦ City ¦ Ville ¦ Cidade
-Web o redes ¦ Website or social ¦ Site ou réseaux ¦ Site ou redes
-Publicado por ¦ Listed by ¦ Publié par ¦ Publicado por
-Ver mapa ¦ View map ¦ Voir la carte ¦ Ver mapa
-Compartir ¦ Share ¦ Partager ¦ Compartilhar
-Avisar que algo está mal ¦ Report a problem ¦ Signaler une erreur ¦ Avisar que algo está errado
-Link copiado. ¦ Link copied. ¦ Lien copié. ¦ Link copiado.
-Ese tema no se pudo escuchar. ¦ That track couldn't be played. ¦ Ce morceau n'a pas pu être lu. ¦ Não deu para tocar essa música.
-Escuchar {x} ¦ Play {x} ¦ Écouter {x} ¦ Ouvir {x}
-{x}, Suena en la radio ¦ {x}, On the radio ¦ {x}, Passe à la radio ¦ {x}, Toca na rádio
-Ver el video de {x} ¦ Watch {x}'s video ¦ Voir la vidéo de {x} ¦ Ver o vídeo de {x}
-Ver video ¦ Watch video ¦ Voir la vidéo ¦ Ver vídeo
-Son de ¦ Based in ¦ Viennent de ¦ São de
-Subir nuestra música ¦ Upload our music ¦ Envoyer notre musique ¦ Enviar nossa música
-Buscando su música… ¦ Loading their music… ¦ On cherche leur musique… ¦ Buscando a música deles…
-Hola, los vi en Estudio Tango y quiero consultar por un show. ¦ Hello, I saw you on Estudio Tango and I'd like to ask about booking a show. ¦ Bonjour, je vous ai vus sur Estudio Tango et j'aimerais me renseigner pour un concert. ¦ Olá, vi vocês no Estudio Tango e queria consultar sobre um show.
-Contratar ¦ Book ¦ Engager ¦ Contratar
-Su música ¦ Their music ¦ Leur musique ¦ A música deles
-No pudimos traer su música. Probá de nuevo en un rato. ¦ We couldn't load their music. Try again in a while. ¦ On n'a pas pu charger leur musique. Réessaie dans un moment. ¦ Não deu para carregar a música. Tente de novo daqui a pouco.
-Un segundo… ¦ One second… ¦ Une seconde… ¦ Um segundo…
-Música de {x} ¦ Music by {x} ¦ Musique de {x} ¦ Música de {x}
-Se escucha en su ficha. El Manijero elige qué suena también en la radio. ¦ People can hear it on your page. El Manijero chooses what also plays on the radio. ¦ On l'écoute sur votre fiche. El Manijero choisit ce qui passe aussi à la radio. ¦ Dá para ouvir na sua página. El Manijero escolhe o que também toca na rádio.
-Suban un disco completo o temas sueltos, en mp3. Se escuchan en su ficha, y El Manijero los puede sumar a la radio. ¦ Upload a full album or single tracks, in mp3. People hear them on your page, and El Manijero may add them to the radio. ¦ Envoyez un album entier ou des morceaux, en mp3. On les écoute sur votre fiche, et El Manijero peut les ajouter à la radio. ¦ Enviem um disco inteiro ou músicas soltas, em mp3. Tocam na sua página, e El Manijero pode colocá-las na rádio.
-La subida de música se abre muy pronto. Mientras tanto, su video ya se ve en la ficha. ¦ Music uploads open very soon. Meanwhile, your video is already on your page. ¦ L'envoi de musique ouvre très bientôt. En attendant, votre vidéo est déjà sur la fiche. ¦ O envio de música abre em breve. Enquanto isso, o vídeo já aparece na página.
-Quitar ¦ Remove ¦ Retirer ¦ Remover
-Nombre del tema ¦ Track title ¦ Titre du morceau ¦ Nome da música
-Género ¦ Genre ¦ Genre ¦ Gênero
-Subir {n} temas ¦ Upload {n} tracks ¦ Envoyer {n} morceaux ¦ Enviar {n} músicas
-Subir el tema ¦ Upload the track ¦ Envoyer le morceau ¦ Enviar a música
-{n} archivos quedaron afuera: tienen que ser mp3 de hasta 25 MB. ¦ {n} files were left out: they must be mp3s of up to 25 MB. ¦ {n} fichiers écartés : il faut des mp3 de 25 Mo maximum. ¦ {n} arquivos ficaram de fora: têm que ser mp3 de até 25 MB.
-Un archivo quedó afuera: tienen que ser mp3 de hasta 25 MB. ¦ One file was left out: they must be mp3s of up to 25 MB. ¦ Un fichier écarté : il faut des mp3 de 25 Mo maximum. ¦ Um arquivo ficou de fora: têm que ser mp3 de até 25 MB.
-Subiendo, no cierres… ¦ Uploading, don't close… ¦ Envoi en cours, ne ferme pas… ¦ Enviando, não feche…
-Preparando… ¦ Preparing… ¦ Préparation… ¦ Preparando…
-Subiendo {n}% ¦ Uploading {n}% ¦ Envoi {n} % ¦ Enviando {n}%
-Guardando… ¦ Saving… ¦ Enregistrement… ¦ Salvando…
-No se pudo subir. ¦ The upload failed. ¦ L'envoi a échoué. ¦ Não deu para enviar.
-Probar de nuevo ¦ Try again ¦ Réessayer ¦ Tentar de novo
-{n} temas no se pudieron subir. ¦ {n} tracks couldn't be uploaded. ¦ {n} morceaux n'ont pas pu être envoyés. ¦ Não deu para enviar {n} músicas.
-Un tema no se pudo subir. ¦ One track couldn't be uploaded. ¦ Un morceau n'a pas pu être envoyé. ¦ Não deu para enviar uma música.
-¡Gracias por la música! Ya se escucha en su ficha. ¦ Thanks for the music! It's now on your page. ¦ Merci pour la musique ! On l'écoute déjà sur votre fiche. ¦ Obrigado pela música! Já toca na sua página.
-¿Seguro? ¦ Sure? ¦ Sûr ? ¦ Tem certeza?
-Fecha ¦ Date ¦ Date ¦ Data
-Quitar esta fecha ¦ Remove this date ¦ Retirer cette date ¦ Remover esta data
-Cada fecha lleva día y hora de comienzo. ¦ Each date needs a day and a start time. ¦ Chaque date a besoin d'un jour et d'une heure de début. ¦ Cada data precisa de dia e hora de início.
-Revisá las fechas: cada una lleva día y hora. ¦ Check the dates: each needs a day and a time. ¦ Vérifie les dates : chacune a un jour et une heure. ¦ Confira as datas: cada uma tem dia e hora.
-Esas fechas ya pasaron. ¦ Those dates have passed. ¦ Ces dates sont passées. ¦ Essas datas já passaram.
-Elegí al menos un día. ¦ Pick at least one day. ¦ Choisis au moins un jour. ¦ Escolha pelo menos um dia.
-Falta el horario. ¦ The time is missing. ¦ Il manque l'horaire. ¦ Falta o horário.
-Revisá las fechas de inicio y de fin. ¦ Check the start and end dates. ¦ Vérifie les dates de début et de fin. ¦ Confira as datas de início e fim.
-Falta la hora de comienzo. ¦ The start time is missing. ¦ Il manque l'heure de début. ¦ Falta a hora de início.
-Revisá el link del video: copialo entero desde YouTube. ¦ Check the video link: copy it in full from YouTube. ¦ Vérifie le lien de la vidéo : copie-le en entier depuis YouTube. ¦ Confira o link do vídeo: copie inteiro do YouTube.
-Se cortó la conexión. Probá de nuevo. ¦ The connection dropped. Try again. ¦ La connexion a coupé. Réessaie. ¦ A conexão caiu. Tente de novo.
-Revisá el WhatsApp: va completo, con código de área. Si es de otro país, empezá con + y el código. ¦ Check the WhatsApp number: write it in full, with area code. If it's from another country, start with + and the code. ¦ Vérifie le WhatsApp : écris-le en entier. S'il est d'un autre pays, commence par + et l'indicatif. ¦ Confira o WhatsApp: completo, com DDD. Se for de outro país, comece com + e o código.
-Publicando… ¦ Publishing… ¦ Publication… ¦ Publicando…
-Cambios guardados. ¦ Changes saved. ¦ Modifications enregistrées. ¦ Alterações salvas.
-Ya está todo cargado. Para que salga, confirmá tu mail. ¦ All set. Confirm your email to publish it. ¦ Tout est prêt. Confirme ton e-mail pour publier. ¦ Está tudo pronto. Para publicar, confirme seu e-mail.
-Poné el mail con el que publicaste y te mandamos un código. ¦ Enter the email you published with and we'll send you a code. ¦ Mets l'e-mail avec lequel tu as publié et on t'envoie un code. ¦ Coloque o e-mail com que publicou e enviamos um código.
-Último paso ¦ Last step ¦ Dernière étape ¦ Último passo
-Enviando… ¦ Sending… ¦ Envoi… ¦ Enviando…
-Ya la guardamos, no hace falta cargarla de nuevo. ¦ We've saved it, no need to enter it again. ¦ C'est enregistré, pas besoin de tout remettre. ¦ Já salvamos, não precisa preencher de novo.
-Hoy hubo muchas publicaciones. Mañana te llega un mail a {x} con un botón: lo tocás y sale en la guía. ¦ There were many listings today. Tomorrow you'll get an email at {x} with a button: tap it and it goes live. ¦ Il y a eu beaucoup d'annonces aujourd'hui. Demain tu recevras un e-mail à {x} avec un bouton : touche-le et c'est en ligne. ¦ Hoje houve muitos anúncios. Amanhã chega um e-mail em {x} com um botão: toque e ele sai no guia.
-Falta un toque ¦ One tap to go ¦ Encore un clic ¦ Falta um toque
-Si publicaste con {x}, te acaba de llegar un código. ¦ If you published with {x}, a code has just arrived. ¦ Si tu as publié avec {x}, un code vient d'arriver. ¦ Se você publicou com {x}, acabou de chegar um código.
-Te mandamos un código a {x}. ¦ We sent a code to {x}. ¦ On a envoyé un code à {x}. ¦ Enviamos um código para {x}.
-Entrar ¦ Enter ¦ Entrer ¦ Entrar
-Confirmar y publicar ¦ Confirm and publish ¦ Confirmer et publier ¦ Confirmar e publicar
-Entrando… ¦ Signing in… ¦ Connexion… ¦ Entrando…
-Listo, la orquesta ya está publicada. ¦ Done, the orchestra is now live. ¦ C'est fait, l'orchestre est en ligne. ¦ Pronto, a orquestra já está publicada.
-Listo, ya está en la guía. ¦ Done, it's now in the guide. ¦ C'est fait, c'est dans le guide. ¦ Pronto, já está no guia.
-Para cambiarla o borrarla, entrá a “Mis publicaciones” con tu mail. ¦ To change or delete it, go to “My listings” with your email. ¦ Pour la modifier ou la supprimer, va dans « Mes annonces » avec ton e-mail. ¦ Para alterar ou apagar, entre em “Meus anúncios” com seu e-mail.
-La foto no se pudo guardar: probá subirla desde “Mis publicaciones”. ¦ The photo couldn't be saved: try uploading it from “My listings”. ¦ La photo n'a pas été enregistrée : essaie depuis « Mes annonces ». ¦ Não deu para salvar a foto: tente em “Meus anúncios”.
-Sigue en pie ¦ Still on ¦ Toujours d'actualité ¦ Continua valendo
-Editar ¦ Edit ¦ Modifier ¦ Editar
-Nuestra música ¦ Our music ¦ Notre musique ¦ Nossa música
-Repetir en otra fecha o lugar ¦ Repeat on another date or place ¦ Répéter à une autre date ou un autre lieu ¦ Repetir em outra data ou local
-Repetir ¦ Repeat ¦ Répéter ¦ Repetir
-Hoy sí se hace ¦ It's on today after all ¦ Finalement oui aujourd'hui ¦ Hoje tem sim
-Fechas que no se hace ¦ Dates it's not on ¦ Dates annulées ¦ Datas em que não tem
-Borrar ¦ Delete ¦ Supprimer ¦ Apagar
-¿Seguro? Borrar ¦ Sure? Delete ¦ Sûr ? Supprimer ¦ Tem certeza? Apagar
-Tocá los días que no se hace. Si te arrepentís, tocalos de nuevo. ¦ Tap the days it's not on. Changed your mind? Tap them again. ¦ Touche les jours où ça n'a pas lieu. Si tu changes d'avis, touche-les à nouveau. ¦ Toque nos dias em que não tem. Se mudar de ideia, toque de novo.
-Ninguno ¦ None ¦ Aucun ¦ Nenhum
-Todo el mes ¦ Whole month ¦ Tout le mois ¦ O mês todo
-Ver más meses ¦ Show more months ¦ Voir plus de mois ¦ Ver mais meses
-Guardar fechas ¦ Save dates ¦ Enregistrer les dates ¦ Salvar datas
-Con este mail no hay nada publicado. ¦ Nothing is published with this email. ¦ Rien n'est publié avec cet e-mail. ¦ Não há nada publicado com este e-mail.
-Guardar cambios ¦ Save changes ¦ Enregistrer ¦ Salvar alterações
-{x} ya no está publicada. ¦ {x} is no longer listed. ¦ {x} n'est plus en ligne. ¦ {x} não está mais publicada.
-Listo, la guía avisa que hoy no se hace. ¦ Done, the guide says it's not on today. ¦ C'est fait, le guide indique que ça n'a pas lieu aujourd'hui. ¦ Pronto, o guia avisa que hoje não tem.
-Listo, hoy se hace. ¦ Done, it's on today. ¦ C'est fait, ça a lieu aujourd'hui. ¦ Pronto, hoje tem.
-Listo, la guía avisa que esos días no se hace. ¦ Done, the guide says it's not on those days. ¦ C'est fait, le guide indique que ça n'a pas lieu ces jours-là. ¦ Pronto, o guia avisa que nesses dias não tem.
-Listo, no queda ninguna fecha suspendida. ¦ Done, no dates are cancelled any more. ¦ C'est fait, plus aucune date annulée. ¦ Pronto, não há mais datas suspensas.
-{x} figura como confirmada hoy. ¦ {x} now shows as confirmed today. ¦ {x} est indiquée comme confirmée aujourd'hui. ¦ {x} aparece como confirmada hoje.
-Tu publicación ¦ Your listing ¦ Ton annonce ¦ Seu anúncio
-Video de la orquesta ¦ Orchestra video ¦ Vidéo de l'orchestre ¦ Vídeo da orquestra
-Gracias, El Manijero lo va a mirar. ¦ Thanks, El Manijero will take a look. ¦ Merci, El Manijero va regarder. ¦ Obrigado, El Manijero vai olhar.
-Sumar mi orquesta ¦ Add my orchestra ¦ Ajouter mon orchestre ¦ Adicionar minha orquestra
-Publicar en la guía ¦ Add to the guide ¦ Publier dans le guide ¦ Publicar no guia
-Todavía se está subiendo. ¦ Still uploading. ¦ Envoi encore en cours. ¦ Ainda está enviando.
-¿Qué pasa? ¦ What's wrong? ¦ Quel est le problème ? ¦ O que há de errado?
-{n} países ¦ {n} countries ¦ {n} pays ¦ {n} países
-{n} ciudades ¦ {n} cities ¦ {n} villes ¦ {n} cidades
-No pudimos traer la guía. Fijate si tenés conexión. ¦ We couldn't load the guide. Check your connection. ¦ On n'a pas pu charger le guide. Vérifie ta connexion. ¦ Não deu para carregar o guia. Veja sua conexão.
-Buscando… ¦ Searching… ¦ Recherche… ¦ Buscando…
-Esa publicación ya no está. ¦ That listing is gone. ¦ Cette annonce n'existe plus. ¦ Esse anúncio não existe mais.
+Milongas ¦ Milongas ¦ Milongas ¦ Milongas ¦ Milonghe
+Prácticas ¦ Practicas ¦ Prácticas ¦ Práticas ¦ Pratiche
+Festivales y encuentros ¦ Festivals and encuentros ¦ Festivals et encuentros ¦ Festivais e encontros ¦ Festival e incontri
+Shows ¦ Shows ¦ Spectacles ¦ Shows ¦ Spettacoli
+Teatros ¦ Theatres ¦ Théâtres ¦ Teatros ¦ Teatri
+Clases ¦ Classes ¦ Cours ¦ Aulas ¦ Lezioni
+Profesores ¦ Teachers ¦ Professeurs ¦ Professores ¦ Insegnanti
+Escuelas ¦ Schools ¦ Écoles ¦ Escolas ¦ Scuole
+Zapatos ¦ Shoes ¦ Chaussures ¦ Sapatos ¦ Scarpe
+Indumentaria ¦ Clothing ¦ Vêtements ¦ Roupas ¦ Abbigliamento
+Libros ¦ Books ¦ Livres ¦ Livros ¦ Libri
+Más ¦ More ¦ Plus ¦ Mais ¦ Altro
+Salas de ensayo ¦ Rehearsal rooms ¦ Salles de répétition ¦ Salas de ensaio ¦ Sale prove
+Otros ¦ Other ¦ Autres ¦ Outros ¦ Altri
+Salir ¦ Go out ¦ Sortir ¦ Sair ¦ Uscire
+Aprender ¦ Learn ¦ Apprendre ¦ Aprender ¦ Imparare
+Comprar ¦ Shop ¦ Acheter ¦ Comprar ¦ Comprare
+Para salir ¦ Going out ¦ Pour sortir ¦ Para sair ¦ Per uscire
+Para aprender ¦ Learning ¦ Pour apprendre ¦ Para aprender ¦ Per imparare
+Para comprar ¦ Shopping ¦ Pour acheter ¦ Para comprar ¦ Per comprare
+Más tango ¦ More tango ¦ Plus de tango ¦ Mais tango ¦ Altro tango
+Práctica ¦ Practica ¦ Práctica ¦ Prática ¦ Pratica
+Show ¦ Show ¦ Spectacle ¦ Show ¦ Spettacolo
+Teatro ¦ Theatre ¦ Théâtre ¦ Teatro ¦ Teatro
+Clase ¦ Class ¦ Cours ¦ Aula ¦ Lezione
+Profesor ¦ Teacher ¦ Professeur ¦ Professor ¦ Insegnante
+Escuela ¦ School ¦ École ¦ Escola ¦ Scuola
+Sala de ensayo ¦ Rehearsal room ¦ Salle de répétition ¦ Sala de ensaio ¦ Sala prove
+Otro ¦ Other ¦ Autre ¦ Outro ¦ Altro
+Orquesta ¦ Orchestra ¦ Orchestre ¦ Orquestra ¦ Orchestra
+Toca en su ciudad y alrededores ¦ Plays in and around its city ¦ Joue dans sa ville et aux alentours ¦ Toca na sua cidade e arredores ¦ Suona nella sua città e dintorni
+Viaja por su país ¦ Travels within its country ¦ Voyage dans son pays ¦ Viaja pelo seu país ¦ Viaggia nel suo paese
+Viaja por todo el mundo ¦ Travels worldwide ¦ Voyage dans le monde entier ¦ Viaja pelo mundo todo ¦ Viaggia in tutto il mondo
+Ya no existe o cambió ¦ It no longer exists or has changed ¦ N'existe plus ou a changé ¦ Não existe mais ou mudou ¦ Non esiste più o è cambiato
+Los datos están mal ¦ The details are wrong ¦ Les infos sont fausses ¦ Os dados estão errados ¦ I dati sono sbagliati
+Es publicidad o un engaño ¦ It's spam or a scam ¦ C'est de la pub ou une arnaque ¦ É propaganda ou golpe ¦ È pubblicità o un imbroglio
+y {n} fechas más ¦ and {n} more dates ¦ et {n} autres dates ¦ e mais {n} datas ¦ e altre {n} date
+y una fecha más ¦ and one more date ¦ et une autre date ¦ e mais uma data ¦ e un'altra data
+Sin confirmar hace más de un mes ¦ Not confirmed for over a month ¦ Pas confirmée depuis plus d'un mois ¦ Sem confirmar há mais de um mês ¦ Non confermata da più di un mese
+Confirmada hoy ¦ Confirmed today ¦ Confirmée aujourd'hui ¦ Confirmada hoje ¦ Confermata oggi
+Confirmada hace 1 día ¦ Confirmed yesterday ¦ Confirmée hier ¦ Confirmada ontem ¦ Confermata ieri
+Confirmada hace {n} días ¦ Confirmed {n} days ago ¦ Confirmée il y a {n} jours ¦ Confirmada há {n} dias ¦ Confermata {n} giorni fa
+Ya pasó ¦ Already over ¦ Déjà passé ¦ Já passou ¦ Già passato
+Con clase antes ¦ Class beforehand ¦ Cours avant ¦ Com aula antes ¦ Con lezione prima
+Con cena ¦ With dinner ¦ Avec dîner ¦ Com jantar ¦ Con cena
+Sin cena ¦ No dinner ¦ Sans dîner ¦ Sem jantar ¦ Senza cena
+Hace envíos ¦ Ships orders ¦ Livraison possible ¦ Faz entregas ¦ Fa spedizioni
+{n} temas para escuchar ¦ {n} tracks to listen to ¦ {n} morceaux à écouter ¦ {n} músicas para ouvir ¦ {n} brani da ascoltare
+Un tema para escuchar ¦ One track to listen to ¦ Un morceau à écouter ¦ Uma música para ouvir ¦ Un brano da ascoltare
+Flyer de {x} ¦ Flyer for {x} ¦ Flyer de {x} ¦ Flyer de {x} ¦ Flyer di {x}
+a {n} km ¦ {n} km away ¦ à {n} km ¦ a {n} km ¦ a {n} km
+No se pudo hacer. Probá de nuevo en un rato. ¦ That didn't work. Try again in a while. ¦ Ça n'a pas marché. Réessaie dans un moment. ¦ Não deu certo. Tente de novo daqui a pouco. ¦ Non ha funzionato. Riprova tra un po'.
+No hay conexión. Probá de nuevo. ¦ No connection. Try again. ¦ Pas de connexion. Réessaie. ¦ Sem conexão. Tente de novo. ¦ Nessuna connessione. Riprova.
+Guía milonguera ¦ Milonga guide ¦ Guide des milongas ¦ Guia de milongas ¦ Guida delle milonghe
+Dónde bailar, aprender y vestirse de tango, cerca tuyo o donde viajes. ¦ Where to dance, learn and dress for tango, near you or wherever you travel. ¦ Où danser, apprendre et s'habiller tango, près de chez toi ou en voyage. ¦ Onde dançar, aprender e se vestir de tango, perto de você ou onde viajar. ¦ Dove ballare, imparare e vestirsi di tango, vicino a te o dove viaggi.
+Orquestas de tango para tu milonga o tu festival. Miralas, escuchalas y escribiles directo. ¦ Tango orchestras for your milonga or festival. Watch them, listen and write to them directly. ¦ Des orchestres de tango pour ta milonga ou ton festival. Regarde-les, écoute-les et écris-leur directement. ¦ Orquestras de tango para a sua milonga ou festival. Veja, ouça e escreva direto para elas. ¦ Orchestre di tango per la tua milonga o il tuo festival. Guardale, ascoltale e scrivi loro direttamente.
+Nombre, ciudad o formación ¦ Name, city or line-up ¦ Nom, ville ou formation ¦ Nome, cidade ou formação ¦ Nome, città o formazione
+Milonga, salón, profe, barrio ¦ Milonga, venue, teacher, area ¦ Milonga, salle, prof, quartier ¦ Milonga, salão, professor, bairro ¦ Milonga, sala, insegnante, quartiere
+Buscar ¦ Search ¦ Chercher ¦ Buscar ¦ Cerca
+Estoy en ¦ I'm in ¦ Je suis à ¦ Estou em ¦ Sono a
+Hasta ¦ Within ¦ Jusqu'à ¦ Até ¦ Entro
+Todo el país ¦ Whole country ¦ Tout le pays ¦ O país todo ¦ Tutto il paese
+Todo el mundo ¦ Whole world ¦ Le monde entier ¦ O mundo todo ¦ Tutto il mondo
+Usar mi ubicación ¦ Use my location ¦ Utiliser ma position ¦ Usar minha localização ¦ Usa la mia posizione
+Mis publicaciones ¦ My listings ¦ Mes annonces ¦ Meus anúncios ¦ I miei annunci
+Mapa de la guía ¦ Guide map ¦ Carte du guide ¦ Mapa do guia ¦ Mappa della guida
+Acercar ¦ Zoom in ¦ Zoomer ¦ Aproximar ¦ Avvicina
+Alejar ¦ Zoom out ¦ Dézoomer ¦ Afastar ¦ Allontana
+Ver el mundo ¦ See the world ¦ Voir le monde ¦ Ver o mundo ¦ Vedi il mondo
+Cargando el mapa ¦ Loading the map ¦ Chargement de la carte ¦ Carregando o mapa ¦ Caricamento della mappa
+No se pudo cargar el mapa. La lista de abajo anda igual. ¦ The map didn't load. The list below still works. ¦ La carte ne s'est pas chargée. La liste ci-dessous marche quand même. ¦ O mapa não carregou. A lista abaixo funciona igual. ¦ Non è stato possibile caricare la mappa. La lista qui sotto funziona lo stesso.
+Detalle ¦ Details ¦ Détail ¦ Detalhe ¦ Dettaglio
+Cerrar ¦ Close ¦ Fermer ¦ Fechar ¦ Chiudi
+Qué querés publicar ¦ What do you want to list? ¦ Que veux-tu publier ? ¦ O que você quer publicar ¦ Cosa vuoi pubblicare
+Nombre ¦ Name ¦ Nom ¦ Nome ¦ Nome
+Nombre de la orquesta ¦ Orchestra name ¦ Nom de l'orchestre ¦ Nome da orquestra ¦ Nome dell'orchestra
+Flyer o foto ¦ Flyer or photo ¦ Flyer ou photo ¦ Flyer ou foto ¦ Flyer o foto
+Foto de la orquesta ¦ Orchestra photo ¦ Photo de l'orchestre ¦ Foto da orquestra ¦ Foto dell'orchestra
+Vista previa del flyer ¦ Flyer preview ¦ Aperçu du flyer ¦ Prévia do flyer ¦ Anteprima del flyer
+Cuándo se hace ¦ When is it held? ¦ Quand a-t-elle lieu ? ¦ Quando acontece ¦ Quando si fa
+Todas las semanas ¦ Every week ¦ Toutes les semaines ¦ Toda semana ¦ Ogni settimana
+Una vez o en fechas puntuales ¦ Once or on specific dates ¦ Une fois ou à des dates précises ¦ Uma vez ou em datas específicas ¦ Una volta o in date precise
+Agregar otra fecha ¦ Add another date ¦ Ajouter une date ¦ Adicionar outra data ¦ Aggiungi un'altra data
+Qué días ¦ Which days ¦ Quels jours ¦ Quais dias ¦ Quali giorni
+Empieza el ¦ Starts on ¦ Commence le ¦ Começa em ¦ Inizia il
+Termina el ¦ Ends on ¦ Finit le ¦ Termina em ¦ Finisce il
+Desde las ¦ From ¦ De ¦ Das ¦ Dalle
+Hasta las ¦ Until ¦ À ¦ Até as ¦ Alle
+Comienza a las ¦ Starts at ¦ Commence à ¦ Começa às ¦ Inizia alle
+Cierra a las ¦ Ends at ¦ Finit à ¦ Termina às ¦ Finisce alle
+Hay clase antes ¦ There's a class beforehand ¦ Il y a un cours avant ¦ Tem aula antes ¦ C'è lezione prima
+DJ u orquesta en vivo ¦ DJ or live orchestra ¦ DJ ou orchestre en direct ¦ DJ ou orquestra ao vivo ¦ DJ o orchestra dal vivo
+¿Quién pasa música? Muchos eligen por el DJ ¦ Who's playing the music? Many people choose by DJ ¦ Qui passe la musique ? Beaucoup choisissent selon le DJ ¦ Quem coloca a música? Muita gente escolhe pelo DJ ¦ Chi mette la musica? Molti scelgono in base al DJ
+Incluye cena ¦ Dinner included ¦ Dîner inclus ¦ Inclui jantar ¦ Cena inclusa
+Nivel ¦ Level ¦ Niveau ¦ Nível ¦ Livello
+Todos los niveles ¦ All levels ¦ Tous niveaux ¦ Todos os níveis ¦ Tutti i livelli
+Principiantes ¦ Beginners ¦ Débutants ¦ Iniciantes ¦ Principianti
+Intermedios ¦ Intermediate ¦ Intermédiaires ¦ Intermediários ¦ Intermedi
+Avanzados ¦ Advanced ¦ Avancés ¦ Avançados ¦ Avanzati
+Días y horarios ¦ Days and opening hours ¦ Jours et horaires ¦ Dias e horários ¦ Giorni e orari
+Lunes a viernes de 10 a 18 ¦ Monday to Friday, 10 to 18 ¦ Lundi à vendredi, 10 h à 18 h ¦ Segunda a sexta, das 10 às 18 ¦ Da lunedì a venerdì, dalle 10 alle 18
+Entrada o precio ¦ Entry or price ¦ Entrée ou prix ¦ Entrada ou preço ¦ Ingresso o prezzo
+¿Cuánto sale? Es lo primero que preguntan ¦ How much is it? It's the first thing people ask ¦ Combien ça coûte ? C'est la première question ¦ Quanto custa? É a primeira coisa que perguntam ¦ Quanto costa? È la prima cosa che chiedono
+Monto, gratis o a la gorra ¦ Amount, free or by donation ¦ Montant, gratuit ou au chapeau ¦ Valor, grátis ou contribuição livre ¦ Importo, gratis o a offerta libera
+Formación ¦ Line-up ¦ Formation ¦ Formação ¦ Formazione
+Sexteto: dos bandoneones, violín, piano… ¦ Sextet: two bandoneons, violin, piano… ¦ Sextuor : deux bandonéons, violon, piano… ¦ Sexteto: dois bandoneons, violino, piano… ¦ Sestetto: due bandoneon, violino, pianoforte…
+Dónde tocan ¦ Where they play ¦ Où ils jouent ¦ Onde tocam ¦ Dove suonano
+Link de un video tocando ¦ Link to a video of you playing ¦ Lien d'une vidéo où vous jouez ¦ Link de um vídeo tocando ¦ Link di un video mentre suonate
+El link de YouTube ¦ The YouTube link ¦ Le lien YouTube ¦ O link do YouTube ¦ Il link di YouTube
+Otro video, si quieren ¦ Another video, if you like ¦ Une autre vidéo, si vous voulez ¦ Outro vídeo, se quiserem ¦ Un altro video, se volete
+Lugar y dirección ¦ Venue and address ¦ Lieu et adresse ¦ Local e endereço ¦ Luogo e indirizzo
+Ciudad (elegila de la lista) ¦ City (pick it from the list) ¦ Ville (choisis-la dans la liste) ¦ Cidade (escolha na lista) ¦ Città (sceglila dalla lista)
+Empezá a escribir ¦ Start typing ¦ Commence à écrire ¦ Comece a escrever ¦ Inizia a scrivere
+WhatsApp de contacto, lo ve todo el mundo ¦ Contact WhatsApp, visible to everyone ¦ WhatsApp de contact, visible par tous ¦ WhatsApp de contato, todo mundo vê ¦ WhatsApp di contatto, visibile a tutti
+Con código de área ¦ With area code ¦ Numéro complet ¦ Com DDD ¦ Numero completo
+Te van a escribir al ¦ People will write to ¦ On t'écrira au ¦ Vão te escrever no ¦ Ti scriveranno al
+Probalo ¦ Try it ¦ Essaie-le ¦ Teste ¦ Provalo
+Ese número no parece completo. Va con código de área. ¦ That number looks incomplete. Include the area code. ¦ Ce numéro semble incomplet. Mets-le en entier. ¦ Esse número parece incompleto. Coloque com DDD. ¦ Quel numero non sembra completo. Scrivilo per intero.
+Elegí tu ciudad y le ponemos el código del país. ¦ Pick your city and we'll add the country code. ¦ Choisis ta ville et on ajoute l'indicatif du pays. ¦ Escolha sua cidade e colocamos o código do país. ¦ Scegli la tua città e aggiungiamo il prefisso del paese.
+Instagram o web ¦ Instagram or website ¦ Instagram ou site ¦ Instagram ou site ¦ Instagram o sito
+Descripción ¦ Description ¦ Description ¦ Descrição ¦ Descrizione
+Completar ¦ Fill it in ¦ Compléter ¦ Completar ¦ Completa
+Publicar igual ¦ Publish anyway ¦ Publier quand même ¦ Publicar assim mesmo ¦ Pubblica lo stesso
+Te falta el precio y quién pasa música. Es lo que más preguntan. ¦ The price and who's playing the music are missing. That's what people ask most. ¦ Il manque le prix et qui passe la musique. C'est ce qu'on demande le plus. ¦ Faltam o preço e quem coloca a música. É o que mais perguntam. ¦ Mancano il prezzo e chi mette la musica. È quello che chiedono di più.
+Te falta el precio. Es lo primero que preguntan. ¦ The price is missing. It's the first thing people ask. ¦ Il manque le prix. C'est la première question. ¦ Falta o preço. É a primeira coisa que perguntam. ¦ Manca il prezzo. È la prima cosa che chiedono.
+Te falta quién pasa música. Muchos eligen por el DJ. ¦ Who's playing the music is missing. Many people choose by DJ. ¦ Il manque qui passe la musique. Beaucoup choisissent selon le DJ. ¦ Falta quem coloca a música. Muita gente escolhe pelo DJ. ¦ Manca chi mette la musica. Molti scelgono in base al DJ.
+Publicar ¦ Publish ¦ Publier ¦ Publicar ¦ Pubblica
+Tu mail ¦ Your email ¦ Ton e-mail ¦ Seu e-mail ¦ La tua e-mail
+Tu nombre ¦ Your name ¦ Ton nom ¦ Seu nome ¦ Il tuo nome
+Mandame el código ¦ Send me the code ¦ Envoie-moi le code ¦ Envie o código ¦ Mandami il codice
+Código de 6 números ¦ 6-digit code ¦ Code à 6 chiffres ¦ Código de 6 números ¦ Codice di 6 cifre
+¿No llega? Fijate en correo no deseado. ¦ Not there? Check your spam folder. ¦ Rien reçu ? Regarde dans les indésirables. ¦ Não chegou? Veja no spam. ¦ Non arriva? Guarda nella posta indesiderata.
+Usar otro mail o pedir otro código ¦ Use another email or get a new code ¦ Utiliser un autre e-mail ou demander un autre code ¦ Usar outro e-mail ou pedir outro código ¦ Usa un'altra e-mail o chiedi un altro codice
+Elegir los mp3 ¦ Choose the mp3s ¦ Choisir les mp3 ¦ Escolher os mp3 ¦ Scegli gli mp3
+Disco ¦ Album ¦ Album ¦ Disco ¦ Disco
+Año ¦ Year ¦ Année ¦ Ano ¦ Anno
+La grabación es nuestra. Regalamos estos temas para que suenen en Estudio Tango, en la radio y en las tandas de El Manijero. ¦ The recording is ours. We give these tracks to be played on Estudio Tango, on the radio and in El Manijero's tandas. ¦ L'enregistrement est à nous. Nous offrons ces morceaux pour qu'ils passent sur Estudio Tango, à la radio et dans les tandas d'El Manijero. ¦ A gravação é nossa. Damos estas músicas para tocarem no Estudio Tango, na rádio e nas tandas de El Manijero. ¦ La registrazione è nostra. Regaliamo questi brani perché suonino su Estudio Tango, alla radio e nelle tande di El Manijero.
+Subir ¦ Upload ¦ Envoyer ¦ Enviar ¦ Carica
+Volver a mis publicaciones ¦ Back to my listings ¦ Retour à mes annonces ¦ Voltar aos meus anúncios ¦ Torna ai miei annunci
+Esa imagen no se puede abrir. Probá con otra. ¦ That image can't be opened. Try another. ¦ Impossible d'ouvrir cette image. Essaie avec une autre. ¦ Não dá para abrir essa imagem. Tente outra. ¦ Quell'immagine non si può aprire. Prova con un'altra.
+No está en la lista. Probá con la ciudad más cercana. ¦ Not on the list. Try the nearest city. ¦ Elle n'est pas dans la liste. Essaie la ville la plus proche. ¦ Não está na lista. Tente a cidade mais próxima. ¦ Non è nella lista. Prova con la città più vicina.
+Elegí la ciudad de la lista. ¦ Pick the city from the list. ¦ Choisis la ville dans la liste. ¦ Escolha a cidade na lista. ¦ Scegli la città dalla lista.
+Buscando dónde estás… ¦ Finding where you are… ¦ On cherche où tu es… ¦ Buscando onde você está… ¦ Cerchiamo dove sei…
+Este aparato no puede decir dónde está. Elegí tu ciudad arriba. ¦ This device can't tell where it is. Pick your city above. ¦ Cet appareil ne peut pas dire où il est. Choisis ta ville en haut. ¦ Este aparelho não informa onde está. Escolha sua cidade acima. ¦ Questo dispositivo non può dire dove si trova. Scegli la tua città qui sopra.
+Estás cerca de {x}. Te mostramos lo que hay hasta 100 km. ¦ You're near {x}. Here's what's on within 100 km. ¦ Tu es près de {x}. Voici ce qu'il y a jusqu'à 100 km. ¦ Você está perto de {x}. Mostramos o que há até 100 km. ¦ Sei vicino a {x}. Ti mostriamo quello che c'è entro 100 km.
+Mi ubicación ¦ My location ¦ Ma position ¦ Minha localização ¦ La mia posizione
+El permiso de ubicación está bloqueado. Elegí tu ciudad arriba. ¦ Location permission is blocked. Pick your city above. ¦ La localisation est bloquée. Choisis ta ville en haut. ¦ A permissão de localização está bloqueada. Escolha sua cidade acima. ¦ Il permesso di posizione è bloccato. Scegli la tua città qui sopra.
+No pudimos ubicarte. Elegí tu ciudad arriba. ¦ We couldn't locate you. Pick your city above. ¦ On n'a pas pu te localiser. Choisis ta ville en haut. ¦ Não deu para localizar você. Escolha sua cidade acima. ¦ Non siamo riusciti a localizzarti. Scegli la tua città qui sopra.
+Todas ¦ All ¦ Tous ¦ Todas ¦ Tutte
+Viajan por su país ¦ Travel within their country ¦ Voyagent dans leur pays ¦ Viajam pelo seu país ¦ Viaggiano nel loro paese
+Viajan por el mundo ¦ Travel worldwide ¦ Voyagent dans le monde ¦ Viajam pelo mundo ¦ Viaggiano nel mondo
+Con música ¦ With music ¦ Avec musique ¦ Com música ¦ Con musica
+Todo ¦ All ¦ Tout ¦ Tudo ¦ Tutto
+hoy ¦ today ¦ auj. ¦ hoje ¦ oggi
+con fecha ¦ dated ¦ datées ¦ com data ¦ con data
+Próximas ¦ Upcoming ¦ À venir ¦ Próximas ¦ Prossime
+Próximas fechas ¦ Upcoming dates ¦ Prochaines dates ¦ Próximas datas ¦ Prossime date
+1 resultado en todo el mundo ¦ 1 result worldwide ¦ 1 résultat dans le monde ¦ 1 resultado no mundo todo ¦ 1 risultato in tutto il mondo
+{n} resultados en todo el mundo ¦ {n} results worldwide ¦ {n} résultats dans le monde ¦ {n} resultados no mundo todo ¦ {n} risultati in tutto il mondo
+1 resultado en {x} ¦ 1 result in {x} ¦ 1 résultat ({x}) ¦ 1 resultado ({x}) ¦ 1 risultato ({x})
+{n} resultados en {x} ¦ {n} results in {x} ¦ {n} résultats ({x}) ¦ {n} resultados ({x}) ¦ {n} risultati ({x})
+1 resultado a menos de {n} km de {x} ¦ 1 result within {n} km of {x} ¦ 1 résultat à moins de {n} km de {x} ¦ 1 resultado a menos de {n} km de {x} ¦ 1 risultato a meno di {n} km da {x}
+{n} resultados a menos de {n} km de {x} ¦ {n} results within {n} km of {x} ¦ {n} résultats à moins de {n} km de {x} ¦ {n} resultados a menos de {n} km de {x} ¦ {n} risultati a meno di {n} km da {x}
+Ese día no se hace ¦ Not on that day ¦ Pas ce jour-là ¦ Nesse dia não tem ¦ Quel giorno non si fa
+Hoy no se hace ¦ Not on today ¦ Pas aujourd'hui ¦ Hoje não tem ¦ Oggi non si fa
+No se hace ¦ Not on ¦ N'a pas lieu ¦ Não tem ¦ Non si fa
+No se hace: {x} ¦ Not on: {x} ¦ N'a pas lieu : {x} ¦ Não tem: {x} ¦ Non si fa: {x}
+Acá todavía no hay nada para lo que buscaste. ¦ Nothing here yet for your search. ¦ Rien ici pour le moment pour ta recherche. ¦ Ainda não há nada aqui para a sua busca. ¦ Qui non c'è ancora niente per la tua ricerca.
+¿Tocás en una orquesta? La tuya puede ser la primera. ¦ Do you play in an orchestra? Yours could be the first. ¦ Tu joues dans un orchestre ? Le tien peut être le premier. ¦ Você toca em uma orquestra? A sua pode ser a primeira. ¦ Suoni in un'orchestra? La tua può essere la prima.
+La guía recién arranca. Sumá la primera milonga de tu ciudad. ¦ The guide is just starting. Add your city's first milonga. ¦ Le guide démarre à peine. Ajoute la première milonga de ta ville. ¦ O guia está só começando. Adicione a primeira milonga da sua cidade. ¦ La guida è appena partita. Aggiungi la prima milonga della tua città.
+Buscar en todo el mundo ¦ Search worldwide ¦ Chercher dans le monde entier ¦ Buscar no mundo todo ¦ Cerca in tutto il mondo
+Horario ¦ Time ¦ Horaire ¦ Horário ¦ Orario
+Días ¦ Days ¦ Jours ¦ Dias ¦ Giorni
+Todos los días ¦ Every day ¦ Tous les jours ¦ Todos os dias ¦ Tutti i giorni
+Comienza ¦ Starts ¦ Début ¦ Começa ¦ Inizia
+Termina ¦ Ends ¦ Fin ¦ Termina ¦ Finisce
+Fechas ¦ Dates ¦ Dates ¦ Datas ¦ Date
+Atención ¦ Open ¦ Ouverture ¦ Atendimento ¦ Apertura
+Música ¦ Music ¦ Musique ¦ Música ¦ Musica
+Cena ¦ Dinner ¦ Dîner ¦ Jantar ¦ Cena
+Incluida ¦ Included ¦ Inclus ¦ Incluído ¦ Inclusa
+No incluida ¦ Not included ¦ Non inclus ¦ Não incluído ¦ Non inclusa
+Envíos ¦ Shipping ¦ Livraison ¦ Entregas ¦ Spedizioni
+Sí ¦ Yes ¦ Oui ¦ Sim ¦ Sì
+Precio ¦ Price ¦ Prix ¦ Preço ¦ Prezzo
+Lugar ¦ Venue ¦ Lieu ¦ Local ¦ Luogo
+Ciudad ¦ City ¦ Ville ¦ Cidade ¦ Città
+Web o redes ¦ Website or social ¦ Site ou réseaux ¦ Site ou redes ¦ Sito o social
+Publicado por ¦ Listed by ¦ Publié par ¦ Publicado por ¦ Pubblicato da
+Ver mapa ¦ View map ¦ Voir la carte ¦ Ver mapa ¦ Vedi mappa
+Compartir ¦ Share ¦ Partager ¦ Compartilhar ¦ Condividi
+Avisar que algo está mal ¦ Report a problem ¦ Signaler une erreur ¦ Avisar que algo está errado ¦ Segnala un errore
+Link copiado. ¦ Link copied. ¦ Lien copié. ¦ Link copiado. ¦ Link copiato.
+Ese tema no se pudo escuchar. ¦ That track couldn't be played. ¦ Ce morceau n'a pas pu être lu. ¦ Não deu para tocar essa música. ¦ Non è stato possibile ascoltare quel brano.
+Escuchar {x} ¦ Play {x} ¦ Écouter {x} ¦ Ouvir {x} ¦ Ascolta {x}
+{x}, Suena en la radio ¦ {x}, On the radio ¦ {x}, Passe à la radio ¦ {x}, Toca na rádio ¦ {x}, Passa alla radio
+Ver el video de {x} ¦ Watch {x}'s video ¦ Voir la vidéo de {x} ¦ Ver o vídeo de {x} ¦ Guarda il video di {x}
+Ver video ¦ Watch video ¦ Voir la vidéo ¦ Ver vídeo ¦ Guarda il video
+Son de ¦ Based in ¦ Viennent de ¦ São de ¦ Sono di
+Subir nuestra música ¦ Upload our music ¦ Envoyer notre musique ¦ Enviar nossa música ¦ Carica la nostra musica
+Buscando su música… ¦ Loading their music… ¦ On cherche leur musique… ¦ Buscando a música deles… ¦ Cerchiamo la loro musica…
+Hola, los vi en Estudio Tango y quiero consultar por un show. ¦ Hello, I saw you on Estudio Tango and I'd like to ask about booking a show. ¦ Bonjour, je vous ai vus sur Estudio Tango et j'aimerais me renseigner pour un concert. ¦ Olá, vi vocês no Estudio Tango e queria consultar sobre um show. ¦ Ciao, vi ho visti su Estudio Tango e vorrei informazioni per uno spettacolo.
+Contratar ¦ Book ¦ Engager ¦ Contratar ¦ Ingaggia
+Su música ¦ Their music ¦ Leur musique ¦ A música deles ¦ La loro musica
+No pudimos traer su música. Probá de nuevo en un rato. ¦ We couldn't load their music. Try again in a while. ¦ On n'a pas pu charger leur musique. Réessaie dans un moment. ¦ Não deu para carregar a música. Tente de novo daqui a pouco. ¦ Non è stato possibile caricare la loro musica. Riprova tra un po'.
+Un segundo… ¦ One second… ¦ Une seconde… ¦ Um segundo… ¦ Un secondo…
+Música de {x} ¦ Music by {x} ¦ Musique de {x} ¦ Música de {x} ¦ Musica di {x}
+Se escucha en su ficha. El Manijero elige qué suena también en la radio. ¦ People can hear it on your page. El Manijero chooses what also plays on the radio. ¦ On l'écoute sur votre fiche. El Manijero choisit ce qui passe aussi à la radio. ¦ Dá para ouvir na sua página. El Manijero escolhe o que também toca na rádio. ¦ Si ascolta nella vostra scheda. El Manijero sceglie cosa passa anche alla radio.
+Suban un disco completo o temas sueltos, en mp3. Se escuchan en su ficha, y El Manijero los puede sumar a la radio. ¦ Upload a full album or single tracks, in mp3. People hear them on your page, and El Manijero may add them to the radio. ¦ Envoyez un album entier ou des morceaux, en mp3. On les écoute sur votre fiche, et El Manijero peut les ajouter à la radio. ¦ Enviem um disco inteiro ou músicas soltas, em mp3. Tocam na sua página, e El Manijero pode colocá-las na rádio. ¦ Caricate un disco intero o brani singoli, in mp3. Si ascoltano nella vostra scheda, e El Manijero può aggiungerli alla radio.
+La subida de música se abre muy pronto. Mientras tanto, su video ya se ve en la ficha. ¦ Music uploads open very soon. Meanwhile, your video is already on your page. ¦ L'envoi de musique ouvre très bientôt. En attendant, votre vidéo est déjà sur la fiche. ¦ O envio de música abre em breve. Enquanto isso, o vídeo já aparece na página. ¦ Il caricamento della musica apre molto presto. Intanto il vostro video si vede già nella scheda.
+Quitar ¦ Remove ¦ Retirer ¦ Remover ¦ Togli
+Nombre del tema ¦ Track title ¦ Titre du morceau ¦ Nome da música ¦ Titolo del brano
+Género ¦ Genre ¦ Genre ¦ Gênero ¦ Genere
+Subir {n} temas ¦ Upload {n} tracks ¦ Envoyer {n} morceaux ¦ Enviar {n} músicas ¦ Carica {n} brani
+Subir el tema ¦ Upload the track ¦ Envoyer le morceau ¦ Enviar a música ¦ Carica il brano
+{n} archivos quedaron afuera: tienen que ser mp3 de hasta 25 MB. ¦ {n} files were left out: they must be mp3s of up to 25 MB. ¦ {n} fichiers écartés : il faut des mp3 de 25 Mo maximum. ¦ {n} arquivos ficaram de fora: têm que ser mp3 de até 25 MB. ¦ {n} file sono rimasti fuori: devono essere mp3 fino a 25 MB.
+Un archivo quedó afuera: tienen que ser mp3 de hasta 25 MB. ¦ One file was left out: they must be mp3s of up to 25 MB. ¦ Un fichier écarté : il faut des mp3 de 25 Mo maximum. ¦ Um arquivo ficou de fora: têm que ser mp3 de até 25 MB. ¦ Un file è rimasto fuori: devono essere mp3 fino a 25 MB.
+Subiendo, no cierres… ¦ Uploading, don't close… ¦ Envoi en cours, ne ferme pas… ¦ Enviando, não feche… ¦ Caricamento, non chiudere…
+Preparando… ¦ Preparing… ¦ Préparation… ¦ Preparando… ¦ Preparazione…
+Subiendo {n}% ¦ Uploading {n}% ¦ Envoi {n} % ¦ Enviando {n}% ¦ Caricamento {n}%
+Guardando… ¦ Saving… ¦ Enregistrement… ¦ Salvando… ¦ Salvataggio…
+No se pudo subir. ¦ The upload failed. ¦ L'envoi a échoué. ¦ Não deu para enviar. ¦ Non è stato possibile caricarlo.
+Probar de nuevo ¦ Try again ¦ Réessayer ¦ Tentar de novo ¦ Riprova
+{n} temas no se pudieron subir. ¦ {n} tracks couldn't be uploaded. ¦ {n} morceaux n'ont pas pu être envoyés. ¦ Não deu para enviar {n} músicas. ¦ Non è stato possibile caricare {n} brani.
+Un tema no se pudo subir. ¦ One track couldn't be uploaded. ¦ Un morceau n'a pas pu être envoyé. ¦ Não deu para enviar uma música. ¦ Non è stato possibile caricare un brano.
+¡Gracias por la música! Ya se escucha en su ficha. ¦ Thanks for the music! It's now on your page. ¦ Merci pour la musique ! On l'écoute déjà sur votre fiche. ¦ Obrigado pela música! Já toca na sua página. ¦ Grazie per la musica! Si ascolta già nella vostra scheda.
+¿Seguro? ¦ Sure? ¦ Sûr ? ¦ Tem certeza? ¦ Sicuro?
+Fecha ¦ Date ¦ Date ¦ Data ¦ Data
+Quitar esta fecha ¦ Remove this date ¦ Retirer cette date ¦ Remover esta data ¦ Togli questa data
+Cada fecha lleva día y hora de comienzo. ¦ Each date needs a day and a start time. ¦ Chaque date a besoin d'un jour et d'une heure de début. ¦ Cada data precisa de dia e hora de início. ¦ Ogni data ha un giorno e un'ora di inizio.
+Revisá las fechas: cada una lleva día y hora. ¦ Check the dates: each needs a day and a time. ¦ Vérifie les dates : chacune a un jour et une heure. ¦ Confira as datas: cada uma tem dia e hora. ¦ Controlla le date: ognuna ha giorno e ora.
+Esas fechas ya pasaron. ¦ Those dates have passed. ¦ Ces dates sont passées. ¦ Essas datas já passaram. ¦ Quelle date sono già passate.
+Elegí al menos un día. ¦ Pick at least one day. ¦ Choisis au moins un jour. ¦ Escolha pelo menos um dia. ¦ Scegli almeno un giorno.
+Falta el horario. ¦ The time is missing. ¦ Il manque l'horaire. ¦ Falta o horário. ¦ Manca l'orario.
+Revisá las fechas de inicio y de fin. ¦ Check the start and end dates. ¦ Vérifie les dates de début et de fin. ¦ Confira as datas de início e fim. ¦ Controlla le date di inizio e di fine.
+Falta la hora de comienzo. ¦ The start time is missing. ¦ Il manque l'heure de début. ¦ Falta a hora de início. ¦ Manca l'ora di inizio.
+Revisá el link del video: copialo entero desde YouTube. ¦ Check the video link: copy it in full from YouTube. ¦ Vérifie le lien de la vidéo : copie-le en entier depuis YouTube. ¦ Confira o link do vídeo: copie inteiro do YouTube. ¦ Controlla il link del video: copialo intero da YouTube.
+Se cortó la conexión. Probá de nuevo. ¦ The connection dropped. Try again. ¦ La connexion a coupé. Réessaie. ¦ A conexão caiu. Tente de novo. ¦ È caduta la connessione. Riprova.
+Revisá el WhatsApp: va completo, con código de área. Si es de otro país, empezá con + y el código. ¦ Check the WhatsApp number: write it in full, with area code. If it's from another country, start with + and the code. ¦ Vérifie le WhatsApp : écris-le en entier. S'il est d'un autre pays, commence par + et l'indicatif. ¦ Confira o WhatsApp: completo, com DDD. Se for de outro país, comece com + e o código. ¦ Controlla il WhatsApp: scrivilo completo. Se è di un altro paese, inizia con + e il prefisso.
+Publicando… ¦ Publishing… ¦ Publication… ¦ Publicando… ¦ Pubblicazione…
+Cambios guardados. ¦ Changes saved. ¦ Modifications enregistrées. ¦ Alterações salvas. ¦ Modifiche salvate.
+Ya está todo cargado. Para que salga, confirmá tu mail. ¦ All set. Confirm your email to publish it. ¦ Tout est prêt. Confirme ton e-mail pour publier. ¦ Está tudo pronto. Para publicar, confirme seu e-mail. ¦ È tutto pronto. Per pubblicarlo, conferma la tua e-mail.
+Poné el mail con el que publicaste y te mandamos un código. ¦ Enter the email you published with and we'll send you a code. ¦ Mets l'e-mail avec lequel tu as publié et on t'envoie un code. ¦ Coloque o e-mail com que publicou e enviamos um código. ¦ Metti l'e-mail con cui hai pubblicato e ti mandiamo un codice.
+Último paso ¦ Last step ¦ Dernière étape ¦ Último passo ¦ Ultimo passo
+Enviando… ¦ Sending… ¦ Envoi… ¦ Enviando… ¦ Invio…
+Ya la guardamos, no hace falta cargarla de nuevo. ¦ We've saved it, no need to enter it again. ¦ C'est enregistré, pas besoin de tout remettre. ¦ Já salvamos, não precisa preencher de novo. ¦ L'abbiamo salvato, non serve inserirlo di nuovo.
+Hoy hubo muchas publicaciones. Mañana te llega un mail a {x} con un botón: lo tocás y sale en la guía. ¦ There were many listings today. Tomorrow you'll get an email at {x} with a button: tap it and it goes live. ¦ Il y a eu beaucoup d'annonces aujourd'hui. Demain tu recevras un e-mail à {x} avec un bouton : touche-le et c'est en ligne. ¦ Hoje houve muitos anúncios. Amanhã chega um e-mail em {x} com um botão: toque e ele sai no guia. ¦ Oggi ci sono stati molti annunci. Domani ti arriva un'e-mail a {x} con un pulsante: lo tocchi ed è nella guida.
+Falta un toque ¦ One tap to go ¦ Encore un clic ¦ Falta um toque ¦ Manca un tocco
+Si publicaste con {x}, te acaba de llegar un código. ¦ If you published with {x}, a code has just arrived. ¦ Si tu as publié avec {x}, un code vient d'arriver. ¦ Se você publicou com {x}, acabou de chegar um código. ¦ Se hai pubblicato con {x}, ti è appena arrivato un codice.
+Te mandamos un código a {x}. ¦ We sent a code to {x}. ¦ On a envoyé un code à {x}. ¦ Enviamos um código para {x}. ¦ Ti abbiamo mandato un codice a {x}.
+Entrar ¦ Enter ¦ Entrer ¦ Entrar ¦ Entra
+Confirmar y publicar ¦ Confirm and publish ¦ Confirmer et publier ¦ Confirmar e publicar ¦ Conferma e pubblica
+Entrando… ¦ Signing in… ¦ Connexion… ¦ Entrando… ¦ Accesso…
+Listo, la orquesta ya está publicada. ¦ Done, the orchestra is now live. ¦ C'est fait, l'orchestre est en ligne. ¦ Pronto, a orquestra já está publicada. ¦ Fatto, l'orchestra è pubblicata.
+Listo, ya está en la guía. ¦ Done, it's now in the guide. ¦ C'est fait, c'est dans le guide. ¦ Pronto, já está no guia. ¦ Fatto, è già nella guida.
+Para cambiarla o borrarla, entrá a “Mis publicaciones” con tu mail. ¦ To change or delete it, go to “My listings” with your email. ¦ Pour la modifier ou la supprimer, va dans « Mes annonces » avec ton e-mail. ¦ Para alterar ou apagar, entre em “Meus anúncios” com seu e-mail. ¦ Per modificarla o cancellarla, entra in “I miei annunci” con la tua e-mail.
+La foto no se pudo guardar: probá subirla desde “Mis publicaciones”. ¦ The photo couldn't be saved: try uploading it from “My listings”. ¦ La photo n'a pas été enregistrée : essaie depuis « Mes annonces ». ¦ Não deu para salvar a foto: tente em “Meus anúncios”. ¦ Non è stato possibile salvare la foto: prova a caricarla da “I miei annunci”.
+Sigue en pie ¦ Still on ¦ Toujours d'actualité ¦ Continua valendo ¦ Si fa ancora
+Editar ¦ Edit ¦ Modifier ¦ Editar ¦ Modifica
+Nuestra música ¦ Our music ¦ Notre musique ¦ Nossa música ¦ La nostra musica
+Repetir en otra fecha o lugar ¦ Repeat on another date or place ¦ Répéter à une autre date ou un autre lieu ¦ Repetir em outra data ou local ¦ Ripeti in un'altra data o luogo
+Repetir ¦ Repeat ¦ Répéter ¦ Repetir ¦ Ripeti
+Hoy sí se hace ¦ It's on today after all ¦ Finalement oui aujourd'hui ¦ Hoje tem sim ¦ Oggi sì che si fa
+Fechas que no se hace ¦ Dates it's not on ¦ Dates annulées ¦ Datas em que não tem ¦ Date in cui non si fa
+Borrar ¦ Delete ¦ Supprimer ¦ Apagar ¦ Cancella
+¿Seguro? Borrar ¦ Sure? Delete ¦ Sûr ? Supprimer ¦ Tem certeza? Apagar ¦ Sicuro? Cancella
+Tocá los días que no se hace. Si te arrepentís, tocalos de nuevo. ¦ Tap the days it's not on. Changed your mind? Tap them again. ¦ Touche les jours où ça n'a pas lieu. Si tu changes d'avis, touche-les à nouveau. ¦ Toque nos dias em que não tem. Se mudar de ideia, toque de novo. ¦ Tocca i giorni in cui non si fa. Se cambi idea, toccali di nuovo.
+Ninguno ¦ None ¦ Aucun ¦ Nenhum ¦ Nessuno
+Todo el mes ¦ Whole month ¦ Tout le mois ¦ O mês todo ¦ Tutto il mese
+Ver más meses ¦ Show more months ¦ Voir plus de mois ¦ Ver mais meses ¦ Vedi altri mesi
+Guardar fechas ¦ Save dates ¦ Enregistrer les dates ¦ Salvar datas ¦ Salva le date
+Con este mail no hay nada publicado. ¦ Nothing is published with this email. ¦ Rien n'est publié avec cet e-mail. ¦ Não há nada publicado com este e-mail. ¦ Con questa e-mail non c'è niente di pubblicato.
+Guardar cambios ¦ Save changes ¦ Enregistrer ¦ Salvar alterações ¦ Salva le modifiche
+{x} ya no está publicada. ¦ {x} is no longer listed. ¦ {x} n'est plus en ligne. ¦ {x} não está mais publicada. ¦ {x} non è più pubblicata.
+Listo, la guía avisa que hoy no se hace. ¦ Done, the guide says it's not on today. ¦ C'est fait, le guide indique que ça n'a pas lieu aujourd'hui. ¦ Pronto, o guia avisa que hoje não tem. ¦ Fatto, la guida avvisa che oggi non si fa.
+Listo, hoy se hace. ¦ Done, it's on today. ¦ C'est fait, ça a lieu aujourd'hui. ¦ Pronto, hoje tem. ¦ Fatto, oggi si fa.
+Listo, la guía avisa que esos días no se hace. ¦ Done, the guide says it's not on those days. ¦ C'est fait, le guide indique que ça n'a pas lieu ces jours-là. ¦ Pronto, o guia avisa que nesses dias não tem. ¦ Fatto, la guida avvisa che in quei giorni non si fa.
+Listo, no queda ninguna fecha suspendida. ¦ Done, no dates are cancelled any more. ¦ C'est fait, plus aucune date annulée. ¦ Pronto, não há mais datas suspensas. ¦ Fatto, non resta nessuna data sospesa.
+{x} figura como confirmada hoy. ¦ {x} now shows as confirmed today. ¦ {x} est indiquée comme confirmée aujourd'hui. ¦ {x} aparece como confirmada hoje. ¦ {x} risulta confermata oggi.
+Tu publicación ¦ Your listing ¦ Ton annonce ¦ Seu anúncio ¦ Il tuo annuncio
+Video de la orquesta ¦ Orchestra video ¦ Vidéo de l'orchestre ¦ Vídeo da orquestra ¦ Video dell'orchestra
+Gracias, El Manijero lo va a mirar. ¦ Thanks, El Manijero will take a look. ¦ Merci, El Manijero va regarder. ¦ Obrigado, El Manijero vai olhar. ¦ Grazie, El Manijero darà un'occhiata.
+Sumar mi orquesta ¦ Add my orchestra ¦ Ajouter mon orchestre ¦ Adicionar minha orquestra ¦ Aggiungi la mia orchestra
+Publicar en la guía ¦ Add to the guide ¦ Publier dans le guide ¦ Publicar no guia ¦ Pubblica nella guida
+Todavía se está subiendo. ¦ Still uploading. ¦ Envoi encore en cours. ¦ Ainda está enviando. ¦ Si sta ancora caricando.
+¿Qué pasa? ¦ What's wrong? ¦ Quel est le problème ? ¦ O que há de errado? ¦ Cosa c'è che non va?
+{n} países ¦ {n} countries ¦ {n} pays ¦ {n} países ¦ {n} paesi
+{n} ciudades ¦ {n} cities ¦ {n} villes ¦ {n} cidades ¦ {n} città
+No pudimos traer la guía. Fijate si tenés conexión. ¦ We couldn't load the guide. Check your connection. ¦ On n'a pas pu charger le guide. Vérifie ta connexion. ¦ Não deu para carregar o guia. Veja sua conexão. ¦ Non è stato possibile caricare la guida. Controlla la connessione.
+Buscando… ¦ Searching… ¦ Recherche… ¦ Buscando… ¦ Ricerca…
+Esa publicación ya no está. ¦ That listing is gone. ¦ Cette annonce n'existe plus. ¦ Esse anúncio não existe mais. ¦ Quell'annuncio non c'è più.
 ## Mensajes del servidor
-El WhatsApp va con + y el código de tu país. En Argentina: +54 9 y el código de área. ¦ The WhatsApp number needs + and your country code. ¦ Le WhatsApp commence par + et l'indicatif de ton pays. ¦ O WhatsApp vai com + e o código do seu país.
-Elegí qué querés publicar. ¦ Choose what you want to list. ¦ Choisis ce que tu veux publier. ¦ Escolha o que você quer publicar.
-Esa orquesta ya no está. ¦ That orchestra is gone. ¦ Cet orchestre n'existe plus. ¦ Essa orquestra não existe mais.
-Ese archivo no se pudo guardar. Subilo de nuevo. ¦ That file couldn't be saved. Upload it again. ¦ Ce fichier n'a pas été enregistré. Renvoie-le. ¦ Não deu para salvar esse arquivo. Envie de novo.
-Ese botón ya no sirve: la publicación se borró. ¦ That button no longer works: the listing was deleted. ¦ Ce bouton ne marche plus : l'annonce a été supprimée. ¦ Esse botão não funciona mais: o anúncio foi apagado.
-Falta el link de un video tocando. ¦ A link to a video of you playing is missing. ¦ Il manque le lien d'une vidéo où vous jouez. ¦ Falta o link de um vídeo tocando.
-Falta el lugar. ¦ The venue is missing. ¦ Il manque le lieu. ¦ Falta o local.
-Falta el nombre del tema. ¦ The track title is missing. ¦ Il manque le titre du morceau. ¦ Falta o nome da música.
-Falta el nombre. ¦ The name is missing. ¦ Il manque le nom. ¦ Falta o nome.
-Falta marcar que la música es de ustedes. ¦ Please tick that the music is yours. ¦ Coche que la musique est à vous. ¦ Falta marcar que a música é de vocês.
-Faltan tu mail o tu nombre. ¦ Your email or your name is missing. ¦ Il manque ton e-mail ou ton nom. ¦ Faltam seu e-mail ou seu nome.
-Hay mucha gente a la vez. Probá de nuevo en unos segundos. ¦ Lots of people at once. Try again in a few seconds. ¦ Beaucoup de monde à la fois. Réessaie dans quelques secondes. ¦ Muita gente ao mesmo tempo. Tente de novo em alguns segundos.
-Llegaste al máximo de {n} temas. ¦ You've reached the limit of {n} tracks. ¦ Tu as atteint le maximum de {n} morceaux. ¦ Você chegou ao máximo de {n} músicas.
-No encontramos el archivo. Subilo de nuevo. ¦ We couldn't find the file. Upload it again. ¦ Fichier introuvable. Renvoie-le. ¦ Não encontramos o arquivo. Envie de novo.
-No pudimos guardar el flyer. Probá con otra foto. ¦ We couldn't save the flyer. Try another photo. ¦ On n'a pas pu enregistrer le flyer. Essaie une autre photo. ¦ Não deu para salvar o flyer. Tente outra foto.
-No se pudo enviar. ¦ It couldn't be sent. ¦ L'envoi a échoué. ¦ Não deu para enviar.
-No se pudo hacer. ¦ That didn't work. ¦ Ça n'a pas marché. ¦ Não deu certo.
-Pasó mucho tiempo. Pedí un código nuevo. ¦ Too much time has passed. Get a new code. ¦ Trop de temps a passé. Demande un nouveau code. ¦ Passou muito tempo. Peça um código novo.
-Por hoy no entra ninguna más. Probá mañana. ¦ No more for today. Try tomorrow. ¦ C'est complet pour aujourd'hui. Réessaie demain. ¦ Por hoje não cabe mais. Tente amanhã.
-Por hoy se nos terminaron los envíos de mail. Cerrá la web, volvé a entrar y la guardamos. ¦ We've run out of emails for today. Close the site, come back in and we'll save it. ¦ On n'a plus d'e-mails pour aujourd'hui. Ferme le site, reviens et on l'enregistre. ¦ Acabaram os envios de e-mail por hoje. Feche o site, entre de novo e salvamos.
-Por hoy se nos terminaron los envíos de mail. Probá de nuevo mañana. ¦ We've run out of emails for today. Try again tomorrow. ¦ On n'a plus d'e-mails pour aujourd'hui. Réessaie demain. ¦ Acabaram os envios de e-mail por hoje. Tente amanhã.
-Por hoy ya publicaste bastante. Mañana podés seguir. ¦ You've published plenty today. You can carry on tomorrow. ¦ Tu as assez publié aujourd'hui. Tu pourras continuer demain. ¦ Por hoje você já publicou bastante. Amanhã pode continuar.
-Por hoy ya subiste {n} temas. Mañana podés seguir. ¦ You've uploaded {n} tracks today. You can carry on tomorrow. ¦ Tu as envoyé {n} morceaux aujourd'hui. Tu pourras continuer demain. ¦ Hoje você já enviou {n} músicas. Amanhã pode continuar.
-El archivo no sirve o pesa más de {n} MB. ¦ The file isn't valid or is over {n} MB. ¦ Le fichier n'est pas valable ou dépasse {n} Mo. ¦ O arquivo não serve ou passa de {n} MB.
-Recién te mandamos uno. Esperá un minuto y pedí otro. ¦ We've just sent you one. Wait a minute and ask again. ¦ On vient de t'en envoyer un. Attends une minute et redemande. ¦ Acabamos de enviar um. Espere um minuto e peça outro.
-Revisá el mail: parece que le falta algo. ¦ Check the email address: something seems to be missing. ¦ Vérifie l'e-mail : il semble incomplet. ¦ Confira o e-mail: parece que falta algo.
-Todavía no se puede subir música. Muy pronto. ¦ Music uploads aren't open yet. Very soon. ¦ L'envoi de musique n'est pas encore ouvert. Très bientôt. ¦ Ainda não dá para enviar música. Em breve.
-Ya volvió a haber mails. Tocá otra vez para recibir el código. ¦ Emails are working again. Tap again to get the code. ¦ Les e-mails sont de retour. Touche encore pour recevoir le code. ¦ Os e-mails voltaram. Toque de novo para receber o código.
-Ese código ya venció. Pedí uno nuevo. ¦ That code has expired. Get a new one. ¦ Ce code a expiré. Demandes-en un nouveau. ¦ Esse código venceu. Peça um novo.
-Demasiados intentos. Pedí un código nuevo. ¦ Too many tries. Get a new code. ¦ Trop d'essais. Demande un nouveau code. ¦ Muitas tentativas. Peça um código novo.
-Ese código no es. Fijate en el último mail que te llegó. ¦ That's not the code. Check the latest email you got. ¦ Ce n'est pas le bon code. Regarde le dernier e-mail reçu. ¦ Esse não é o código. Veja o último e-mail que chegou.
+El WhatsApp va con + y el código de tu país. En Argentina: +54 9 y el código de área. ¦ The WhatsApp number needs + and your country code. ¦ Le WhatsApp commence par + et l'indicatif de ton pays. ¦ O WhatsApp vai com + e o código do seu país. ¦ Il WhatsApp va con + e il prefisso del tuo paese.
+Elegí qué querés publicar. ¦ Choose what you want to list. ¦ Choisis ce que tu veux publier. ¦ Escolha o que você quer publicar. ¦ Scegli cosa vuoi pubblicare.
+Esa orquesta ya no está. ¦ That orchestra is gone. ¦ Cet orchestre n'existe plus. ¦ Essa orquestra não existe mais. ¦ Quell'orchestra non c'è più.
+Ese archivo no se pudo guardar. Subilo de nuevo. ¦ That file couldn't be saved. Upload it again. ¦ Ce fichier n'a pas été enregistré. Renvoie-le. ¦ Não deu para salvar esse arquivo. Envie de novo. ¦ Non è stato possibile salvare quel file. Caricalo di nuovo.
+Ese botón ya no sirve: la publicación se borró. ¦ That button no longer works: the listing was deleted. ¦ Ce bouton ne marche plus : l'annonce a été supprimée. ¦ Esse botão não funciona mais: o anúncio foi apagado. ¦ Quel pulsante non funziona più: l'annuncio è stato cancellato.
+Falta el link de un video tocando. ¦ A link to a video of you playing is missing. ¦ Il manque le lien d'une vidéo où vous jouez. ¦ Falta o link de um vídeo tocando. ¦ Manca il link di un video mentre suonate.
+Falta el lugar. ¦ The venue is missing. ¦ Il manque le lieu. ¦ Falta o local. ¦ Manca il luogo.
+Falta el nombre del tema. ¦ The track title is missing. ¦ Il manque le titre du morceau. ¦ Falta o nome da música. ¦ Manca il titolo del brano.
+Falta el nombre. ¦ The name is missing. ¦ Il manque le nom. ¦ Falta o nome. ¦ Manca il nome.
+Falta marcar que la música es de ustedes. ¦ Please tick that the music is yours. ¦ Coche que la musique est à vous. ¦ Falta marcar que a música é de vocês. ¦ Manca la conferma che la musica è vostra.
+Faltan tu mail o tu nombre. ¦ Your email or your name is missing. ¦ Il manque ton e-mail ou ton nom. ¦ Faltam seu e-mail ou seu nome. ¦ Mancano la tua e-mail o il tuo nome.
+Hay mucha gente a la vez. Probá de nuevo en unos segundos. ¦ Lots of people at once. Try again in a few seconds. ¦ Beaucoup de monde à la fois. Réessaie dans quelques secondes. ¦ Muita gente ao mesmo tempo. Tente de novo em alguns segundos. ¦ C'è molta gente insieme. Riprova tra qualche secondo.
+Llegaste al máximo de {n} temas. ¦ You've reached the limit of {n} tracks. ¦ Tu as atteint le maximum de {n} morceaux. ¦ Você chegou ao máximo de {n} músicas. ¦ Hai raggiunto il massimo di {n} brani.
+No encontramos el archivo. Subilo de nuevo. ¦ We couldn't find the file. Upload it again. ¦ Fichier introuvable. Renvoie-le. ¦ Não encontramos o arquivo. Envie de novo. ¦ Non troviamo il file. Caricalo di nuovo.
+No pudimos guardar el flyer. Probá con otra foto. ¦ We couldn't save the flyer. Try another photo. ¦ On n'a pas pu enregistrer le flyer. Essaie une autre photo. ¦ Não deu para salvar o flyer. Tente outra foto. ¦ Non è stato possibile salvare il flyer. Prova con un'altra foto.
+No se pudo enviar. ¦ It couldn't be sent. ¦ L'envoi a échoué. ¦ Não deu para enviar. ¦ Non è stato possibile inviare.
+No se pudo hacer. ¦ That didn't work. ¦ Ça n'a pas marché. ¦ Não deu certo. ¦ Non ha funzionato.
+Pasó mucho tiempo. Pedí un código nuevo. ¦ Too much time has passed. Get a new code. ¦ Trop de temps a passé. Demande un nouveau code. ¦ Passou muito tempo. Peça um código novo. ¦ È passato troppo tempo. Chiedi un nuovo codice.
+Por hoy no entra ninguna más. Probá mañana. ¦ No more for today. Try tomorrow. ¦ C'est complet pour aujourd'hui. Réessaie demain. ¦ Por hoje não cabe mais. Tente amanhã. ¦ Per oggi non ce ne stanno più. Prova domani.
+Por hoy se nos terminaron los envíos de mail. Cerrá la web, volvé a entrar y la guardamos. ¦ We've run out of emails for today. Close the site, come back in and we'll save it. ¦ On n'a plus d'e-mails pour aujourd'hui. Ferme le site, reviens et on l'enregistre. ¦ Acabaram os envios de e-mail por hoje. Feche o site, entre de novo e salvamos. ¦ Per oggi abbiamo finito gli invii di e-mail. Chiudi il sito, rientra e lo salviamo.
+Por hoy se nos terminaron los envíos de mail. Probá de nuevo mañana. ¦ We've run out of emails for today. Try again tomorrow. ¦ On n'a plus d'e-mails pour aujourd'hui. Réessaie demain. ¦ Acabaram os envios de e-mail por hoje. Tente amanhã. ¦ Per oggi abbiamo finito gli invii di e-mail. Riprova domani.
+Por hoy ya publicaste bastante. Mañana podés seguir. ¦ You've published plenty today. You can carry on tomorrow. ¦ Tu as assez publié aujourd'hui. Tu pourras continuer demain. ¦ Por hoje você já publicou bastante. Amanhã pode continuar. ¦ Per oggi hai già pubblicato abbastanza. Domani puoi continuare.
+Por hoy ya subiste {n} temas. Mañana podés seguir. ¦ You've uploaded {n} tracks today. You can carry on tomorrow. ¦ Tu as envoyé {n} morceaux aujourd'hui. Tu pourras continuer demain. ¦ Hoje você já enviou {n} músicas. Amanhã pode continuar. ¦ Oggi hai già caricato {n} brani. Domani puoi continuare.
+El archivo no sirve o pesa más de {n} MB. ¦ The file isn't valid or is over {n} MB. ¦ Le fichier n'est pas valable ou dépasse {n} Mo. ¦ O arquivo não serve ou passa de {n} MB. ¦ Il file non è valido o supera {n} MB.
+Recién te mandamos uno. Esperá un minuto y pedí otro. ¦ We've just sent you one. Wait a minute and ask again. ¦ On vient de t'en envoyer un. Attends une minute et redemande. ¦ Acabamos de enviar um. Espere um minuto e peça outro. ¦ Te ne abbiamo appena mandato uno. Aspetta un minuto e chiedine un altro.
+Revisá el mail: parece que le falta algo. ¦ Check the email address: something seems to be missing. ¦ Vérifie l'e-mail : il semble incomplet. ¦ Confira o e-mail: parece que falta algo. ¦ Controlla l'e-mail: sembra che manchi qualcosa.
+Todavía no se puede subir música. Muy pronto. ¦ Music uploads aren't open yet. Very soon. ¦ L'envoi de musique n'est pas encore ouvert. Très bientôt. ¦ Ainda não dá para enviar música. Em breve. ¦ Non si può ancora caricare musica. Molto presto.
+Ya volvió a haber mails. Tocá otra vez para recibir el código. ¦ Emails are working again. Tap again to get the code. ¦ Les e-mails sont de retour. Touche encore pour recevoir le code. ¦ Os e-mails voltaram. Toque de novo para receber o código. ¦ Le e-mail sono tornate. Tocca di nuovo per ricevere il codice.
+Ese código ya venció. Pedí uno nuevo. ¦ That code has expired. Get a new one. ¦ Ce code a expiré. Demandes-en un nouveau. ¦ Esse código venceu. Peça um novo. ¦ Quel codice è scaduto. Chiedine uno nuovo.
+Demasiados intentos. Pedí un código nuevo. ¦ Too many tries. Get a new code. ¦ Trop d'essais. Demande un nouveau code. ¦ Muitas tentativas. Peça um código novo. ¦ Troppi tentativi. Chiedi un nuovo codice.
+Ese código no es. Fijate en el último mail que te llegó. ¦ That's not the code. Check the latest email you got. ¦ Ce n'est pas le bon code. Regarde le dernier e-mail reçu. ¦ Esse não é o código. Veja o último e-mail que chegou. ¦ Il codice non è quello. Guarda l'ultima e-mail che ti è arrivata.

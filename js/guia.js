@@ -42,7 +42,7 @@ const Guia = (function () {
   const fecha = s => new Date(s + 'T00:00').toLocaleDateString(LOC, { day: 'numeric', month: 'long' });
   const km = (a, b) => { const r = Math.PI / 180, h = Math.sin((b.y - a.y) * r / 2) ** 2 + Math.cos(a.y * r) * Math.cos(b.y * r) * Math.sin((b.x - a.x) * r / 2) ** 2; return Math.round(12742 * Math.asin(Math.sqrt(h))); };
   const tiene = (campo, k) => CAMPOS[campo].includes(k);
-  const A = IDI === 'es' ? ' a ' : '–', Y = { es: ' y ', en: ' and ', fr: ' et ', pt: ' e ' }[IDI];
+  const A = IDI === 'es' ? ' a ' : '–', Y = { es: ' y ', en: ' and ', fr: ' et ', pt: ' e ', it: ' e ' }[IDI];
   const horario = x => x.h1 ? x.h1 + (x.h2 ? A + x.h2 : '') : '';
   const corta = s => { const d = new Date(s + 'T00:00'); if (IDI !== 'es') return DIAS[d.getDay()] + ' ' + fecha(s); return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + d.toLocaleDateString('es', { month: 'long' }); };
   const hs = (a, b) => a ? a + (b ? A + b : '') : '';

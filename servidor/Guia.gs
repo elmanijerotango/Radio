@@ -125,9 +125,11 @@ const GU_MAILS = {
   fr: { a: ' est ton code Estudio Tango', t: 'Ton code', c: 'Ton code est ', v: 'Il expire dans 15 minutes.', no: "Si tu ne l'as pas demandé, ignore cet e-mail.", mis: 'Mets-le sur le site pour ouvrir tes annonces.', pub: 'Mets-le sur le site pour publier ton annonce.',
     ca: 'Confirme ton annonce : ', ct: 'Ton annonce est enregistrée', h: 'Bonjour ', cb: 'Touche le bouton et elle sera dans le guide.', b: 'Publier', cn: "Si ce n'est pas toi, ignore cet e-mail." },
   pt: { a: ' é o seu código do Estudio Tango', t: 'Seu código', c: 'Seu código é ', v: 'Vence em 15 minutos.', no: 'Se você não pediu, ignore este e-mail.', mis: 'Coloque no site para abrir seus anúncios.', pub: 'Coloque no site para publicar seu anúncio.',
-    ca: 'Confirme seu anúncio: ', ct: 'Seu anúncio está salvo', h: 'Olá, ', cb: 'Toque no botão e ele sai no guia.', b: 'Publicar', cn: 'Se não foi você, ignore este e-mail.' }
+    ca: 'Confirme seu anúncio: ', ct: 'Seu anúncio está salvo', h: 'Olá, ', cb: 'Toque no botão e ele sai no guia.', b: 'Publicar', cn: 'Se não foi você, ignore este e-mail.' },
+  it: { a: ' è il tuo codice di Estudio Tango', t: 'Il tuo codice', c: 'Il tuo codice è ', v: 'Scade tra 15 minuti.', no: "Se non l'hai chiesto tu, ignora questa e-mail.", mis: 'Inseriscilo nel sito per aprire i tuoi annunci.', pub: 'Inseriscilo nel sito per pubblicare il tuo annuncio.',
+    ca: 'Conferma il tuo annuncio: ', ct: 'Il tuo annuncio è salvato', h: 'Ciao ', cb: 'Tocca il pulsante e sarà nella guida.', b: 'Pubblica', cn: "Se non l'hai creato tu, ignora questa e-mail." }
 };
-function guIdi(i) { return GU_MAILS[['en', 'fr', 'pt'].indexOf(String(i)) >= 0 ? i : 'es']; }
+function guIdi(i) { return GU_MAILS[['en', 'fr', 'pt', 'it'].indexOf(String(i)) >= 0 ? i : 'es']; }
 
 function guCodigo(b) {
   const mail = guMail(b.mail), cache = CacheService.getScriptCache();

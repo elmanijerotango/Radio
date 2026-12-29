@@ -1,10 +1,10 @@
 /* Estudio Tango · los idiomas. La web está escrita en castellano; si el aparato habla otro idioma, cada texto se cambia
    al momento de aparecer con js/idiomas/XX.js (salen de js/fuente/idiomas/tabla.txt con armar.py).
    No se tocan los nombres de temas, orquestas y milongas, ni lo que escribe la gente.
-   Un link con ?idioma=en, fr, pt o es abre directo en ese idioma. */
-const IDIOMAS = { es: 'Español', en: 'English', fr: 'Français', pt: 'Português' };
+   Un link con ?idioma=en, fr, pt, it o es abre directo en ese idioma. */
+const IDIOMAS = { es: 'Español', en: 'English', fr: 'Français', pt: 'Português', it: 'Italiano' };
 const IDI = (function () {
-  const pedido = (/[?&]idioma=(es|en|fr|pt)\b/.exec(location.search) || [])[1];
+  const pedido = (/[?&]idioma=(es|en|fr|pt|it)\b/.exec(location.search) || [])[1];
   if (pedido) { try { localStorage.setItem('idioma', pedido); } catch (e) {} return pedido; }
   if (/bot|crawl|spider|slurp|facebookexternalhit|lighthouse/i.test(navigator.userAgent)) return 'es'; // los buscadores leen la página en castellano
   try { const g = localStorage.getItem('idioma'); if (IDIOMAS[g]) return g; } catch (e) {}
@@ -13,9 +13,9 @@ const IDI = (function () {
   }
   return 'en';
 })();
-const LOC = { es: 'es', en: 'en-GB', fr: 'fr-FR', pt: 'pt-BR' }[IDI];
+const LOC = { es: 'es', en: 'en-GB', fr: 'fr-FR', pt: 'pt-BR', it: 'it-IT' }[IDI];
 document.documentElement.lang = IDI === 'pt' ? 'pt-BR' : IDI;
-if (IDI !== 'es') document.write('<script src="js/idiomas/' + IDI + '.js?v=1"><\/script>');
+if (IDI !== 'es') document.write('<script src="js/idiomas/' + IDI + '.js?v=2"><\/script>');
 
 // Para armar frases desde el código: tr('y {n} fechas más', 3)
 function tr(t) { let i = 1; const a = arguments; return ((IDI !== 'es' && window.DIC && DIC[t]) || t).replace(/\{.\}/g, () => a[i++]); }
