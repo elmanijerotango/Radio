@@ -100,6 +100,7 @@ const Guia = (function () {
 <div class="res"><h2 id="gu-t"></h2><p class="nota" id="gu-n" role="status"></p></div><div class="lista" id="gu-li"></div></div>
 <div class="subir"><button class="bt" data-h="publicar" id="gu-mas"></button></div>
 <dialog id="gu-ficha" aria-label="Detalle"><div class="cab"><span class="tip" id="gu-fk"></span><button data-h="salir">Cerrar</button></div><div class="cu" id="gu-fc"></div></dialog>
+<dialog id="gu-mapa" aria-labelledby="gu-mt"><div class="cab"><h2 id="gu-mt"></h2><button data-h="salir">Cerrar</button></div><p id="gu-ml2"></p><div id="gu-mi"></div></dialog>
 <dialog id="gu-pub" aria-labelledby="gu-pt"><div class="cab"><h2 id="gu-pt"></h2><button data-h="salir">Cerrar</button></div>
 <form class="form" data-p="datos"><label id="gu-que">Qué querés publicar<select name="k">${op}</select></label>
 <label><span id="gu-ln">Nombre</span><input name="n" required maxlength="60"></label>
@@ -128,6 +129,7 @@ const Guia = (function () {
     document.body.append(raiz);
     $('#gu-km').value = F.km; $('#gu-ciu').value = ciudadIdi(yo.n, yo.p) + ', ' + pais(yo.p);
     raiz.addEventListener('click', tocar);
+    $('#gu-fc').addEventListener('click', e => { const b = e.target.closest('[data-mapa]'); if (b) verMapa(b.dataset.mapa); }); $('#gu-mapa').addEventListener('close', () => { $('#gu-mi').innerHTML = ''; });
     $('#gu-ficha').addEventListener('close', callar); $('#gu-pub').addEventListener('close', callar);
     const mu = $('[data-p=musica]'); mu.mp3.addEventListener('change', elegidos); mu.addEventListener('submit', subirMusica);
     $('#gu-q').addEventListener('input', pintar);
@@ -237,8 +239,15 @@ const Guia = (function () {
     const filas = [['Horario', x.w && horario(x)], ['Días', x.w && (x.w.length === 7 ? 'Todos los días' : [1, 2, 3, 4, 5, 6, 0].filter(d => x.w.includes(d)).map(d => DIAS[d]).join(', '))], ['Comienza', x.desde && corta(x.desde) + (x.h1 ? ', ' + x.h1 : '')], ['Termina', x.desde && (x.hasta !== x.desde || x.h2) && corta(x.hasta) + (x.h2 ? ', ' + x.h2 : '')], ['Fechas', x.fs && (quedan(x).length ? (firmes(x).length ? firmes(x) : quedan(x)).map(f => corta(f[0]) + ', ' + hs(f[1], f[2])).join('\n') : 'Ya pasó')], ['No se hace', verNos(x)], ['Atención', x.at], ['Clase', x.a && 'Hay clase antes'], ['Música', x.j], ['Cena', x.k === 's' && (x.cena ? 'Incluida' : 'No incluida')], ['Nivel', x.niv], ['Envíos', x.env && 'Sí'], ['Precio', x.g], ['Lugar', x.l], ['Ciudad', donde(x) + ', ' + pais(x.p)]].filter(f => f[1]).map(f => '<dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd>').join('')
       + (wa ? '<dt>WhatsApp</dt><dd><a target="_blank" rel="noopener" href="https://wa.me/' + wa + '">' + esc(x.wa) + '</a></dd>' : '') + (ig ? '<dt>Web o redes</dt><dd>' + (web ? '<a target="_blank" rel="noopener nofollow" href="' + esc(web) + '">' + esc(ig) + '</a>' : esc(ig)) + '</dd>' : '') + '<dt>Publicado por</dt><dd>' + esc(x.de) + '</dd>';
     $('#gu-fk').textContent = UNO[x.k];
-    $('#gu-fc').innerHTML = (nota ? '<p class="tip" role="status">' + esc(nota) + '</p>' : '') + flyer(x, 1000) + '<h2>' + esc(x.n) + '</h2>' + sello(x) + (nos(x).includes(iso(hoy())) ? '<div class="sel"><span class="x">Hoy no se hace</span></div>' : '') + (x.b ? '<p class="texto">' + esc(x.b) + '</p>' : '') + '<dl>' + filas + '</dl><div class="par">' + (x.k === 'v' && web ? '<a class="bt" target="_blank" rel="noopener nofollow" href="' + esc(web) + '">Ver la transmisión</a>' : x.l ? '<a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.l + ', ' + x.c + ', ' + pais(x.p)) + '">Ver mapa</a>' : '') + '<button class="bt dos" data-c="' + esc(x.id) + '">Compartir</button></div><div class="mots" data-x="' + esc(x.id) + '"><button class="mal" data-h="mal">Avisar que algo está mal</button></div>';
+    $('#gu-fc').innerHTML = (nota ? '<p class="tip" role="status">' + esc(nota) + '</p>' : '') + flyer(x, 1000) + '<h2>' + esc(x.n) + '</h2>' + sello(x) + (nos(x).includes(iso(hoy())) ? '<div class="sel"><span class="x">Hoy no se hace</span></div>' : '') + (x.b ? '<p class="texto">' + esc(x.b) + '</p>' : '') + '<dl>' + filas + '</dl><div class="par">' + (x.k === 'v' && web ? '<a class="bt" target="_blank" rel="noopener nofollow" href="' + esc(web) + '">Ver la transmisión</a>' : x.l && !/^consultar/i.test(x.l) ? '<button class="bt" data-mapa="' + esc(x.id) + '">Ver mapa</button>' : '') + '<button class="bt dos" data-c="' + esc(x.id) + '">Compartir</button></div><div class="mots" data-x="' + esc(x.id) + '"><button class="mal" data-h="mal">Avisar que algo está mal</button></div>';
     const d = $('#gu-ficha'); if (!d.open) d.showModal(); d.scrollTop = 0;
+  }
+  // El mapa del lugar se ve acá adentro: nadie se va de la web y la música sigue
+  function verMapa(id) {
+    const x = datos.find(z => z.id === id); if (!x) return;
+    $('#gu-mt').textContent = x.n; $('#gu-ml2').textContent = x.l + ', ' + x.c;
+    $('#gu-mi').innerHTML = '<iframe title="' + esc(x.n) + '" src="https://maps.google.com/maps?q=' + encodeURIComponent(x.l + ', ' + x.c + ', ' + pais(x.p)) + '&z=16&hl=' + (document.documentElement.lang || 'es') + '&output=embed" allow="fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+    $('#gu-mapa').showModal();
   }
   async function compartir(id) {
     const x = datos.find(z => z.id === id), url = location.origin + location.pathname + (x.k === 'o' ? '#orquesta-' : '#guia-') + id;
