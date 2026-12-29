@@ -26,6 +26,7 @@ function doPost(e) {
     const b = JSON.parse(e.postData.contents);
     if (b.action === 'enviarChat') return ok(rvEnviarChat(b));
     if (b.action === 'pedirTema') return ok(rvPedir(b));
+    if (/^p(Hay|Subir)$/.test(b.action)) { const r = penPost(b); if (r) return ok(r); }
     if (/^g[A-Z]/.test(b.action)) { const r = guiaPost(b); if (r) return ok(r); }
     return error400('Acción desconocida.');
   } catch (err) { Logger.log(err); return error400('No disponible.'); }

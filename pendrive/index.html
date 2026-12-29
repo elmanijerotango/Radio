@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#2b0d08">
+<title>Pen drive de El Manijero</title><link rel="icon" href="../img/icono.png">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; } body { margin: 0; min-height: 100vh; background: #2b0d08; color: #fff3d6; font: 17px/1.5 Inter, system-ui, sans-serif; }
+main { max-width: 640px; margin: auto; padding: 28px 18px 60px; display: grid; gap: 18px; }
+header { display: flex; align-items: center; gap: 14px; } header img { height: 64px; } h1 { font: 700 clamp(26px, 7vw, 36px)/1.1 'Playfair Display', Georgia, serif; color: #f3d08c; margin: 0; } p { margin: 0; }
+.caja { background: #5c1512; border: 2px solid #f3d08c; border-radius: 16px; padding: 24px 18px; display: grid; gap: 14px; justify-items: center; text-align: center; } .caja.enc { background: #7d1f1a; border-style: dashed; }
+.bt { position: relative; display: inline-grid; place-content: center; min-height: 54px; padding: 0 26px; border: 0; border-radius: 27px; background: #f3d08c; color: #33130a; font: 600 17px Inter, sans-serif; cursor: pointer; } .bt.dos { background: none; color: #fff3d6; border: 1.5px solid #f3d08c; } .bt input { position: absolute; width: 1px; height: 1px; opacity: 0; } .bt:focus-within, .bt:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bs { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; } .nota { font-size: 15px; color: #f0d9b0; }
+.barra { height: 14px; border-radius: 7px; background: #33100c; overflow: hidden; width: 100%; } .barra i { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: #f3d08c; transition: transform .3s; }
+#n { font: 700 30px 'Playfair Display', serif; color: #f3d08c; } #mal { width: 100%; text-align: left; font-size: 15px; color: #ffc9b5; overflow-wrap: anywhere; } [hidden] { display: none !important; }
+</style>
+</head>
+<body><main>
+<header><img src="../img/manijero.png" alt=""><h1>El pen drive de El Manijero</h1></header>
+<p id="hola">Elegí la carpeta con tu música y se sube sola. Mandá la mejor calidad que tengas (FLAC o WAV). No hace falta ordenar nada.</p>
+<section class="caja" id="caja">
+  <div id="elegir" class="caja" style="border:0;padding:0;background:none"><p id="arr">Arrastrá la carpeta acá, o</p><div class="bs"><label class="bt" id="lc">Elegir una carpeta<input type="file" id="carpeta" webkitdirectory multiple></label><label class="bt dos">Elegir archivos sueltos<input type="file" id="sueltos" multiple></label></div><p class="nota" id="lugar">Preparando…</p></div>
+  <div id="va" class="caja" style="border:0;padding:0;background:none;width:100%" hidden><p id="n" role="status"></p><div class="barra"><i></i></div><p id="det"></p><p class="nota" id="ojo">Dejá esta página abierta. Si se corta, volvé a entrar y elegí la misma carpeta: sigue por donde iba.</p><button class="bt dos" id="otra" hidden>Subir más</button><button class="bt" id="reint" hidden>Probar de nuevo las que faltan</button><div id="mal"></div></div>
+</section></main>
+<script>
+const GAS = 'https://script.google.com/macros/s/AKfycbw1x9KMW1ZH3QBmVk_dickovUFfNmeHo7IcJtGeNq8RITfBFaKG83jkG8tbm7wxQMxEsQ/exec';
+const TIPOS = /\.(flac|wav|aiff?|alac|m4a|aac|ape|wv|mp3|ogg|opus|wma|cue|jpe?g|png|txt|pdf)$/i, MAX = 400 * 1048576, A_LA_VEZ = 3;
+const $ = i => document.getElementById(i), clave = location.hash.slice(1), espera = ms => new Promise(r => setTimeout(r, ms));
+const peso = b => b > 1e9 ? (b / 1073741824).toFixed(1).replace('.', ',') + ' GB' : Math.max(1, Math.round(b / 1048576)) + ' MB';
+let hay = null, libre = 0, fila = [], total = 0, hecho = 0, vivos = new Map(), listas = 0, saltadas = 0, mal = [], subiendo = false, ini = 0, frena = '';
+async function pedir(d) {
+  for (let i = 0; ; i++) {
+    try { const r = await (await fetch(GAS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ clave }, d)) })).json(); if (r.ok || r.msj) return r; throw 0; }
+    catch (e) { if (i > 3) return { ok: false, msj: 'No hay conexión.' }; await espera(1500 * 2 ** i); }
+  }
+}
+async function abrir() {
+  const r = await pedir({ action: 'pHay' });
+  if (!r.ok) { $('elegir').hidden = true; $('hola').textContent = r.msj; $('caja').hidden = true; return; }
+  hay = new Set(r.hay); libre = r.libre; $('lugar').textContent = 'Queda lugar para ' + peso(libre) + (r.hay.length ? '. Ya hay ' + r.hay.length + ' archivos.' : '.');
+}
+const lista = abrir();
+async function sumar(l) { // l: [archivo, ruta]
+  await lista; if (!hay) return;
+  l = l.filter(x => x[0].size && !/^(\.|Thumbs\.db|desktop\.ini)/i.test(x[0].name));
+  const sirven = l.filter(x => TIPOS.test(x[0].name) && x[0].size <= MAX), nuevos = sirven.filter(x => !hay.has(x[0].name + '|' + x[0].size));
+  saltadas += sirven.length - nuevos.length; $('elegir').hidden = true; $('va').hidden = false; $('otra').hidden = $('reint').hidden = true;
+  if (!nuevos.length && !subiendo) { $('n').textContent = sirven.length ? 'Esas ya están subidas' : 'Ahí no hay música'; $('det').textContent = ''; $('ojo').hidden = true; $('otra').hidden = false; return; }
+  nuevos.sort((a, b) => a[1].localeCompare(b[1])); nuevos.forEach(x => { hay.add(x[0].name + '|' + x[0].size); fila.push(x); total += x[0].size; });
+  empezar();
+}
+function pintar() {
+  let v = hecho; vivos.forEach(b => { v += b; }); const t = listas + mal.length + fila.length + vivos.size;
+  $('n').textContent = listas + ' de ' + t; document.querySelector('.barra i').style.transform = 'scaleX(' + (total ? Math.min(1, v / total) : 0) + ')';
+  const s = (Date.now() - ini) / 1000, falta = v > 2e6 && s > 8 ? (total - v) / (v / s) : 0;
+  $('det').textContent = peso(v) + ' de ' + peso(total) + (falta > 90 ? ', faltan unos ' + (falta > 5400 ? Math.round(falta / 3600) + ' horas' : Math.round(falta / 60) + ' minutos') : '');
+}
+const mandar = (url, a, va) => new Promise((si, no) => { const x = new XMLHttpRequest(); x.open('PUT', url); x.upload.onprogress = e => va(e.loaded); x.onload = () => x.status < 300 ? si() : no(x.status); x.onerror = () => no('red'); x.send(a); });
+async function uno(x) {
+  const [a, ruta] = x, dir = ruta.split('/').slice(0, -1).join(' / ');
+  for (let i = 0; i < 4; i++) {
+    const r = await pedir({ action: 'pSubir', n: a.name, dir, t: a.size });
+    if (!r.ok) { if (r.lleno || r.clave) { frena = r.msj; return false; } if (i === 3) return false; await espera(3000 * (i + 1)); continue; }
+    try { await mandar(r.url, a, b => { vivos.set(x, b); pintar(); }); return true; } catch (e) { vivos.set(x, 0); while (navigator.onLine === false) await espera(3000); await espera(3000 * (i + 1)); }
+  }
+  return false;
+}
+async function obrero() {
+  while (fila.length && !frena) { const x = fila.shift(); vivos.set(x, 0); pintar(); const bien = await uno(x); vivos.delete(x); if (bien) { listas++; hecho += x[0].size; } else mal.push(x); pintar(); }
+}
+async function empezar() {
+  if (subiendo) return; subiendo = true; frena = ''; ini = Date.now() - 1; hecho = hecho; $('ojo').hidden = false; $('mal').textContent = '';
+  let bloqueo = null; try { bloqueo = await navigator.wakeLock.request('screen'); } catch (e) {}
+  await Promise.all(Array.from({ length: A_LA_VEZ }, obrero)); subiendo = false; if (bloqueo) bloqueo.release().catch(() => {});
+  if (frena) { mal.push(...fila.splice(0)); }
+  $('ojo').hidden = true; $('otra').hidden = false;
+  if (mal.length) { $('n').textContent = frena || 'Quedaron ' + mal.length + ' sin subir'; $('mal').textContent = mal.slice(0, 30).map(x => x[0].name).join(', ') + (mal.length > 30 ? '…' : ''); $('reint').hidden = false; }
+  else { $('n').textContent = '¡Listo! Subieron ' + listas; $('det').textContent = 'Muchas gracias. Ya podés cerrar.' + (saltadas ? ' ' + saltadas + ' ya estaban.' : ''); }
+}
+$('reint').onclick = () => { fila = mal.splice(0); $('reint').hidden = $('otra').hidden = true; empezar(); };
+$('otra').onclick = () => { $('va').hidden = true; $('elegir').hidden = false; };
+$('carpeta').onchange = $('sueltos').onchange = e => { const l = [...e.target.files].map(f => [f, f.webkitRelativePath || f.name]); e.target.value = ''; if (l.length) sumar(l); };
+if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) { $('lc').hidden = $('arr').hidden = true; }
+addEventListener('beforeunload', e => { if (subiendo) e.preventDefault(); });
+addEventListener('dragover', e => { e.preventDefault(); $('caja').classList.add('enc'); }); addEventListener('dragleave', e => { if (!e.relatedTarget) $('caja').classList.remove('enc'); });
+addEventListener('drop', async e => {
+  e.preventDefault(); $('caja').classList.remove('enc'); const l = [], en = [...e.dataTransfer.items].map(i => i.webkitGetAsEntry && i.webkitGetAsEntry()).filter(Boolean);
+  const ver = async n => { if (n.isFile) return l.push([await new Promise((s, m) => n.file(s, m)), n.fullPath.replace(/^\//, '')]); const r = n.createReader(); let p; do { p = await new Promise((s, m) => r.readEntries(s, m)); for (const h of p) await ver(h); } while (p.length); };
+  for (const n of en) await ver(n); if (l.length) sumar(l);
+});
+</script></body></html>
