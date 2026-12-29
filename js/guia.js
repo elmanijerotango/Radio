@@ -582,7 +582,7 @@ const Guia = (function () {
     } catch (e) { caja.remove(); el.classList.remove('con-calles'); throw e; }
     mp.touchZoomRotate.disableRotation(); mp.keyboard.disableRotation();
     el.querySelector(':scope > canvas').hidden = true; $('#gu-mk').hidden = true; me.textContent = ''; gr.hidden = false;
-    let pines = [], elegido = '', cola = 0;
+    let pines = [], elegido = '', cola = 0, armado = false;
     const cerrarT = () => { tj.hidden = true; elegido = ''; caja.querySelectorAll('.pin.on').forEach(p => p.classList.remove('on')); };
     function tarjetas(L, pin) {
       cerrarT(); elegido = L[0].x.id; if (pin) pin.classList.add('on');
@@ -605,7 +605,7 @@ const Guia = (function () {
     }
     const pide = () => { cola = cola || requestAnimationFrame(poner); };
     mp.on('zoom', pide); mp.on('moveend', pide); mp.on('click', cerrarT);
-    const encajar = (L, mx) => { const c = new maplibregl.LngLatBounds(); L.forEach(q => c.extend(q)); mp.fitBounds(c, { padding: { top: 84, bottom: 40, left: 45, right: 45 }, maxZoom: mx || 14, duration: 600 }); };
+    const encajar = (L, mx) => { const c = new maplibregl.LngLatBounds(); L.forEach(q => c.extend(q)); mp.fitBounds(c, { padding: { top: 84, bottom: 40, left: 45, right: 45 }, maxZoom: mx || 14, duration: armado ? 600 : 0 }); };
     marcas = () => { pide(); encuadre(); };
     encuadre = () => {
       cerrarT(); const L = enMapa.filter(z => F.km === 'mundo' || z.x.p === yo.p).map(z => [z.x.x, z.x.y]);
@@ -616,7 +616,7 @@ const Guia = (function () {
     el.querySelector('.zo').addEventListener('click', e => { const z = (e.target.closest('[data-z]') || { dataset: {} }).dataset.z; if (!z) return; if (z === 'g') return grande(!el.classList.contains('grande')); if (+z) return +z > 1 ? mp.zoomIn() : mp.zoomOut(); F.km = 'mundo'; $('#gu-km').value = 'mundo'; pintar(); mp.easeTo({ center: [-30, 15], zoom: .8 }); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('grande') && !raiz.querySelector('dialog[open]')) grande(false); });
     achicarMapa = () => { if (el.classList.contains('grande')) grande(false); };
-    mp.on('load', () => caja.querySelectorAll('.maplibregl-compact-show').forEach(a => a.classList.remove('maplibregl-compact-show'))); new ResizeObserver(() => mp.resize()).observe(el); window.__mp = mp; pide(); encuadre();
+    mp.on('load', () => caja.querySelectorAll('.maplibregl-compact-show').forEach(a => a.classList.remove('maplibregl-compact-show'))); window.__mp = mp; pide(); encuadre(); armado = true;
   }
   // Los colores del mapa van con la guía: papel viejo, calles claras y agua apagada
   function vestirCalles(e) {
