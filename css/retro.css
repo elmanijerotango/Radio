@@ -40,3 +40,15 @@ body.tapado .topbar { background: linear-gradient(#2b0d08 78%, #2b0d0800) !impor
 
 /* El Manijero va siempre con su logo de cobre sobre fondo oscuro */
 .card-pronto h2.casa { margin: -1.2rem -1.3rem 14px; padding: 14px 1.3rem; background: #1c0c07; border-radius: 9px 9px 0 0; border-bottom: 2px solid #dba24a; } .card-pronto h2.casa img { display: block; height: auto; width: min(230px, 74%); }
+
+/* Salón de día: botones carmín, filete crema y textos con su propio fondo para leerse sobre la escena clara */
+.panel .btn-escuchar { background: linear-gradient(180deg, #ab1a1f, #7f0f14); border: 1.5px solid #f0cf96; color: #fff3da; font-weight: 500; letter-spacing: 2px; box-shadow: 0 8px 22px rgba(40,8,4,.45), inset 0 1px 0 rgba(255,220,180,.25); }
+.panel .btn-escuchar.sonando { background: linear-gradient(180deg, #5a1512, #3d0c0a); color: #ffd994; }
+.topbar .btn-escuchar:not(:disabled) { background: #971519; border-color: #f0cf96; color: #fff3da; }
+.panel .card { background: color-mix(in srgb, var(--fondo) 94%, transparent); }
+.topbar { background: linear-gradient(rgba(38,12,6,.80), rgba(38,12,6,.45) 55%, transparent) !important; }
+.topbar-center { border-color: #f0cf96 !important; box-shadow: 0 4px 16px rgba(30,8,4,.35); }
+.accesos { background: rgba(58,18,14,.94); border: 1.5px solid #f0cf96; } .acceso { font-weight: 500; } body:not([data-seccion]) .acceso.activo, body[data-seccion="radio"] .acceso.activo { background: #b3191e; }
+.live-badge { background: rgba(58,18,14,.94); border: 1.5px solid #f0cf96; color: #fff3da; }
+.maneja, .ahora-corto { text-shadow: 0 1px 2px #1c0804, 0 0 8px #1c0804, 0 0 14px rgba(28,8,4,.9); }
+@media (min-width: 769px) { .live-badge { padding: 7px 14px; font-size: 13px; } .live-dot { width: 8px; height: 8px; } .acceso { font-size: 14px; } .maneja { font-size: 16px; } }

@@ -89,7 +89,7 @@ function actualizarLiveBadge() {
   if (estadoPanel === 'playing') {
     b.innerHTML = '<div class="live-dot"></div><span>EN VIVO</span>';
   } else if (prog.length) {
-    b.innerHTML = '<div class="live-dot" style="background:#c9a84c;animation:none;box-shadow:none"></div><span>Listo</span>';
+    b.innerHTML = '<div class="live-dot" style="background:#4fd06a;animation:none;box-shadow:0 0 6px #4fd06a88"></div><span>Listo</span>';
   } else {
     b.innerHTML = '<div class="live-dot" style="background:#555;animation:none"></div><span>Conectando…</span>';
   }

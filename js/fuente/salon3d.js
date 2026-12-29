@@ -9,15 +9,15 @@ import { camino } from './camino.js';
 const B = '3d/', V = '?v=' + (window.VERSION_3D || 1);
 // color, metal, aspereza, brillo de laca, luz propia. dos: colores de la veta. felpa: borde aterciopelado
 const MAT = {
-  'Madera radio': { dos: [[.055, .012, .004], [.24, .065, .018]], r: .22, laca: .8 }, 'Madera mesa': { dos: [[.07, .017, .006], [.25, .075, .024]], r: .25, laca: .5 },
+  'Madera radio': { dos: [[.075, .016, .006], [.255, .064, .019]], r: .22, laca: .8 }, 'Madera mesa': { dos: [[.095, .021, .007], [.265, .071, .022]], r: .25, laca: .5 },
   'Barniz': { dos: [[.085, .014, .003], [.25, .055, .010]], r: .22, laca: .8 }, 'Barniz claro': { c: [.45, .22, .08], r: .35 }, 'Fuelle': { c: [.10, .008, .01], r: .6 },
-  'Boiserie': { dos: [[.05, .014, .007], [.17, .05, .019]], r: .38 }, 'Madera oscura': { c: [.022, .008, .005], r: .4 },
+  'Boiserie': { dos: [[.080, .021, .009], [.215, .062, .024]], r: .38 }, 'Crema': { c: [.66, .50, .35], r: .6 }, 'Crema techo': { c: [.60, .46, .33], r: .7 }, 'Yeso': { c: [.78, .63, .47], r: .5 }, 'Madera silla': { c: [.17, .055, .020], r: .35 }, 'Maceta': { c: [.035, .033, .036], r: .35 }, 'Afiche': { afiche: 1, c: [1, 1, 1], r: .45 }, 'Madera oscura': { c: [.022, .008, .005], r: .4 },
   'Oro': { c: [.95, .56, .2], m: 1, r: .2 }, 'Laton viejo': { c: [.55, .29, .1], m: 1, r: .33 }, 'Cromo calido': { c: [.86, .68, .48], m: 1, r: .17 }, 'Hierro': { c: [.12, .06, .03], m: .8, r: .4 },
   'Espejo': { c: [.30, .23, .17], m: 1, r: .06 }, 'Oro logo': { c: [1, .58, .2], m: .6, r: .42, e: [.55, .275, .077] },
   'Negro': { c: [.006, .005, .005], r: .45 }, 'Ranura': { c: [.002, .002, .002], r: .6 }, 'Laca': { c: [.006, .005, .005], r: .12, laca: 1 }, 'Cuero': { c: [.011, .009, .008], r: .42 }, 'Goma': { c: [.02, .018, .016], r: .8 },
-  'Terciopelo': { c: [.26, .006, .01], r: .75, felpa: .9 }, 'Mantel': { c: [.27, .008, .012], r: .7, felpa: .4 }, 'Cinta': { c: [.42, .006, .02], r: .45, felpa: .3 }, 'Fieltro': { c: [.035, .027, .025], r: .95, felpa: .6 },
-  'Opalina': { c: [1, .8, .5], r: .3, e: [2.6, 1.6, .68] }, 'Bombita': { c: [1, .8, .5], r: .5, e: [16, 9.6, 3.84] }, 'Pantallita': { c: [1, .7, .4], r: .5, e: [9, 4.5, 1.53] }, 'Cristal arana': { c: [1, .8, .5], r: .2, e: [2.4, 1.2, .41] },
-  'Hoja': { c: [.035, .085, .018], r: .4 }, 'Hoja clara': { c: [.075, .17, .03], r: .36 }, 'Tela parlante': { c: [.05, .022, .01], r: .9 }, 'Dial': { c: [.9, .4, .1], r: .5, e: [1.1, .3, .033] },
+  'Terciopelo': { c: [.27, .005, .01], r: .75, felpa: .9 }, 'Mantel': { c: [.30, .005, .01], r: .7, felpa: .4 }, 'Cinta': { c: [.42, .006, .02], r: .45, felpa: .3 }, 'Fieltro': { c: [.045, .036, .033], r: .95, felpa: .6 },
+  'Opalina': { c: [.42, .32, .18], r: .3, e: [1.25, .78, .33] }, 'Bombita': { c: [1, .8, .5], r: .5, e: [9, 5.4, 2.2] }, 'Pantallita': { c: [1, .7, .4], r: .5, e: [4.5, 2.4, .9] }, 'Cristal arana': { c: [1, .8, .5], r: .2, e: [1.4, .7, .24] },
+  'Hoja': { hoja: 1, c: [.075, .21, .03], r: .4 }, 'Hoja clara': { hoja: 1, c: [.10, .27, .038], r: .38 }, 'Tela parlante': { c: [.05, .022, .01], r: .9 }, 'Dial': { c: [.9, .4, .1], r: .5, e: [1.1, .3, .033] },
   'Lente': { c: [1, .8, .5], r: .5, e: [18, 10, 5] }, 'Vumetro': { vu: 1, c: [1, .8, .5], r: .5, e: [1.35, .85, .36] }, 'Revista': { c: [.3, .14, .06], r: .35, laca: .3 }, 'Papel': { c: [.7, .5, .32], r: .8 }, 'Marfil': { c: [.75, .66, .5], r: .35 },
   'Vinilo': { vinilo: 1, c: [.008, .008, .009], r: .2, laca: .4 }, 'Etiqueta': { etiqueta: 1, c: [1, 1, 1], r: .5 },
   'Whisky': { liquido: 1, c: [1, .36, .05], r: 0 }, 'Vidrio': { vidrio: 1, c: [1, 1, 1], r: 0 }, 'Hielo': { vidrio: 2, c: [1, .95, .9], r: .1 },
@@ -45,7 +45,7 @@ vec3 entorno(vec3 d, float r) {
   return mix(deco(texture2D(env, vec2(u.x, 1. - (y + a) / 4.), -8.).rgb, 20.), deco(texture2D(env, vec2(u.x, 1. - (y + a + 1.) / 4.), -8.).rgb, 20.), f);
 }
 // El mismo contraste que usa Blender en las imágenes finales
-vec3 contraste(vec3 c) { c = pow(max(c, 0.), vec3(1.55)) * 1.16; return clamp(mix(vec3(dot(c, vec3(.21, .72, .07))), c, 1.0), 0., 1.) * vec3(1., 1.04, .90); }
+vec3 contraste(vec3 c) { c = pow(max(c, 0.), vec3(1.62)) * 1.34; return clamp(mix(vec3(dot(c, vec3(.21, .72, .07))), c, 1.0), 0., 1.) * vec3(1., .99, .90); }
 float fres(float f0, float c, float r) { return f0 + (max(1. - r, f0) - f0) * pow(1. - c, 5.); }
 void main() {
   vec3 N = normalize(vN), Vv = normalize(cameraPosition - vP); if (dot(N, Vv) < 0.) N = -N;
@@ -60,7 +60,7 @@ void main() {
     float q = texture2D(tex, vU).r; al = mix(col, col2, .5 + (q - .5) * .62);
   #endif
   #ifdef PISO
-    al = pow(texture2D(tex, vU).rgb, vec3(2.2)) * .25;
+    al = pow(texture2D(tex, vU).rgb, vec3(2.2)) * .5;
   #endif
   #ifdef PAREJA
     al = pow(texture2D(tex, vU).rgb, vec3(2.2)); ru = clamp(texture2D(texR, vU).g, .2, 1.);
@@ -68,11 +68,11 @@ void main() {
     vec3 t = cx * ux.x + cy * uy.x, b = cx * ux.y + cy * uy.y; float im = 1. / sqrt(max(max(dot(t, t), dot(b, b)), 1e-20));
     vec3 n = texture2D(texN, vU).xyz * 2. - 1., q = t * im * n.x + b * im * n.y + N * n.z; if (dot(q, q) > .01 && dot(q, q) < 100.) N = normalize(q);
   #endif
-  #ifdef ETIQUETA
+  #if defined(ETIQUETA) || defined(AFICHE)
     al = pow(texture2D(tex, vU).rgb, vec3(2.2));
   #endif
   float c = clamp(dot(N, Vv), 0., 1.); vec3 Rr = reflect(-Vv, N);
-  float lum = dot(E, vec3(.3, .55, .15)), oc = clamp(.22 + lum * 2.6 + metal * .25, 0., 1.);
+  float lum = dot(E, vec3(.3, .55, .15)), oc = clamp(.16 + lum * 1.5 + metal * .25, 0., 1.);
   vec3 F0 = mix(vec3(.04), al, metal);
   vec3 o = al * (1. - metal) * E;
   #ifdef PISO
@@ -86,7 +86,7 @@ void main() {
       // Los surcos abren el reflejo en abanico; queda quieto mientras el disco gira
       vec3 ra = normalize(vec3(vU.x - .5, 0., .5 - vU.y)); vec3 rw = normalize((modelo3 * ra)); vec3 a = vec3(0.);
       for (int i = -4; i <= 4; i++) { a += entorno(reflect(-Vv, normalize(N + rw * float(i) * .11)), .2); }
-      float rr = length(vU - .5) * 2., su = .72 + .28 * sin(rr * 420.) ; su *= smoothstep(.0, .012, abs(rr - .62)) * smoothstep(.0, .010, abs(rr - .80)) * .6 + .4;
+      float rr = length(vU - .5) * 2., gw = fwidth(rr * 420.), su = .72 + .28 * sin(rr * 420.) * clamp(1.3 - gw * .55, 0., 1.); su *= smoothstep(.0, .012, abs(rr - .62)) * smoothstep(.0, .010, abs(rr - .80)) * .6 + .4;
       o += a / 9. * fres(.10, c, .1) * su * oc * 2.2;
     #else
       vec3 sp = entorno(Rr, ru < .1 ? ru : max(ru, .2)) * (1. + metal * 1.1) + metal * E * .10; o += sp * (F0 + (max(vec3(1. - ru), F0) - F0) * pow(1. - c, 5.)) * oc;
@@ -122,14 +122,14 @@ export async function crear(caja, avance) {
   lienzo.setAttribute('aria-hidden', 'true');
   const celu = innerWidth / innerHeight < 0.9;
   const r = new T.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
-  r.toneMapping = T.AgXToneMapping; r.toneMappingExposure = 3.3;
+  r.toneMapping = T.AgXToneMapping; r.toneMappingExposure = 1.5;
   const esc = new T.Scene(), cam = new T.PerspectiveCamera(50, 1, .03, 90), cam2 = new T.PerspectiveCamera();
   esc.background = new T.Color(.012, .005, .003);
   const espejo = new T.Matrix4(), blanco = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); blanco.needsUpdate = true;
   const rt = new T.WebGLRenderTarget(8, 8, { type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
   const aniso = Math.min(8, r.capabilities.getMaxAnisotropy());
 
-  let listos = 0, total = 18;
+  let listos = 0, total = 19;
   const paso = x => { listos++; avance && avance(Math.min(1, listos / total)); return x; };
   const tl = new T.TextureLoader(), gl_ = new GLTFLoader(); gl_.setMeshoptDecoder(MeshoptDecoder);
   const tx = (n, o = {}) => tl.loadAsync(B + n + '.webp' + V).then(function (t) {
@@ -141,9 +141,9 @@ export async function crear(caja, avance) {
   });
   const datos = await fetch(B + 'datos.json' + V).then(x => x.json()); paso();
   const u = {}, texturas = Promise.all([
-    tx('reflejo-mesa', { sin: 1 }), tx('reflejo-pista', { sin: 1 }), tx('reflejo-dj', { sin: 1 }), tx('luz-piso', { noflip: 1 }), tx('luz-arq', { noflip: 1 }), tx('veta', { rep: 1, noflip: 1 }), tx('parquet', { rep: 1, noflip: 1 }), tx('ciudad'),
+    tx('reflejo-mesa', { sin: 1 }), tx('reflejo-pista', { sin: 1 }), tx('reflejo-dj', { sin: 1 }), tx('luz-piso', { noflip: 1 }), tx('luz-arq', { noflip: 1 }), tx('veta', { rep: 1, noflip: 1 }), tx('parquet', { rep: 1, noflip: 1 }), tx('ciudad'), tx('afiches', { noflip: 1 }),
     tx('pareja-color', { noflip: 1 }), tx('pareja-normal', { noflip: 1 }), tx('pareja-brillo', { noflip: 1 })
-  ]).then(function (t) { ['mesa', 'pista', 'dj', 'lpiso', 'larq', 'veta', 'parquet', 'ciudad', 'pc', 'pn', 'pr'].forEach((k, i) => { u[k] = t[i]; }); u.ciudad.wrapS = u.mesa.wrapS = u.pista.wrapS = u.dj.wrapS = T.RepeatWrapping; });
+  ]).then(function (t) { ['mesa', 'pista', 'dj', 'lpiso', 'larq', 'veta', 'parquet', 'ciudad', 'afiches', 'pc', 'pn', 'pr'].forEach((k, i) => { u[k] = t[i]; }); u.ciudad.wrapS = u.mesa.wrapS = u.pista.wrapS = u.dj.wrapS = T.RepeatWrapping; });
   u.etiqueta = etiqueta();
   const comun = { espejo: { value: espejo }, reflejo: { value: rt.texture }, vida: { value: 1 }, alto: { value: 2 } }, hechos = {}, giran = [], agujas = [];
 
@@ -156,6 +156,7 @@ export async function crear(caja, avance) {
     if (m.dos) { d.VETA = 1; U.tex.value = u.veta; }
     if (m.piso) { d.PISO = 1; d.MAPA_LUZ = 1; U.luz.value = u.lpiso; U.tex.value = u.parquet; }
     if (m.pareja) { d.PAREJA = 1; U.tex.value = u.pc; U.texN.value = u.pn; U.texR.value = u.pr; }
+    if (m.afiche) { d.AFICHE = 1; U.tex.value = u.afiches; }
     if (m.etiqueta) { d.ETIQUETA = 1; U.tex.value = u.etiqueta; }
     let frag = FRAG;
     if (m.vinilo) { d.VINILO = 1; frag = frag.replace('varying vec4 vR;', 'varying vec4 vR; uniform mat3 modelo3;'); U.modelo3 = { value: new T.Matrix3() }; }
@@ -207,12 +208,12 @@ export async function crear(caja, avance) {
     m.rotation.set(-Math.PI / 2, 0, giro); m.position.copy(sal(q[0], q[1], .386)); m.renderOrder = 1; esc.add(m);
   });
   // La ciudad, detrás de las ventanas
-  const ciu = new T.Mesh(new T.PlaneGeometry(192, 24), new T.ShaderMaterial({ uniforms: { t: { value: u.ciudad } }, vertexShader: 'varying vec2 v; void main() { v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 v; uniform sampler2D t; void main() { gl_FragColor = vec4(pow(texture2D(t, vec2(v.x * 3. - 1., v.y)).rgb, vec3(2.4)) * 8., 1.);\n#include <tonemapping_fragment>\ngl_FragColor.rgb = pow(gl_FragColor.rgb, vec3(1.25)) * 1.05;\n#include <colorspace_fragment>\n}' }));
-  ciu.position.copy(sal(4, 8.2 + 24, 5)); ciu.rotation.y = giro; esc.add(ciu);
+  const ciu = new T.Mesh(new T.PlaneGeometry(120, 24), new T.ShaderMaterial({ uniforms: { t: { value: u.ciudad } }, vertexShader: 'varying vec2 v; void main() { v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 v; uniform sampler2D t; void main() { vec3 c = pow(texture2D(t, vec2(v.x * 1.25, v.y)).rgb, vec3(2.2)); gl_FragColor = vec4(c, 1.);\n#include <colorspace_fragment>\n}' }));
+  ciu.position.copy(sal(4, 8.2 + 24, 8.4)); ciu.rotation.y = giro; esc.add(ciu);
 
   // Halos de las lámparas y haces de los reflectores
   const P = [], C = [], K = [];
-  const HALO = { 'Bombita': [1.5, .34], 'Pantallita': [.62, .30], 'Opalina': [.95, .34], 'Cristal arana': [4.2, .30], 'Lente': [1.1, .42] };
+  const HALO = { 'Bombita': [1.1, .10], 'Pantallita': [.5, .12], 'Opalina': [.8, .12], 'Cristal arana': [3.2, .10], 'Lente': [1.1, .42] };
   datos.luces.forEach(function (l) { const h = HALO[l[0]]; if (!h) return; P.push(l[1], l[3], -l[2]); const s = l[0] === 'Bombita' && l[4] > .16 ? 1.5 : 1; C.push(l[5] * h[1], l[6] * h[1], l[7] * h[1]); K.push(h[0] * s, l[4]); });
   const gh = new T.BufferGeometry(); gh.setAttribute('position', new T.Float32BufferAttribute(P, 3)); gh.setAttribute('c', new T.Float32BufferAttribute(C, 3)); gh.setAttribute('k', new T.Float32BufferAttribute(K, 2));
   const halo = new T.Points(gh, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { h: { value: 1 }, vida: comun.vida },
