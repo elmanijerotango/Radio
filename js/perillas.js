@@ -45,11 +45,14 @@ function aplicarKnob(tipo, value) {
   if (tipo.startsWith('pra-')) return Practica.perilla(tipo.slice(4), value); // las de clases y prácticas van aparte
   if (tipo === 'vol') {
     knobValue = value; drawKnobVol(value);
-    if (gainNode) gainNode.gain.value = value / 100;
+    if (gainNode) gainNode.gain.value = value / 100; else volumenDirecto();
+    if (SIN_VOLUMEN && !gainNode) avisarUna('vol', 'En el iPhone, el volumen se maneja con los botones del teléfono.');
   } else if (tipo === 'bass') {
+    if (EN_CELU && Math.abs(value - 50) < 3) value = 50;
     bassValue = value; drawKnobBass(value);
     if (bassFilter) { bassFilter.gain.value = ((value - 50) / 50) * 10; lugarPerillas(); }
   } else if (tipo === 'treble') {
+    if (EN_CELU && Math.abs(value - 50) < 3) value = 50;
     trebleValue = value; drawKnobTreble(value);
     if (trebleFilter) { trebleFilter.gain.value = ((value - 50) / 50) * 10; lugarPerillas(); }
   }
@@ -94,7 +97,7 @@ function bindKnob(canvasId, tipo, getValue) {
     poner(v);
   });
   canvas.addEventListener('touchmove', e => { if (knobDragging === tipo && e.cancelable) e.preventDefault(); }, { passive: false });
-  function soltar() { clearTimeout(espera); espera = null; canvas.classList.remove('agarrada'); if (knobDragging === tipo) knobDragging = null; }
+  function soltar() { clearTimeout(espera); espera = null; canvas.classList.remove('agarrada'); if (knobDragging === tipo) { knobDragging = null; if (tipo === 'bass' || tipo === 'treble') revisarMotor(); if (tipo.startsWith('pra-')) Practica.soltar(); } }
   canvas.addEventListener('pointerup', soltar);
   canvas.addEventListener('pointercancel', soltar);
   canvas.addEventListener('keydown', function (e) {

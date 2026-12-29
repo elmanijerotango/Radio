@@ -10,6 +10,34 @@ let cortinaGainNode = null;
 let analyserNode    = null;
 let audioEl         = null;
 
+// En el celular la música sale directo, sin ecualizador: así sigue con la pantalla bloqueada o en otra aplicación.
+// El ecualizador se arma solo si la persona toca graves, agudos, un modo o la limpieza. Al volver a "Original" se saca.
+const pideEfectos = () => !EN_CELU || bassValue !== 50 || trebleValue !== 50 || sonidoModo !== 'original' || sonidoLimpio;
+let avisoCelu = {};
+function avisarUna(k, txt) { if (!EN_CELU || avisoCelu[k]) return; avisoCelu[k] = 1; mostrarToast(txt); }
+const AVISO_EFECTOS = 'Con este sonido la música puede cortarse al bloquear el teléfono. Para que siga, dejá graves y agudos en 0 y el modo en Original.';
+function revisarMotor() {
+  if (!EN_CELU) return;
+  const pide = pideEfectos();
+  if (pide) avisarUna('efectos', AVISO_EFECTOS);
+  if (estadoPanel !== 'playing' || !audioEl || pide === !!sourceNode) return;
+  if (pide) { prepararReproductor(); if (tx && tx.seg) emparejar(tx.seg.x.ID); return; }
+  soltarMotor();
+  if (TxFuente) txIniciar(); else { sonandoIni = 0; alCambiarTema(); }
+}
+function soltarMotor() {
+  if (!sourceNode) return;
+  detenerVU(); txCortar(); clearTimeout(esperaSonido);
+  if (oyentesTema) { oyentesTema.abort(); oyentesTema = null; }
+  audioEl.pause(); audioEl.removeAttribute('src'); audioEl.load();
+  audioCtx.removeEventListener('statechange', cuidarSonido); audioCtx.close().catch(function () {});
+  audioEl = audioCtx = sourceNode = bassFilter = trebleFilter = gainNode = cortinaGainNode = analyserNode = sonido = null;
+  pausaPorAviso = ordenando = false;
+}
+// Volumen sin ecualizador: perilla, parejo entre temas y entrada y salida de la cortina
+let directoTema = 1, directoCortina = 1;
+function volumenDirecto() { if (audioEl && !sourceNode) audioEl.volume = Math.max(0, Math.min(1, knobValue / 100 * directoTema * directoCortina)); }
+
 let oyentesTema  = null; // corta los avisos del tema anterior
 
 function initAudioContext() {
@@ -107,7 +135,9 @@ function prepararReproductor() {
     audioEl.crossOrigin = 'anonymous';
     audioEl.preload = 'auto';
   }
-  try { conectarAudioEl(audioEl); } catch (e) { console.warn('Web Audio no disponible:', e); }
+  if (sourceNode && !pideEfectos()) { soltarMotor(); return prepararReproductor(); }
+  if (!pideEfectos()) { volumenDirecto(); return audioEl; }
+  try { conectarAudioEl(audioEl); audioEl.volume = 1; } catch (e) { console.warn('Web Audio no disponible:', e); }
   if (audioCtx && audioCtx.state !== 'running') audioCtx.resume().catch(function () {});
   return audioEl;
 }
@@ -196,6 +226,7 @@ function cuidarSonido() {
   clearTimeout(esperaSonido);
   if (estadoPanel !== 'playing' || !audioEl) return;
   if (audioCtx.state === 'running') { if (audioEl.paused || pausaPorAviso) { pausaPorAviso = false; ultimoOrden = 0; reacomodarSonido(); } return; }
+  if (document.hidden) { audioCtx.resume().catch(function () {}); return; } // con la pantalla bloqueada no se frena nada
   // Nos sacaron el sonido: la música espera quieta y se prueba volver cada segundo
   if (!ordenando) { pausaPorAviso = true; audioEl.pause(); }
   const volver = function () {
@@ -208,7 +239,7 @@ function cuidarSonido() {
 let pausaPorAviso = false, marcaRitmo = null, malRitmo = 0;
 // Compara la música con el reloj: si va más rápido o más lento de lo que debe, algo se trabó
 setInterval(function () {
-  if (estadoPanel !== 'playing' || !audioEl || !audioCtx || audioEl.paused || audioEl.readyState < 3 || ordenando || audioCtx.state !== 'running') { marcaRitmo = null; malRitmo = 0; return; }
+  if (document.hidden || estadoPanel !== 'playing' || !audioEl || !audioCtx || audioEl.paused || audioEl.readyState < 3 || ordenando || audioCtx.state !== 'running') { marcaRitmo = null; malRitmo = 0; return; }
   const a = { r: performance.now() / 1000, m: audioEl.currentTime, c: audioCtx.currentTime }, b = marcaRitmo;
   marcaRitmo = a;
   if (!b) return;
@@ -243,7 +274,7 @@ setInterval(function () {
 
 // Reproducción tema por tema: solo para navegadores sin transmisión continua
 function reproducirAudio(x) {
-  sonandoIni = x.ini;
+  sonandoIni = x.ini; directoCortina = 1;
   // Los primeros segundos no se saltean: es la demora normal de carga
   let offsetSeg = (ahoraRadio() - x.ini) / 1000;
   if (offsetSeg < 4) offsetSeg = 0;

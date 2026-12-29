@@ -188,6 +188,7 @@ function txLatido(t) {
   if (s) {
     const va = ct - s.desde + s.salto, total = s.dur || s.x.D;
     mostrarProgreso(va, total);
+    if (!sourceNode) { const c = esCortina(s.x) ? Math.max(0, Math.min(1, (ct - s.desde + 0.3) / CORTINA_FADE_SEG, (total - va) / CORTINA_FADE_SEG)) : 1; if (c !== directoCortina) { directoCortina = c; volumenDirecto(); } }
     // Muy atrasado (el aparato estuvo dormido): engancharse a lo que está al aire
     if (!s.dur && (ahoraRadio() - s.x.ini) / 1000 - va > 60 ) { reenganchar(); return; }
   }

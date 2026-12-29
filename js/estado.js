@@ -23,3 +23,7 @@ let consultaTimer = null;
 let cambioTimer   = null;
 let vuTimer       = null;
 let copilotoTimer = null;
+
+// ── Aparato ──
+const EN_CELU = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
+const SIN_VOLUMEN = (function () { const a = new Audio(); a.volume = 0.5; return a.volume !== 0.5; })(); // en el iPhone el volumen va solo con sus botones

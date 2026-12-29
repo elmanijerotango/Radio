@@ -11,8 +11,8 @@ const MODOS_SONIDO = {
 const NIVEL_META = -16;       // sonoridad a la que se lleva cada tema
 const nivelesTemas = {};      // ajuste ya medido de cada tema
 let sonido = null;
-let sonidoModo = leerGusto('modo', 'original');
-let sonidoLimpio = leerGusto('limpio', '') === '1';
+let sonidoModo = EN_CELU ? 'original' : leerGusto('modo', 'original'); // en el celular siempre arranca directo
+let sonidoLimpio = !EN_CELU && leerGusto('limpio', '') === '1';
 if (!MODOS_SONIDO[sonidoModo]) sonidoModo = 'original';
 
 function leerGusto(k, defecto) { try { return localStorage.getItem('manijero_' + k) || defecto; } catch (e) { return defecto; } }
@@ -149,9 +149,9 @@ async function medirTono(id, a) {
 // ── Volumen parejo ──
 // Mide cuánto suena de verdad un tema (como lo oye el oído) con unos segundos de muestra
 async function medirNivel(id, mp3) {
-  if (id in nivelesTemas || !audioCtx || mp3.length < 20000) return;
+  if (id in nivelesTemas || mp3.length < 20000) return;
   try {
-    const a = await audioCtx.decodeAudioData(mp3.buffer.slice(mp3.byteOffset, mp3.byteOffset + mp3.length));
+    const a = await (audioCtx || new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(2, 44100, 44100)).decodeAudioData(mp3.buffer.slice(mp3.byteOffset, mp3.byteOffset + mp3.length));
     await medirTono(id, a).catch(function () {});
     const o = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(a.numberOfChannels, a.length, a.sampleRate);
     const f = o.createBufferSource(), p = o.createBiquadFilter(), g = o.createBiquadFilter();
@@ -173,7 +173,7 @@ async function medirNivel(id, mp3) {
   } catch (e) { console.warn('No se pudo medir el volumen:', e.message); }
 }
 function emparejar(id, despacio) {
-  if (!sonido) return;
+  if (!sonido) { directoTema = Math.pow(10, Math.min(3, nivelesTemas[id] || 0) / 20); volumenDirecto(); return; }
   const g = sonido.parejo.gain, t = audioCtx.currentTime;
   g.cancelScheduledValues(t);
   g.setTargetAtTime(Math.pow(10, (nivelesTemas[id] || 0) / 20), t, despacio ? 1.2 : 0.03);
@@ -188,10 +188,10 @@ function pintarSonido() {
 }
 function initSonido() {
   document.querySelectorAll('[data-modo]').forEach(function (b) {
-    b.addEventListener('click', function () { sonidoModo = b.dataset.modo; guardarGusto('modo', sonidoModo); aplicarModo(); pintarSonido(); });
+    b.addEventListener('click', function () { sonidoModo = b.dataset.modo; guardarGusto('modo', sonidoModo); aplicarModo(); revisarMotor(); pintarSonido(); });
   });
   document.getElementById('btn-limpiar').addEventListener('click', function () {
-    sonidoLimpio = !sonidoLimpio; guardarGusto('limpio', sonidoLimpio ? '1' : '0'); conectarLimpieza(); pintarSonido();
+    sonidoLimpio = !sonidoLimpio; guardarGusto('limpio', sonidoLimpio ? '1' : '0'); conectarLimpieza(); revisarMotor(); pintarSonido();
   });
   pintarSonido();
 }
