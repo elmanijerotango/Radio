@@ -9,11 +9,11 @@ const Guia = (function () {
     Salir: { m: 'Milongas', p: 'Prácticas', f: 'Festivales y encuentros', s: 'Shows', t: 'Teatros' },
     Aprender: { c: 'Clases', r: 'Profesores', e: 'Escuelas' },
     Comprar: { z: 'Zapatos', i: 'Indumentaria', l: 'Libros' },
-    'Más': { d: 'Salas de ensayo', v: 'Streaming', x: 'Otros' },
+    'Más': { d: 'Salas de ensayo', x: 'Otros' },
     Orquestas: { o: 'Orquestas' }
   };
   const TITULO = { Salir: 'Para salir', Aprender: 'Para aprender', Comprar: 'Para comprar', 'Más': 'Más tango', Orquestas: 'Orquestas' };
-  const UNO = { m: 'Milonga', p: 'Práctica', f: 'Festival', s: 'Show', t: 'Teatro', c: 'Clase', r: 'Profesor', e: 'Escuela', z: 'Zapatos', i: 'Indumentaria', l: 'Libros', d: 'Sala de ensayo', v: 'Streaming', x: 'Otro', o: 'Orquesta' };
+  const UNO = { m: 'Milonga', p: 'Práctica', f: 'Festival', s: 'Show', t: 'Teatro', c: 'Clase', r: 'Profesor', e: 'Escuela', z: 'Zapatos', i: 'Indumentaria', l: 'Libros', d: 'Sala de ensayo', x: 'Otro', o: 'Orquesta' };
   const COLOR = { m: '#8b1a1a', p: '#6b3a14', f: '#a3541c', s: '#4a1230', t: '#33204f', c: '#1f4a4a', r: '#2b3f5c', e: '#27503a', z: '#7a1f45', i: '#5a1d5a', l: '#5b4420', d: '#3c3c2a', v: '#1f3a5a', x: '#444', o: '#5a2440' };
   const VIAJA = ['Toca en su ciudad y alrededores', 'Viaja por su país', 'Viaja por todo el mundo'];
   const MOTIVOS = ['Ya no existe o cambió', 'Los datos están mal', 'Es publicidad o un engaño'];
