@@ -23,8 +23,8 @@ const Guia = (function () {
 
   let modo = 'guia', sale = ''; // sale: filtro de las orquestas
   const deOrq = () => modo === 'orquestas';
-  let raiz = null, datos = [], ciudades = null, encuadre = () => {}, marcas = () => {}, dentro = false;
-  let avisado = false, quien = {}, editando = null, repite = null, listo = null, destino = '', fotoNueva = '', cuantos = {};
+  let raiz = null, datos = [], ciudades = null, encuadre = () => {}, marcas = () => {}, achicarMapa = () => {}, dentro = false;
+  let avisado = false, quien = {}, editando = null, repite = null, listo = null, destino = '', fotoNueva = '', cuantos = {}, enMapa = [];
   const F = { grupo: 'Salir', tipo: '', dia: 0, km: 'pais' };
   let yo = guardado('gu_yo') || { n: 'Buenos Aires', p: 'AR', y: -34.613, x: -58.377 };
 
@@ -96,7 +96,7 @@ const Guia = (function () {
 <label>Hasta<select id="gu-km"><option value="30">30 km</option><option value="100">100 km</option><option value="300">300 km</option><option value="pais">Todo el país</option><option value="mundo">Todo el mundo</option></select></label></div>
 <div class="bs"><button class="bt oro" data-h="ubicar">Usar mi ubicación</button><button class="bt dos" data-h="mias">Mis publicaciones</button></div><p class="nota" id="gu-aviso" role="status"></p>
 <div class="fila" id="gu-gr"></div><div class="fila sub" id="gu-sb"></div><div class="fila" id="gu-ds"></div>
-<div class="mapa" role="group" aria-label="Mapa de la guía"><canvas></canvas><div id="gu-mk"></div><div class="zo"><button data-z="1.8" aria-label="Acercar">+</button><button data-z="0.55" aria-label="Alejar">−</button><button data-z="0">Ver el mundo</button></div><p class="nota" id="gu-me">Cargando el mapa</p></div>
+<div class="mapa" role="group" aria-label="Mapa de la guía"><canvas></canvas><div id="gu-mk"></div><div class="zo"><button data-z="1.8" aria-label="Acercar">+</button><button data-z="0.55" aria-label="Alejar">−</button><button data-z="0">Ver el mundo</button><button data-z="g" hidden>Agrandar</button></div><div class="tarj" hidden></div><p class="nota" id="gu-me">Cargando el mapa</p></div>
 <div class="res"><h2 id="gu-t"></h2><p class="nota" id="gu-n" role="status"></p></div><div class="lista" id="gu-li"></div></div>
 <div class="subir"><button class="bt" data-h="publicar" id="gu-mas"></button></div>
 <dialog id="gu-ficha" aria-label="Detalle"><div class="cab"><span class="tip" id="gu-fk"></span><button data-h="salir">Cerrar</button></div><div class="cu" id="gu-fc"></div></dialog>
@@ -211,6 +211,7 @@ const Guia = (function () {
   }
 
   // ── Lista ──
+  const horaDe = (x, dia) => { const f = (x.fs || []).find(z => z[0] === dia); return (f ? f[1] : x.h1) || ''; };
   function pintar() {
     const bot = (t, on, at) => '<button class="cat" aria-pressed="' + on + '" ' + at + '>' + t + '</button>';
     $('#gu-gr').innerHTML = Object.keys(GRUPOS).filter(g => g !== 'Orquestas').map(g => bot(g, g === F.grupo, 'data-g="' + g + '"')).join('');
@@ -219,6 +220,7 @@ const Guia = (function () {
     $('#gu-ds').hidden = !(F.tipo ? tiene('agenda', F.tipo) : F.grupo === 'Salir' || F.grupo === 'Aprender');
     $('#gu-ds').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = mas(i); return '<button class="dia" data-d="' + i + '" aria-pressed="' + (i === F.dia) + '">' + (i ? DIAS[d.getDay()] : 'hoy') + '<b>' + d.getDate() + '</b></button>'; }).join('') + '<button class="dia" data-d="mas" aria-pressed="' + (F.dia === MAS) + '">con fecha<b>Próximas</b></button>';
     const q = sin($('#gu-q').value.trim()), conDia = !$('#gu-ds').hidden, prox = conDia && F.dia === MAS, dia = iso(mas(prox ? 0 : F.dia === MAS ? 0 : F.dia)), T = datos.filter(x => GRUPOS[F.grupo][x.k] && (!F.tipo || x.k === F.tipo) && (!deOrq() || !sale || (sale === 'm' ? x.mu : x.vi >= +sale)) && (prox ? !!(x.fs || x.desde) : !conDia || seHace(x, dia)) && (!x.hasta || x.hasta >= iso(hoy())) && (!x.fs || quedan(x).length) && (!q || sin([x.n, x.l, x.c, ciudadIdi(x.c, x.p), pais(x.p), UNO[x.k], tr(UNO[x.k]), x.b, x.j, x.fo].join(' ')).includes(q)));
+    enMapa = T.filter(x => !/^consultar/i.test(x.l || '')).map(x => ({ x, no: !prox && conDia ? nos(x).includes(dia) : suspendida(x), h: conDia && !prox ? horaDe(x, dia) : '', dia: conDia && !prox ? dia : '' }));
     cuantos = {}; T.forEach(x => { const k = x.c + '|' + x.p, g = cuantos[k] = cuantos[k] || { n: x.c, p: x.p, y: x.y, x: x.x, t: 0 }; g.t++; });
     const L = T.map(x => ({ x, k: km(yo, x) })).filter(z => F.km === 'mundo' || (F.km === 'pais' ? z.x.p === yo.p : z.k <= +F.km)).sort((a, b) => vieja(a.x) - vieja(b.x) || (prox || !conDia ? proxima(a.x).localeCompare(proxima(b.x)) : 0) || a.k - b.k || (a.x.h1 || '').localeCompare(b.x.h1 || ''));
     $('#gu-t').textContent = F.tipo ? GRUPOS[F.grupo][F.tipo] : TITULO[F.grupo];
@@ -567,6 +569,60 @@ const Guia = (function () {
     }[d.h] || (() => {}))();
   }
 
+  // ── El mapa con calles: un cartelito con la hora por publicación; al tocarlo sale su tarjeta. Las calles vienen de OpenStreetMap (OpenFreeMap) ──
+  const traerJs = (u, listo) => listo() ? Promise.resolve() : new Promise((si, no) => { const s = document.createElement('script'); s.src = u; s.onload = si; s.onerror = no; document.head.append(s); });
+  async function calles() {
+    const el = $('.mapa'), caja = document.createElement('div'), tj = el.querySelector('.tarj'), gr = el.querySelector('[data-z=g]'), me = $('#gu-me');
+    const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'guia/calles/maplibre-gl.css'; document.head.append(css);
+    const [est] = await Promise.all([fetch('https://tiles.openfreemap.org/styles/bright').then(r => { if (!r.ok) throw 0; return r.json(); }), traerJs('guia/calles/maplibre-gl.js', () => window.maplibregl)]);
+    caja.className = 'calles'; el.prepend(caja);
+    let mp; try {
+      mp = new maplibregl.Map({ container: caja, style: vestirCalles(est), center: [yo.x, yo.y], zoom: 10, minZoom: .6, maxZoom: 18, dragRotate: false, pitchWithRotate: false, attributionControl: { compact: true }, cooperativeGestures: true, fadeDuration: 0,
+        locale: { 'CooperativeGesturesHandler.WindowsHelpText': tr('Para acercar, usá Ctrl y la rueda'), 'CooperativeGesturesHandler.MacHelpText': tr('Para acercar, usá ⌘ y la rueda'), 'CooperativeGesturesHandler.MobileHelpText': tr('Mové el mapa con dos dedos') } });
+    } catch (e) { caja.remove(); throw e; }
+    mp.touchZoomRotate.disableRotation(); mp.keyboard.disableRotation();
+    el.classList.add('con-calles'); el.querySelector(':scope > canvas').hidden = true; $('#gu-mk').hidden = true; me.textContent = ''; gr.hidden = false;
+    let pines = [], elegido = '', cola = 0;
+    const cerrarT = () => { tj.hidden = true; elegido = ''; caja.querySelectorAll('.pin.on').forEach(p => p.classList.remove('on')); };
+    function tarjetas(L, pin) {
+      cerrarT(); elegido = L[0].x.id; if (pin) pin.classList.add('on');
+      tj.innerHTML = '<button type="button" class="ce" aria-label="Cerrar">×</button><div class="tls">' + L.map(({ x, no, dia }) => '<button type="button" class="tl' + (no ? ' no' : '') + '" data-id="' + esc(x.id) + '">' + flyer(x, 240) + '<span class="td"><b>' + esc(x.n) + '</b><span>' + esc(cuando(x, dia)) + '</span><small>' + esc(x.l || ciudadIdi(x.c, x.p)) + '</small>' + (no ? '<em>No se hace</em>' : '<em>Ver más</em>') + '</span></button>').join('') + '</div>';
+      tj.hidden = false;
+    }
+    tj.addEventListener('click', e => { if (e.target.closest('.ce')) return cerrarT(); const b = e.target.closest('.tl'); if (b) abrirFicha(b.dataset.id); });
+    const mismo = L => { const a = L[0].x; return L.every(z => Math.abs(z.x.y - a.y) < .0004 && Math.abs(z.x.x - a.x) < .0004); };
+    function poner() {
+      cola = 0; const G = [];
+      enMapa.forEach(z => { const p = mp.project([z.x.x, z.x.y]), g = G.find(h => Math.abs(h.p.x - p.x) < 46 && Math.abs(h.p.y - p.y) < 34); if (g) g.l.push(z); else G.push({ p, l: [z] }); });
+      const eran = new Map(pines.map(q => [q.k, q])); pines = G.map(g => {
+        const k = g.l.map(z => z.x.id + (z.no ? '-' : '') + z.h).join(); if (eran.has(k)) { const q = eran.get(k); eran.delete(k); return q; }
+        const b = document.createElement('button'), n = g.l.length, y = g.l.reduce((a, z) => a + z.x.y, 0) / n, x = g.l.reduce((a, z) => a + z.x.x, 0) / n, una = g.l[0];
+        b.type = 'button'; b.className = 'pin' + (n > 1 ? ' gr' : '') + (g.l.every(z => z.no) ? ' no' : '') + (g.l.some(z => z.x.id === elegido) ? ' on' : ''); b.textContent = n > 1 ? n : una.h || UNO[una.x.k]; b.setAttribute('aria-label', n > 1 ? g.l.slice(0, 4).map(z => z.x.n).join(', ') : una.x.n + (una.h ? ', ' + una.h : ''));
+        b.addEventListener('click', e => { e.stopPropagation(); if (n === 1 || mismo(g.l) || mp.getZoom() > 16.5) return tarjetas(g.l, b); cerrarT(); const c = new maplibregl.LngLatBounds(); g.l.forEach(z => c.extend([z.x.x, z.x.y])); mp.fitBounds(c, { padding: 70, maxZoom: 17 }); });
+        return { k, m: new maplibregl.Marker({ element: b, anchor: 'center' }).setLngLat([x, y]).addTo(mp) };
+      });
+      eran.forEach(q => q.m.remove());
+    }
+    const pide = () => { cola = cola || requestAnimationFrame(poner); };
+    mp.on('zoom', pide); mp.on('moveend', pide); mp.on('click', cerrarT);
+    const encajar = (L, mx) => { const c = new maplibregl.LngLatBounds(); L.forEach(q => c.extend(q)); mp.fitBounds(c, { padding: { top: 70, bottom: 40, left: 45, right: 45 }, maxZoom: mx || 14, duration: 600 }); };
+    marcas = () => { cerrarT(); pide(); };
+    encuadre = () => {
+      cerrarT(); const L = enMapa.filter(z => F.km === 'mundo' || z.x.p === yo.p).map(z => [z.x.x, z.x.y]);
+      if (F.km === 'mundo' || F.km === 'pais') return L.length ? encajar(L) : mp.easeTo({ center: [yo.x, yo.y], zoom: F.km === 'mundo' ? 1 : 10 });
+      const d = +F.km / 111, e = d / Math.cos(yo.y * Math.PI / 180); encajar([[yo.x - e, yo.y - d], [yo.x + e, yo.y + d]]);
+    };
+    const grande = si => { el.classList.toggle('grande', si); gr.textContent = si ? 'Cerrar el mapa' : 'Agrandar'; mp.cooperativeGestures[si ? 'disable' : 'enable'](); mp.resize(); };
+    el.querySelector('.zo').addEventListener('click', e => { const z = (e.target.closest('[data-z]') || { dataset: {} }).dataset.z; if (!z) return; if (z === 'g') return grande(!el.classList.contains('grande')); if (+z) return +z > 1 ? mp.zoomIn() : mp.zoomOut(); F.km = 'mundo'; $('#gu-km').value = 'mundo'; pintar(); mp.easeTo({ center: [-30, 15], zoom: .8 }); });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('grande') && !raiz.querySelector('dialog[open]')) grande(false); });
+    achicarMapa = () => { if (el.classList.contains('grande')) grande(false); };
+    window.__mp = mp; pide(); encuadre();
+  }
+  // Los colores del mapa van con la guía: papel viejo, calles claras y agua apagada
+  function vestirCalles(e) {
+    e.layers = e.layers.filter(l => l.type !== 'fill-extrusion' && !/^poi|airport|housenumber|one_way|oneway|shield/i.test(l.id)); return e;
+  }
+
   // ── Mapa: países de lejos, ciudades al acercarse. Es propio, no depende de ningún servicio ──
   async function mapa() {
     if (!window.d3) await new Promise((si, no) => { const s = document.createElement('script'); s.src = 'guia/mapa-lib.js' + V; s.onload = si; s.onerror = no; document.head.append(s); });
@@ -628,13 +684,13 @@ const Guia = (function () {
   async function abrir(cerca, cual) {
     cual = cual || 'guia'; const nueva = !raiz, otra = nueva || cual !== modo; modo = cual; if (nueva) armar(); if (otra) { vestir(); if (!nueva) { pintar(); encuadre(); } }
     if (!dentro) { dentro = true; raiz.hidden = false; document.body.classList.add('tapado'); if (!(history.state && history.state.guia)) history.pushState({ guia: modo }, '', location.pathname + location.search + '#' + modo); raiz.scrollTop = 0; }
-    if (nueva) { pintar(); $('#gu-n').textContent = 'Buscando…'; $('#gu-li').innerHTML = ''; mapa().catch(() => { $('#gu-me').textContent = 'No se pudo cargar el mapa. La lista de abajo anda igual.'; }); }
+    if (nueva) { pintar(); $('#gu-n').textContent = 'Buscando…'; $('#gu-li').innerHTML = ''; (/[?&]calles/.test(location.search) ? calles().catch(mapa) : mapa()).catch(() => { $('#gu-me').textContent = 'No se pudo cargar el mapa. La lista de abajo anda igual.'; }); }
     if (document.body.dataset.seccion !== modo) Recorrido.ir(modo); // entró por un link: el cartel de arriba también cambia
     $('#gu-tit').focus({ preventScroll: true });
     if (cerca) ubicar();
     return traer();
   }
-  function tapar() { if (!dentro) return; dentro = false; $$('dialog[open]').forEach(d => d.close()); raiz.hidden = true; document.body.classList.remove('tapado'); }
+  function tapar() { if (!dentro) return; dentro = false; achicarMapa(); $$('dialog[open]').forEach(d => d.close()); raiz.hidden = true; document.body.classList.remove('tapado'); }
   function cerrar() { if (history.state && history.state.guia) history.back(); else tapar(); }
   addEventListener('popstate', () => { if (dentro && !(history.state && history.state.guia)) tapar(); else if (!dentro && history.state && history.state.guia) abrir(false, history.state.guia === 'orquestas' ? 'orquestas' : 'guia'); });
   // Los botones de arriba (Radio, Guía, Tango DJ) también la cierran
