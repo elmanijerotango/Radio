@@ -612,11 +612,11 @@ const Guia = (function () {
       if (F.km === 'mundo' || F.km === 'pais') return L.length ? encajar(L) : mp.easeTo({ center: [yo.x, yo.y], zoom: F.km === 'mundo' ? 1 : 10 });
       const d = +F.km / 111, e = d / Math.cos(yo.y * Math.PI / 180); encajar([[yo.x - e, yo.y - d], [yo.x + e, yo.y + d]]);
     };
-    const grande = si => { el.classList.toggle('grande', si); gr.textContent = si ? 'Cerrar el mapa' : 'Agrandar'; mp.cooperativeGestures[si ? 'disable' : 'enable'](); mp.resize(); };
+    const grande = si => { el.classList.toggle('grande', si); document.body.classList.toggle('mapa-grande', si); gr.textContent = si ? 'Cerrar el mapa' : 'Agrandar'; mp.cooperativeGestures[si ? 'disable' : 'enable'](); mp.resize(); };
     el.querySelector('.zo').addEventListener('click', e => { const z = (e.target.closest('[data-z]') || { dataset: {} }).dataset.z; if (!z) return; if (z === 'g') return grande(!el.classList.contains('grande')); if (+z) return +z > 1 ? mp.zoomIn() : mp.zoomOut(); F.km = 'mundo'; $('#gu-km').value = 'mundo'; pintar(); mp.easeTo({ center: [-30, 15], zoom: .8 }); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('grande') && !raiz.querySelector('dialog[open]')) grande(false); });
     achicarMapa = () => { if (el.classList.contains('grande')) grande(false); };
-    mp.on('load', () => caja.querySelectorAll('.maplibregl-compact-show').forEach(a => a.classList.remove('maplibregl-compact-show'))); window.__mp = mp; pide(); encuadre(); armado = true;
+    mp.on('load', () => caja.querySelectorAll('.maplibregl-compact-show').forEach(a => a.classList.remove('maplibregl-compact-show'))); pide(); encuadre(); armado = true;
   }
   // Los colores del mapa van con la guía: papel viejo, calles claras y agua apagada
   function vestirCalles(e) {
@@ -686,7 +686,7 @@ const Guia = (function () {
   async function abrir(cerca, cual) {
     cual = cual || 'guia'; const nueva = !raiz, otra = nueva || cual !== modo; modo = cual; if (nueva) armar(); if (otra) { vestir(); if (!nueva) { pintar(); encuadre(); } }
     if (!dentro) { dentro = true; raiz.hidden = false; document.body.classList.add('tapado'); if (!(history.state && history.state.guia)) history.pushState({ guia: modo }, '', location.pathname + location.search + '#' + modo); raiz.scrollTop = 0; }
-    if (nueva) { pintar(); $('#gu-n').textContent = 'Buscando…'; $('#gu-li').innerHTML = ''; (/[?&]calles/.test(location.search) ? calles().catch(mapa) : mapa()).catch(() => { $('#gu-me').textContent = 'No se pudo cargar el mapa. La lista de abajo anda igual.'; }); }
+    if (nueva) { pintar(); $('#gu-n').textContent = 'Buscando…'; $('#gu-li').innerHTML = ''; calles().catch(mapa).catch(() => { $('#gu-me').textContent = 'No se pudo cargar el mapa. La lista de abajo anda igual.'; }); }
     if (document.body.dataset.seccion !== modo) Recorrido.ir(modo); // entró por un link: el cartel de arriba también cambia
     $('#gu-tit').focus({ preventScroll: true });
     if (cerca) ubicar();
