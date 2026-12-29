@@ -17,7 +17,7 @@ header { display: flex; align-items: center; gap: 14px; } header img { height: 6
 </head>
 <body><main>
 <header><img src="../img/manijero.png" alt=""><h1>El pen drive de El Manijero</h1></header>
-<p id="hola">Elegí la carpeta con tu música y se sube sola. Mandá la mejor calidad que tengas (FLAC o WAV). No hace falta ordenar nada.</p>
+<p id="hola">Elegí la carpeta con tu música y se sube sola. Mandá la mejor calidad que tengas (FLAC o WAV): cada tema se achica en tu compu antes de subir, así va mucho más rápido. No hace falta ordenar nada.</p>
 <section class="caja" id="caja">
   <div id="elegir" class="caja" style="border:0;padding:0;background:none"><p id="arr">Arrastrá la carpeta acá, o</p><div class="bs"><label class="bt" id="lc">Elegir una carpeta<input type="file" id="carpeta" webkitdirectory multiple></label><label class="bt dos">Elegir archivos sueltos<input type="file" id="sueltos" multiple></label></div><p class="nota" id="lugar">Preparando…</p></div>
   <div id="va" class="caja" style="border:0;padding:0;background:none;width:100%" hidden><p id="n" role="status"></p><div class="barra"><i></i></div><p id="det"></p><p class="nota" id="ojo">Dejá esta página abierta. Si se corta, volvé a entrar y elegí la misma carpeta: sigue por donde iba.</p><button class="bt dos" id="otra" hidden>Subir más</button><button class="bt" id="reint" hidden>Probar de nuevo las que faltan</button><div id="mal"></div></div>
@@ -27,6 +27,7 @@ const GAS = 'https://script.google.com/macros/s/AKfycbw1x9KMW1ZH3QBmVk_dickovUFf
 const TIPOS = /\.(flac|wav|aiff?|alac|m4a|aac|ape|wv|mp3|ogg|opus|wma|cue|jpe?g|png|txt|pdf)$/i, MAX = 400 * 1048576, A_LA_VEZ = 3;
 const $ = i => document.getElementById(i), clave = location.hash.slice(1), espera = ms => new Promise(r => setTimeout(r, ms));
 const peso = b => b > 1e9 ? (b / 1073741824).toFixed(1).replace('.', ',') + ' GB' : Math.max(1, Math.round(b / 1048576)) + ' MB';
+const SIN_PERDER = /\.(flac|wav|aiff?|alac|m4a|ape|wv)$/i, base = n => n.replace(/\.[^.]+$/, ''), llave = a => base(a.name) + '|' + a.size;
 let hay = null, libre = 0, fila = [], total = 0, hecho = 0, vivos = new Map(), listas = 0, saltadas = 0, mal = [], subiendo = false, ini = 0, frena = '';
 async function pedir(d) {
   for (let i = 0; ; i++) {
@@ -37,36 +38,58 @@ async function pedir(d) {
 async function abrir() {
   const r = await pedir({ action: 'pHay' });
   if (!r.ok) { $('elegir').hidden = true; $('hola').textContent = r.msj; $('caja').hidden = true; return; }
-  hay = new Set(r.hay); libre = r.libre; $('lugar').textContent = 'Queda lugar para ' + peso(libre) + (r.hay.length ? '. Ya hay ' + r.hay.length + ' archivos.' : '.');
+  hay = new Set(r.hay); libre = r.libre; $('lugar').textContent = 'Entran unos ' + (Math.floor(libre / 7e8) * 100).toLocaleString('es-AR') + ' temas' + (r.hay.length ? '. Ya hay ' + r.hay.length + '.' : '.');
 }
 const lista = abrir();
 async function sumar(l) { // l: [archivo, ruta]
   await lista; if (!hay) return;
   l = l.filter(x => x[0].size && !/^(\.|Thumbs\.db|desktop\.ini)/i.test(x[0].name));
-  const sirven = l.filter(x => TIPOS.test(x[0].name) && x[0].size <= MAX), nuevos = sirven.filter(x => !hay.has(x[0].name + '|' + x[0].size));
+  const mejor = new Set(l.filter(x => /\.(flac|wav|aiff?)$/i.test(x[1])).map(x => base(x[1]))); // si está en FLAC y en mp3, va solo la buena
+  const sirven = l.filter(x => TIPOS.test(x[0].name) && x[0].size <= MAX && !(/\.mp3$/i.test(x[1]) && mejor.has(base(x[1])))), nuevos = sirven.filter(x => !hay.has(llave(x[0])));
   saltadas += sirven.length - nuevos.length; $('elegir').hidden = true; $('va').hidden = false; $('otra').hidden = $('reint').hidden = true;
   if (!nuevos.length && !subiendo) { $('n').textContent = sirven.length ? 'Esas ya están subidas' : 'Ahí no hay música'; $('det').textContent = ''; $('ojo').hidden = true; $('otra').hidden = false; return; }
-  nuevos.sort((a, b) => a[1].localeCompare(b[1])); nuevos.forEach(x => { hay.add(x[0].name + '|' + x[0].size); fila.push(x); total += x[0].size; });
+  nuevos.sort((a, b) => a[1].localeCompare(b[1])); nuevos.forEach(x => { hay.add(llave(x[0])); fila.push(x); total += x[0].size; });
   empezar();
 }
 function pintar() {
   let v = hecho; vivos.forEach(b => { v += b; }); const t = listas + mal.length + fila.length + vivos.size;
   $('n').textContent = listas + ' de ' + t; document.querySelector('.barra i').style.transform = 'scaleX(' + (total ? Math.min(1, v / total) : 0) + ')';
   const s = (Date.now() - ini) / 1000, falta = v > 2e6 && s > 8 ? (total - v) / (v / s) : 0;
-  $('det').textContent = peso(v) + ' de ' + peso(total) + (falta > 90 ? ', faltan unos ' + (falta > 5400 ? Math.round(falta / 3600) + ' horas' : Math.round(falta / 60) + ' minutos') : '');
+  $('det').textContent = Math.floor(total ? v / total * 100 : 0) + '%' + (falta > 90 ? ', faltan unos ' + (falta > 5400 ? Math.round(falta / 3600) + ' horas' : Math.round(falta / 60) + ' minutos') : '');
 }
 const mandar = (url, a, va) => new Promise((si, no) => { const x = new XMLHttpRequest(); x.open('PUT', url); x.upload.onprogress = e => va(e.loaded); x.onload = () => x.status < 300 ? si() : no(x.status); x.onerror = () => no('red'); x.send(a); });
-async function uno(x) {
-  const [a, ruta] = x, dir = ruta.split('/').slice(0, -1).join(' / ');
+// Los datos que trae el FLAC adentro: título, orquesta, año
+async function datosDe(a) {
+  try {
+    if (!/\.flac$/i.test(a.name)) return ''; const v = new DataView(await a.slice(0, 1048576).arrayBuffer()); let i = v.getUint32(0) === 0x664c6143 ? 4 : -1; if (i < 0) return '';
+    for (;;) {
+      const h = v.getUint8(i), t = h & 127, n = v.getUint32(i) & 0xffffff; i += 4;
+      if (t === 4) { const tx = (o, z) => new TextDecoder().decode(new Uint8Array(v.buffer, o, z)), o = []; let k = i + 4 + v.getUint32(i, true), c = v.getUint32(k, true); k += 4; while (c--) { const z = v.getUint32(k, true); if (z < 300) o.push(tx(k + 4, z)); k += 4 + z; } return o.filter(q => /^(title|artist|albumartist|album|date|year|genre|composer|performer|comment)=/i.test(q)).join('\n').slice(0, 1500); }
+      if (h & 128) return ''; i += n;
+    }
+  } catch (e) { return ''; }
+}
+async function achicar(a, w, va) { // devuelve el mp3, o nada si el navegador no puede con ese formato
+  let b; try { b = await new OfflineAudioContext(2, 1, 44100).decodeAudioData(await a.arrayBuffer()); } catch (e) { return null; }
+  if (b.duration < 1) return null; const l = b.getChannelData(0).slice(), r = b.numberOfChannels > 1 ? b.getChannelData(1).slice() : null;
+  return new Promise((si, no) => { w.onmessage = e => e.data.mp3 ? si(e.data.mp3) : va(e.data.va); w.onerror = e => no(e); w.postMessage({ l, r }, r ? [l.buffer, r.buffer] : [l.buffer]); });
+}
+async function uno(x, w) {
+  const [a, ruta] = x, chica = SIN_PERDER.test(a.name); let va = a, parte = 0;
+  const tags = await datosDe(a);
+  if (chica) { let m = null; try { m = await achicar(a, w, p => { vivos.set(x, a.size * p * .5); pintar(); }); } catch (e) {} if (m && m.size < a.size) { va = m; parte = .5; } }
+  const nombre = va === a ? a.name : base(a.name) + '.mp3', dir = ruta.split('/').slice(0, -1).join(' / ');
   for (let i = 0; i < 4; i++) {
-    const r = await pedir({ action: 'pSubir', n: a.name, dir, t: a.size });
+    const r = await pedir({ action: 'pSubir', n: nombre, dir, t: va.size, o: a.size, tags });
     if (!r.ok) { if (r.lleno || r.clave) { frena = r.msj; return false; } if (i === 3) return false; await espera(3000 * (i + 1)); continue; }
-    try { await mandar(r.url, a, b => { vivos.set(x, b); pintar(); }); return true; } catch (e) { vivos.set(x, 0); while (navigator.onLine === false) await espera(3000); await espera(3000 * (i + 1)); }
+    try { await mandar(r.url, va, b => { vivos.set(x, a.size * (parte + (1 - parte) * b / va.size)); pintar(); }); return true; } catch (e) { vivos.set(x, a.size * parte); while (navigator.onLine === false) await espera(3000); await espera(3000 * (i + 1)); }
   }
   return false;
 }
 async function obrero() {
-  while (fila.length && !frena) { const x = fila.shift(); vivos.set(x, 0); pintar(); const bien = await uno(x); vivos.delete(x); if (bien) { listas++; hecho += x[0].size; } else mal.push(x); pintar(); }
+  const w = new Worker('achicar.js');
+  while (fila.length && !frena) { const x = fila.shift(); vivos.set(x, 0); pintar(); const bien = await uno(x, w); vivos.delete(x); if (bien) { listas++; hecho += x[0].size; } else mal.push(x); pintar(); }
+  w.terminate();
 }
 async function empezar() {
   if (subiendo) return; subiendo = true; frena = ''; ini = Date.now() - 1; hecho = hecho; $('ojo').hidden = false; $('mal').textContent = '';

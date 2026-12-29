@@ -32,7 +32,7 @@ function penHay() {
   const l = []; let sig = '';
   do {
     const r = JSON.parse(penApi('https://www.googleapis.com/drive/v3/files?pageSize=1000&fields=nextPageToken,files(name,size,appProperties)&q=' + encodeURIComponent("appProperties has { key='pen' and value='1' } and trashed=false") + (sig ? '&pageToken=' + encodeURIComponent(sig) : '')).getContentText());
-    r.files.forEach(f => l.push(f.name + '|' + f.size)); sig = r.nextPageToken;
+    r.files.forEach(f => l.push(f.name.replace(/\.[^.]+$/, '') + '|' + (f.appProperties.o || f.size))); sig = r.nextPageToken;
   } while (sig && l.length < 20000);
   return { ok: true, libre: penLibre(), hay: l };
 }
@@ -48,6 +48,7 @@ function penCarpeta(dir) { // una carpeta por cada carpeta de quien sube
 }
 function penSubir(b) {
   const limpio = (s, n) => String(s || '').replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n);
+  const limpioTags = s => String(s || '').replace(/[<>\u0000-\u0009\u000b-\u001f]/g, ' ').slice(0, 1500);
   const nombre = limpio(b.n, 180), dir = limpio(b.dir, 200), t = Number(b.t);
   if (!nombre || !PEN_TIPOS.test(nombre)) return { ok: false, msj: 'Ese tipo de archivo no va.' };
   if (!(t > 0) || t > PEN_MAX) return { ok: false, msj: 'Pesa demasiado.' };
@@ -57,7 +58,7 @@ function penSubir(b) {
   const r = penApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id,size', {
     method: 'post', contentType: 'application/json; charset=UTF-8',
     headers: { 'X-Upload-Content-Length': String(t), 'X-Upload-Content-Type': 'application/octet-stream', Origin: 'https://estudiotango.com' },
-    payload: JSON.stringify({ name: nombre, parents: [penCarpeta(dir)], appProperties: { pen: '1' } })
+    payload: JSON.stringify({ name: nombre, parents: [penCarpeta(dir)], appProperties: { pen: '1', o: String(Math.floor(Number(b.o) || t)) }, description: limpioTags(b.tags) })
   });
   cache.put('pen_libre', String(libre - t), 120);
   const h = r.getHeaders();
