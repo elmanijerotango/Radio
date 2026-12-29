@@ -596,17 +596,17 @@ const Guia = (function () {
       enMapa.forEach(z => { const p = mp.project([z.x.x, z.x.y]), g = G.find(h => Math.abs(h.p.x - p.x) < 46 && Math.abs(h.p.y - p.y) < 34); if (g) g.l.push(z); else G.push({ p, l: [z] }); });
       const eran = new Map(pines.map(q => [q.k, q])); pines = G.map(g => {
         const k = g.l.map(z => z.x.id + (z.no ? '-' : '') + z.h).join(); if (eran.has(k)) { const q = eran.get(k); eran.delete(k); return q; }
-        const b = document.createElement('button'), n = g.l.length, y = g.l.reduce((a, z) => a + z.x.y, 0) / n, x = g.l.reduce((a, z) => a + z.x.x, 0) / n, una = g.l[0];
-        b.type = 'button'; b.className = 'pin' + (n > 1 ? ' gr' : '') + (g.l.every(z => z.no) ? ' no' : '') + (g.l.some(z => z.x.id === elegido) ? ' on' : ''); b.textContent = n > 1 ? n : una.h || UNO[una.x.k]; b.setAttribute('aria-label', n > 1 ? g.l.slice(0, 4).map(z => z.x.n).join(', ') : una.x.n + (una.h ? ', ' + una.h : ''));
+        const b = document.createElement('button'), n = g.l.length, una = g.l[0], dice = n > 1 ? g.l.slice(0, 4).map(z => z.x.n).join(', ') : una.x.n + (una.h ? ', ' + una.h : '');
+        b.type = 'button'; b.className = 'pin' + (n > 1 ? ' gr' : '') + (g.l.every(z => z.no) ? ' no' : '') + (g.l.some(z => z.x.id === elegido) ? ' on' : ''); b.textContent = n > 1 ? n : una.h || UNO[una.x.k];
         b.addEventListener('click', e => { e.stopPropagation(); if (n === 1 || mismo(g.l) || mp.getZoom() > 16.5) return tarjetas(g.l, b); cerrarT(); const c = new maplibregl.LngLatBounds(); g.l.forEach(z => c.extend([z.x.x, z.x.y])); mp.fitBounds(c, { padding: 70, maxZoom: 17 }); });
-        return { k, m: new maplibregl.Marker({ element: b, anchor: 'center' }).setLngLat([x, y]).addTo(mp) };
+        const m = new maplibregl.Marker({ element: b, anchor: 'center' }).setLngLat([una.x.x, una.x.y]).addTo(mp); b.setAttribute('aria-label', dice); return { k, m };
       });
       eran.forEach(q => q.m.remove());
     }
     const pide = () => { cola = cola || requestAnimationFrame(poner); };
     mp.on('zoom', pide); mp.on('moveend', pide); mp.on('click', cerrarT);
-    const encajar = (L, mx) => { const c = new maplibregl.LngLatBounds(); L.forEach(q => c.extend(q)); mp.fitBounds(c, { padding: { top: 70, bottom: 40, left: 45, right: 45 }, maxZoom: mx || 14, duration: 600 }); };
-    marcas = () => { cerrarT(); pide(); };
+    const encajar = (L, mx) => { const c = new maplibregl.LngLatBounds(); L.forEach(q => c.extend(q)); mp.fitBounds(c, { padding: { top: 84, bottom: 40, left: 45, right: 45 }, maxZoom: mx || 14, duration: 600 }); };
+    marcas = () => { pide(); encuadre(); };
     encuadre = () => {
       cerrarT(); const L = enMapa.filter(z => F.km === 'mundo' || z.x.p === yo.p).map(z => [z.x.x, z.x.y]);
       if (F.km === 'mundo' || F.km === 'pais') return L.length ? encajar(L) : mp.easeTo({ center: [yo.x, yo.y], zoom: F.km === 'mundo' ? 1 : 10 });
