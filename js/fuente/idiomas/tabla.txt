@@ -556,3 +556,9 @@ Poné el mail de la organización y te mandamos un código para entrar. ¦ Enter
 Esa publicación figura con otro mail. ¦ That listing is under a different email. ¦ Cette annonce est liée à un autre e-mail. ¦ Esse anúncio está com outro e-mail. ¦ Quell'annuncio è legato a un'altra e-mail.
 Tocá Editar para sumar el flyer o cambiar algo. ¦ Tap Edit to add the flyer or change something. ¦ Touche Modifier pour ajouter le flyer ou changer quelque chose. ¦ Toque em Editar para adicionar o flyer ou mudar algo. ¦ Tocca Modifica per aggiungere il volantino o cambiare qualcosa.
 Si está todo bien, tocá Sigue en pie. ¦ If everything is right, tap Still on. ¦ Si tout est bon, touche Toujours d'actualité. ¦ Se está tudo certo, toque em Continua valendo. ¦ Se è tutto a posto, tocca Si fa ancora.
+Agrandar ¦ Full screen ¦ Agrandir ¦ Ampliar ¦ Ingrandisci
+Cerrar el mapa ¦ Close map ¦ Fermer la carte ¦ Fechar o mapa ¦ Chiudi la mappa
+Ver más ¦ See more ¦ Voir plus ¦ Ver mais ¦ Vedi di più
+Mové el mapa con dos dedos ¦ Move the map with two fingers ¦ Déplace la carte avec deux doigts ¦ Mova o mapa com dois dedos ¦ Muovi la mappa con due dita
+Para acercar, usá Ctrl y la rueda ¦ To zoom, use Ctrl and scroll ¦ Pour zoomer, utilise Ctrl et la molette ¦ Para aproximar, use Ctrl e a roda ¦ Per ingrandire, usa Ctrl e la rotella
+Para acercar, usá ⌘ y la rueda ¦ To zoom, use ⌘ and scroll ¦ Pour zoomer, utilise ⌘ et la molette ¦ Para aproximar, use ⌘ e a roda ¦ Per ingrandire, usa ⌘ e la rotella

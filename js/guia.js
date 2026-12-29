@@ -575,13 +575,13 @@ const Guia = (function () {
     const el = $('.mapa'), caja = document.createElement('div'), tj = el.querySelector('.tarj'), gr = el.querySelector('[data-z=g]'), me = $('#gu-me');
     const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'guia/calles/maplibre-gl.css'; document.head.append(css);
     const [est] = await Promise.all([fetch('https://tiles.openfreemap.org/styles/bright').then(r => { if (!r.ok) throw 0; return r.json(); }), traerJs('guia/calles/maplibre-gl.js', () => window.maplibregl)]);
-    caja.className = 'calles'; el.prepend(caja);
+    caja.className = 'calles'; el.classList.add('con-calles'); el.prepend(caja);
     let mp; try {
       mp = new maplibregl.Map({ container: caja, style: vestirCalles(est), center: [yo.x, yo.y], zoom: 10, minZoom: .6, maxZoom: 18, dragRotate: false, pitchWithRotate: false, attributionControl: { compact: true }, cooperativeGestures: true, fadeDuration: 0,
         locale: { 'CooperativeGesturesHandler.WindowsHelpText': tr('Para acercar, usá Ctrl y la rueda'), 'CooperativeGesturesHandler.MacHelpText': tr('Para acercar, usá ⌘ y la rueda'), 'CooperativeGesturesHandler.MobileHelpText': tr('Mové el mapa con dos dedos') } });
-    } catch (e) { caja.remove(); throw e; }
+    } catch (e) { caja.remove(); el.classList.remove('con-calles'); throw e; }
     mp.touchZoomRotate.disableRotation(); mp.keyboard.disableRotation();
-    el.classList.add('con-calles'); el.querySelector(':scope > canvas').hidden = true; $('#gu-mk').hidden = true; me.textContent = ''; gr.hidden = false;
+    el.querySelector(':scope > canvas').hidden = true; $('#gu-mk').hidden = true; me.textContent = ''; gr.hidden = false;
     let pines = [], elegido = '', cola = 0;
     const cerrarT = () => { tj.hidden = true; elegido = ''; caja.querySelectorAll('.pin.on').forEach(p => p.classList.remove('on')); };
     function tarjetas(L, pin) {
@@ -616,11 +616,13 @@ const Guia = (function () {
     el.querySelector('.zo').addEventListener('click', e => { const z = (e.target.closest('[data-z]') || { dataset: {} }).dataset.z; if (!z) return; if (z === 'g') return grande(!el.classList.contains('grande')); if (+z) return +z > 1 ? mp.zoomIn() : mp.zoomOut(); F.km = 'mundo'; $('#gu-km').value = 'mundo'; pintar(); mp.easeTo({ center: [-30, 15], zoom: .8 }); });
     addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('grande') && !raiz.querySelector('dialog[open]')) grande(false); });
     achicarMapa = () => { if (el.classList.contains('grande')) grande(false); };
-    window.__mp = mp; pide(); encuadre();
+    mp.on('load', () => caja.querySelectorAll('.maplibregl-compact-show').forEach(a => a.classList.remove('maplibregl-compact-show'))); new ResizeObserver(() => mp.resize()).observe(el); window.__mp = mp; pide(); encuadre();
   }
   // Los colores del mapa van con la guía: papel viejo, calles claras y agua apagada
   function vestirCalles(e) {
-    e.layers = e.layers.filter(l => l.type !== 'fill-extrusion' && !/^poi|airport|housenumber|one_way|oneway|shield/i.test(l.id)); return e;
+    e.layers = e.layers.filter(l => l.type !== 'fill-extrusion' && !/^poi|airport|housenumber|one_way|oneway|shield/i.test(l.id));
+    const C = [[/^background$/, '#f4e8cf'], [/^landuse-(residential|suburb)/, '#efe0c2'], [/^landuse-(hospital|school|commercial|industrial|railway)/, '#ecdcbb'], [/^water|^waterway/, '#a9c4c0'], [/^park|grass|wood|cemetery/, '#cfd3a4'], [/^building/, '#e4d1ab'], [/minor-casing|service-track-casing/, '#d9c49b'], [/^highway-(primary|trunk|secondary)[a-z-]*(?<!casing)$|^bridge-(trunk|secondary)[a-z-]*(?<!casing)$/, '#fbd98c'], [/motorway[a-z-]*(?<!casing)$/, '#f0ad62']];
+    e.layers.forEach(l => { const c = C.find(z => z[0].test(l.id)), k = { fill: 'fill-color', line: 'line-color', background: 'background-color' }[l.type]; if (c && k && l.paint) { l.paint[k] = c[1]; delete l.paint['fill-outline-color']; } }); return e;
   }
 
   // ── Mapa: países de lejos, ciudades al acercarse. Es propio, no depende de ningún servicio ──
