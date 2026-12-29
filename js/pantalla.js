@@ -10,7 +10,7 @@ function pintarOyentes() {
     .filter(x => verNumeros || x[0] >= x[1]);
   el.classList.toggle('oyentes-nums', l.length > 0);
   if (!l.length) { el.textContent = 'En vivo para oyentes de todo el mundo'; return; }
-  el.innerHTML = l.map(x => '<div><b>' + x[0].toLocaleString('es-AR') + '</b><span>' + x[2] + '</span></div>').join('');
+  el.innerHTML = l.map(x => '<div><b>' + x[0].toLocaleString(IDI === 'es' ? 'es-AR' : LOC) + '</b><span>' + x[2] + '</span></div>').join('');
 }
 
 // Quién lo pidió y para quién

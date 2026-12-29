@@ -100,3 +100,6 @@ html.pasos .panel { transform: none; transition: opacity .55s ease .12s, visibil
 .ig-tdj { display: flex; justify-content: center; margin-top: 10px; min-height: 44px; font-size: 16px; }
 @media (max-width: 768px) and (max-height: 680px) { .maneja { display: none; } }
 #gu-wa { margin: -4px 0 2px; } #gu-wa:empty { display: none; } #gu-wa a, #gu-wa b { color: #ffd796; }
+
+/* Idioma */
+.idi { position: relative; display: inline-flex; align-items: center; gap: 6px; margin: -10px 0; min-height: 40px; color: #ffd796; } .idi .ti { width: 18px; height: 18px; } .idi select { appearance: none; border: 0; background: none; color: inherit; font: 600 15px Inter, sans-serif; min-height: 40px; padding: 0 16px 0 0; cursor: pointer; background: linear-gradient(45deg, transparent 50%, #ffd796 50%) right 5px center / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, #ffd796 50%) right 0 center / 5px 5px no-repeat; } .idi option { background: #4a1310; color: #fff3d6; } .idi:focus-within { outline: 2px solid #ffd796; outline-offset: 2px; border-radius: 6px; } .idi select:focus { outline: 0; }

@@ -19,7 +19,7 @@ const Guia = (function () {
   const MOTIVOS = ['Ya no existe o cambió', 'Los datos están mal', 'Es publicidad o un engaño'];
   // Qué campos se piden según lo que se publica
   const CAMPOS = { agenda: 'mpstc', horas: 'mpstcf', festival: 'f', milonga: 'mp', show: 's', clase: 'c', local: 'ezildv', tienda: 'zil', precio: 'mpfstcred', lugar: 'mpfstcrezildx', orquesta: 'o' };
-  const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  const DIAS = IDI === 'es' ? ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'] : [4, 5, 6, 7, 8, 9, 10].map(d => new Date(2026, 0, d).toLocaleDateString(LOC, { weekday: 'short' }).replace('.', '')); // el 4 de enero de 2026 fue domingo
 
   let modo = 'guia', sale = ''; // sale: filtro de las orquestas
   const deOrq = () => modo === 'orquestas';
@@ -34,22 +34,23 @@ const Guia = (function () {
   const $ = s => raiz.querySelector(s), $$ = s => [...raiz.querySelectorAll(s)];
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
   const sin = s => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const nombres = new Intl.DisplayNames(['es'], { type: 'region' });
+  const nombres = new Intl.DisplayNames([LOC], { type: 'region' });
   const pais = p => { try { return nombres.of(p); } catch (e) { return p; } };
   const hoy = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
   const mas = n => { const d = hoy(); d.setDate(d.getDate() + n); return d; };
   const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const fecha = s => new Date(s + 'T00:00').toLocaleDateString('es', { day: 'numeric', month: 'long' });
+  const fecha = s => new Date(s + 'T00:00').toLocaleDateString(LOC, { day: 'numeric', month: 'long' });
   const km = (a, b) => { const r = Math.PI / 180, h = Math.sin((b.y - a.y) * r / 2) ** 2 + Math.cos(a.y * r) * Math.cos(b.y * r) * Math.sin((b.x - a.x) * r / 2) ** 2; return Math.round(12742 * Math.asin(Math.sqrt(h))); };
   const tiene = (campo, k) => CAMPOS[campo].includes(k);
-  const horario = x => x.h1 ? x.h1 + (x.h2 ? ' a ' + x.h2 : '') : '';
-  const corta = s => { const d = new Date(s + 'T00:00'); return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + d.toLocaleDateString('es', { month: 'long' }); };
-  const hs = (a, b) => a ? a + (b ? ' a ' + b : '') : '';
+  const A = IDI === 'es' ? ' a ' : '–', Y = { es: ' y ', en: ' and ', fr: ' et ', pt: ' e ' }[IDI];
+  const horario = x => x.h1 ? x.h1 + (x.h2 ? A + x.h2 : '') : '';
+  const corta = s => { const d = new Date(s + 'T00:00'); if (IDI !== 'es') return DIAS[d.getDay()] + ' ' + fecha(s); return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + d.toLocaleDateString('es', { month: 'long' }); };
+  const hs = (a, b) => a ? a + (b ? A + b : '') : '';
   const quedan = x => (x.fs || []).filter(f => f[0] >= iso(hoy())); // fechas puntuales que todavía no pasaron
   const nos = x => [].concat(x.no || []).filter(d => d >= iso(hoy())); // las fechas en que no se hace, de hoy en adelante
   const firmes = x => quedan(x).filter(f => !nos(x).includes(f[0]));
   const suspendida = x => !!x.fs && !!quedan(x).length && !firmes(x).length; // tenía fechas y se suspendieron todas
-  const verNos = x => { const l = nos(x); return l.slice(0, 6).map(corta).join('\n') + (l.length > 6 ? '\ny ' + (l.length - 6) + (l.length > 7 ? ' fechas más' : ' fecha más') : ''); };
+  const verNos = x => { const l = nos(x); return l.slice(0, 6).map(corta).join('\n') + (l.length > 6 ? '\n' + (l.length > 7 ? tr('y {n} fechas más', l.length - 6) : tr('y una fecha más')) : ''); };
   // Hace cuánto la confirmó su organizador. Solo lo que se hace todas las semanas
   const VIEJA = 30, dias = x => { if (!x.cf || !x.w) return -1; const d = new Date(x.cf); d.setHours(0, 0, 0, 0); return Math.max(0, Math.round((hoy() - d) / 864e5)); };
   const vieja = x => dias(x) > VIEJA;
@@ -60,21 +61,22 @@ const Guia = (function () {
   function cuando(x, dia) {
     if (x.k === 'o') return x.fo || '';
     if (x.w) return horario(x);
+    if (x.desde && IDI !== 'es') return x.hasta !== x.desde ? fecha(x.desde) + (x.h1 ? ', ' + x.h1 : '') + ' – ' + fecha(x.hasta) + (x.h2 ? ', ' + x.h2 : '') : corta(x.desde) + (x.h1 ? ', ' + horario(x) : '');
     if (x.desde) return x.hasta !== x.desde ? 'Del ' + fecha(x.desde) + (x.h1 ? ', ' + x.h1 + ',' : '') + ' al ' + fecha(x.hasta) + (x.h2 ? ', ' + x.h2 : '') : corta(x.desde) + (x.h1 ? ', ' + horario(x) : '');
     if (!x.fs) return x.at || '';
-    const f = x.fs.filter(z => z[0] === dia); if (f.length) return f.map(z => hs(z[1], z[2])).join(' y ');
+    const f = x.fs.filter(z => z[0] === dia); if (f.length) return f.map(z => hs(z[1], z[2])).join(Y);
     const l = firmes(x).length ? firmes(x) : quedan(x); if (!l.length) return 'Ya pasó';
-    return corta(l[0][0]) + ', ' + hs(l[0][1], l[0][2]) + (l.length > 1 ? (l.length === 2 ? ' y una fecha más' : ' y ' + (l.length - 1) + ' fechas más') : '');
+    return corta(l[0][0]) + ', ' + hs(l[0][1], l[0][2]) + (l.length > 1 ? ' ' + (l.length === 2 ? tr('y una fecha más') : tr('y {n} fechas más', l.length - 1)) : '');
   }
   const seHace = (x, d) => x.w ? x.w.includes(new Date(d + 'T00:00').getDay()) : x.fs ? x.fs.some(f => f[0] === d) : x.desde ? x.desde <= d && x.hasta >= d : true;
-  const donde = x => { const k = km(yo, x); return x.c + (k < 5 ? '' : ', a ' + k.toLocaleString('es') + ' km'); };
+  const donde = x => { const k = km(yo, x); return ciudadIdi(x.c, x.p) + (k < 5 ? '' : ', ' + tr('a {n} km', k.toLocaleString(LOC))); };
   const foto = (f, w) => 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(f) + '=w' + w;
   const chapas = x => [x.a && 'Con clase antes', x.j, x.k === 's' && (x.cena ? 'Con cena' : 'Sin cena'), x.niv, x.env && 'Hace envíos', x.g, x.vi && VIAJA[x.vi], x.mu && (x.mu > 1 ? x.mu + ' temas para escuchar' : 'Un tema para escuchar')].filter(Boolean);
   const flyer = (x, w) => x.f ? '<img src="' + foto(x.f, w) + '" alt="' + (w > 400 ? 'Flyer de ' + esc(x.n) : '') + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=\'<div class=af style=background:' + COLOR[x.k] + '>' + UNO[x.k] + '</div>\'">' : '<div class="af" style="background:' + COLOR[x.k] + '">' + UNO[x.k] + '</div>';
 
   async function pedir(d) {
     try {
-      const r = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ cid: miId }, d)) });
+      const r = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ cid: miId, idi: IDI }, d)) });
       const j = await r.json();
       return j.ok ? j : { ok: false, msj: j.msj || 'No se pudo hacer. Probá de nuevo en un rato.', vencio: j.vencio, lleno: j.lleno };
     } catch (e) { return { ok: false, msj: 'No hay conexión. Probá de nuevo.' }; }
@@ -109,7 +111,7 @@ const Guia = (function () {
 <div class="par" data-v="horas" data-modo="w"><label><span id="gu-h1">Desde las</span><input name="h1" type="time" value="21:00"></label><label><span id="gu-h2">Hasta las</span><input name="h2" type="time"></label></div>
 <label class="ck" data-v="milonga"><input name="a" type="checkbox">Hay clase antes</label><label data-v="milonga">DJ u orquesta en vivo<small>¿Quién pasa música? Muchos eligen por el DJ</small><input name="j" maxlength="60"></label>
 <label class="ck" data-v="show"><input name="cena" type="checkbox">Incluye cena</label>
-<label data-v="clase">Nivel<select name="niv"><option>Todos los niveles</option><option>Principiantes</option><option>Intermedios</option><option>Avanzados</option></select></label>
+<label data-v="clase">Nivel<select name="niv"><option value="Todos los niveles">Todos los niveles</option><option value="Principiantes">Principiantes</option><option value="Intermedios">Intermedios</option><option value="Avanzados">Avanzados</option></select></label>
 <label data-v="local">Días y horarios<input name="at" maxlength="80" placeholder="Lunes a viernes de 10 a 18"></label><label class="ck" data-v="tienda"><input name="env" type="checkbox">Hace envíos</label>
 <label data-v="precio">Entrada o precio<small>¿Cuánto sale? Es lo primero que preguntan</small><input name="g" maxlength="40" placeholder="Monto, gratis o a la gorra"></label>
 <label data-v="orquesta">Formación<input name="fo" maxlength="80" placeholder="Sexteto: dos bandoneones, violín, piano…"></label><label data-v="orquesta">Dónde tocan<select name="vi">${VIAJA.map((v, i) => '<option value="' + i + '">' + v + '</option>').join('')}</select></label>
@@ -124,7 +126,7 @@ const Guia = (function () {
 <form class="form" data-p="musica"><p class="nota" id="gu-mq"></p><div class="ls" id="gu-ml"></div><label class="bt oro">Elegir los mp3<input type="file" name="mp3" accept=".mp3,audio/mpeg" multiple class="oculto"></label>
 <div class="ls" id="gu-mn" hidden><div class="par"><label>Disco<input name="disco" maxlength="60"></label><label>Año<input name="anio" inputmode="numeric" maxlength="4" pattern="(19|20)[0-9]{2}"></label></div><div class="ls" id="gu-mf"></div><label class="ck"><input name="permiso" type="checkbox" required><span>La grabación es nuestra. Regalamos estos temas para que suenen en Estudio Tango, en la radio y en las tandas de El Manijero.</span></label><button class="bt ppal">Subir</button></div><p class="falta" role="alert"></p><button type="button" class="bt dos" data-h="amias">Volver a mis publicaciones</button></form></dialog>`;
     document.body.append(raiz);
-    $('#gu-km').value = F.km; $('#gu-ciu').value = yo.n + ', ' + pais(yo.p);
+    $('#gu-km').value = F.km; $('#gu-ciu').value = ciudadIdi(yo.n, yo.p) + ', ' + pais(yo.p);
     raiz.addEventListener('click', tocar);
     $('#gu-ficha').addEventListener('close', callar); $('#gu-pub').addEventListener('close', callar);
     const mu = $('[data-p=musica]'); mu.mp3.addEventListener('change', elegidos); mu.addEventListener('submit', subirMusica);
@@ -163,26 +165,26 @@ const Guia = (function () {
     const lib = await traerTel(); if (!lib || t !== f.wa.value) return;
     if (!f.ciudad && !/^\s*(\+|00)/.test(t)) { a.textContent = 'Elegí tu ciudad y le ponemos el código del país.'; return; }
     const n = numero(t, f.ciudad && f.ciudad.p, lib);
-    a.innerHTML = n ? 'Te van a escribir al <b>' + esc(n) + '</b>. <a target="_blank" rel="noopener" href="https://wa.me/' + n.replace(/\D/g, '') + '">Probalo</a>' : 'Ese número no parece completo. Va con código de área.';
+    a.innerHTML = n ? 'Te van a escribir al <b data-no>' + esc(n) + '</b>. <a target="_blank" rel="noopener" href="https://wa.me/' + n.replace(/\D/g, '') + '">Probalo</a>' : 'Ese número no parece completo. Va con código de área.';
   }
 
   // Lista de ciudades del mundo: se baja una sola vez, cuando hace falta
-  async function traerCiudades() { if (!ciudades) ciudades = fetch('guia/ciudades.json' + V).then(r => r.json()).then(l => l.map(c => ({ n: c[0], p: c[1], y: c[2], x: c[3], b: sin(c[0]) }))).catch(() => { ciudades = null; return []; }); return ciudades; }
+  async function traerCiudades() { if (!ciudades) ciudades = fetch('guia/ciudades.json' + V).then(r => r.json()).then(l => l.map(c => ({ n: c[0], p: c[1], y: c[2], x: c[3], b: sin(c[0] + (IDI === 'es' || ciudadIdi(c[0], c[1]) === c[0] ? '' : '|' + ciudadIdi(c[0], c[1]))) }))).catch(() => { ciudades = null; return []; }); return ciudades; }
   function elegirCiudad(inp, usar) {
     const ops = inp.parentElement.querySelector('.ops'); let ult = [], va = -1, quiere = false;
     const cerrar = () => { ops.hidden = true; va = -1; };
-    const toma = c => { inp.value = c.n + ', ' + pais(c.p); inp.setCustomValidity(''); quiere = false; cerrar(); usar({ n: c.n, p: c.p, y: c.y, x: c.x }); };
+    const toma = c => { inp.value = ciudadIdi(c.n, c.p) + ', ' + pais(c.p); inp.setCustomValidity(''); quiere = false; cerrar(); usar({ n: c.n, p: c.p, y: c.y, x: c.x }); };
     async function buscar() {
       const q = sin(inp.value).split(',')[0].trim(); quiere = true;
       if (q.length < 2) return cerrar();
       const l = await traerCiudades(); if (q !== sin(inp.value).split(',')[0].trim()) return;
-      const a = l.filter(c => c.b.startsWith(q)), b = l.filter(c => !c.b.startsWith(q) && c.b.includes(q));
+      const a = l.filter(c => c.b.startsWith(q) || c.b.includes('|' + q)), b = l.filter(c => !a.includes(c) && c.b.includes(q));
       // primero las del país donde está
       ult = a.filter(c => c.p === yo.p).concat(a.filter(c => c.p !== yo.p), b).slice(0, 7); va = -1;
-      ops.innerHTML = ult.map((c, i) => '<button type="button" data-o="' + i + '">' + esc(c.n) + ', ' + esc(pais(c.p)) + '</button>').join('') || '<p>No está en la lista. Probá con la ciudad más cercana.</p>';
+      ops.innerHTML = ult.map((c, i) => '<button type="button" data-o="' + i + '">' + esc(ciudadIdi(c.n, c.p)) + ', ' + esc(pais(c.p)) + '</button>').join('') || '<p>No está en la lista. Probá con la ciudad más cercana.</p>';
       ops.hidden = false;
     }
-    inp.addEventListener('input', () => { if (inp.required) { usar(null); inp.setCustomValidity('Elegí la ciudad de la lista.'); } buscar(); });
+    inp.addEventListener('input', () => { if (inp.required) { usar(null); inp.setCustomValidity(tr('Elegí la ciudad de la lista.')); } buscar(); });
     inp.addEventListener('focus', () => { inp.select(); traerCiudades(); });
     inp.addEventListener('keydown', e => {
       if (ops.hidden || !ult.length) return;
@@ -192,17 +194,17 @@ const Guia = (function () {
     });
     ops.addEventListener('mousedown', e => e.preventDefault());
     ops.addEventListener('click', e => { const b = e.target.closest('[data-o]'); if (b) toma(ult[b.dataset.o]); });
-    inp.addEventListener('blur', () => setTimeout(() => { cerrar(); if (quiere && !inp.required) { inp.value = yo.n + ', ' + pais(yo.p); quiere = false; } }, 150));
+    inp.addEventListener('blur', () => setTimeout(() => { cerrar(); if (quiere && !inp.required) { inp.value = ciudadIdi(yo.n, yo.p) + ', ' + pais(yo.p); quiere = false; } }, 150));
   }
-  function ir(c, k) { yo = c; guardar('gu_yo', yo); if (k) { F.km = String(k); $('#gu-km').value = F.km; } $('#gu-ciu').value = yo.n + (yo.p ? ', ' + pais(yo.p) : ''); pintar(); encuadre(); }
+  function ir(c, k) { yo = c; guardar('gu_yo', yo); if (k) { F.km = String(k); $('#gu-km').value = F.km; } $('#gu-ciu').value = ciudadIdi(yo.n, yo.p) + (yo.p ? ', ' + pais(yo.p) : ''); pintar(); encuadre(); }
   function ubicar() {
     const a = $('#gu-aviso'); a.textContent = 'Buscando dónde estás…';
     if (!navigator.geolocation) { a.textContent = 'Este aparato no puede decir dónde está. Elegí tu ciudad arriba.'; return; }
     navigator.geolocation.getCurrentPosition(async p => {
       const aca = { y: p.coords.latitude, x: p.coords.longitude }, l = await traerCiudades(); let c = null, m = 1e9;
       l.forEach(z => { if (Math.abs(z.y - aca.y) < 6) { const k = km(aca, z); if (k < m) { m = k; c = z; } } });
-      a.textContent = c ? 'Estás cerca de ' + c.n + '. Te mostramos lo que hay hasta 100 km.' : '';
-      ir({ n: c ? c.n : 'Mi ubicación', p: c ? c.p : '', y: +aca.y.toFixed(3), x: +aca.x.toFixed(3) }, 100);
+      a.textContent = c ? 'Estás cerca de ' + ciudadIdi(c.n, c.p) + '. Te mostramos lo que hay hasta 100 km.' : '';
+      ir({ n: c ? c.n : tr('Mi ubicación'), p: c ? c.p : '', y: +aca.y.toFixed(3), x: +aca.x.toFixed(3) }, 100);
     }, e => { a.textContent = e.code === 1 ? 'El permiso de ubicación está bloqueado. Elegí tu ciudad arriba.' : 'No pudimos ubicarte. Elegí tu ciudad arriba.'; }, { timeout: 10000, maximumAge: 600000 });
   }
 
@@ -214,11 +216,11 @@ const Guia = (function () {
     else $('#gu-sb').innerHTML = bot('Todo', !F.tipo, 'data-s=""') + Object.entries(GRUPOS[F.grupo]).map(([k, n]) => bot(n, k === F.tipo, 'data-s="' + k + '"')).join('');
     $('#gu-ds').hidden = !(F.tipo ? tiene('agenda', F.tipo) : F.grupo === 'Salir' || F.grupo === 'Aprender');
     $('#gu-ds').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = mas(i); return '<button class="dia" data-d="' + i + '" aria-pressed="' + (i === F.dia) + '">' + (i ? DIAS[d.getDay()] : 'hoy') + '<b>' + d.getDate() + '</b></button>'; }).join('') + '<button class="dia" data-d="mas" aria-pressed="' + (F.dia === MAS) + '">con fecha<b>Próximas</b></button>';
-    const q = sin($('#gu-q').value.trim()), conDia = !$('#gu-ds').hidden, prox = conDia && F.dia === MAS, dia = iso(mas(prox ? 0 : F.dia === MAS ? 0 : F.dia)), T = datos.filter(x => GRUPOS[F.grupo][x.k] && (!F.tipo || x.k === F.tipo) && (!deOrq() || !sale || (sale === 'm' ? x.mu : x.vi >= +sale)) && (prox ? !!(x.fs || x.desde) : !conDia || seHace(x, dia)) && (!x.hasta || x.hasta >= iso(hoy())) && (!x.fs || quedan(x).length) && (!q || sin([x.n, x.l, x.c, pais(x.p), UNO[x.k], x.b, x.j, x.fo].join(' ')).includes(q)));
+    const q = sin($('#gu-q').value.trim()), conDia = !$('#gu-ds').hidden, prox = conDia && F.dia === MAS, dia = iso(mas(prox ? 0 : F.dia === MAS ? 0 : F.dia)), T = datos.filter(x => GRUPOS[F.grupo][x.k] && (!F.tipo || x.k === F.tipo) && (!deOrq() || !sale || (sale === 'm' ? x.mu : x.vi >= +sale)) && (prox ? !!(x.fs || x.desde) : !conDia || seHace(x, dia)) && (!x.hasta || x.hasta >= iso(hoy())) && (!x.fs || quedan(x).length) && (!q || sin([x.n, x.l, x.c, ciudadIdi(x.c, x.p), pais(x.p), UNO[x.k], tr(UNO[x.k]), x.b, x.j, x.fo].join(' ')).includes(q)));
     cuantos = {}; T.forEach(x => { const k = x.c + '|' + x.p, g = cuantos[k] = cuantos[k] || { n: x.c, p: x.p, y: x.y, x: x.x, t: 0 }; g.t++; });
     const L = T.map(x => ({ x, k: km(yo, x) })).filter(z => F.km === 'mundo' || (F.km === 'pais' ? z.x.p === yo.p : z.k <= +F.km)).sort((a, b) => vieja(a.x) - vieja(b.x) || (prox || !conDia ? proxima(a.x).localeCompare(proxima(b.x)) : 0) || a.k - b.k || (a.x.h1 || '').localeCompare(b.x.h1 || ''));
     $('#gu-t').textContent = F.tipo ? GRUPOS[F.grupo][F.tipo] : TITULO[F.grupo];
-    $('#gu-n').textContent = (L.length === 1 ? '1 resultado' : L.length + ' resultados') + (F.km === 'mundo' ? ' en todo el mundo' : F.km === 'pais' ? ' en ' + pais(yo.p) : ' a menos de ' + F.km + ' km de ' + yo.n);
+    $('#gu-n').textContent = (L.length === 1 ? '1 resultado' : L.length + ' resultados') + (F.km === 'mundo' ? ' en todo el mundo' : F.km === 'pais' ? ' en ' + pais(yo.p) : ' a menos de ' + F.km + ' km de ' + ciudadIdi(yo.n, yo.p));
     if (prox) $('#gu-t').textContent = 'Próximas fechas';
     $('#gu-li').innerHTML = L.slice(0, 200).map(({ x }) => {
       const no = !prox && conDia ? nos(x).includes(dia) : suspendida(x), cual = prox || !conDia ? '' : F.dia ? 'Ese día no' : 'Hoy no';
@@ -257,9 +259,9 @@ const Guia = (function () {
   const porDisco = (l, extra) => { const d = {}; l.forEach(t => { const k = [t.d, t.y].filter(Boolean).join(', '); (d[k] = d[k] || []).push(t); }); return Object.entries(d).map(([k, v]) => (k ? '<h4>' + esc(k) + '</h4>' : '') + '<div class="tms">' + v.map(t => tema(t, extra && extra(t))).join('') + '</div>').join(''); };
   function fichaOrq(x, nota, wa, ig, web) {
     const vs = (x.vs || []).map(u => { const i = yt(u); return i ? '<button type="button" class="vid" data-yt="' + i + '" aria-label="Ver el video de ' + esc(x.n) + '"><img src="https://i.ytimg.com/vi/' + i + '/hqdefault.jpg" alt="" loading="lazy"></button>' : '<a class="bt oro" target="_blank" rel="noopener nofollow" href="' + esc(u) + '">Ver video</a>'; }).join('');
-    const filas = [['Formación', x.fo], ['Dónde tocan', VIAJA[x.vi || 0]], ['Son de', x.c + ', ' + pais(x.p)]].filter(f => f[1]).map(f => '<dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd>').join('') + (ig ? '<dt>Web o redes</dt><dd>' + (web ? '<a target="_blank" rel="noopener nofollow" href="' + esc(web) + '">' + esc(ig) + '</a>' : esc(ig)) + '</dd>' : '') + '<dt>WhatsApp</dt><dd>' + esc(x.wa) + '</dd>';
+    const filas = [['Formación', x.fo], ['Dónde tocan', VIAJA[x.vi || 0]], ['Son de', ciudadIdi(x.c, x.p) + ', ' + pais(x.p)]].filter(f => f[1]).map(f => '<dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd>').join('') + (ig ? '<dt>Web o redes</dt><dd>' + (web ? '<a target="_blank" rel="noopener nofollow" href="' + esc(web) + '">' + esc(ig) + '</a>' : esc(ig)) + '</dd>' : '') + '<dt>WhatsApp</dt><dd>' + esc(x.wa) + '</dd>';
     $('#gu-fk').textContent = UNO.o;
-    $('#gu-fc').innerHTML = (nota ? '<p class="tip" role="status">' + esc(nota) + '</p>' + (quien.ses ? '<button class="bt oro" data-m="musica" data-id="' + esc(x.id) + '">Subir nuestra música</button>' : '') : '') + (x.f ? flyer(x, 1000) : '') + '<h2>' + esc(x.n) + '</h2>' + (x.b ? '<p class="texto">' + esc(x.b) + '</p>' : '') + vs + '<div id="gu-mus"' + (x.mu ? '><p class="nota">Buscando su música…</p>' : ' hidden>') + '</div><dl>' + filas + '</dl><div class="par"><a class="bt" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent('Hola, los vi en Estudio Tango y quiero consultar por un show.') + '">Contratar</a><button class="bt dos" data-c="' + esc(x.id) + '">Compartir</button></div><div class="mots" data-x="' + esc(x.id) + '"><button class="mal" data-h="mal">Avisar que algo está mal</button></div>';
+    $('#gu-fc').innerHTML = (nota ? '<p class="tip" role="status">' + esc(nota) + '</p>' + (quien.ses ? '<button class="bt oro" data-m="musica" data-id="' + esc(x.id) + '">Subir nuestra música</button>' : '') : '') + (x.f ? flyer(x, 1000) : '') + '<h2>' + esc(x.n) + '</h2>' + (x.b ? '<p class="texto">' + esc(x.b) + '</p>' : '') + vs + '<div id="gu-mus"' + (x.mu ? '><p class="nota">Buscando su música…</p>' : ' hidden>') + '</div><dl>' + filas + '</dl><div class="par"><a class="bt" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(tr('Hola, los vi en Estudio Tango y quiero consultar por un show.')) + '">Contratar</a><button class="bt dos" data-c="' + esc(x.id) + '">Compartir</button></div><div class="mots" data-x="' + esc(x.id) + '"><button class="mal" data-h="mal">Avisar que algo está mal</button></div>';
     const d = $('#gu-ficha'); d.dataset.id = x.id; if (!d.open) d.showModal(); d.scrollTop = 0;
     if (x.mu) fetch(GAS_URL + '?action=gTemas&o=' + encodeURIComponent(x.id)).then(r => r.json()).then(r => { if (d.dataset.id !== x.id) return; const m = $('#gu-mus'); m.hidden = !r.l.length; m.innerHTML = '<h3>Su música</h3>' + porDisco(r.l); }).catch(() => { const m = $('#gu-mus'); if (m && d.dataset.id === x.id) m.innerHTML = '<p class="nota">No pudimos traer su música. Probá de nuevo en un rato.</p>'; });
   }
@@ -469,7 +471,7 @@ const Guia = (function () {
     const dibujar = () => {
       const fin = hoy(); fin.setMonth(fin.getMonth() + meses, 0); const ult = [...S].sort().pop(), M = {};
       for (let i = 0; i < 366; i++) { const d = mas(i), f = iso(d); if (!x.fs && d > fin && !(ult >= f)) break; if (seHace(x, f)) (M[f.slice(0, 7)] = M[f.slice(0, 7)] || []).push(f); }
-      c.innerHTML = '<p>Tocá los días que no se hace. Si te arrepentís, tocalos de nuevo.</p>' + Object.entries(M).map(([m, l]) => { const n = new Date(l[0] + 'T00:00').toLocaleDateString('es', { month: 'long' }); return '<div class="mes"><h4>' + n[0].toUpperCase() + n.slice(1) + ' ' + m.slice(0, 4) + '</h4>' + (l.length > 1 ? '<button type="button" class="mal" data-mes="' + m + '">' + (l.every(f => S.has(f)) ? 'Ninguno' : 'Todo el mes') + '</button>' : '') + '</div><div class="fch">' + l.map(f => '<button type="button" data-fe="' + f + '" aria-pressed="' + S.has(f) + '" aria-label="' + corta(f) + '">' + DIAS[new Date(f + 'T00:00').getDay()] + '<b>' + +f.slice(8) + '</b></button>').join('') + '</div>'; }).join('')
+      c.innerHTML = '<p>Tocá los días que no se hace. Si te arrepentís, tocalos de nuevo.</p>' + Object.entries(M).map(([m, l]) => { const n = new Date(l[0] + 'T00:00').toLocaleDateString(LOC, { month: 'long' }); return '<div class="mes"><h4>' + n[0].toUpperCase() + n.slice(1) + ' ' + m.slice(0, 4) + '</h4>' + (l.length > 1 ? '<button type="button" class="mal" data-mes="' + m + '">' + (l.every(f => S.has(f)) ? 'Ninguno' : 'Todo el mes') + '</button>' : '') + '</div><div class="fch">' + l.map(f => '<button type="button" data-fe="' + f + '" aria-pressed="' + S.has(f) + '" aria-label="' + corta(f) + '">' + DIAS[new Date(f + 'T00:00').getDay()] + '<b>' + +f.slice(8) + '</b></button>').join('') + '</div>'; }).join('')
         + (!x.fs && meses < 12 ? '<button type="button" class="mal" data-masmeses>Ver más meses</button>' : '') + '<button type="button" class="bt" data-m="fechas" data-id="' + esc(x.id) + '">Guardar fechas</button>';
       c.dataset.f = JSON.stringify([...S]);
     };
@@ -500,7 +502,7 @@ const Guia = (function () {
     f.vi.value = x.vi || 0; f.v1.value = (x.vs || [])[0] || ''; f.v2.value = (x.vs || [])[1] || '';
     if (x.niv) f.niv.value = x.niv; f.a.checked = !!x.a; f.cena.checked = !!x.cena; f.env.checked = !!x.env;
     f.querySelectorAll('[name=w]').forEach(i => { i.checked = !!x.w && x.w.includes(+i.value); });
-    f.ciudad = { n: x.c, p: x.p, y: x.y, x: x.x }; $('#gu-pc').value = x.c + ', ' + pais(x.p);
+    f.ciudad = { n: x.c, p: x.p, y: x.y, x: x.x }; $('#gu-pc').value = ciudadIdi(x.c, x.p) + ', ' + pais(x.p);
     if (x.f) verPrevia(foto(x.f, 600)); verWa();
     if (copia) { f.desde.value = f.hasta.value = ''; f.querySelector('button.ppal').textContent = 'Publicar'; paso('datos', 'Repetir'); return; }
     f.querySelector('button.ppal').textContent = 'Guardar cambios'; paso('datos', 'Editar');
@@ -571,14 +573,14 @@ const Guia = (function () {
     }
     function poner() {
       const lejos = t.k < 3.2, J = {}, G = [];
-      Object.values(cuantos).forEach(c => { const k = lejos ? c.p : c.n + c.p, g = J[k] = J[k] || { cs: [], t: 0, nm: [lejos ? pais(c.p) : c.n] }; g.cs.push(c); g.t += c.t; });
+      Object.values(cuantos).forEach(c => { const k = lejos ? c.p : c.n + c.p, g = J[k] = J[k] || { cs: [], t: 0, nm: [lejos ? pais(c.p) : ciudadIdi(c.n, c.p)] }; g.cs.push(c); g.t += c.t; });
       Object.values(J).forEach(g => {
         const ps = g.cs.map(pt); g.x = ps.reduce((a, p) => a + p[0], 0) / ps.length; g.y = ps.reduce((a, p) => a + p[1], 0) / ps.length;
         const o = G.find(h => Math.abs(h.x - g.x) < (h.nm.length > 1 ? 84 : 66) && Math.abs(h.y - g.y) < 44);
         if (o) { o.cs.push(...g.cs); o.t += g.t; o.nm.push(...g.nm); } else G.push(g);
       });
       const L = G.filter(g => g.x > 0 && g.x < W && g.y > 0 && g.y < H); poner.l = L;
-      mk.innerHTML = L.map((g, i) => { const nm = g.nm.length > 2 ? g.nm.length + (lejos ? ' países' : ' ciudades') : g.nm.join(' y '); return '<button class="mk" data-k="' + i + '" aria-label="' + esc(nm) + ': ' + g.t + '" style="transform:translate(' + g.x.toFixed(1) + 'px,' + g.y.toFixed(1) + 'px)"><b>' + g.t + '</b><span>' + esc(nm) + '</span></button>'; }).join('');
+      mk.innerHTML = L.map((g, i) => { const nm = g.nm.length > 2 ? g.nm.length + (lejos ? ' países' : ' ciudades') : g.nm.join(Y); return '<button class="mk" data-k="' + i + '" aria-label="' + esc(nm) + ': ' + g.t + '" style="transform:translate(' + g.x.toFixed(1) + 'px,' + g.y.toFixed(1) + 'px)"><b>' + g.t + '</b><span>' + esc(nm) + '</span></button>'; }).join('');
     }
     marcas = () => { if (!W) return; const D = datos.filter(x => (x.k === 'o') === deOrq()), k = modo + [...new Set(D.map(x => x.p))].sort().join(); if (k !== vivos) { vivos = k; const uno = {}; D.forEach(x => { (uno[x.p] = uno[x.p] || []).length < 6 && uno[x.p].push(x); }); P.forEach(p => { p.hay = Object.values(uno).some(l => l.some(c => en(p, c))); }); } pide(); };
     const caja = (cs, mx, justo) => { const xs = cs.map(c => X(c.x) * base()), ys = cs.map(c => Y(c.y) * base()), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), k = Math.max(1, Math.min(mx, justo || 1e9, .62 * W / (b - a + .01), .5 * H / (d - c + .01))); va(z.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(a + b) / 2, -(c + d) / 2)); };

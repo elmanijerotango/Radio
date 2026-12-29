@@ -135,7 +135,7 @@ const Practica = (function () {
     if (t.mia && !t.med && Biblioteca.archivo(t.u)) { t.med = 1; const mio = pedido; Biblioteca.volumen(Biblioteca.archivo(t.u)).then(m => { t.v = m.v; if (mio === pedido && !t.cor) nivel(m.v); }).catch(() => {}); }
     if (!t.cor) { const y = (leer('pra_ya') || []).filter(x => x !== t.id).concat(t.id).slice(-80); anotar('pra_ya', y); }
     if ('mediaSession' in navigator) {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: t.t, artist: t.o || 'Estudio Tango', album: 'El Manijero, en Estudio Tango' });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: t.t, artist: t.o || 'Estudio Tango', album: tr('El Manijero, en Estudio Tango') });
       [['play', tocar], ['pause', pausar], ['nexttrack', saltear], ['previoustrack', null], ['stop', pausar]].forEach(a => { try { navigator.mediaSession.setActionHandler(a[0], a[1]); } catch (e) {} });
     }
   }
@@ -255,7 +255,7 @@ const Practica = (function () {
       plano: () => { per.bass = per.treble = 50; anotar('pra_per', per); dibujarPer(); ecualizador(); soltar(); },
       repite: () => { repetir = !repetir; b.setAttribute('aria-pressed', repetir); },
       seguir: () => { const g = leer(LLAVE); plan = g.plan; poner(g.i, g.s); raiz.scrollTop = 0; },
-      mandar: async () => { const x = 'No van para bailar:\n' + Object.values(noVan).join('\n'); try { if (navigator.share) await navigator.share({ text: x }); else { await navigator.clipboard.writeText(x); mostrarToast('Lista copiada. Pegala en un mensaje.'); } } catch (er) {} },
+      mandar: async () => { const x = tr('No van para bailar:') + '\n' + Object.values(noVan).join('\n'); try { if (navigator.share) await navigator.share({ text: x }); else { await navigator.clipboard.writeText(x); mostrarToast('Lista copiada. Pegala en un mensaje.'); } } catch (er) {} },
       olvidar: () => { noVan = {}; anotar('pra_novan', null); inicio(); }
     }[d.h] || (() => {}))();
   }

@@ -92,7 +92,7 @@ function avisoPedido(msg) {
 function buscarPedido() {
   if (!catalogo) { avisoPedido('Buscando los tangos…'); return; }
   const palabras = sinTildes(document.getElementById('pedido-valor').value).split(/\s+/).filter(Boolean);
-  if (!palabras.length) { avisoPedido('Hay ' + catalogo.length.toLocaleString('es-AR') + ' temas para elegir. Escribí el nombre o la orquesta.'); return; }
+  if (!palabras.length) { avisoPedido('Hay ' + catalogo.length.toLocaleString(IDI === 'es' ? 'es-AR' : LOC) + ' temas para elegir. Escribí el nombre o la orquesta.'); return; }
   const hay = catalogo.filter(t => palabras.every(p => t.b.includes(p)));
   if (!hay.length) { avisoPedido('No lo tenemos. Probá con otro nombre o con la orquesta.'); return; }
   const lista = document.getElementById('pedido-lista');

@@ -48,6 +48,7 @@ function updateClock() {
   const dias  = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
   const meses = ['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
   setEl('evento-hora',  now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0'));
+  if (IDI !== 'es') { const f = o => now.toLocaleDateString(LOC, o).replace(/\./g, ''), d = f({ weekday: 'short' }); setEl('evento-fecha', d[0].toUpperCase() + d.slice(1) + ' ' + now.getDate() + ' ' + f({ month: 'short' })); return; }
   setEl('evento-fecha', dias[now.getDay()] + ' ' + now.getDate() + ' ' + meses[now.getMonth()]);
 }
 

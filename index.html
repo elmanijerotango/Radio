@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <script src="js/idioma.js?v=1"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Estudio Tango · Radio de tango 24 hs, milongas, orquestas y música para clases</title>
   <meta name="description" content="Radio de tango las 24 horas, guía mundial de milongas, orquestas para contratar y tandas listas para clases y prácticas. La música la maneja El Manijero.">
@@ -14,7 +15,7 @@
   <link rel="stylesheet" href="css/radio.css?v=48">
   <link rel="stylesheet" href="css/guia.css?v=4">
   <link rel="stylesheet" href="css/practica.css?v=5">
-  <link rel="stylesheet" href="css/retro.css?v=7">
+  <link rel="stylesheet" href="css/retro.css?v=8">
 </head>
 <body>
 
@@ -28,6 +29,7 @@
 <symbol id="i-send" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M10 14l11 -11" /> <path d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5" /></symbol>
 <symbol id="i-vinyl" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M16 3.937a9 9 0 1 0 5 8.063" /> <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M20 4l-3.5 10l-2.5 2" /></symbol>
 <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" /> <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M16.5 7.5v.01" /></symbol>
+<symbol id="i-mundo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M3.6 9h16.8" /> <path d="M3.6 15h16.8" /> <path d="M11.5 3a17 17 0 0 0 0 18" /> <path d="M12.500 3a17 17 0 0 1 0 18" /></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></symbol>
   </svg>
 
@@ -86,7 +88,7 @@
       </div>
     </div>
         <div class="card card-audio area-audio">
-          <h2 class="titulo">Sonido</h2>
+          <div class="titulo-fila"><h2 class="titulo">Sonido</h2><label class="idi" data-no><svg class="ti" aria-hidden="true"><use href="#i-mundo"></use></svg><select id="idioma" aria-label="Idioma / Language"></select></label></div>
           <div class="knobs-row">
             <div class="knob-wrap">
               <div class="knob-label">VOLUMEN</div>
@@ -326,19 +328,19 @@
 
   <script>window.VERSION_3D = 8;</script>
   <script src="js/estado.js?v=31"></script>
-  <script src="js/comun.js?v=38"></script>
+  <script src="js/comun.js?v=39"></script>
   <script src="js/perillas.js?v=46"></script>
   <script src="js/sonido.js?v=41"></script>
-  <script src="js/audio.js?v=42"></script>
+  <script src="js/audio.js?v=43"></script>
   <script src="js/transmision.js?v=41"></script>
   <script src="js/programa.js?v=38"></script>
-  <script src="js/pantalla.js?v=41"></script>
+  <script src="js/pantalla.js?v=42"></script>
   <script src="js/copiloto.js?v=31"></script>
   <script src="js/recorrido.js?v=46"></script>
-  <script src="js/chat.js?v=39"></script>
-  <script src="js/guia.js?v=11"></script>
+  <script src="js/chat.js?v=40"></script>
+  <script src="js/guia.js?v=12"></script>
   <script src="js/biblioteca.js?v=2"></script>
-  <script src="js/practica.js?v=8"></script>
+  <script src="js/practica.js?v=9"></script>
   <script src="js/inicio.js?v=30"></script>
   <script type="module" src="js/escenario.js?v=50"></script>
 

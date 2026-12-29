@@ -116,6 +116,19 @@ function guAdmins() {
   return [guMail(Session.getEffectiveUser().getEmail())].filter(String);
 }
 
+// Los mails salen en el idioma en que la persona usa la web
+const GU_MAILS = {
+  es: { a: ' es tu código de Estudio Tango', t: 'Tu código', c: 'Tu código es ', v: 'Vence en 15 minutos.', no: 'Si no lo pediste, no hagas nada.', mis: 'Ponelo en la web para entrar a tus publicaciones.', pub: 'Ponelo en la web para que salga tu publicación.',
+    ca: 'Confirmá tu publicación: ', ct: 'Tu publicación está guardada', h: 'Hola, ', cb: 'Tocá el botón y sale en la guía.', b: 'Publicar', cn: 'Si no la cargaste vos, no hagas nada.' },
+  en: { a: ' is your Estudio Tango code', t: 'Your code', c: 'Your code is ', v: 'It expires in 15 minutes.', no: "If you didn't ask for it, just ignore this email.", mis: 'Enter it on the site to open your listings.', pub: 'Enter it on the site to publish your listing.',
+    ca: 'Confirm your listing: ', ct: 'Your listing is saved', h: 'Hello ', cb: 'Tap the button and it goes live in the guide.', b: 'Publish', cn: "If you didn't create it, just ignore this email." },
+  fr: { a: ' est ton code Estudio Tango', t: 'Ton code', c: 'Ton code est ', v: 'Il expire dans 15 minutes.', no: "Si tu ne l'as pas demandé, ignore cet e-mail.", mis: 'Mets-le sur le site pour ouvrir tes annonces.', pub: 'Mets-le sur le site pour publier ton annonce.',
+    ca: 'Confirme ton annonce : ', ct: 'Ton annonce est enregistrée', h: 'Bonjour ', cb: 'Touche le bouton et elle sera dans le guide.', b: 'Publier', cn: "Si ce n'est pas toi, ignore cet e-mail." },
+  pt: { a: ' é o seu código do Estudio Tango', t: 'Seu código', c: 'Seu código é ', v: 'Vence em 15 minutos.', no: 'Se você não pediu, ignore este e-mail.', mis: 'Coloque no site para abrir seus anúncios.', pub: 'Coloque no site para publicar seu anúncio.',
+    ca: 'Confirme seu anúncio: ', ct: 'Seu anúncio está salvo', h: 'Olá, ', cb: 'Toque no botão e ele sai no guia.', b: 'Publicar', cn: 'Se não foi você, ignore este e-mail.' }
+};
+function guIdi(i) { return GU_MAILS[['en', 'fr', 'pt'].indexOf(String(i)) >= 0 ? i : 'es']; }
+
 function guCodigo(b) {
   const mail = guMail(b.mail), cache = CacheService.getScriptCache();
   if (!mail) return { ok: false, msj: 'Revisá el mail: parece que le falta algo.' };
@@ -129,10 +142,11 @@ function guCodigo(b) {
   if (!entra && quedan < GU_MAILS_RESERVA) return { ok: false, lleno: true, msj: 'Por hoy se nos terminaron los envíos de mail. Cerrá la web, volvé a entrar y la guardamos.' };
   if (quedan < 1) return { ok: false, msj: 'Por hoy se nos terminaron los envíos de mail. Probá de nuevo mañana.' };
   const cod = String(parseInt(Utilities.getUuid().replace(/-/g, '').slice(0, 12), 16) % 1000000).padStart(6, '0');
+  const T = guIdi(b.idi);
   MailApp.sendEmail({
-    to: mail, name: 'Estudio Tango', subject: cod + ' es tu código de Estudio Tango',
-    body: 'Tu código es ' + cod + '\n\nVence en 15 minutos. Si no lo pediste, no hagas nada.',
-    htmlBody: guCarta('Tu código', '<p style="font-size:38px;font-weight:bold;letter-spacing:8px;margin:18px 0;color:#8b1a1a">' + cod + '</p><p>Ponelo en la web para ' + (entra ? 'entrar a tus publicaciones' : 'que salga tu publicación') + '. Vence en 15 minutos.</p><p style="color:#6a574c;font-size:14px">Si no lo pediste, no hagas nada.</p>')
+    to: mail, name: 'Estudio Tango', subject: cod + T.a,
+    body: T.c + cod + '\n\n' + T.v + ' ' + T.no,
+    htmlBody: guCarta(T.t, '<p style="font-size:38px;font-weight:bold;letter-spacing:8px;margin:18px 0;color:#8b1a1a">' + cod + '</p><p>' + (entra ? T.mis : T.pub) + ' ' + T.v + '</p><p style="color:#6a574c;font-size:14px">' + T.no + '</p>')
   });
   cache.put(k, JSON.stringify({ h: guHuella(cod + mail), n: 0 }), GU_CODIGO_SEG);
   cache.put(k + 'e', '1', 60);
@@ -259,6 +273,7 @@ function guEspera(b) {
   if (hay.length >= GU_ESPERAS || hay.filter(x => x.Mail === mail).length >= 3) return { ok: false, msj: 'Por hoy no entra ninguna más. Probá mañana.' };
   const x = v.r, hoy = new Date().toISOString();
   x.ID = Utilities.getUuid().slice(0, 8);
+  if (guIdi(b.idi) !== GU_MAILS.es) { const o = guJson(x.Datos, {}); o.i = String(b.idi); x.Datos = JSON.stringify(o); } // para mandarle el mail en su idioma
   guUbicar(x);
   if (b.foto) { try { x.Foto = guFoto(b.foto, x.ID); } catch (e) { Logger.log(e); } }
   Object.assign(x, { Estado: 'ESPERA', Mail: mail, Publica: de, Llave: '', Alta: hoy, Cambio: hoy });
@@ -276,13 +291,13 @@ function guMandarEsperas() { // se llama sola cada tanto, cuando alguien mira la
     const l = guLeer().filter(x => x.Estado === 'ESPERA'); let q = l.length ? MailApp.getRemainingDailyQuota() - 30 : 0;
     l.slice(0, 8).forEach(x => {
       if (q-- <= 0) return;
-      const llave = guLlave(), link = GU_WEB + '#confirmar=' + x.ID + '.' + llave;
+      const llave = guLlave(), T = guIdi(guJson(x.Datos, {}).i), link = GU_WEB + '#confirmar=' + x.ID + '.' + llave;
       x.Estado = 'CONFIRMAR'; x.Llave = guHuella(llave); guEscribir(x);
       try {
         MailApp.sendEmail({
-          to: x.Mail, name: 'Estudio Tango', subject: 'Confirmá tu publicación: ' + x.Nombre,
-          body: 'Hola, ' + x.Publica + ':\n\n' + x.Nombre + ' está guardada. Para que salga en Estudio Tango, entrá acá: ' + link + '\n\nSi no la cargaste vos, no hagas nada.',
-          htmlBody: guCarta('Tu publicación está guardada', '<p>Hola, ' + guEsc(x.Publica) + ':</p><p style="font-size:24px;font-weight:bold;margin:14px 0 4px">' + guEsc(x.Nombre) + '</p><p>Tocá el botón y sale en la guía.</p><p style="margin:22px 0"><a href="' + link + '" style="background:#a32020;color:#ffffff;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:bold;display:inline-block">Publicar</a></p><p style="color:#6a574c;font-size:14px">Si no la cargaste vos, no hagas nada.</p>')
+          to: x.Mail, name: 'Estudio Tango', subject: T.ca + x.Nombre,
+          body: T.h + x.Publica + ':\n\n' + T.ct + ': ' + x.Nombre + '\n\n' + T.b + ': ' + link + '\n\n' + T.cn,
+          htmlBody: guCarta(T.ct, '<p>' + T.h + guEsc(x.Publica) + ':</p><p style="font-size:24px;font-weight:bold;margin:14px 0 4px">' + guEsc(x.Nombre) + '</p><p>' + T.cb + '</p><p style="margin:22px 0"><a href="' + link + '" style="background:#a32020;color:#ffffff;text-decoration:none;padding:14px 26px;border-radius:10px;font-weight:bold;display:inline-block">' + T.b + '</a></p><p style="color:#6a574c;font-size:14px">' + T.cn + '</p>')
         });
       } catch (e) { Logger.log(e); x.Estado = 'ESPERA'; x.Llave = ''; guEscribir(x); }
     });
