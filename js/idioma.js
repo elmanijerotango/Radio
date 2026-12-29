@@ -15,7 +15,7 @@ const IDI = (function () {
 })();
 const LOC = { es: 'es', en: 'en-GB', fr: 'fr-FR', pt: 'pt-BR', it: 'it-IT' }[IDI];
 document.documentElement.lang = IDI === 'pt' ? 'pt-BR' : IDI;
-if (IDI !== 'es') document.write('<script src="js/idiomas/' + IDI + '.js?v=3"><\/script>');
+if (IDI !== 'es') document.write('<script src="js/idiomas/' + IDI + '.js?v=4"><\/script>');
 
 // Para armar frases desde el código: tr('y {n} fechas más', 3)
 function tr(t) { let i = 1; const a = arguments; return ((IDI !== 'es' && window.DIC && DIC[t]) || t).replace(/\{.\}/g, () => a[i++]); }

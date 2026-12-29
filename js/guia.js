@@ -239,7 +239,7 @@ const Guia = (function () {
     const filas = [['Horario', x.w && horario(x)], ['Días', x.w && (x.w.length === 7 ? 'Todos los días' : [1, 2, 3, 4, 5, 6, 0].filter(d => x.w.includes(d)).map(d => DIAS[d]).join(', '))], ['Comienza', x.desde && corta(x.desde) + (x.h1 ? ', ' + x.h1 : '')], ['Termina', x.desde && (x.hasta !== x.desde || x.h2) && corta(x.hasta) + (x.h2 ? ', ' + x.h2 : '')], ['Fechas', x.fs && (quedan(x).length ? (firmes(x).length ? firmes(x) : quedan(x)).map(f => corta(f[0]) + ', ' + hs(f[1], f[2])).join('\n') : 'Ya pasó')], ['No se hace', verNos(x)], ['Atención', x.at], ['Clase', x.a && 'Hay clase antes'], ['Música', x.j], ['Cena', x.k === 's' && (x.cena ? 'Incluida' : 'No incluida')], ['Nivel', x.niv], ['Envíos', x.env && 'Sí'], ['Precio', x.g], ['Lugar', x.l], ['Ciudad', donde(x) + ', ' + pais(x.p)]].filter(f => f[1]).map(f => '<dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd>').join('')
       + (wa ? '<dt>WhatsApp</dt><dd><a target="_blank" rel="noopener" href="https://wa.me/' + wa + '">' + esc(x.wa) + '</a></dd>' : '') + (ig ? '<dt>Web o redes</dt><dd>' + (web ? '<a target="_blank" rel="noopener nofollow" href="' + esc(web) + '">' + esc(ig) + '</a>' : esc(ig)) + '</dd>' : '') + '<dt>Publicado por</dt><dd>' + esc(x.de) + '</dd>';
     $('#gu-fk').textContent = UNO[x.k];
-    $('#gu-fc').innerHTML = (nota ? '<p class="tip" role="status">' + esc(nota) + '</p>' : '') + flyer(x, 1000) + '<h2>' + esc(x.n) + '</h2>' + sello(x) + (nos(x).includes(iso(hoy())) ? '<div class="sel"><span class="x">Hoy no se hace</span></div>' : '') + (x.b ? '<p class="texto">' + esc(x.b) + '</p>' : '') + '<dl>' + filas + '</dl><div class="par">' + (x.k === 'v' && web ? '<a class="bt" target="_blank" rel="noopener nofollow" href="' + esc(web) + '">Ver la transmisión</a>' : x.l && !/^consultar/i.test(x.l) ? '<button class="bt" data-mapa="' + esc(x.id) + '">Ver mapa</button>' : '') + '<button class="bt dos" data-c="' + esc(x.id) + '">Compartir</button></div><div class="mots" data-x="' + esc(x.id) + '"><button class="mal" data-h="mal">Avisar que algo está mal</button></div>';
+    $('#gu-fc').innerHTML = (nota ? '<p class="tip" role="status">' + esc(nota) + '</p>' : '') + flyer(x, 1000) + '<h2>' + esc(x.n) + '</h2>' + sello(x) + (nos(x).includes(iso(hoy())) ? '<div class="sel"><span class="x">Hoy no se hace</span></div>' : '') + (x.b ? '<p class="texto">' + esc(x.b) + '</p>' : '') + '<dl>' + filas + '</dl><div class="par">' + (x.k === 'v' && web ? '<a class="bt" target="_blank" rel="noopener nofollow" href="' + esc(web) + '">Ver la transmisión</a>' : x.l && !/^consultar/i.test(x.l) ? '<button class="bt" data-mapa="' + esc(x.id) + '">Ver mapa</button>' : '') + '<button class="bt dos" data-c="' + esc(x.id) + '">Compartir</button></div><div class="mots" data-x="' + esc(x.id) + '"><button class="bt dos" data-h="suya">¿Es tuya? Editala</button><button class="mal" data-h="mal">Avisar que algo está mal</button></div>';
     const d = $('#gu-ficha'); if (!d.open) d.showModal(); d.scrollTop = 0;
   }
   // El mapa del lugar se ve acá adentro: nadie se va de la web y la música sigue
@@ -270,7 +270,7 @@ const Guia = (function () {
     const vs = (x.vs || []).map(u => { const i = yt(u); return i ? '<button type="button" class="vid" data-yt="' + i + '" aria-label="Ver el video de ' + esc(x.n) + '"><img src="https://i.ytimg.com/vi/' + i + '/hqdefault.jpg" alt="" loading="lazy"></button>' : '<a class="bt oro" target="_blank" rel="noopener nofollow" href="' + esc(u) + '">Ver video</a>'; }).join('');
     const filas = [['Formación', x.fo], ['Dónde tocan', VIAJA[x.vi || 0]], ['Son de', ciudadIdi(x.c, x.p) + ', ' + pais(x.p)]].filter(f => f[1]).map(f => '<dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd>').join('') + (ig ? '<dt>Web o redes</dt><dd>' + (web ? '<a target="_blank" rel="noopener nofollow" href="' + esc(web) + '">' + esc(ig) + '</a>' : esc(ig)) + '</dd>' : '') + '<dt>WhatsApp</dt><dd>' + esc(x.wa) + '</dd>';
     $('#gu-fk').textContent = UNO.o;
-    $('#gu-fc').innerHTML = (nota ? '<p class="tip" role="status">' + esc(nota) + '</p>' + (quien.ses ? '<button class="bt oro" data-m="musica" data-id="' + esc(x.id) + '">Subir nuestra música</button>' : '') : '') + (x.f ? flyer(x, 1000) : '') + '<h2>' + esc(x.n) + '</h2>' + (x.b ? '<p class="texto">' + esc(x.b) + '</p>' : '') + vs + '<div id="gu-mus"' + (x.mu ? '><p class="nota">Buscando su música…</p>' : ' hidden>') + '</div><dl>' + filas + '</dl><div class="par"><a class="bt" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(tr('Hola, los vi en Estudio Tango y quiero consultar por un show.')) + '">Contratar</a><button class="bt dos" data-c="' + esc(x.id) + '">Compartir</button></div><div class="mots" data-x="' + esc(x.id) + '"><button class="mal" data-h="mal">Avisar que algo está mal</button></div>';
+    $('#gu-fc').innerHTML = (nota ? '<p class="tip" role="status">' + esc(nota) + '</p>' + (quien.ses ? '<button class="bt oro" data-m="musica" data-id="' + esc(x.id) + '">Subir nuestra música</button>' : '') : '') + (x.f ? flyer(x, 1000) : '') + '<h2>' + esc(x.n) + '</h2>' + (x.b ? '<p class="texto">' + esc(x.b) + '</p>' : '') + vs + '<div id="gu-mus"' + (x.mu ? '><p class="nota">Buscando su música…</p>' : ' hidden>') + '</div><dl>' + filas + '</dl><div class="par"><a class="bt" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(tr('Hola, los vi en Estudio Tango y quiero consultar por un show.')) + '">Contratar</a><button class="bt dos" data-c="' + esc(x.id) + '">Compartir</button></div><div class="mots" data-x="' + esc(x.id) + '"><button class="bt dos" data-h="suya">¿Es tuya? Editala</button><button class="mal" data-h="mal">Avisar que algo está mal</button></div>';
     const d = $('#gu-ficha'); d.dataset.id = x.id; if (!d.open) d.showModal(); d.scrollTop = 0;
     if (x.mu) fetch(GAS_URL + '?action=gTemas&o=' + encodeURIComponent(x.id)).then(r => r.json()).then(r => { if (d.dataset.id !== x.id) return; const m = $('#gu-mus'); m.hidden = !r.l.length; m.innerHTML = '<h3>Su música</h3>' + porDisco(r.l); }).catch(() => { const m = $('#gu-mus'); if (m && d.dataset.id === x.id) m.innerHTML = '<p class="nota">No pudimos traer su música. Probá de nuevo en un rato.</p>'; });
   }
@@ -422,10 +422,10 @@ const Guia = (function () {
   // Nunca hay clave: cada vez que publica o entra a lo suyo, un código al mail
   function pedirMail(para, nota) {
     destino = para; const f = $('[data-p=mail]'), pub = para === 'publicar';
-    f.querySelector('p').textContent = pub ? 'Ya está todo cargado. Para que salga, confirmá tu mail.' : 'Poné el mail con el que publicaste y te mandamos un código.';
+    f.querySelector('p').textContent = pub ? 'Ya está todo cargado. Para que salga, confirmá tu mail.' : suya ? 'Poné el mail de la organización y te mandamos un código para entrar.' : 'Poné el mail con el que publicaste y te mandamos un código.';
     f.querySelectorAll('.solo-pub').forEach(x => { x.hidden = !pub; }); f.de.required = pub;
     f.mail.value = f.mail.value || guardado('gu_mail') || ''; f.de.value = f.de.value || guardado('gu_de') || '';
-    paso('mail', pub ? 'Último paso' : 'Mis publicaciones'); if (nota) falta(nota);
+    paso('mail', pub ? 'Último paso' : suya ? 'Editar' : 'Mis publicaciones'); if (nota) falta(nota);
   }
   function otraVez(m) { quien = {}; pedirMail('mis', m); }
   async function mandarCodigo() {
@@ -450,7 +450,7 @@ const Guia = (function () {
     if (destino === 'mis') {
       const r = await esperando(b, 'Entrando…', () => pedir({ action: 'gEntrar', mail, cod }));
       if (!r.ok) return falta(r.msj);
-      quien = { ses: r.ses }; return mias(r);
+      quien = { ses: r.ses }; return entro(r);
     }
     const r = await esperando(b, 'Publicando…', () => pedir({ action: 'gPublicar', mail, cod, de: m.de.value.trim(), datos: listo.datos, foto: listo.foto, fotoDe: listo.fotoDe }));
     if (!r.ok) return falta(r.msj);
@@ -466,7 +466,7 @@ const Guia = (function () {
   }
 
   // ── Mis publicaciones y el panel del dueño ──
-  let mio = null;
+  let mio = null, suya = ''; // suya: la ficha desde la que tocó "¿Es tuya? Editala"
   function tarjeta(x, panel, av) {
     const h = !panel && (x.w || x.fs) && seHace(x, iso(hoy())), no = nos(x).includes(iso(hoy())), sem = !panel && (x.w || x.fs), at = ' data-id="' + esc(x.id) + '"';
     return '<div class="mio' + (av ? ' av' : '') + '"><span class="tip">' + UNO[x.k] + '</span><h3>' + esc(x.n) + '</h3><p class="nota">' + esc(panel ? x.c + '. ' + x.mail : [cuando(x), x.l || x.c].filter(Boolean).join('. ')) + '</p>' + (av ? '<p class="mot">' + MOTIVOS.filter(m => x.av.includes(m)).map(m => { const n = x.av.filter(a => a === m).length; return m + (n > 1 ? ' (' + n + ' avisos)' : ''); }).join('. ') + '</p>' : '')
@@ -492,6 +492,12 @@ const Guia = (function () {
       dibujar(); const q = c.querySelector(d.fe ? '[data-fe="' + d.fe + '"]' : d.mes ? '[data-mes="' + d.mes + '"]' : '[data-masmeses]'); if (q) q.focus({ preventScroll: true });
     };
     dibujar(); c.hidden = false; c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  // Entró desde una ficha: esa va primera, con lo que puede hacer
+  function entro(r) {
+    const id = suya, x = r.l.find(z => z.id === id); suya = ''; if (!id) return mias(r);
+    if (x) r.l = [x, ...r.l.filter(z => z !== x)];
+    mias(r, !x ? 'Esa publicación figura con otro mail.' : x.w ? 'Tocá Editar para sumar el flyer o cambiar algo. Si está todo bien, tocá Sigue en pie.' : 'Tocá Editar para sumar el flyer o cambiar algo.');
   }
   function mias(r, aviso) {
     mio = r; const c = $('[data-p=mis]'), A = r.admin ? r.todo.filter(x => x.av.length) : [];
@@ -552,9 +558,10 @@ const Guia = (function () {
     else ({
       cerrar, ubicar, salir: () => b.closest('dialog').close(),
       ampliar: () => { F.km = 'mundo'; $('#gu-km').value = 'mundo'; $('#gu-q').value = ''; pintar(); encuadre(); },
-      publicar: () => { const f = $('[data-p=datos]'); if (editando || repite || (f.k.value === 'o') !== deOrq()) { limpiar(); f.k.value = deOrq() ? 'o' : 'm'; } campos(); f.querySelector('.ppal').textContent = 'Publicar'; paso('datos', deOrq() ? 'Sumar mi orquesta' : 'Publicar en la guía'); },
+      publicar: () => { suya = ''; const f = $('[data-p=datos]'); if (editando || repite || (f.k.value === 'o') !== deOrq()) { limpiar(); f.k.value = deOrq() ? 'o' : 'm'; } campos(); f.querySelector('.ppal').textContent = 'Publicar'; paso('datos', deOrq() ? 'Sumar mi orquesta' : 'Publicar en la guía'); },
       amias: () => { if (subiendo) return falta('Todavía se está subiendo.'); if (mio && quien.ses) mias(mio); else pedir(Object.assign({ action: 'gEntrar' }, pase())).then(r => r.ok ? mias(r) : otraVez(r.msj)); },
-      mias: () => quien.ses ? pedir({ action: 'gEntrar', ses: quien.ses }).then(r => r.ok ? mias(r) : otraVez(r.msj)) : pedirMail('mis'),
+      suya: () => { const id = b.parentElement.dataset.x; $('#gu-ficha').close(); suya = id; if (!quien.ses) return pedirMail('mis'); paso('mis', 'Mis publicaciones'); $('[data-p=mis]').innerHTML = '<p>Entrando…</p>'; pedir({ action: 'gEntrar', ses: quien.ses }).then(r => r.ok ? entro(r) : otraVez(r.msj)); },
+      mias: () => (suya = '', quien.ses) ? pedir({ action: 'gEntrar', ses: quien.ses }).then(r => r.ok ? mias(r) : otraVez(r.msj)) : pedirMail('mis'),
       atras: () => paso('datos'), completar: () => { const i = $('[data-p=datos]')[$('.olvido').dataset.va]; sinOlvido(); i.focus({ preventScroll: true }); i.scrollIntoView({ block: 'center' }); }, igual: () => { sinOlvido(); $('[data-p=datos]').requestSubmit(); }, masfecha: () => { otraFecha(); $('#gu-fs').lastElementChild.querySelector('input').focus(); }, otro: () => pedirMail(destino),
       mal: () => { b.parentElement.innerHTML = '<p>¿Qué pasa?</p>' + MOTIVOS.map((m, i) => '<button class="bt dos" data-mo="' + i + '">' + m + '</button>').join(''); }
     }[d.h] || (() => {}))();
