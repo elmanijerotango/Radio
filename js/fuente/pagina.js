@@ -30,7 +30,7 @@ function conFotos() {
   // En el celular se funden las dos fotos vecinas, así el viaje no va a los saltos
   function fundir(q) {
     if (q === p && ultima) return;
-    const a = Math.min(FOTOS - 2, Math.floor(q)), va = q - a, pone = function (f, o) { const k = Math.max(foto.width / f.width, foto.height / f.height), w = f.width * k, h = f.height * k; g.globalAlpha = o; g.drawImage(f, (foto.width - w) / 2, (foto.height - h) / 2, w, h); };
+    const a = Math.min(FOTOS - 2, Math.floor(q)), u = Math.max(0, Math.min(1, (q - a - 0.32) / 0.36)), va = u * u * (3 - 2 * u), pone = function (f, o) { const k = Math.max(foto.width / f.width, foto.height / f.height), w = f.width * k, h = f.height * k; g.globalAlpha = o; g.drawImage(f, (foto.width - w) / 2, (foto.height - h) / 2, w, h); };
     if (L[a] && L[a].lista && L[a + 1] && L[a + 1].lista) { pone(L[a], 1); if (va > 0.01) pone(L[a + 1], va); p = q; ultima = L[a]; }
     else { let i = Math.round(q); for (let d = 0; d < FOTOS && !(L[i] && L[i].lista); d++) i = Math.max(0, Math.min(FOTOS - 1, Math.round(q) + (d % 2 ? -1 : 1) * Math.ceil(d / 2))); if (!L[i] || !L[i].lista) return; pone(L[i], 1); ultima = null; }
     g.globalAlpha = 1; foto.classList.add('listo');
