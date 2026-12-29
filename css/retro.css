@@ -93,3 +93,9 @@ html.pasos .panel { transform: none; transition: opacity .55s ease .12s, visibil
 }
 @media (max-width: 768px) and (max-height: 700px) { .puntos i { display: none; } .puntos { top: 190px; } }
 @media (max-width: 768px) and (max-height: 640px) { .puntos { display: none; } }
+
+/* Instagram de El Manijero */
+.ig { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 6px; color: #ffd796; font-weight: 600; text-decoration: none; white-space: nowrap; pointer-events: auto; } .ig .ti { width: 20px; height: 20px; flex: none; } .ig:hover, .ig:focus-visible { color: #fff; text-decoration: underline; }
+.maneja { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 6px; }
+.ig-tdj { display: flex; justify-content: center; margin-top: 10px; min-height: 44px; font-size: 16px; }
+@media (max-width: 768px) and (max-height: 680px) { .maneja { display: none; } }
