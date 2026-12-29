@@ -42,7 +42,7 @@ const Guia = (function () {
   const fecha = s => new Date(s + 'T00:00').toLocaleDateString(LOC, { day: 'numeric', month: 'long' });
   const km = (a, b) => { const r = Math.PI / 180, h = Math.sin((b.y - a.y) * r / 2) ** 2 + Math.cos(a.y * r) * Math.cos(b.y * r) * Math.sin((b.x - a.x) * r / 2) ** 2; return Math.round(12742 * Math.asin(Math.sqrt(h))); };
   const tiene = (campo, k) => CAMPOS[campo].includes(k);
-  const A = IDI === 'es' ? ' a ' : '–', Y = { es: ' y ', en: ' and ', fr: ' et ', pt: ' e ', it: ' e ' }[IDI];
+  const A = IDI === 'es' ? ' a ' : '–', Y = { es: ' y ', en: ' and ', fr: ' et ', pt: ' e ', it: ' e ' }[IDI], Y_TEXTO = Y;
   const horario = x => x.h1 ? x.h1 + (x.h2 ? A + x.h2 : '') : '';
   const corta = s => { const d = new Date(s + 'T00:00'); if (IDI !== 'es') return DIAS[d.getDay()] + ' ' + fecha(s); return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + d.toLocaleDateString('es', { month: 'long' }); };
   const hs = (a, b) => a ? a + (b ? A + b : '') : '';
@@ -589,7 +589,7 @@ const Guia = (function () {
         if (o) { o.cs.push(...g.cs); o.t += g.t; o.nm.push(...g.nm); } else G.push(g);
       });
       const L = G.filter(g => g.x > 0 && g.x < W && g.y > 0 && g.y < H); poner.l = L;
-      mk.innerHTML = L.map((g, i) => { const nm = g.nm.length > 2 ? g.nm.length + (lejos ? ' países' : ' ciudades') : g.nm.join(Y); return '<button class="mk" data-k="' + i + '" aria-label="' + esc(nm) + ': ' + g.t + '" style="transform:translate(' + g.x.toFixed(1) + 'px,' + g.y.toFixed(1) + 'px)"><b>' + g.t + '</b><span>' + esc(nm) + '</span></button>'; }).join('');
+      mk.innerHTML = L.map((g, i) => { const nm = g.nm.length > 2 ? g.nm.length + (lejos ? ' países' : ' ciudades') : g.nm.join(Y_TEXTO); return '<button class="mk" data-k="' + i + '" aria-label="' + esc(nm) + ': ' + g.t + '" style="transform:translate(' + g.x.toFixed(1) + 'px,' + g.y.toFixed(1) + 'px)"><b>' + g.t + '</b><span>' + esc(nm) + '</span></button>'; }).join('');
     }
     marcas = () => { if (!W) return; const D = datos.filter(x => (x.k === 'o') === deOrq()), k = modo + [...new Set(D.map(x => x.p))].sort().join(); if (k !== vivos) { vivos = k; const uno = {}; D.forEach(x => { (uno[x.p] = uno[x.p] || []).length < 6 && uno[x.p].push(x); }); P.forEach(p => { p.hay = Object.values(uno).some(l => l.some(c => en(p, c))); }); } pide(); };
     const caja = (cs, mx, justo) => { const xs = cs.map(c => X(c.x) * base()), ys = cs.map(c => Y(c.y) * base()), a = Math.min(...xs), b = Math.max(...xs), c = Math.min(...ys), d = Math.max(...ys), k = Math.max(1, Math.min(mx, justo || 1e9, .62 * W / (b - a + .01), .5 * H / (d - c + .01))); va(z.transform, d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(a + b) / 2, -(c + d) / 2)); };
