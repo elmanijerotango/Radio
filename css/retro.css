@@ -78,3 +78,17 @@ body.tapado .topbar { background: linear-gradient(#2b0d08 78%, #2b0d0800) !impor
 @media (max-width: 768px) and (max-height: 700px) { .despues .q-item:nth-child(n+2) { display: none; } .chat-fab { top: 142px; width: 44px; height: 44px; } .modos-titulo { margin: 18px 0 6px; } .panel .btn-escuchar { min-height: 48px; } .panel .card { padding-top: 10px; padding-bottom: 10px; } .panel .card-pronto { padding: 18px; } }
 .chat-f-input-row input[type="text"]::placeholder, .chat-f-usuario-wrap input::placeholder { color: #75563c; opacity: 1; }
 @media (max-width: 768px) and (max-height: 640px) { .panel[data-parada="sonido"] .titulo { display: none; } .now-year { display: none; } .chat-fab { width: 40px; height: 40px; top: 140px; } }
+
+/* Celular: un paso por deslizada. Los carteles aparecen y se van suaves, y mientras tanto no se mueven */
+html.pasos, html.pasos body { overflow: hidden; height: 100%; min-height: 0; overscroll-behavior: none; } html.pasos .paneles, html.pasos .topbar, html.pasos .chat-fab { touch-action: none; } html.pasos #app { touch-action: none; }
+html.pasos .panel { transform: none; transition: opacity .7s ease, visibility 0s; } html.pasos .panel.fuera { transition: opacity .4s ease, visibility 0s .4s; }
+.puntos { display: none; }
+@media (max-width: 768px) {
+  .puntos { position: fixed; z-index: 15; right: 24px; top: 212px; width: 24px; margin-right: 0; display: grid; justify-items: center; gap: 8px; pointer-events: none; transition: opacity .4s; }
+  .puntos i { width: 7px; height: 7px; border-radius: 50%; background: #fff3da; opacity: .55; box-shadow: 0 0 4px #1c0804; transition: transform .4s, opacity .4s; } .puntos i.va { opacity: 1; transform: scale(1.6); background: #ffc766; }
+  .puntos svg { color: #fff3da; font-size: 18px; transform: rotate(90deg); animation: bajar 1.8s ease-in-out infinite; filter: drop-shadow(0 0 3px #1c0804); transition: opacity .4s; } body[data-parada="tdj"] .puntos svg { opacity: 0; }
+  body:not([data-seccion="radio"]) .puntos { top: 156px; } body.tapado .puntos, body.charla .puntos { display: none; }
+  .evento-nombre { letter-spacing: .7px; }
+}
+@media (max-width: 768px) and (max-height: 700px) { .puntos i { display: none; } .puntos { top: 190px; } }
+@media (max-width: 768px) and (max-height: 640px) { .puntos { display: none; } }

@@ -78,7 +78,7 @@ void main() {
   #ifdef PISO
     // Reflejo real del salón, estirado como en una madera encerada
     vec2 s = vR.xy / vR.w; float d = length(cameraPosition - vP); vec3 a = vec3(0.); float k = 0.;
-    for (int i = -6; i <= 6; i++) { float f = float(i), g = exp(-f * f * .055); vec3 z = textureLod(reflejo, s + vec2(sin(f * 2.4) * .0025, f * .0095), alto).rgb; z *= min(1., 3.2 / max(z.r, .001)); a += z * vec3(1., .86, .72) * g; k += g; }
+    for (int i = -PASOS; i <= PASOS; i++) { float f = float(i) * 6. / float(PASOS), g = exp(-f * f * .055); vec3 z = textureLod(reflejo, s + vec2(sin(f * 2.4) * .0025, f * .0095), alto).rgb; z *= min(1., 3.2 / max(z.r, .001)); a += z * vec3(1., .86, .72) * g; k += g; }
     float pulido = .82 + .36 * texture2D(tex, vU * .37).r;
     o += a / k * fres(.055, c, .15) * 1.25 * pulido;
   #else
@@ -120,7 +120,7 @@ const suave = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x)
 export async function crear(caja, avance) {
   const lienzo = document.createElement('canvas');
   lienzo.setAttribute('aria-hidden', 'true');
-  const celu = innerWidth / innerHeight < 0.9;
+  const enCelu = () => window.Recorrido ? Recorrido.movil.matches : innerWidth / innerHeight < 0.9, celu = enCelu();
   const r = new T.WebGLRenderer({ canvas: lienzo, antialias: true, powerPreference: 'high-performance' });
   r.toneMapping = T.AgXToneMapping; r.toneMappingExposure = 1.5;
   const esc = new T.Scene(), cam = new T.PerspectiveCamera(50, 1, .03, 90), cam2 = new T.PerspectiveCamera();
@@ -154,7 +154,7 @@ export async function crear(caja, avance) {
     Object.assign(U, comun);
     if (lm) { d.MAPA_LUZ = 1; U.luz.value = u.larq; }
     if (m.dos) { d.VETA = 1; U.tex.value = u.veta; }
-    if (m.piso) { d.PISO = 1; d.MAPA_LUZ = 1; U.luz.value = u.lpiso; U.tex.value = u.parquet; }
+    if (m.piso) { d.PISO = 1; d.PASOS = celu ? 3 : 6; d.MAPA_LUZ = 1; U.luz.value = u.lpiso; U.tex.value = u.parquet; }
     if (m.pareja) { d.PAREJA = 1; U.tex.value = u.pc; U.texN.value = u.pn; U.texR.value = u.pr; }
     if (m.afiche) { d.AFICHE = 1; U.tex.value = u.afiches; }
     if (m.etiqueta) { d.ETIQUETA = 1; U.tex.value = u.etiqueta; }
@@ -196,10 +196,10 @@ export async function crear(caja, avance) {
     });
     esc.add(g); return g;
   }
-  const mallas = ['salon', 'mesa', 'pareja', 'dj'].map(n => gl_.loadAsync(B + n + '.glb' + V).then(paso));
+  const mallas = ['salon', 'mesa', 'pareja', 'dj'].map(n => gl_.loadAsync(B + (celu ? 'celu/' : '') + n + '.glb' + V).then(paso));
   await texturas; if (document.fonts) await document.fonts.ready.catch(() => {});
   u.etiqueta = etiqueta();
-  sumar(await mallas[1], 'mesa'); sumar(await mallas[0], 'pista'); sumar(await mallas[2], 'pista'); sumar(await mallas[3], 'dj');
+  const gMesa = sumar(await mallas[1], 'mesa'); sumar(await mallas[0], 'pista'); sumar(await mallas[2], 'pista'); const gDj = sumar(await mallas[3], 'dj');
 
   const giro = 33 * Math.PI / 180, sal = (x, y, z) => new T.Vector3(x * Math.cos(giro) - y * Math.sin(giro) - 1.2, z, -(x * Math.sin(giro) + y * Math.cos(giro) + .3));
   // Sombra suave en la tarima, debajo de los instrumentos
@@ -230,15 +230,16 @@ export async function crear(caja, avance) {
 
   let ancho = 0, altoPx = 0, calidad = 1;
   function medir() {
-    const w = caja.clientWidth, h = caja.clientHeight, d = Math.min(devicePixelRatio || 1, w < 700 ? 2 : 1.5) * calidad;
+    const w = caja.clientWidth, h = caja.clientHeight, d = Math.min(devicePixelRatio || 1, celu ? 1.6 : 1.5) * calidad;
     r.setPixelRatio(d); r.setSize(w, h, false); ancho = w; altoPx = h * d;
-    const k = Math.min(1, 640 / Math.max(w * d, h * d) * 1.2); rt.setSize(Math.round(w * d * k), Math.round(h * d * k));
+    const k = Math.min(1, (celu ? 420 : 640) / Math.max(w * d, h * d) * 1.2); rt.setSize(Math.round(w * d * k), Math.round(h * d * k));
     comun.alto.value = 2.8; halo.material.uniforms.h.value = altoPx;
     cam.aspect = w / h;
   }
   const v = new T.Vector3(), mira = new T.Vector3(), sx = { x: 0, y: 0 };
   function pose(t, vaiven, mx, my) {
-    const q = camino(t, cam.aspect);
+    const q = camino(t, cam.aspect, enCelu());
+    if (celu && enCelu()) { gMesa.visible = t < 1.85 || t > 3.45; gDj.visible = t > 2.15; }   // lo que queda atrás no se dibuja
     cam.position.set(q.p[0], q.p[2], -q.p[1]); mira.set(q.m[0], q.m[2], -q.m[1]);
     const dist = cam.position.distanceTo(mira);
     v.subVectors(mira, cam.position).cross(cam.up).normalize();
@@ -247,13 +248,14 @@ export async function crear(caja, avance) {
     cam.projectionMatrix.elements[8] = q.c[0]; cam.projectionMatrix.elements[9] = q.c[1]; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); cam.updateMatrixWorld();
   }
   const S = new T.Matrix4().makeScale(1, -1, 1), sesgo = new T.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), flip = new T.Matrix4().makeScale(1, -1, 1);
-  const seg = { a: 0 };
+  let vuelta = 0;
   function dibujar(ms) {
     const s = ms / 1000;
     giran.forEach(function (p) { p.matrix.copy(p.userData.base).multiply(new T.Matrix4().makeRotationY(-s * (p.userData.k === 1 ? 3.49 : 3.49))); p.updateMatrixWorld(true); if (p.userData.vin) p.userData.vin.uniforms.modelo3.value.setFromMatrix4(p.matrix); });
     agujas.forEach(function (p) { const k = p.userData.k; p.matrix.copy(p.userData.base).multiply(new T.Matrix4().makeRotationZ(.25 + .32 * Math.sin(s * 5.1 + k) * Math.sin(s * 2.3 + k * 2) - .25 * Math.abs(Math.sin(s * 3.7)))); p.updateMatrixWorld(true); });
     const piso = esc.userData.piso;
-    // Cámara espejada bajo el piso
+    // Cámara espejada bajo el piso. En el celular se refresca cuadro por medio
+    if (celu && vuelta++ % 2) { r.render(esc, cam); return; }
     cam2.matrixAutoUpdate = false; cam2.matrixWorld.copy(S).multiply(cam.matrixWorld).multiply(flip); cam2.matrixWorldInverse.copy(cam2.matrixWorld).invert(); cam2.matrixWorldAutoUpdate = false;
     cam2.projectionMatrix.copy(cam.projectionMatrix); cam2.projectionMatrix.elements[9] *= -1; cam2.projectionMatrixInverse.copy(cam2.projectionMatrix).invert();
     espejo.copy(sesgo).multiply(cam2.projectionMatrix).multiply(cam2.matrixWorldInverse);
@@ -261,5 +263,5 @@ export async function crear(caja, avance) {
     r.render(esc, cam);
   }
   medir();
-  return { lienzo, medir, pose, dibujar, r, esc, cam, bajarCalidad() { if (calidad > .6) { calidad *= .8; medir(); return true; } return false; } };
+  return { lienzo, medir, pose, dibujar, r, esc, cam, bajarCalidad() { if (calidad > .5) { calidad *= .8; medir(); return true; } return false; } };
 }
