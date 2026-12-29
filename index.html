@@ -11,10 +11,10 @@
   <link rel="icon" href="img/icono.png"><link rel="apple-touch-icon" href="img/icono.png"><meta name="theme-color" content="#2b0d08">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/radio.css?v=44">
+  <link rel="stylesheet" href="css/radio.css?v=45">
   <link rel="stylesheet" href="css/guia.css?v=3">
   <link rel="stylesheet" href="css/practica.css?v=5">
-  <link rel="stylesheet" href="css/retro.css?v=2">
+  <link rel="stylesheet" href="css/retro.css?v=3">
 </head>
 <body>
 
@@ -162,6 +162,7 @@
             </div>
           </div>
 
+          <div class="despues" id="despues"><h3 class="subtitulo">Después</h3></div>
           <div class="now-footer">
             <h3 class="subtitulo">Oyentes</h3>
             <div id="oyentes-txt" class="oyentes" aria-live="polite">En vivo para oyentes de todo el mundo</div>
@@ -219,6 +220,7 @@
               <svg class="ti" aria-hidden="true"><use href="#i-message-circle-2"></use></svg>
               <h2 class="titulo">Chat y pedidos</h2>
             </div>
+            <button type="button" class="chat-f-cerrar" aria-label="Cerrar el chat" onclick="charla(false)"><svg class="ti" aria-hidden="true"><use href="#i-x"></use></svg></button>
           </div>
 
           <div class="chat-f-usuario-wrap">
@@ -271,7 +273,7 @@
       <section class="panel" data-parada="tdj">
         <div class="card card-pronto">
           <h2 class="casa"><img src="img/el-manijero.png" alt="El Manijero"></h2>
-          <p>El tango DJ de la casa. ¿Das clases o una práctica? Yo te paso la música: tandas como en la milonga, siempre distintas. Con mis tangos o con los tuyos.</p>
+          <p>El tango DJ de la casa. ¿Das clases o una práctica? Yo te paso la música<span class="solo-pc">: tandas como en la milonga, siempre distintas. Con mis tangos o con los tuyos</span>.</p>
           <div class="puerta-bs"><button type="button" id="pra-abrir">Para clases y prácticas</button></div>
         </div>
       </section>
@@ -319,7 +321,7 @@
 
   </div><!-- /#app -->
 
-  <script>window.VERSION_3D = 4;</script>
+  <script>window.VERSION_3D = 5;</script>
   <script src="js/estado.js?v=30"></script>
   <script src="js/comun.js?v=38"></script>
   <script src="js/perillas.js?v=44"></script>
@@ -329,13 +331,13 @@
   <script src="js/programa.js?v=38"></script>
   <script src="js/pantalla.js?v=41"></script>
   <script src="js/copiloto.js?v=31"></script>
-  <script src="js/recorrido.js?v=43"></script>
-  <script src="js/chat.js?v=38"></script>
+  <script src="js/recorrido.js?v=44"></script>
+  <script src="js/chat.js?v=39"></script>
   <script src="js/guia.js?v=8"></script>
   <script src="js/biblioteca.js?v=2"></script>
   <script src="js/practica.js?v=6"></script>
   <script src="js/inicio.js?v=30"></script>
-  <script type="module" src="js/escenario.js?v=44"></script>
+  <script type="module" src="js/escenario.js?v=45"></script>
 
 </body>
 </html>

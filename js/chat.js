@@ -16,11 +16,25 @@ const miId = (function () {
   return id;
 })();
 
-function irAlChat() { Recorrido.ir('chat'); }
+function irAlChat() { if (Recorrido.movil.matches) charla(true); else Recorrido.ir('chat'); }
+
+// En el celular el chat se abre encima, desde la burbuja
+function charla(si) {
+  if (si === document.body.classList.contains('charla')) return;
+  document.body.classList.toggle('charla', si);
+  verChat(si);
+  if (si) { history.pushState({ charla: 1 }, ''); document.querySelector('.chat-f-cerrar').focus({ preventScroll: true }); }
+  else { if (history.state && history.state.charla) history.back(); document.getElementById('chat-fab').focus({ preventScroll: true }); }
+}
+addEventListener('popstate', () => { if (document.body.classList.contains('charla')) { document.body.classList.remove('charla'); verChat(false); } });
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.getElementById('modal-pedido').style.display === 'none') charla(false); });
+document.getElementById('chat-flotante').addEventListener('click', e => { if (e.target.id === 'chat-flotante') charla(false); });
+// Con el teclado abierto, el chat ocupa solo lo que queda a la vista
+if (window.visualViewport) visualViewport.addEventListener('resize', () => document.documentElement.style.setProperty('--vista', visualViewport.height + 'px'));
 
 // Mientras el chat está en pantalla se pregunta seguido; si no, se cuentan los mensajes nuevos en el atajo
-document.addEventListener('parada', function (e) {
-  const ahora = e.detail === 'chat';
+document.addEventListener('parada', e => { if (!document.body.classList.contains('charla')) verChat(e.detail === 'chat'); });
+function verChat(ahora) {
   if (ahora === chatALaVista) return;
   chatALaVista = ahora;
   if (!ahora) return programarConsulta();
@@ -29,7 +43,7 @@ document.addEventListener('parada', function (e) {
   actualizarBadgeChat();
   const lista = document.getElementById('chat-lista');
   lista.scrollTop = lista.scrollHeight;
-});
+}
 
 function actualizarBadgeChat() {
   const badge = document.getElementById('chat-fab-badge');
