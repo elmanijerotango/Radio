@@ -79,9 +79,10 @@ body.tapado .topbar { background: linear-gradient(#2b0d08 78%, #2b0d0800) !impor
 .chat-f-input-row input[type="text"]::placeholder, .chat-f-usuario-wrap input::placeholder { color: #75563c; opacity: 1; }
 @media (max-width: 768px) and (max-height: 640px) { .panel[data-parada="sonido"] .titulo { display: none; } .now-year { display: none; } .chat-fab { width: 40px; height: 40px; top: 140px; } }
 
-/* Celular: un paso por deslizada. Los carteles aparecen y se van suaves, y mientras tanto no se mueven */
-html.pasos, html.pasos body { overflow: hidden; height: 100%; min-height: 0; overscroll-behavior: none; } html.pasos .paneles, html.pasos .topbar, html.pasos .chat-fab { touch-action: none; } html.pasos #app { touch-action: none; }
-html.pasos .panel { transform: none; transition: opacity .7s ease, visibility 0s; } html.pasos .panel.fuera { transition: opacity .4s ease, visibility 0s .4s; }
+/* Celular: un solo travelling. El cartel de cada sección queda puesto mientras la cámara recorre */
+html.pasos { overscroll-behavior-y: none; }
+html.pasos .panel { transform: none; transition: opacity .55s ease .12s, visibility 0s; } html.pasos .panel.fuera { transition: opacity .4s ease, visibility 0s .4s; }
+.bg-overlay::after { content: ''; position: absolute; inset: 0; background: #1c0804; opacity: 0; transition: opacity .32s; } .bg-overlay.corte::after { opacity: 1; }
 .puntos { display: none; }
 @media (max-width: 768px) {
   .puntos { position: fixed; z-index: 15; right: 24px; top: 212px; width: 24px; margin-right: 0; display: grid; justify-items: center; gap: 8px; pointer-events: none; transition: opacity .4s; }

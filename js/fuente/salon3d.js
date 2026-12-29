@@ -209,7 +209,7 @@ export async function crear(caja, avance) {
   });
   // La ciudad, detrás de las ventanas
   const ciu = new T.Mesh(new T.PlaneGeometry(120, 24), new T.ShaderMaterial({ uniforms: { t: { value: u.ciudad } }, vertexShader: 'varying vec2 v; void main() { v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 v; uniform sampler2D t; void main() { vec3 c = pow(texture2D(t, vec2(v.x * 1.25, v.y)).rgb, vec3(2.2)); gl_FragColor = vec4(c, 1.);\n#include <colorspace_fragment>\n}' }));
-  ciu.position.copy(sal(4, 8.2 + 24, 8.4)); ciu.rotation.y = giro; esc.add(ciu);
+  ciu.position.copy(sal(celu ? .8 : 4, 8.2 + 24, 8.4)); ciu.rotation.y = giro; esc.add(ciu);
 
   // Halos de las lámparas y haces de los reflectores
   const P = [], C = [], K = [];
@@ -239,7 +239,7 @@ export async function crear(caja, avance) {
   const v = new T.Vector3(), mira = new T.Vector3(), sx = { x: 0, y: 0 };
   function pose(t, vaiven, mx, my) {
     const q = camino(t, cam.aspect, enCelu());
-    if (celu && enCelu()) { gMesa.visible = t < 1.85 || t > 3.45; gDj.visible = t > 2.15; }   // lo que queda atrás no se dibuja
+    if (celu && enCelu()) { gDj.visible = t < 5 && t > 1.8 || t > 6.3; gMesa.visible = t < 5.2 || t > 7.3; }   // lo que queda atrás no se dibuja
     cam.position.set(q.p[0], q.p[2], -q.p[1]); mira.set(q.m[0], q.m[2], -q.m[1]);
     const dist = cam.position.distanceTo(mira);
     v.subVectors(mira, cam.position).cross(cam.up).normalize();

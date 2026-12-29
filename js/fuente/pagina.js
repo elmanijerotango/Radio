@@ -6,12 +6,12 @@ const caja = document.querySelector('.bg-overlay'), quieto = matchMedia('(prefer
 const enCelu = () => Recorrido.movil.matches;
 const FOTOS_T = [0.0,0.08,0.227,0.414,0.614,0.797,0.937,1.006,1.097,1.252,1.443,1.642,1.82,1.951,2.023,2.173,2.412,2.713,3.05,3.399,3.733,4.027,4.254,4.39,4.515,4.649,4.783,4.917,5.052,5.186,5.32,5.454,5.575,5.662,5.75,5.837,5.925,6.013,6.103,6.192,6.282,6.372,6.462,6.551,6.641,6.731,6.821,6.91,7.0,7.09,7.179,7.269,7.359,7.449,7.538,7.628,7.718,7.808,7.897,7.987,8.091,8.197,8.303,8.409,8.515,8.621,8.727,8.833,8.939,9.025,9.083,9.142,9.2,9.258,9.317,9.375,9.433,9.492,9.536,9.577,9.619,9.661,9.702,9.744,9.786,9.827,9.869,9.911,9.952,9.994,10.075,10.162,10.25,10.338,10.425,10.513,10.6];
 function conFotos() {
-  const FOTOS = FOTOS_T.length, V = '?v=' + (window.VERSION_3D || 1), foto = document.createElement('canvas'), g = foto.getContext('2d'), L = []; let modo = '', p = -1, ultima = null;
+  let FOTOS = FOTOS_T.length; const V = '?v=' + (window.VERSION_3D || 1), foto = document.createElement('canvas'), g = foto.getContext('2d'), L = []; let modo = '', p = -1, ultima = null;
   foto.setAttribute('aria-hidden', 'true'); caja.append(foto);
   function traer(i) { if (!L[i]) { const f = L[i] = new Image(); f.onload = () => { f.lista = 1; ultima = null; }; f.src = 'img/viaje/' + modo + '-' + String(i).padStart(2, '0') + '.webp' + V; } return L[i]; }
   function medir() {
     const w = caja.clientWidth, h = caja.clientHeight, m = enCelu() ? 'celu' : 'compu'; foto.width = w; foto.height = h; ultima = null;
-    if (m === modo) return; modo = m; L.length = 0;
+    if (m === modo) return; modo = m; L.length = 0; FOTOS = m === 'celu' ? 161 : FOTOS_T.length;
     // Primero salteadas y después todas, para que el viaje ande enseguida
     let q = []; [8, 4, 2, 1].forEach(s => { for (let i = 0; i < FOTOS; i += s) if (!q.includes(i)) q.push(i); });
     (function sigue() { if (modo !== m || !q.length) return; const f = traer(q.shift()); const n = () => sigue(); if (f.lista) n(); else { f.addEventListener('load', n, { once: true }); f.addEventListener('error', n, { once: true }); } })();
@@ -20,7 +20,7 @@ function conFotos() {
     requestAnimationFrame(cuadro);
     if (document.body.classList.contains('tapado')) return;
     const c = Recorrido.camara();
-    if (modo === 'celu') return fundir(c / 4 * (FOTOS - 1));
+    if (modo === 'celu') return fundir(c / 8 * (FOTOS - 1));
     let n = 0; while (n < FOTOS - 2 && c > FOTOS_T[n + 1]) n++;
     const meta = n + Math.max(0, Math.min(1, (c - FOTOS_T[n]) / (FOTOS_T[n + 1] - FOTOS_T[n]))); p = p < 0 ? meta : p + (meta - p) * 0.16;
     let i = Math.round(p); for (let d = 0; d < FOTOS && !(L[i] && L[i].lista); d++) i = Math.max(0, Math.min(FOTOS - 1, Math.round(p) + (d % 2 ? -1 : 1) * Math.ceil(d / 2)));

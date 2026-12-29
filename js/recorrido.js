@@ -8,8 +8,9 @@ const Recorrido = (function () {
     { lugar: 3.7, t: 5.55 }, { id: 'guia', lugar: 4.3, t: 6, hasta: 6.5 }, { lugar: 6.9, t: 8 },
     { id: 'orquestas', lugar: 8, t: 9, hasta: 9 }, { lugar: 9, t: 9.5 }, { id: 'tdj', lugar: 10.4, t: 10, hasta: 11.7 }, { lugar: 11.2, t: 10.6 }
   ];
-  // En el celular cada deslizada es un paso: la cámara hace sola el viaje hasta la sección siguiente (js/fuente/camino.js, CELU: un número por paso)
-  const PASOS = ['sonido', 'sonando', 'guia', 'orquestas', 'tdj'], PASO_DE = { radio: 0, sonido: 0, sonando: 1, guia: 2, orquestas: 3, tdj: 4 };
+  // En el celular es un solo travelling (js/fuente/camino.js): la cámara sigue siempre una línea y cada cartel queda puesto todo su tramo
+  const TRAMOS = [['sonido', 0, 1.2], ['sonando', 1.2, 2.4], ['guia', 2.4, 4.85], ['orquestas', 4.85, 6.85], ['tdj', 6.85, 9]], FIN_CELU = 8;
+  const VA_A = { radio: 0, sonido: 0, sonando: 1.75, guia: 2.7, orquestas: 5.6, tdj: 7.95 };
   const SECCIONES = [
     { id: 'radio', nombre: 'Estudio Tango Radio', desde: 0, lugar: 0 },
     { id: 'guia', nombre: 'Estudio Tango Guía', desde: 3.55, lugar: 4.5 },
@@ -18,7 +19,7 @@ const Recorrido = (function () {
   ];
   const movil = matchMedia('(max-width: 768px)');
   const FIN_PC = PARADAS[PARADAS.length - 1].lugar;
-  let FIN = 1, meta = 0, va = 0, vel = 0, corre = 0, antes = 0;   // meta: paso elegido; va: por dónde anda la cámara
+  let FIN = 1, meta = 0, va = 0, vel = 0, corre = 0, antes = 0;   // meta: hasta dónde se bajó; va: por dónde anda la cámara, que lo sigue suave
   const tramo = document.getElementById('tramo'), regla = document.getElementById('regla');
   const puntos = [...document.querySelectorAll('.puntos i')];
   const paneles = [...document.querySelectorAll('.panel')].map(el => ({ el, p: null }));
@@ -26,8 +27,8 @@ const Recorrido = (function () {
   let alto = 1, seccion = '', parada = '', viaje = 0;
 
   function elegir() {
-    FIN = movil.matches ? PASOS.length - 1 : FIN_PC;
-    paneles.forEach(x => { x.p = PARADAS.find(q => q.id === x.el.dataset.parada) || null; x.k = PASOS.indexOf(x.el.dataset.parada); x.el.style.removeProperty('--corre'); if (movil.matches && x.k < 0) { x.el.classList.add('fuera'); x.el.style.opacity = 0; } });
+    FIN = movil.matches ? FIN_CELU : FIN_PC;
+    paneles.forEach(x => { x.p = PARADAS.find(q => q.id === x.el.dataset.parada) || null; x.k = TRAMOS.findIndex(q => q[0] === x.el.dataset.parada); x.el.style.removeProperty('--corre'); if (movil.matches && x.k < 0) { x.el.classList.add('fuera'); x.el.style.opacity = 0; } });
     document.documentElement.classList.toggle('pasos', movil.matches);
     // Los próximos temas se ven junto con lo que suena; el chat sale de su sector y se abre encima
     const cola = document.getElementById('queue-list'), chat = document.getElementById('chat-flotante'), pone = (el, d) => { if (el.parentElement !== d) d.append(el); };
@@ -38,8 +39,8 @@ const Recorrido = (function () {
 
   function medir() {
     alto = regla.clientHeight || innerHeight;
-    tramo.style.height = movil.matches ? '0' : Math.round(alto * FIN + innerHeight) + 'px';   // en el celular la página no se desplaza
-    if (movil.matches) { avisar(PASOS[meta]); pintar(); } else mover();
+    tramo.style.height = Math.round(alto * FIN + innerHeight) + 'px';
+    if (movil.matches) { if (!parada) va = lugar(); meta = lugar(); pintar(); arrancar(); } else mover();
   }
   const lugar = () => Math.max(0, Math.min(FIN, scrollY / alto));
 
@@ -53,7 +54,7 @@ const Recorrido = (function () {
   }
 
   function avisar(cual, y) {
-    const id = y === undefined ? (PASO_DE[cual] < 2 ? 'radio' : cual) : SECCIONES.filter(z => y >= z.desde).pop().id, s = SECCIONES.find(z => z.id === id);
+    const id = y === undefined ? (cual === 'sonido' || cual === 'sonando' ? 'radio' : cual) : SECCIONES.filter(z => y >= z.desde).pop().id, s = SECCIONES.find(z => z.id === id);
     if (s.id !== seccion) {
       seccion = s.id;
       document.body.dataset.seccion = s.id;
@@ -64,7 +65,7 @@ const Recorrido = (function () {
   }
 
   function mover() {
-    if (movil.matches) return;
+    if (movil.matches) { meta = lugar(); arrancar(); return; }
     const y = lugar(); let cual = '', mejor = 9;
     paneles.forEach(function (x) {
       if (!x.p) return;
@@ -78,34 +79,33 @@ const Recorrido = (function () {
   }
 
   // ── Celular ──
-  function paso(k) { k = Math.max(0, Math.min(PASOS.length - 1, k)); if (k === meta) return; meta = k; avisar(PASOS[meta]); arrancar(); }
-  const libre = () => movil.matches && !document.body.matches('.tapado, .charla') && document.getElementById('modal-pedido').style.display === 'none';
-  let y0 = null, x0 = 0, rueda = 0;
-  addEventListener('touchstart', function (e) { const t = e.touches[0]; y0 = libre() && e.touches.length === 1 && !e.target.closest('canvas[role=slider], input') ? t.clientY : null; x0 = t.clientX; }, { passive: true });
-  addEventListener('touchmove', function (e) {
-    if (y0 === null) return;
-    const t = e.touches[0], dy = t.clientY - y0, dx = t.clientX - x0;
-    if (Math.abs(dy) < 32 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
-    y0 = null; paso(meta + (dy < 0 ? 1 : -1));   // una deslizada, un paso
-  }, { passive: true });
-  addEventListener('wheel', function (e) { if (!libre() || Math.abs(e.deltaY) < 4) return; const ya = performance.now(), sigue = ya - rueda < 260; rueda = ya; if (!sigue) paso(meta + Math.sign(e.deltaY)); }, { passive: true });
-  addEventListener('keydown', function (e) { if (!libre() || e.target.closest('input, canvas')) return; const d = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key]; if (d) { e.preventDefault(); paso(meta + d); } });
   function arrancar() { if (!corre) { antes = 0; corre = requestAnimationFrame(viajar); } }
-  // Resorte sin rebote: arranca y frena suave, y nunca se pasa ni vuelve para atrás
+  // La cámara sigue al dedo como un carro sobre rieles: arranca y frena suave, con velocidad tope, y nunca se pasa
   function viajar(ms) {
-    const dt = antes ? Math.min(0.034, (ms - antes) / 1000) : 0.016, lejos = Math.abs(meta - va), w = quieto ? 60 : lejos < 1.3 && meta + va < 2 ? 2.1 : 1.55; antes = ms;
-    const f = vel + w * (va - meta), e = Math.exp(-w * dt), d = va - meta;
-    va = meta + (d + f * dt) * e; vel = (vel - w * f * dt) * e;
+    const dt = antes ? Math.min(0.034, (ms - antes) / 1000) : 0.016, w = quieto ? 60 : 3; antes = ms;
+    const d = va - meta, f = vel + w * d, e = Math.exp(-w * dt), tope = (quieto ? 99 : 0.62 * Math.max(1, Math.abs(d) / 1.3)) * dt;
+    const paso = Math.max(-tope, Math.min(tope, d + f * dt === 0 ? -d : (d + f * dt) * e - d));
+    if ((d + paso) * d < 0) { va = meta; vel = 0; } else { va += paso; vel = paso / dt; }   // nunca se pasa
     if (Math.abs(meta - va) < 0.0006 && Math.abs(vel) < 0.002) { va = meta; vel = 0; corre = 0; } else corre = requestAnimationFrame(viajar);
     pintar();
   }
   function pintar() {
-    puntos.forEach((x, k) => x.classList.toggle('va', k === meta));
-    paneles.forEach(function (x) { if (x.k < 0) return; const si = x.k === meta && Math.abs(va - x.k) < 0.13; x.el.classList.toggle('fuera', !si); x.el.style.opacity = si ? 1 : 0; });
+    let k = TRAMOS.findIndex(q => va < q[2]); if (k < 0) k = TRAMOS.length - 1;
+    puntos.forEach((x, n) => x.classList.toggle('va', n === k));
+    paneles.forEach(function (x) { if (x.k < 0) return; const si = x.k === k; x.el.classList.toggle('fuera', !si); x.el.style.opacity = si ? 1 : 0; });
+    avisar(TRAMOS[k][0]);
   }
 
   function ir(id) {
-    if (movil.matches) { if (PASO_DE[id] === undefined) return; paso(PASO_DE[id]); return; }
+    if (movil.matches) {
+      const a = VA_A[id], fondo = document.querySelector('.bg-overlay'); if (a === undefined) return;
+      const llegar = () => { scrollTo({ top: Math.round(a * alto), behavior: 'instant' }); meta = lugar(); };
+      if (Math.abs(a - va) < 1.4) { llegar(); arrancar(); return; }
+      // De una sección a otra lejana no se cruza todo el salón: se funde, como un corte de película
+      const mio = ++viaje; fondo.classList.add('corte');
+      setTimeout(function () { if (mio !== viaje) return; llegar(); va = meta; vel = 0; pintar(); arrancar(); setTimeout(() => fondo.classList.remove('corte'), 90); }, quieto ? 0 : 320);
+      return;
+    }
     const z = SECCIONES.find(q => q.id === id) || PARADAS.find(q => q.id === id);
     if (!z) return;
     const de = scrollY, a = z.lugar * alto, dura = quieto ? 1 : Math.min(3600, 900 + Math.abs(a - de) / alto * 330), t0 = performance.now(), mio = ++viaje;
