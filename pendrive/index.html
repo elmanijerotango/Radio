@@ -17,9 +17,9 @@ header { display: flex; align-items: center; gap: 14px; } header img { height: 6
 </head>
 <body><main>
 <header><img src="../img/manijero.png" alt=""><h1>El pen drive de El Manijero</h1></header>
-<p id="hola">Elegí la carpeta con tu música y se sube sola. Mandá la mejor calidad que tengas (FLAC o WAV): cada tema se achica en tu compu antes de subir, así va mucho más rápido. No hace falta ordenar nada.</p>
+<p id="hola">Elegí la carpeta con tu música y se sube sola. Sirven mp3, FLAC y WAV. No hace falta ordenar nada.</p>
 <section class="caja" id="caja">
-  <div id="elegir" class="caja" style="border:0;padding:0;background:none"><p id="arr">Arrastrá la carpeta acá, o</p><div class="bs"><label class="bt" id="lc">Elegir una carpeta<input type="file" id="carpeta" webkitdirectory multiple></label><label class="bt dos">Elegir archivos sueltos<input type="file" id="sueltos" multiple></label></div><p class="nota" id="lugar">Preparando…</p></div>
+  <div id="elegir" class="caja" style="border:0;padding:0;background:none"><p id="arr">Arrastrá la carpeta acá, o</p><div class="bs"><label class="bt" id="lc">Elegir una carpeta<input type="file" id="carpeta" webkitdirectory multiple></label><label class="bt dos" id="ls"><span id="ts">Elegir archivos sueltos</span><input type="file" id="sueltos" multiple></label></div><p class="nota" id="lugar">Preparando…</p></div>
   <div id="va" class="caja" style="border:0;padding:0;background:none;width:100%" hidden><p id="n" role="status"></p><div class="barra"><i></i></div><p id="det"></p><p class="nota" id="ojo">Dejá esta página abierta. Si se corta, volvé a entrar y elegí la misma carpeta: sigue por donde iba.</p><button class="bt dos" id="otra" hidden>Subir más</button><button class="bt" id="reint" hidden>Probar de nuevo las que faltan</button><div id="mal"></div></div>
 </section></main>
 <script>
@@ -103,7 +103,11 @@ async function empezar() {
 $('reint').onclick = () => { fila = mal.splice(0); $('reint').hidden = $('otra').hidden = true; empezar(); };
 $('otra').onclick = () => { $('va').hidden = true; $('elegir').hidden = false; };
 $('carpeta').onchange = $('sueltos').onchange = e => { const l = [...e.target.files].map(f => [f, f.webkitRelativePath || f.name]); e.target.value = ''; if (l.length) sumar(l); };
-if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) { $('lc').hidden = $('arr').hidden = true; }
+// En el celular: carpeta entera solo donde se puede (Chrome de Android nuevo). Si no, un botón solo y bien explicado
+if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) {
+  $('arr').hidden = true; const v = +(/Android.*Chrome\/(\d+)/.exec(navigator.userAgent) || [])[1] || 0, sola = v >= 132; $('lc').hidden = !sola; $('ts').textContent = sola ? 'Elegir temas sueltos' : 'Elegir los temas'; if (!sola) $('ls').classList.remove('dos');
+  $('hola').textContent = (sola ? 'Elegí la carpeta con tu música, o marcá varios temas juntos.' : 'Tocá el botón y marcá varios temas juntos.') + ' Sirven mp3, FLAC y WAV. Si son muchos, entrá con este mismo link desde la compu: ahí es más rápido.';
+}
 addEventListener('beforeunload', e => { if (subiendo) e.preventDefault(); });
 addEventListener('dragover', e => { e.preventDefault(); $('caja').classList.add('enc'); }); addEventListener('dragleave', e => { if (!e.relatedTarget) $('caja').classList.remove('enc'); });
 addEventListener('drop', async e => {
