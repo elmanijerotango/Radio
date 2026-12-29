@@ -81,3 +81,12 @@ body.tapado { overflow: hidden; } body.tapado .topbar { background: linear-gradi
 .gu .nt { display: grid; grid-template-columns: 1fr 112px; gap: 8px; } .gu .nt p { grid-column: 1 / -1; } .gu .nt p:empty { display: none; } .gu .nt.ya { opacity: .6; } .gu .ck input { flex: none; }
 /* primero las orquestas, después el mapa */
 .gu.orq .an { display: flex; flex-direction: column; } .gu.orq .mapa { order: 1; margin-top: 24px; flex: none; }
+
+/* Confirmada hace X días, fechas suspendidas y el aviso de precio y DJ */
+.gu .cf { color: var(--oro); } .gu .f p.cf { font-size: 14px; } .gu .cf::before { content: '✓ '; } .gu .cf.vj { color: var(--sua); font-style: italic; } .gu .cf.vj::before { content: none; }
+.gu label small { font-size: 14px; color: var(--ink); line-height: 1.35; }
+.gu .cal { display: grid; gap: 10px; border-top: 1px solid var(--lin); padding-top: 14px; } .gu .mes { display: flex; justify-content: space-between; align-items: center; min-height: 44px; } .gu .mes h4 { margin: 0; }
+.gu .fch { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 7px; } .gu .fch button { min-height: 54px; padding: 0; border: 1px solid var(--lin); border-radius: 10px; background: var(--alto); font-size: 13px; line-height: 1.2; } .gu .fch b { display: block; font-size: 18px; }
+.gu .fch [aria-pressed=true] { background: #7d1717; border-color: #ffc9b5; color: #fff; } .gu .fch [aria-pressed=true] b { text-decoration: line-through; }
+.gu .olvido { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--oro); border-radius: 12px; } .gu .olvido .bt { padding: 0 10px; }
+.gu .cal > .bt { position: sticky; bottom: 10px; box-shadow: 0 6px 20px #000a; }

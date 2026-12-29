@@ -4,7 +4,7 @@
    Quién ve todo (el panel): el mail dueño de este proyecto, o los que figuren en la propiedad guia_admin separados por coma. */
 
 const GU_HOJA = 'GUIA';
-const GU_COLS = ['ID', 'Estado', 'Tipo', 'Nombre', 'Lugar', 'Ciudad', 'Pais', 'Lat', 'Lon', 'Datos', 'Foto', 'Mail', 'Publica', 'Llave', 'Alta', 'Cambio', 'NoHoy', 'Avisos'];
+const GU_COLS = ['ID', 'Estado', 'Tipo', 'Nombre', 'Lugar', 'Ciudad', 'Pais', 'Lat', 'Lon', 'Datos', 'Foto', 'Mail', 'Publica', 'Llave', 'Alta', 'Cambio', 'NoHoy', 'Avisos', 'Confirmada']; // NoHoy: las fechas suspendidas, separadas por coma
 const GU_WEB = 'https://estudiotango.com/';
 const GU_TIPOS = { m: 'Milonga', p: 'Práctica', f: 'Festival o encuentro', s: 'Show', t: 'Teatro', c: 'Clase', r: 'Profesor', e: 'Escuela', z: 'Zapatos', i: 'Indumentaria', l: 'Libros', d: 'Sala de ensayo', v: 'Streaming', x: 'Otro', o: 'Orquesta' };
 const GU_MOTIVOS = ['Ya no existe o cambió', 'Los datos están mal', 'Es publicidad o un engaño'];
@@ -54,6 +54,7 @@ function guLeer() {
 }
 function guEscribir(x) { // con el cerrojo puesto
   const h = guHoja(), fila = x.fila || h.getLastRow() + 1;
+  if (h.getLastColumn() < GU_COLS.length) h.getRange(1, 1, 1, GU_COLS.length).setValues([GU_COLS]); // la hoja venía con menos columnas
   if (fila > h.getMaxRows()) h.insertRowsAfter(h.getMaxRows(), 200);
   h.getRange(fila, 1, 1, GU_COLS.length).setNumberFormat('@').setValues([GU_COLS.map(c => String(x[c] == null ? '' : x[c]))]);
   SpreadsheetApp.flush();
@@ -70,8 +71,18 @@ function guVer(x) {
   const d = guJson(x.Datos, {});
   const r = { id: x.ID, k: x.Tipo, n: x.Nombre, l: x.Lugar, c: x.Ciudad, p: x.Pais, y: Number(String(x.Lat).replace(',', '.')), x: Number(String(x.Lon).replace(',', '.')), de: x.Publica };
   if (x.Foto) r.f = x.Foto;
-  if (x.NoHoy) r.no = x.NoHoy;
+  const no = guNo(x); if (no.length) r.no = no;
+  if ('mpc'.indexOf(x.Tipo) >= 0 && d.w) r.cf = x.Confirmada || x.Alta;
   return Object.assign(d, r);
+}
+// Fechas en que no se hace. Las que ya pasaron no cuentan, y se van de la planilla en el próximo cambio.
+// Se deja un día de margen porque hay publicaciones de todo el mundo
+function guHoy(mas) { return Utilities.formatDate(new Date(Date.now() + (mas || 0) * 86400000), 'America/Argentina/Buenos_Aires', 'yyyy-MM-dd'); }
+function guLimpiarNo(l) { const ayer = guHoy(-1); return l.map(String).filter((d, i, a) => /^20\d\d-[01]\d-[0-3]\d$/.test(d) && d >= ayer && a.indexOf(d) === i).sort().slice(0, 370); }
+function guNo(x) { return guLimpiarNo(String(x.NoHoy || '').split(',').map(d => d.trim())); }
+function guSeHace(x, dia) { // solo se suspende un día en que se hacía
+  const d = guJson(x.Datos, {});
+  return d.w ? d.w.indexOf(new Date(dia + 'T12:00:00Z').getUTCDay()) >= 0 : d.fs ? d.fs.some(f => f[0] === dia) : false;
 }
 function guJson(s, defecto) { try { return JSON.parse(s) || defecto; } catch (e) { return defecto; } }
 function guInvalidar() { CacheService.getScriptCache().remove('gu_n'); }
@@ -227,7 +238,7 @@ function guPublicar(b) {
     const o = guFilas().filter(z => z.ID === String(b.fotoDe) && z.Mail === mail && z.Foto)[0];
     if (o) { try { const a = DriveApp.getFileById(o.Foto).makeCopy(x.ID + '.jpg'); a.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); x.Foto = a.getId(); } catch (e) { Logger.log(e); } sinFoto = !x.Foto; }
   }
-  Object.assign(x, { Estado: 'ACTIVA', Mail: mail, Publica: de, Llave: '', Alta: hoy, Cambio: hoy });
+  Object.assign(x, { Estado: 'ACTIVA', Mail: mail, Publica: de, Llave: '', Alta: hoy, Cambio: hoy, Confirmada: hoy });
   const r = guConCerrojo(() => { guEscribir(x); return { ok: true }; });
   if (!r.ok) { guBorrarFoto(x.Foto); return r; }
   const s = { ok: true, x: guVer(x), sinFoto: sinFoto };
@@ -281,7 +292,7 @@ function guConfirmar(b) {
   const r = guConCerrojo(() => {
     const x = guLeer().filter(f => f.ID === String(b.id) && f.Llave && f.Llave === guHuella(b.llave))[0];
     if (!x || (x.Estado !== 'CONFIRMAR' && x.Estado !== 'ACTIVA')) return { ok: false, msj: 'Ese botón ya no sirve: la publicación se borró.' };
-    if (x.Estado === 'CONFIRMAR') { x.Estado = 'ACTIVA'; x.Alta = x.Cambio = new Date().toISOString(); guEscribir(x); }
+    if (x.Estado === 'CONFIRMAR') { x.Estado = 'ACTIVA'; x.Alta = x.Cambio = x.Confirmada = new Date().toISOString(); guEscribir(x); }
     return { ok: true, x: guVer(x), mail: x.Mail };
   });
   if (r.ok) { r.ses = guSesion(r.mail); delete r.mail; }
@@ -327,12 +338,16 @@ function guCambiar(b) {
     const x = guFilas().filter(puede)[0]; // se vuelve a leer: pudo haber cambiado de fila
     if (!x) return { ok: false, msj: 'Esa publicación ya no está.' };
     let vieja = '';
-    if (b.que === 'editar') { if (foto) { vieja = x.Foto; x.Foto = foto; } Object.assign(x, v.r); }
+    const ahora = new Date().toISOString(), suya = x.Mail === q.mail; // lo que toca el dueño del panel en lo ajeno no la confirma
+    x.NoHoy = guNo(x).join(',');
+    if (b.que === 'editar') { if (foto) { vieja = x.Foto; x.Foto = foto; } Object.assign(x, v.r); x.NoHoy = guNo(x).filter(d => guSeHace(x, d)).join(','); if (suya) x.Confirmada = ahora; }
     else if (b.que === 'borrar') { if (x.Tipo === 'o') oqBorrarFicha(x.ID); x.Estado = 'BORRADA'; x.Llave = ''; vieja = x.Foto; x.Foto = ''; }
-    else if (b.que === 'nohoy') x.NoHoy = /^20\d\d-\d\d-\d\d$/.test(b.dia) ? b.dia : '';
+    else if (b.que === 'fechas') x.NoHoy = guLimpiarNo(Array.isArray(b.dias) ? b.dias : []).filter(d => guSeHace(x, d)).join(',');
+    else if (b.que === 'nohoy') x.NoHoy = (b.dia ? guLimpiarNo(guNo(x).concat(b.dia)) : guNo(x).filter(d => d > guHoy())).join(','); // páginas viejas que quedaron abiertas
+    else if (b.que === 'sigue' && suya) x.Confirmada = ahora;
     else if (b.que === 'bien' && q.admin) x.Avisos = '';
     else return { ok: false, msj: 'No se pudo hacer.' };
-    x.Cambio = new Date().toISOString();
+    x.Cambio = ahora;
     guEscribir(x);
     return { ok: true, vieja: vieja };
   });

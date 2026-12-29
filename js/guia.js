@@ -24,7 +24,7 @@ const Guia = (function () {
   let modo = 'guia', sale = ''; // sale: filtro de las orquestas
   const deOrq = () => modo === 'orquestas';
   let raiz = null, datos = [], ciudades = null, encuadre = () => {}, marcas = () => {}, dentro = false;
-  let quien = {}, editando = null, repite = null, listo = null, destino = '', fotoNueva = '', cuantos = {};
+  let avisado = false, quien = {}, editando = null, repite = null, listo = null, destino = '', fotoNueva = '', cuantos = {};
   const F = { grupo: 'Salir', tipo: '', dia: 0, km: 'pais' };
   let yo = guardado('gu_yo') || { n: 'Buenos Aires', p: 'AR', y: -34.613, x: -58.377 };
 
@@ -46,7 +46,16 @@ const Guia = (function () {
   const corta = s => { const d = new Date(s + 'T00:00'); return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + d.toLocaleDateString('es', { month: 'long' }); };
   const hs = (a, b) => a ? a + (b ? ' a ' + b : '') : '';
   const quedan = x => (x.fs || []).filter(f => f[0] >= iso(hoy())); // fechas puntuales que todavía no pasaron
-  const proxima = x => x.fs ? (quedan(x)[0] || x.fs[x.fs.length - 1])[0] : x.desde ? (x.desde < iso(hoy()) ? iso(hoy()) : x.desde) : '';
+  const nos = x => [].concat(x.no || []).filter(d => d >= iso(hoy())); // las fechas en que no se hace, de hoy en adelante
+  const firmes = x => quedan(x).filter(f => !nos(x).includes(f[0]));
+  const suspendida = x => !!x.fs && !!quedan(x).length && !firmes(x).length; // tenía fechas y se suspendieron todas
+  const verNos = x => { const l = nos(x); return l.slice(0, 6).map(corta).join('\n') + (l.length > 6 ? '\ny ' + (l.length - 6) + (l.length > 7 ? ' fechas más' : ' fecha más') : ''); };
+  // Hace cuánto la confirmó su organizador. Solo lo que se hace todas las semanas
+  const VIEJA = 30, dias = x => { if (!x.cf || !x.w) return -1; const d = new Date(x.cf); d.setHours(0, 0, 0, 0); return Math.max(0, Math.round((hoy() - d) / 864e5)); };
+  const vieja = x => dias(x) > VIEJA;
+  const confirmada = x => { const n = dias(x); return n < 0 ? '' : n > VIEJA ? 'Sin confirmar hace más de un mes' : 'Confirmada ' + (n ? 'hace ' + n + (n > 1 ? ' días' : ' día') : 'hoy'); };
+  const sello = x => confirmada(x) ? '<p class="cf' + (vieja(x) ? ' vj' : '') + '">' + confirmada(x) + '</p>' : '';
+  const proxima = x => x.fs ? (firmes(x)[0] || quedan(x)[0] || x.fs[x.fs.length - 1])[0] : x.desde ? (x.desde < iso(hoy()) ? iso(hoy()) : x.desde) : '';
   // dia: la fecha que se está mirando. Si es una fecha puntual, muestra la hora de ese día
   function cuando(x, dia) {
     if (x.k === 'o') return x.fo || '';
@@ -54,7 +63,7 @@ const Guia = (function () {
     if (x.desde) return x.hasta !== x.desde ? 'Del ' + fecha(x.desde) + (x.h1 ? ', ' + x.h1 + ',' : '') + ' al ' + fecha(x.hasta) + (x.h2 ? ', ' + x.h2 : '') : corta(x.desde) + (x.h1 ? ', ' + horario(x) : '');
     if (!x.fs) return x.at || '';
     const f = x.fs.filter(z => z[0] === dia); if (f.length) return f.map(z => hs(z[1], z[2])).join(' y ');
-    const l = quedan(x); if (!l.length) return 'Ya pasó';
+    const l = firmes(x).length ? firmes(x) : quedan(x); if (!l.length) return 'Ya pasó';
     return corta(l[0][0]) + ', ' + hs(l[0][1], l[0][2]) + (l.length > 1 ? (l.length === 2 ? ' y una fecha más' : ' y ' + (l.length - 1) + ' fechas más') : '');
   }
   const seHace = (x, d) => x.w ? x.w.includes(new Date(d + 'T00:00').getDay()) : x.fs ? x.fs.some(f => f[0] === d) : x.desde ? x.desde <= d && x.hasta >= d : true;
@@ -98,17 +107,17 @@ const Guia = (function () {
 <fieldset data-v="agenda" data-modo="w"><legend>Qué días</legend><div class="sem">${[1, 2, 3, 4, 5, 6, 0].map(i => '<label><input type="checkbox" name="w" value="' + i + '"><span>' + DIAS[i] + '</span></label>').join('')}</div></fieldset>
 <div class="par" data-v="festival"><label>Empieza el<input name="desde" type="date"></label><label>Termina el<input name="hasta" type="date"></label></div>
 <div class="par" data-v="horas" data-modo="w"><label><span id="gu-h1">Desde las</span><input name="h1" type="time" value="21:00"></label><label><span id="gu-h2">Hasta las</span><input name="h2" type="time"></label></div>
-<label class="ck" data-v="milonga"><input name="a" type="checkbox">Hay clase antes</label><label data-v="milonga">DJ u orquesta en vivo<input name="j" maxlength="60"></label>
+<label class="ck" data-v="milonga"><input name="a" type="checkbox">Hay clase antes</label><label data-v="milonga">DJ u orquesta en vivo<small>¿Quién pasa música? Muchos eligen por el DJ</small><input name="j" maxlength="60"></label>
 <label class="ck" data-v="show"><input name="cena" type="checkbox">Incluye cena</label>
 <label data-v="clase">Nivel<select name="niv"><option>Todos los niveles</option><option>Principiantes</option><option>Intermedios</option><option>Avanzados</option></select></label>
 <label data-v="local">Días y horarios<input name="at" maxlength="80" placeholder="Lunes a viernes de 10 a 18"></label><label class="ck" data-v="tienda"><input name="env" type="checkbox">Hace envíos</label>
-<label data-v="precio">Entrada o precio<input name="g" maxlength="40" placeholder="Monto, gratis o a la gorra"></label>
+<label data-v="precio">Entrada o precio<small>¿Cuánto sale? Es lo primero que preguntan</small><input name="g" maxlength="40" placeholder="Monto, gratis o a la gorra"></label>
 <label data-v="orquesta">Formación<input name="fo" maxlength="80" placeholder="Sexteto: dos bandoneones, violín, piano…"></label><label data-v="orquesta">Dónde tocan<select name="vi">${VIAJA.map((v, i) => '<option value="' + i + '">' + v + '</option>').join('')}</select></label>
 <label data-v="orquesta">Link de un video tocando<input name="v1" maxlength="190" placeholder="El link de YouTube"></label><label data-v="orquesta">Otro video, si quieren<input name="v2" maxlength="190"></label>
 <label data-v="lugar">Lugar y dirección<input name="l" required maxlength="90" placeholder="Club Sur, San Martín 123"></label>
 <div class="lb elige"><label for="gu-pc">Ciudad (elegila de la lista)</label><input id="gu-pc" autocomplete="off" required placeholder="Empezá a escribir"><div class="ops" hidden></div></div>
 <label>WhatsApp de contacto, lo ve todo el mundo<input name="wa" type="tel" required maxlength="24" placeholder="Con código de área" autocomplete="tel"></label><p class="nota" id="gu-wa" role="status"></p><label><span id="gu-lw">Instagram o web</span><input name="ig" maxlength="80"></label>
-<label>Descripción<textarea name="b" rows="3" maxlength="400"></textarea></label><p class="falta" role="alert"></p><button class="bt ppal"></button></form>
+<label>Descripción<textarea name="b" rows="3" maxlength="400"></textarea></label><p class="falta" role="alert"></p><div class="olvido" role="alert" hidden><p></p><div class="par"><button type="button" class="bt" data-h="completar">Completar</button><button type="button" class="bt dos" data-h="igual">Publicar igual</button></div></div><button class="bt ppal"></button></form>
 <form class="form" data-p="mail"><p></p><label>Tu mail<input name="mail" type="email" required autocomplete="email" maxlength="80"></label><label class="solo-pub">Tu nombre<input name="de" maxlength="40" autocomplete="name"></label><p class="falta" role="alert"></p><button class="bt">Mandame el código</button><button class="bt dos solo-pub" type="button" data-h="atras">Volver</button></form>
 <form class="form" data-p="codigo"><p></p><label>Código de 6 números<input name="cod" class="cod" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code"></label><p class="nota">¿No llega? Fijate en correo no deseado.</p><p class="falta" role="alert"></p><button class="bt"></button><button class="bt dos" type="button" data-h="otro">Usar otro mail o pedir otro código</button></form>
 <div class="form" data-p="mis"></div>
@@ -207,13 +216,13 @@ const Guia = (function () {
     $('#gu-ds').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => { const d = mas(i); return '<button class="dia" data-d="' + i + '" aria-pressed="' + (i === F.dia) + '">' + (i ? DIAS[d.getDay()] : 'hoy') + '<b>' + d.getDate() + '</b></button>'; }).join('') + '<button class="dia" data-d="mas" aria-pressed="' + (F.dia === MAS) + '">con fecha<b>Próximas</b></button>';
     const q = sin($('#gu-q').value.trim()), conDia = !$('#gu-ds').hidden, prox = conDia && F.dia === MAS, dia = iso(mas(prox ? 0 : F.dia === MAS ? 0 : F.dia)), T = datos.filter(x => GRUPOS[F.grupo][x.k] && (!F.tipo || x.k === F.tipo) && (!deOrq() || !sale || (sale === 'm' ? x.mu : x.vi >= +sale)) && (prox ? !!(x.fs || x.desde) : !conDia || seHace(x, dia)) && (!x.hasta || x.hasta >= iso(hoy())) && (!x.fs || quedan(x).length) && (!q || sin([x.n, x.l, x.c, pais(x.p), UNO[x.k], x.b, x.j, x.fo].join(' ')).includes(q)));
     cuantos = {}; T.forEach(x => { const k = x.c + '|' + x.p, g = cuantos[k] = cuantos[k] || { n: x.c, p: x.p, y: x.y, x: x.x, t: 0 }; g.t++; });
-    const L = T.map(x => ({ x, k: km(yo, x) })).filter(z => F.km === 'mundo' || (F.km === 'pais' ? z.x.p === yo.p : z.k <= +F.km)).sort((a, b) => (prox || !conDia ? proxima(a.x).localeCompare(proxima(b.x)) : 0) || a.k - b.k || (a.x.h1 || '').localeCompare(b.x.h1 || ''));
+    const L = T.map(x => ({ x, k: km(yo, x) })).filter(z => F.km === 'mundo' || (F.km === 'pais' ? z.x.p === yo.p : z.k <= +F.km)).sort((a, b) => vieja(a.x) - vieja(b.x) || (prox || !conDia ? proxima(a.x).localeCompare(proxima(b.x)) : 0) || a.k - b.k || (a.x.h1 || '').localeCompare(b.x.h1 || ''));
     $('#gu-t').textContent = F.tipo ? GRUPOS[F.grupo][F.tipo] : TITULO[F.grupo];
     $('#gu-n').textContent = (L.length === 1 ? '1 resultado' : L.length + ' resultados') + (F.km === 'mundo' ? ' en todo el mundo' : F.km === 'pais' ? ' en ' + pais(yo.p) : ' a menos de ' + F.km + ' km de ' + yo.n);
     if (prox) $('#gu-t').textContent = 'Próximas fechas';
     $('#gu-li').innerHTML = L.slice(0, 200).map(({ x }) => {
-      const no = !prox && conDia && x.no === dia;
-      return '<button class="f' + (no ? ' no' : '') + '" data-i="' + esc(x.id) + '">' + flyer(x, 240) + '<div><span class="tip">' + UNO[x.k] + '</span><h3>' + esc(x.n) + '</h3><p>' + esc(cuando(x, conDia && !prox ? dia : '')) + '</p><p class="nota">' + esc(donde(x)) + '</p><div class="sel">' + (no ? '<span class="x">' + (F.dia ? 'Ese día' : 'Hoy') + ' no se hace</span>' : '') + chapas(x).map(c => '<span>' + esc(c) + '</span>').join('') + '</div></div></button>';
+      const no = !prox && conDia ? nos(x).includes(dia) : suspendida(x), cual = prox || !conDia ? '' : F.dia ? 'Ese día no' : 'Hoy no';
+      return '<button class="f' + (no ? ' no' : '') + '" data-i="' + esc(x.id) + '">' + flyer(x, 240) + '<div><span class="tip">' + UNO[x.k] + '</span><h3>' + esc(x.n) + '</h3><p>' + esc(cuando(x, conDia && !prox ? dia : '')) + '</p><p class="nota">' + esc(donde(x)) + '</p>' + sello(x) + '<div class="sel">' + (no ? '<span class="x">' + (cual || 'No') + ' se hace</span>' : '') + chapas(x).map(c => '<span>' + esc(c) + '</span>').join('') + '</div></div></button>';
     }).join('') || '<div class="vacio"><p>' + (datos.some(x => (x.k === 'o') === deOrq()) ? 'Acá todavía no hay nada para lo que buscaste.' : deOrq() ? '¿Tocás en una orquesta? La tuya puede ser la primera.' : 'La guía recién arranca. Sumá la primera milonga de tu ciudad.') + '</p>' + (datos.length && F.km !== 'mundo' ? '<button class="bt dos" data-h="ampliar">Buscar en todo el mundo</button>' : '') + '</div>';
     marcas();
   }
@@ -223,10 +232,10 @@ const Guia = (function () {
     const wa = String(x.wa || '').replace(/\D/g, ''), ig = String(x.ig || '').trim();
     const web = /^https?:\/\/\S+$/i.test(ig) ? ig : /^@?[\w.]{2,30}$/.test(ig) && !/\.(com|ar|net|org|es|de|it|fr|uy|cl|br)$/i.test(ig) ? 'https://instagram.com/' + ig.replace('@', '') : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(ig) ? 'https://' + ig : '';
     if (x.k === 'o') return fichaOrq(x, nota, wa, ig, web);
-    const filas = [['Horario', x.w && horario(x)], ['Días', x.w && (x.w.length === 7 ? 'Todos los días' : [1, 2, 3, 4, 5, 6, 0].filter(d => x.w.includes(d)).map(d => DIAS[d]).join(', '))], ['Comienza', x.desde && corta(x.desde) + (x.h1 ? ', ' + x.h1 : '')], ['Termina', x.desde && (x.hasta !== x.desde || x.h2) && corta(x.hasta) + (x.h2 ? ', ' + x.h2 : '')], ['Fechas', x.fs && (quedan(x).length ? quedan(x).map(f => corta(f[0]) + ', ' + hs(f[1], f[2])).join('\n') : 'Ya pasó')], ['Atención', x.at], ['Clase', x.a && 'Hay clase antes'], ['Música', x.j], ['Cena', x.k === 's' && (x.cena ? 'Incluida' : 'No incluida')], ['Nivel', x.niv], ['Envíos', x.env && 'Sí'], ['Precio', x.g], ['Lugar', x.l], ['Ciudad', donde(x) + ', ' + pais(x.p)]].filter(f => f[1]).map(f => '<dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd>').join('')
+    const filas = [['Horario', x.w && horario(x)], ['Días', x.w && (x.w.length === 7 ? 'Todos los días' : [1, 2, 3, 4, 5, 6, 0].filter(d => x.w.includes(d)).map(d => DIAS[d]).join(', '))], ['Comienza', x.desde && corta(x.desde) + (x.h1 ? ', ' + x.h1 : '')], ['Termina', x.desde && (x.hasta !== x.desde || x.h2) && corta(x.hasta) + (x.h2 ? ', ' + x.h2 : '')], ['Fechas', x.fs && (quedan(x).length ? (firmes(x).length ? firmes(x) : quedan(x)).map(f => corta(f[0]) + ', ' + hs(f[1], f[2])).join('\n') : 'Ya pasó')], ['No se hace', verNos(x)], ['Atención', x.at], ['Clase', x.a && 'Hay clase antes'], ['Música', x.j], ['Cena', x.k === 's' && (x.cena ? 'Incluida' : 'No incluida')], ['Nivel', x.niv], ['Envíos', x.env && 'Sí'], ['Precio', x.g], ['Lugar', x.l], ['Ciudad', donde(x) + ', ' + pais(x.p)]].filter(f => f[1]).map(f => '<dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd>').join('')
       + '<dt>WhatsApp</dt><dd><a target="_blank" rel="noopener" href="https://wa.me/' + wa + '">' + esc(x.wa) + '</a></dd>' + (ig ? '<dt>Web o redes</dt><dd>' + (web ? '<a target="_blank" rel="noopener nofollow" href="' + esc(web) + '">' + esc(ig) + '</a>' : esc(ig)) + '</dd>' : '') + '<dt>Publicado por</dt><dd>' + esc(x.de) + '</dd>';
     $('#gu-fk').textContent = UNO[x.k];
-    $('#gu-fc').innerHTML = (nota ? '<p class="tip" role="status">' + esc(nota) + '</p>' : '') + flyer(x, 1000) + '<h2>' + esc(x.n) + '</h2>' + (x.no === iso(hoy()) ? '<div class="sel"><span class="x">Hoy no se hace</span></div>' : '') + (x.b ? '<p class="texto">' + esc(x.b) + '</p>' : '') + '<dl>' + filas + '</dl><div class="par">' + (x.k === 'v' && web ? '<a class="bt" target="_blank" rel="noopener nofollow" href="' + esc(web) + '">Ver la transmisión</a>' : x.l ? '<a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.l + ', ' + x.c + ', ' + pais(x.p)) + '">Ver mapa</a>' : '') + '<button class="bt dos" data-c="' + esc(x.id) + '">Compartir</button></div><div class="mots" data-x="' + esc(x.id) + '"><button class="mal" data-h="mal">Avisar que algo está mal</button></div>';
+    $('#gu-fc').innerHTML = (nota ? '<p class="tip" role="status">' + esc(nota) + '</p>' : '') + flyer(x, 1000) + '<h2>' + esc(x.n) + '</h2>' + sello(x) + (nos(x).includes(iso(hoy())) ? '<div class="sel"><span class="x">Hoy no se hace</span></div>' : '') + (x.b ? '<p class="texto">' + esc(x.b) + '</p>' : '') + '<dl>' + filas + '</dl><div class="par">' + (x.k === 'v' && web ? '<a class="bt" target="_blank" rel="noopener nofollow" href="' + esc(web) + '">Ver la transmisión</a>' : x.l ? '<a class="bt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(x.l + ', ' + x.c + ', ' + pais(x.p)) + '">Ver mapa</a>' : '') + '<button class="bt dos" data-c="' + esc(x.id) + '">Compartir</button></div><div class="mots" data-x="' + esc(x.id) + '"><button class="mal" data-h="mal">Avisar que algo está mal</button></div>';
     const d = $('#gu-ficha'); if (!d.open) d.showModal(); d.scrollTop = 0;
   }
   async function compartir(id) {
@@ -334,7 +343,7 @@ const Guia = (function () {
   }
   function verQuitar() { const l = [...$('#gu-fs').children]; l.forEach(u => { u.querySelector('[data-quita]').hidden = l.length < 2; }); }
   function verPrevia(src) { const i = $('.prev'); i.hidden = !src; if (src) i.src = src; }
-  function limpiar() { const f = $('[data-p=datos]'); f.reset(); f.ciudad = null; $('#gu-pc').setCustomValidity(''); fotoNueva = ''; editando = null; repite = null; listo = null; $('#gu-fs').textContent = ''; verPrevia(''); $('#gu-wa').textContent = ''; campos(); f.querySelector('.ppal').textContent = 'Publicar'; }
+  function limpiar() { const f = $('[data-p=datos]'); f.reset(); f.ciudad = null; $('#gu-pc').setCustomValidity(''); fotoNueva = ''; editando = null; repite = null; listo = null; avisado = false; sinOlvido(); $('#gu-fs').textContent = ''; verPrevia(''); $('#gu-wa').textContent = ''; campos(); f.querySelector('.ppal').textContent = 'Publicar'; }
   function achicar(a) {
     return new Promise((si, no) => {
       const u = URL.createObjectURL(a), i = new Image();
@@ -381,6 +390,13 @@ const Guia = (function () {
     const b = $('[data-p=datos] .ppal'); if (b.disabled) return;
     const d = await leerDatos(); if (!d) return;
     if (!editando) {
+      // Precio y DJ no son obligatorios: se avisa una sola vez
+      const f = $('[data-p=datos]'), no = [tiene('precio', d.k) && !d.g && 'g', tiene('milonga', d.k) && !d.j && 'j'].filter(Boolean);
+      if (no.length && !avisado) {
+        avisado = true; const o = $('.olvido'); o.querySelector('p').textContent = no.length > 1 ? 'Te falta el precio y quién pasa música. Es lo que más preguntan.' : no[0] === 'g' ? 'Te falta el precio. Es lo primero que preguntan.' : 'Te falta quién pasa música. Muchos eligen por el DJ.';
+        o.dataset.va = no[no.length - 1]; o.hidden = false; f.querySelector('.ppal').hidden = true; o.scrollIntoView({ block: 'center' }); return;
+      }
+      sinOlvido();
       listo = { datos: d, foto: fotoNueva, fotoDe: fotoNueva ? '' : repite || '' };
       if (!quien.ses) return pedirMail('publicar');
       const r = await esperando(b, 'Publicando…', () => pedir(Object.assign({ action: 'gPublicar', ses: quien.ses, de: guardado('gu_de') || (mio && mio.l[0] && mio.l[0].de) || 'Estudio Tango' }, listo)));
@@ -390,6 +406,7 @@ const Guia = (function () {
     if (!r.ok) return r.vencio ? otraVez(r.msj) : falta(r.msj);
     limpiar(); mias(r, 'Cambios guardados.'); traer();
   }
+  function sinOlvido() { $('.olvido').hidden = true; $('[data-p=datos] .ppal').hidden = false; }
   const pase = () => quien.ses ? { ses: quien.ses } : { id: quien.id, llave: quien.llave };
   // Nunca hay clave: cada vez que publica o entra a lo suyo, un código al mail
   function pedirMail(para, nota) {
@@ -440,9 +457,30 @@ const Guia = (function () {
   // ── Mis publicaciones y el panel del dueño ──
   let mio = null;
   function tarjeta(x, panel, av) {
-    const h = !panel && (x.w || x.fs) && seHace(x, iso(hoy())), no = x.no === iso(hoy());
+    const h = !panel && (x.w || x.fs) && seHace(x, iso(hoy())), no = nos(x).includes(iso(hoy())), sem = !panel && (x.w || x.fs), at = ' data-id="' + esc(x.id) + '"';
     return '<div class="mio' + (av ? ' av' : '') + '"><span class="tip">' + UNO[x.k] + '</span><h3>' + esc(x.n) + '</h3><p class="nota">' + esc(panel ? x.c + '. ' + x.mail : [cuando(x), x.l || x.c].filter(Boolean).join('. ')) + '</p>' + (av ? '<p class="mot">' + MOTIVOS.filter(m => x.av.includes(m)).map(m => { const n = x.av.filter(a => a === m).length; return m + (n > 1 ? ' (' + n + ' avisos)' : ''); }).join('. ') + '</p>' : '')
-      + '<div class="bs">' + (av ? '<button class="bt dos" data-m="bien" data-id="' + esc(x.id) + '">Está bien, dejarla</button>' : '') + (panel ? '' : '<button class="bt dos" data-m="editar" data-id="' + esc(x.id) + '">Editar</button><button class="bt dos" data-m="' + (x.k === 'o' ? 'musica' : 'repetir') + '" data-id="' + esc(x.id) + '">' + (x.k === 'o' ? 'Nuestra música' : 'Repetir en otra fecha o lugar') + '</button>') + (h ? '<button class="bt dos" data-m="' + (no ? 'sihoy' : 'nohoy') + '" data-id="' + esc(x.id) + '">' + (no ? 'Hoy sí se hace' : 'Hoy no se hace') + '</button>' : '') + '<button class="bt dos" data-m="borrar" data-id="' + esc(x.id) + '">Borrar</button></div></div>';
+      + (panel ? '' : sello(x) + (nos(x).length ? '<p class="mot">No se hace: ' + esc(verNos(x).replace(/\n/g, ', ').replace(', y ', ' y ')) + '</p>' : ''))
+      + '<div class="bs">' + (!panel && x.w ? '<button class="bt" data-m="sigue"' + at + '>Sigue en pie</button>' : '') + (av ? '<button class="bt dos" data-m="bien" data-id="' + esc(x.id) + '">Está bien, dejarla</button>' : '') + (panel ? '' : '<button class="bt dos" data-m="editar" data-id="' + esc(x.id) + '">Editar</button><button class="bt dos" data-m="' + (x.k === 'o' ? 'musica' : 'repetir') + '" data-id="' + esc(x.id) + '">' + (x.k === 'o' ? 'Nuestra música' : 'Repetir en otra fecha o lugar') + '</button>') + (h ? '<button class="bt dos" data-m="' + (no ? 'sihoy' : 'nohoy') + '" data-id="' + esc(x.id) + '">' + (no ? 'Hoy sí se hace' : 'Hoy no se hace') + '</button>' : '') + (sem ? '<button class="bt dos" data-m="elegir"' + at + '>Fechas que no se hace</button>' : '') + '<button class="bt dos" data-m="borrar" data-id="' + esc(x.id) + '">Borrar</button></div><div class="cal" hidden></div></div>';
+  }
+  // Elegir las fechas en que no se hace: se ven solo los días en que se hace, mes por mes
+  function calendario(b, x) {
+    const c = b.closest('.mio').querySelector('.cal'); if (!c.hidden) { c.hidden = true; return; }
+    const S = new Set(nos(x)); let meses = 3;
+    const dibujar = () => {
+      const fin = hoy(); fin.setMonth(fin.getMonth() + meses, 0); const ult = [...S].sort().pop(), M = {};
+      for (let i = 0; i < 366; i++) { const d = mas(i), f = iso(d); if (!x.fs && d > fin && !(ult >= f)) break; if (seHace(x, f)) (M[f.slice(0, 7)] = M[f.slice(0, 7)] || []).push(f); }
+      c.innerHTML = '<p>Tocá los días que no se hace. Si te arrepentís, tocalos de nuevo.</p>' + Object.entries(M).map(([m, l]) => { const n = new Date(l[0] + 'T00:00').toLocaleDateString('es', { month: 'long' }); return '<div class="mes"><h4>' + n[0].toUpperCase() + n.slice(1) + ' ' + m.slice(0, 4) + '</h4>' + (l.length > 1 ? '<button type="button" class="mal" data-mes="' + m + '">' + (l.every(f => S.has(f)) ? 'Ninguno' : 'Todo el mes') + '</button>' : '') + '</div><div class="fch">' + l.map(f => '<button type="button" data-fe="' + f + '" aria-pressed="' + S.has(f) + '" aria-label="' + corta(f) + '">' + DIAS[new Date(f + 'T00:00').getDay()] + '<b>' + +f.slice(8) + '</b></button>').join('') + '</div>'; }).join('')
+        + (!x.fs && meses < 12 ? '<button type="button" class="mal" data-masmeses>Ver más meses</button>' : '') + '<button type="button" class="bt" data-m="fechas" data-id="' + esc(x.id) + '">Guardar fechas</button>';
+      c.dataset.f = JSON.stringify([...S]);
+    };
+    c.onclick = e => {
+      const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
+      if (d.fe) { S.has(d.fe) ? S.delete(d.fe) : S.add(d.fe); }
+      else if (d.mes) { const l = [...c.querySelectorAll('[data-fe^="' + d.mes + '"]')].map(z => z.dataset.fe), todo = l.every(f => S.has(f)); l.forEach(f => todo ? S.delete(f) : S.add(f)); }
+      else if ('masmeses' in d) meses += 3; else return;
+      dibujar(); const q = c.querySelector(d.fe ? '[data-fe="' + d.fe + '"]' : d.mes ? '[data-mes="' + d.mes + '"]' : '[data-masmeses]'); if (q) q.focus({ preventScroll: true });
+    };
+    dibujar(); c.hidden = false; c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   function mias(r, aviso) {
     mio = r; const c = $('[data-p=mis]'), A = r.admin ? r.todo.filter(x => x.av.length) : [];
@@ -471,10 +509,12 @@ const Guia = (function () {
     const que = b.dataset.m, id = b.dataset.id;
     if (que === 'musica') return verMusica(id, b);
     if (que === 'editar' || que === 'repetir') return editar(mio.l.find(x => x.id === id), que === 'repetir');
+    if (que === 'elegir') return calendario(b, mio.l.find(x => x.id === id));
     if (que === 'borrar' && !b.dataset.si) { b.dataset.si = 1; b.textContent = '¿Seguro? Borrar'; b.classList.add('seguro'); return; }
-    const x = (mio.todo || mio.l).find(z => z.id === id), r = await esperando(b, 'Un segundo…', () => pedir(Object.assign({ action: 'gCambiar', que: que === 'sihoy' ? 'nohoy' : que, cual: id, dia: que === 'nohoy' ? iso(hoy()) : '' }, pase())));
+    const x = (mio.todo || mio.l).find(z => z.id === id), hy = iso(hoy()), fe = que === 'nohoy' ? nos(x).concat(hy) : que === 'sihoy' ? nos(x).filter(d => d !== hy) : que === 'fechas' ? JSON.parse(b.closest('.cal').dataset.f) : null,
+      r = await esperando(b, 'Un segundo…', () => pedir(Object.assign({ action: 'gCambiar', que: fe ? 'fechas' : que, cual: id, dias: fe || undefined }, pase())));
     if (!r.ok) return r.vencio ? otraVez(r.msj) : mias(mio, r.msj);
-    mias(r, que === 'borrar' ? x.n + ' ya no está publicada.' : que === 'nohoy' ? 'Listo, la guía avisa que hoy no se hace.' : que === 'sihoy' ? 'Listo, hoy se hace.' : x.n + ' queda publicada.'); traer();
+    mias(r, que === 'borrar' ? x.n + ' ya no está publicada.' : que === 'nohoy' ? 'Listo, la guía avisa que hoy no se hace.' : que === 'sihoy' ? 'Listo, hoy se hace.' : que === 'fechas' ? (fe.length ? 'Listo, la guía avisa que esos días no se hace.' : 'Listo, no queda ninguna fecha suspendida.') : que === 'sigue' ? x.n + ' figura como confirmada hoy.' : x.n + ' queda publicada.'); traer();
   }
   async function entrarConLlave(id, llave) {
     paso('mis', 'Mis publicaciones'); $('[data-p=mis]').innerHTML = '<p>Entrando…</p>';
@@ -504,7 +544,7 @@ const Guia = (function () {
       publicar: () => { const f = $('[data-p=datos]'); if (editando || repite || (f.k.value === 'o') !== deOrq()) { limpiar(); f.k.value = deOrq() ? 'o' : 'm'; } campos(); f.querySelector('.ppal').textContent = 'Publicar'; paso('datos', deOrq() ? 'Sumar mi orquesta' : 'Publicar en la guía'); },
       amias: () => { if (subiendo) return falta('Todavía se está subiendo.'); if (mio && quien.ses) mias(mio); else pedir(Object.assign({ action: 'gEntrar' }, pase())).then(r => r.ok ? mias(r) : otraVez(r.msj)); },
       mias: () => quien.ses ? pedir({ action: 'gEntrar', ses: quien.ses }).then(r => r.ok ? mias(r) : otraVez(r.msj)) : pedirMail('mis'),
-      atras: () => paso('datos'), masfecha: () => { otraFecha(); $('#gu-fs').lastElementChild.querySelector('input').focus(); }, otro: () => pedirMail(destino),
+      atras: () => paso('datos'), completar: () => { const i = $('[data-p=datos]')[$('.olvido').dataset.va]; sinOlvido(); i.focus({ preventScroll: true }); i.scrollIntoView({ block: 'center' }); }, igual: () => { sinOlvido(); $('[data-p=datos]').requestSubmit(); }, masfecha: () => { otraFecha(); $('#gu-fs').lastElementChild.querySelector('input').focus(); }, otro: () => pedirMail(destino),
       mal: () => { b.parentElement.innerHTML = '<p>¿Qué pasa?</p>' + MOTIVOS.map((m, i) => '<button class="bt dos" data-mo="' + i + '">' + m + '</button>').join(''); }
     }[d.h] || (() => {}))();
   }
