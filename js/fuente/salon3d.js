@@ -228,9 +228,9 @@ export async function crear(caja, avance) {
   });
   cam.layers.enable(1); cam2.layers.set(0);
 
-  let ancho = 0, altoPx = 0, calidad = 1, nitido = false;
+  let ancho = 0, altoPx = 0, calidad = 1;
   function medir() {
-    const w = caja.clientWidth, h = caja.clientHeight, dp = devicePixelRatio || 1, d = celu ? (nitido ? Math.min(dp, 2.6) : Math.max(Math.min(dp, 1.5), Math.min(dp, 2.2) * calidad)) : Math.min(dp, 1.5) * calidad;
+    const w = caja.clientWidth, h = caja.clientHeight, dp = devicePixelRatio || 1, d = Math.min(dp, celu ? 2 : 1.5) * calidad;
     r.setPixelRatio(d); r.setSize(w, h, false); ancho = w; altoPx = h * d;
     const k = Math.min(1, (celu ? 520 : 640) / Math.max(w * d, h * d) * 1.2); rt.setSize(Math.round(w * d * k), Math.round(h * d * k));
     comun.alto.value = 2.8; halo.material.uniforms.h.value = altoPx;
@@ -248,14 +248,13 @@ export async function crear(caja, avance) {
     cam.projectionMatrix.elements[8] = q.c[0]; cam.projectionMatrix.elements[9] = q.c[1]; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); cam.updateMatrixWorld();
   }
   const S = new T.Matrix4().makeScale(1, -1, 1), sesgo = new T.Matrix4().set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1), flip = new T.Matrix4().makeScale(1, -1, 1);
-  let vuelta = 0;
+
   function dibujar(ms) {
     const s = ms / 1000;
     giran.forEach(function (p) { p.matrix.copy(p.userData.base).multiply(new T.Matrix4().makeRotationY(-s * (p.userData.k === 1 ? 3.49 : 3.49))); p.updateMatrixWorld(true); if (p.userData.vin) p.userData.vin.uniforms.modelo3.value.setFromMatrix4(p.matrix); });
     agujas.forEach(function (p) { const k = p.userData.k; p.matrix.copy(p.userData.base).multiply(new T.Matrix4().makeRotationZ(.25 + .32 * Math.sin(s * 5.1 + k) * Math.sin(s * 2.3 + k * 2) - .25 * Math.abs(Math.sin(s * 3.7)))); p.updateMatrixWorld(true); });
     const piso = esc.userData.piso;
-    // Cámara espejada bajo el piso. En el celular se refresca cuadro por medio
-    if (celu && vuelta++ % 2) { r.render(esc, cam); return; }
+    // Cámara espejada bajo el piso
     cam2.matrixAutoUpdate = false; cam2.matrixWorld.copy(S).multiply(cam.matrixWorld).multiply(flip); cam2.matrixWorldInverse.copy(cam2.matrixWorld).invert(); cam2.matrixWorldAutoUpdate = false;
     cam2.projectionMatrix.copy(cam.projectionMatrix); cam2.projectionMatrix.elements[9] *= -1; cam2.projectionMatrixInverse.copy(cam2.projectionMatrix).invert();
     espejo.copy(sesgo).multiply(cam2.projectionMatrix).multiply(cam2.matrixWorldInverse);
@@ -263,5 +262,5 @@ export async function crear(caja, avance) {
     r.render(esc, cam);
   }
   medir();
-  return { lienzo, medir, pose, dibujar, r, esc, cam, enfocar(si) { if (si !== nitido) { nitido = si; vuelta = 0; medir(); } }, bajarCalidad() { if (calidad > (celu ? .7 : .5)) { calidad *= .8; medir(); return true; } return false; } };
+  return { lienzo, medir, pose, dibujar, r, esc, cam, bajarCalidad() { if (calidad > (celu ? .9 : .5)) { calidad *= .8; medir(); return true; } return false; } };
 }
