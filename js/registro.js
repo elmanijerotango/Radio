@@ -8,7 +8,7 @@
   function como() {
     const a = audioEl, q = tx && tx.sb ? Math.round(txFin(tx) - a.currentTime) : -1;
     return (document.hidden ? 'en otra app' : 'a la vista') + (a ? ' · ' + (a.paused ? 'frenada' : 'sonando') + ' · guardado ' + q + 's · listo ' + a.readyState : '')
-      + ' · ' + (sourceNode ? 'con efectos (' + (audioCtx && audioCtx.state) + ')' : 'original') + ' · red ' + (navigator.onLine ? 'sí' : 'no') + (tx && tx.seg && esCortina(tx.seg.x) ? ' · cortina' : '');
+      + ' · ' + (sourceNode ? 'con efectos (' + (audioCtx && audioCtx.state) + ')' : 'original') + ' · red ' + (navigator.onLine ? 'sí' : 'no') + ' · salón ' + (document.querySelector('.bg-overlay canvas') && document.querySelector('.bg-overlay canvas').width > 1 ? 'cargado' : 'suelto') + (performance.memory ? ' · memoria ' + Math.round(performance.memory.usedJSHeapSize / 1048576) : '') + (tx && tx.seg && esCortina(tx.seg.x) ? ' · cortina' : '');
   }
   function anotar(que, solo) { const l = lee(K) || []; l.push([Date.now(), que + (solo ? '' : ' | ' + como())]); pone(K, l.slice(-N)); }
 
@@ -26,12 +26,13 @@
     }, 400);
   }
 
-  let mirado = null, ult = Date.now(), pos = 0, quieta = 0;
+  let mirado = null, ult = Date.now(), pos = 0, quieta = 0, libre = false;
   setInterval(function () {
     const ya = Date.now();
     if (suena() && ya - ult > 25000) anotar('EL TELÉFONO LA DURMIÓ ' + Math.round((ya - ult) / 1000) + 's');
     ult = ya;
     pone(V, { t: ya, s: suena(), h: document.hidden });
+    const lib = document.hidden && suena() && !(document.querySelector('.bg-overlay canvas') && document.querySelector('.bg-overlay canvas').width > 1); if (lib && !libre) anotar('Salón suelto, queda solo la música'); libre = lib;
     if (typeof audioEl === 'undefined' || !audioEl) return;
     if (suena() && audioEl.currentTime === pos) { if (++quieta === 3) anotar('QUIETA hace 9s'); } else { if (quieta >= 3) anotar('Volvió a sonar'); quieta = 0; }
     pos = audioEl.currentTime;

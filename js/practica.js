@@ -103,7 +103,7 @@ const Practica = (function () {
   function perilla(q, v) { if (q !== 'vol' && Math.abs(v - 50) < 2.5) v = 50; per[q] = Math.round(v); anotar('pra_per', per); dibujarPer(); if (q === 'vol' && SIN_VOLUMEN && !eco) avisarUna('vol', 'En el iPhone, el volumen se maneja con los botones del teléfono.'); ecualizador(); }
   // Celular: con graves y agudos en 0 se saca el ecualizador, para que siga con la pantalla bloqueada
   function soltar() {
-    if (!EN_CELU) return; if (per.bass !== 50 || per.treble !== 50) return avisarUna('efectos', 'Con graves o agudos movidos, la música puede cortarse al bloquear el teléfono. En 0 sigue sonando.');
+    if (!EN_CELU) return; if (per.bass !== 50 || per.treble !== 50) return;
     if (!eco) return; const viejo = el, s = viejo.currentTime, iba = sonando, c = eco.c; eco = null; el = nuevoEl(); escuchas(el); if (iba && plan[i]) poner(i, s); else if (plan[i]) { el.src = bajados[plan[i].u] || plan[i].u; el.currentTime = s; nivel(base); } viejo.pause(); viejo.removeAttribute('src'); viejo.load(); c.close().catch(() => {});
   }
   function ponerPer() { // las mismas tres perillas se mudan de una pantalla a la otra

@@ -15,11 +15,9 @@ let audioEl         = null;
 const pideEfectos = () => !EN_CELU || bassValue !== 50 || trebleValue !== 50 || sonidoModo !== 'original' || sonidoLimpio;
 let avisoCelu = {};
 function avisarUna(k, txt) { if (!EN_CELU || avisoCelu[k]) return; avisoCelu[k] = 1; mostrarToast(txt); }
-const AVISO_EFECTOS = 'Con este sonido la música puede cortarse al bloquear el teléfono. Para que siga, dejá graves y agudos en 0 y el modo en Original.';
 function revisarMotor() {
   if (!EN_CELU) return;
   const pide = pideEfectos();
-  if (pide) avisarUna('efectos', AVISO_EFECTOS);
   if (estadoPanel !== 'playing' || !audioEl || pide === !!sourceNode) return;
   if (pide) { prepararReproductor(); if (tx && tx.seg) emparejar(tx.seg.x.ID); return; }
   soltarMotor();
