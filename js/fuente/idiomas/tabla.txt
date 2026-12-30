@@ -266,7 +266,6 @@ Es publicidad o un engaño ¦ It's spam or a scam ¦ C'est de la pub ou une arna
 y {n} fechas más ¦ and {n} more dates ¦ et {n} autres dates ¦ e mais {n} datas ¦ e altre {n} date
 y una fecha más ¦ and one more date ¦ et une autre date ¦ e mais uma data ¦ e un'altra data
 Sin confirmar hace más de un mes ¦ Not confirmed for over a month ¦ Pas confirmée depuis plus d'un mois ¦ Sem confirmar há mais de um mês ¦ Non confermata da più di un mese
-Sin confirmar todavía ¦ Not confirmed yet ¦ Pas encore confirmée ¦ Ainda sem confirmar ¦ Non ancora confermata
 Confirmada hoy ¦ Confirmed today ¦ Confirmée aujourd'hui ¦ Confirmada hoje ¦ Confermata oggi
 Confirmada hace 1 día ¦ Confirmed yesterday ¦ Confirmée hier ¦ Confirmada ontem ¦ Confermata ieri
 Confirmada hace {n} días ¦ Confirmed {n} days ago ¦ Confirmée il y a {n} jours ¦ Confirmada há {n} dias ¦ Confermata {n} giorni fa
@@ -600,3 +599,8 @@ Quitar este horario ¦ Remove this time ¦ Retirer cet horaire ¦ Remover este h
 Sumar otro horario ese día ¦ Add another time that day ¦ Ajouter un autre horaire ce jour-là ¦ Adicionar outro horário nesse dia ¦ Aggiungi un altro orario quel giorno
 Entran hasta 30 días por vez. ¦ Up to 30 days at a time. ¦ Jusqu'à 30 jours à la fois. ¦ Até 30 dias por vez. ¦ Fino a 30 giorni alla volta.
 Marcá en el calendario al menos un día. ¦ Mark at least one day on the calendar. ¦ Marque au moins un jour sur le calendrier. ¦ Marque pelo menos um dia no calendário. ¦ Segna almeno un giorno sul calendario.
+## Sin confirmar
+Sin confirmar por el organizador ¦ Not confirmed by the organizer ¦ Non confirmée par l'organisateur ¦ Não confirmado pelo organizador ¦ Non confermato dall'organizzatore
+Sin confirmar por el dueño ¦ Not confirmed by the owner ¦ Non confirmé par le propriétaire ¦ Não confirmado pelo dono ¦ Non confermato dal proprietario
+Sin confirmar por la orquesta ¦ Not confirmed by the orchestra ¦ Non confirmé par l'orchestre ¦ Não confirmado pela orquestra ¦ Non confermato dall'orchestra
+Sin confirmar por quien da las clases ¦ Not confirmed by the teachers ¦ Non confirmé par les professeurs ¦ Não confirmado por quem dá as aulas ¦ Non confermato da chi tiene le lezioni
