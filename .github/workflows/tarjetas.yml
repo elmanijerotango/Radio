@@ -1,0 +1,19 @@
+name: Tarjetas de los links
+on:
+  schedule: [{ cron: '7,22,37,52 * * * *' }]
+  workflow_dispatch:
+  push: { branches: [main], paths: ['herramientas/tarjetas.py', '.github/workflows/tarjetas.yml'] }
+permissions: { contents: write, pages: write }
+concurrency: { group: tarjetas }
+jobs:
+  armar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow fonttools brotli && python herramientas/tarjetas.py
+      - run: |
+          git add -A m
+          git diff --cached --quiet && exit 0
+          git config user.name "Estudio Tango" && git config user.email "elmanijerotango@users.noreply.github.com"
+          git commit -qm "Tarjetas de los links al día" && git pull -q --rebase && git push -q
+          curl -s -X POST -H "Authorization: Bearer ${{ github.token }}" https://api.github.com/repos/${{ github.repository }}/pages/builds || true

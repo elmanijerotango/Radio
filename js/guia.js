@@ -251,6 +251,7 @@ const Guia = (function () {
   function abrirFicha(id, nota, link) {
     const x = datos.find(z => z.id === id); if (!x) return;
     if (!nota) vio(id, link);
+    if (!conTarjeta[id]) fetch('/m/' + id + '/', { method: 'HEAD' }).then(r => { if (r.ok) conTarjeta[id] = 1; }).catch(() => {});
     const wa = String(x.wa || '').replace(/\D/g, ''), ig = String(x.ig || '').trim();
     const web = /^https?:\/\/\S+$/i.test(ig) ? ig : /^@?[\w.]{2,30}$/.test(ig) && !/\.(com|ar|net|org|es|de|it|fr|uy|cl|br)$/i.test(ig) ? 'https://instagram.com/' + ig.replace('@', '') : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(ig) ? 'https://' + ig : '';
     if (x.k === 'o') return fichaOrq(x, nota, wa, ig, web);
@@ -267,8 +268,10 @@ const Guia = (function () {
     $('#gu-mi').innerHTML = '<iframe title="' + esc(x.n) + '" src="https://maps.google.com/maps?q=' + encodeURIComponent(x.l + ', ' + x.c + ', ' + pais(x.p)) + '&z=16&hl=' + (document.documentElement.lang || 'es') + '&output=embed" allow="fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>';
     $('#gu-mapa').showModal();
   }
+  // Cada publicación tiene su página (m/ID/) para que WhatsApp muestre su flyer. Las arma herramientas/tarjetas.py; si es muy nueva y todavía no está, va el link de siempre
+  const conTarjeta = {};
   async function compartir(id) {
-    const x = datos.find(z => z.id === id), url = location.origin + location.pathname + (x.k === 'o' ? '#orquesta-' : '#guia-') + id;
+    const x = datos.find(z => z.id === id), url = location.origin + (conTarjeta[id] ? '/m/' + id + '/' : location.pathname + (x.k === 'o' ? '#orquesta-' : '#guia-') + id);
     try { if (navigator.share) await navigator.share({ title: x.n, text: x.n + ', ' + x.c, url }); else { await navigator.clipboard.writeText(url); mostrarToast('Link copiado.'); } } catch (e) { if (e.name !== 'AbortError') mostrarToast(url); }
   }
 
