@@ -16,6 +16,16 @@
   if (antes && antes.s && Date.now() - antes.t < 6 * 36e5) anotar('SE CERRÓ LA PÁGINA mientras sonaba, última señal ' + new Date(antes.t).toLocaleTimeString('es-AR') + (antes.h ? ' (en otra app)' : ' (a la vista)'), true);
   anotar('Abre ' + (app ? 'la app' : 'en el navegador') + ' · ' + navigator.userAgent.replace(/^Mozilla\/5\.0 /, '').slice(0, 110), true);
 
+  // Si estaba sonando y la app se volvió a cargar (tocaron un link nuestro) o el teléfono la cerró, sigue sola
+  if (app && antes && (antes.r ? Date.now() - antes.r < 20000 : antes.s && Date.now() - antes.t < 6e5)) {
+    let veces = 0;
+    const sigue = setInterval(function () {
+      if (++veces > 40 || suena()) return clearInterval(sigue);
+      if (indiceActual() < 0) return;
+      clearInterval(sigue); anotar('Sigue sola', true); escuchar();
+    }, 400);
+  }
+
   let mirado = null, ult = Date.now(), pos = 0, quieta = 0;
   setInterval(function () {
     const ya = Date.now();
@@ -33,7 +43,7 @@
   }, 3000);
   document.addEventListener('visibilitychange', function () { if (suena()) anotar(document.hidden ? 'Pasa a otra app o bloquea' : 'Vuelve'); });
   ['freeze', 'resume'].forEach(t => document.addEventListener(t, () => suena() && anotar(t === 'freeze' ? 'CONGELADA' : 'Descongelada')));
-  window.addEventListener('pagehide', () => { suena() && anotar('Sale de la página'); pone(V, { t: Date.now(), s: false }); });
+  window.addEventListener('pagehide', () => { suena() && anotar('Sale de la página'); pone(V, { t: Date.now(), s: false, r: suena() ? Date.now() : 0 }); });
 
   function ver() {
     const t = (lee(K) || []).map(([h, q]) => new Date(h).toLocaleString('es-AR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' ' + q).reverse().join('\n');
