@@ -34,6 +34,8 @@ function guiaPost(b) {
     case 'gTema': return oqGuardar(b);
     case 'gQuitarTema': return oqQuitar(b);
     case 'gSumar': return oqSumar(b);
+    case 'gInstalo': return acInstalo(b);
+    case 'gActividad': { const q = guQuien(b); return q && q.admin ? { ok: true, act: acPanel() } : { ok: false, vencio: true, msj: 'Pasó mucho tiempo. Pedí un código nuevo.' }; }
   }
   return null;
 }
@@ -332,6 +334,7 @@ function guMias(q) {
   if (q.admin) {
     r.admin = true;
     r.temas = oqNuevos();
+    try { r.act = acPanel(); } catch (e) { Logger.log(e); }
     const vis = guVistas();
     r.todo = guFilas().map(x => Object.assign(guVer(x), { mail: x.Mail, vis: vis[x.ID] || null, av: guJson(x.Avisos, []).map(a => a.m) })).reverse();
   }

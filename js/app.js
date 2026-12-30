@@ -8,7 +8,11 @@
   if (!btn) return;
   const leer = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, guardar = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} };
   const enApp = navigator.standalone === true || ['standalone', 'fullscreen', 'minimal-ui'].some(m => matchMedia('(display-mode: ' + m + ')').matches);
-  if (enApp) { guardar('app_instalada', '1'); return; }
+  function contar() { // suma uno a las descargas, una sola vez por aparato
+    if (leer('app_contada')) return; guardar('app_contada', '1');
+    fetch(GAS_URL, { method: 'POST', body: JSON.stringify({ action: 'gInstalo', cid: miId, ip: /iPhone|iPad|iPod/.test(ua) ? 1 : 0 }) }).catch(function () { guardar('app_contada', ''); });
+  }
+  if (enApp) { guardar('app_instalada', '1'); contar(); return; }
   const iphone = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1);
   const adentro = /Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly/i.test(ua); // navegador metido en otra aplicación: ahí no se puede
   // En teléfonos bajitos va adentro del cuadro de Sonido, al lado del idioma, para no tapar el chat
@@ -25,7 +29,7 @@
     e.preventDefault(); listo(e);
   });
   window.addEventListener('appinstalled', function () {
-    oferta = null; guardar('app_instalada', '1'); ver(false); cerrar(); const pide = document.querySelector('.app-pide'); if (pide) pide.remove();
+    oferta = null; guardar('app_instalada', '1'); contar(); ver(false); cerrar(); const pide = document.querySelector('.app-pide'); if (pide) pide.remove();
     mostrarToast(tr('Listo. Si no ves el ícono en la pantalla principal, está en tu lista de aplicaciones: mantenelo apretado y arrastralo.'));
   });
 

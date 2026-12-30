@@ -65,6 +65,7 @@ function rvSumarEscucha(id) {
     h[hora] = (h[hora] || 0) + 1;
     Object.keys(h).forEach(x => { if (Number(x) <= hora - 168) delete h[x]; });
     rvGuardar('rv_escuchas', h);
+    rvDia('e', 1);
   } finally { lock.releaseLock(); }
 }
 function rvEscuchas(horas) {
@@ -97,7 +98,8 @@ function rvRadio() {
     cache.put('rv_turno', '1', 6); // uno solo rearma; el resto recibe la última armada
     let prog = rvLeer('rv_prog', []);
     if (rvFin(prog) - ahora < 60000) { rvAsegurar(r ? 1 : 8000); prog = rvLeer('rv_prog', []); }
-    r = { hecho: ahora, cuerpo: JSON.stringify({ ok: true, oy: rvOyentes(), h24: rvEscuchas(24), d7: rvEscuchas(168), prog: prog, chat: rvChat(), pend: rvLeer('rv_pedidos', []).map(p => ({ t: p.t, por: p.por })) }) };
+    const oy = rvOyentes(); rvPico(oy);
+    r = { hecho: ahora, cuerpo: JSON.stringify({ ok: true, oy: oy, h24: rvEscuchas(24), d7: rvEscuchas(168), prog: prog, chat: rvChat(), pend: rvLeer('rv_pedidos', []).map(p => ({ t: p.t, por: p.por })) }) };
     cache.put('rv_resp', JSON.stringify(r), 300);
   }
   return '{"ahora":' + Date.now() + ',"cada":' + cada + ',' + r.cuerpo.slice(1);
@@ -124,9 +126,10 @@ function rvChat() {
   return h.getRange(u - n + 1, 1, n, 6).getValues().filter(f => f[0] && f[3])
     .map(f => { const m = { ts: new Date(f[0]).getTime(), u: String(f[1]), m: String(f[3]) }; if (f[5] === 'PEDIDO') m.p = 1; return m; });
 }
-function rvAnotar(usuario, texto, tipo) {
+function rvAnotar(usuario, texto, tipo, extra) {
   const h = getHojaOCrear(HOJAS.CHAT_RADIO, ['Timestamp','Usuario','Idioma','MensajeOriginal','MensajeTraducido','Tipo','PedidoDetectado','DedicadoA','Frase','Peso']);
   h.appendRow([new Date(), rvCelda(usuario), 'es', rvCelda(texto), '', tipo, '', '', '', 0]);
+  acAnotar(tipo, usuario, texto, extra);
   SpreadsheetApp.flush();
   rvInvalidar();
 }
@@ -159,7 +162,7 @@ function rvPedir(b) {
 
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(15000)) return { ok: false, msj: 'Hay muchos pedidos juntos. Probá de nuevo.' };
-  let otra = false;
+  let otra = false, dedica = '';
   try {
     const prog = rvLeer('rv_prog', []), ahora = Date.now();
     if (prog.some(x => x.ID === id && x.ini + x.D * 1000 > ahora)) return { ok: false, msj: '¡Ese ya está por sonar! Quedate escuchando.' };
@@ -177,10 +180,11 @@ function rvPedir(b) {
       const ded = rvLeer('rv_dedic', {}); // aparte de los pedidos, para no llenar el casillero
       ded[id] = (ded[id] || []).concat({ u: u, para: para || 'todos', texto: texto }).slice(-3);
       rvGuardar('rv_dedic', ded);
+      dedica = 'para ' + (para || 'todos') + (texto ? ': “' + texto + '”' : '');
     }
   } finally { lock.releaseLock(); }
   if (b.cid) cache.put(clave, '1', 600);
-  rvAnotar(u, t[1] + ' · ' + t[2], 'PEDIDO');
+  rvAnotar(u, t[1] + ' · ' + t[2], 'PEDIDO', dedica);
   return { ok: true, msj: otra ? 'También lo pidió otra persona. ¡Ya viene!' : '¡Anotado! Va a sonar en una de las próximas tandas.', chat: rvChat() };
 }
 
@@ -192,4 +196,60 @@ function rvViejoEstado(a, id) {
   if (!x) return { ok: false };
   const s = Object.assign({ ok: true, OffsetSeg: Math.max(0, Math.min(x.D, Math.floor((Date.now() - x.ini) / 1000))) }, rvViejoTema(x));
   return a === 'avanzarTema' ? { ok: true, estadoActual: s } : s;
+}
+
+// ── Actividad ── lo que hace la gente, para el panel del dueño. El chat se limpia todos los días; esto queda.
+const AC_HOJA = 'ACTIVIDAD', AC_COLS = ['Fecha', 'Tipo', 'Quien', 'Que', 'Dedicatoria'];
+function acHoja() {
+  const estaba = getHoja(AC_HOJA), h = estaba || getHojaOCrear(AC_HOJA, AC_COLS);
+  if (!estaba) { // la primera vez arranca con lo que hay en el chat de hoy
+    const c = getHoja(HOJAS.CHAT_RADIO), n = c ? c.getLastRow() - 1 : 0;
+    if (n > 0) h.getRange(2, 1, n, 5).setValues(c.getRange(2, 1, n, 6).getValues().map(f => [f[0], f[5], rvCelda(String(f[1])), rvCelda(String(f[3])), '']));
+  }
+  return h;
+}
+function acAnotar(tipo, quien, que, extra) {
+  try {
+    const nueva = !getHoja(AC_HOJA), h = acHoja();
+    if (!nueva || tipo === 'APP') h.appendRow([new Date(), tipo, rvCelda(String(quien || '')), rvCelda(String(que || '')), rvCelda(String(extra || ''))]);
+    if (h.getLastRow() > 5500) h.deleteRows(2, 1500);
+    if (tipo === 'PEDIDO' || tipo === 'CHAT') rvDia(tipo === 'PEDIDO' ? 'p' : 'c', 1);
+  } catch (e) { Logger.log(e); }
+}
+function rvHoy() { return Utilities.formatDate(new Date(), 'America/Argentina/Buenos_Aires', 'yyyy-MM-dd'); }
+// Un casillero por día, los últimos 60. e: tocaron Escuchar, p: pedidos, c: mensajes, a: app, o: más gente a la vez
+function rvDia(k, n, tope) {
+  try {
+    const d = rvLeer('rv_dias', {}), hoy = rvHoy(), x = d[hoy] = d[hoy] || {};
+    if (tope) { if ((x[k] || 0) >= n) return; x[k] = n; } else x[k] = (x[k] || 0) + n;
+    Object.keys(d).sort().slice(0, -60).forEach(z => { delete d[z]; });
+    rvGuardar('rv_dias', d);
+  } catch (e) { Logger.log(e); }
+}
+function rvPico(n) {
+  const c = CacheService.getScriptCache(), k = 'rv_pico' + rvHoy();
+  if (n > Number(c.get(k) || 0)) { c.put(k, String(n), 21600); rvDia('o', n, true); }
+}
+function acInstalo(b) { // la primera vez que se abre la app en un aparato
+  const cid = rvLimpio(b.cid, 40), c = CacheService.getScriptCache(), k = 'ac_i' + cid;
+  if (!cid || c.get(k) || !rvFreno('i', cid, 60, 30)) return { ok: true };
+  c.put(k, '1', 21600);
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return { ok: true };
+  try { acAnotar('APP', '', b.ip ? 'iPhone' : 'Android o compu'); rvDia('a', 1); SpreadsheetApp.flush(); } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+function acPanel() {
+  const dias = rvLeer('rv_dias', {}), horas = rvLeer('rv_escuchas', {}), viejas = {};
+  // Los días anteriores a este registro salen de lo guardado por hora
+  Object.keys(horas).forEach(h => { const d = Utilities.formatDate(new Date(Number(h) * 3600000), 'America/Argentina/Buenos_Aires', 'yyyy-MM-dd'); viejas[d] = (viejas[d] || 0) + horas[h]; });
+  Object.keys(viejas).forEach(d => { dias[d] = dias[d] || {}; dias[d].e = Math.max(dias[d].e || 0, viejas[d]); });
+  const h = acHoja(), n = h.getLastRow() - 1, desde = Math.max(0, n - 1500), filas = n > 0 ? h.getRange(2 + desde, 1, n - desde, 5).getValues() : [];
+  const cuenta = {}, mes = Date.now() - 30 * 86400000;
+  filas.forEach(f => { if (f[1] === 'PEDIDO' && new Date(f[0]).getTime() > mes) cuenta[f[3]] = (cuenta[f[3]] || 0) + 1; });
+  return {
+    oy: rvOyentes(), h24: rvEscuchas(24), d7: rvEscuchas(168), dias: dias, espera: rvLeer('rv_pedidos', []).length,
+    top: Object.keys(cuenta).sort((a, b) => cuenta[b] - cuenta[a]).slice(0, 5).map(k => [k, cuenta[k]]),
+    l: filas.slice(-120).reverse().map(f => ({ ts: new Date(f[0]).getTime(), k: String(f[1]), u: String(f[2]), m: String(f[3]), x: String(f[4]) }))
+  };
 }

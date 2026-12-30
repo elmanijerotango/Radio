@@ -510,14 +510,38 @@ const Guia = (function () {
     if (x) r.l = [x, ...r.l.filter(z => z !== x)];
     mias(r, !x ? 'Esa publicación figura con otro mail.' : x.w ? 'Tocá Editar para sumar el flyer o cambiar algo. Si está todo bien, tocá Sigue en pie.' : 'Tocá Editar para sumar el flyer o cambiar algo.');
   }
+  // Actividad de la radio, arriba de todo en el panel del dueño. Se actualiza sola cada 30 segundos mientras está a la vista
+  let actQue = '', actReloj = 0, actCuantos = 25;
+  function actividad(a) {
+    const c = $('#gu-act'); if (!c) return;
+    const hoy = new Date(Date.now() - 108e5).toISOString().slice(0, 10), D = a.dias, h = D[hoy] || {}, num = (n, t) => '<div><b>' + (n || 0) + '</b><span>' + t + '</span></div>', un = (n, x, y) => n + ' ' + (n === 1 ? x : y);
+    const L = []; for (let i = 13; i >= 0; i--) { const d = new Date(Date.parse(hoy) - i * 864e5).toISOString().slice(0, 10); L.push([d, (D[d] || {}).e || 0, (D[d] || {}).o || 0]); } const max = Math.max(1, ...L.map(x => x[1]));
+    const l = a.l.filter(x => !actQue || x.k === actQue), hora = t => { const d = new Date(t), z = { timeZone: 'America/Argentina/Buenos_Aires' }, dia = d.toLocaleDateString('en-CA', z); return (dia === hoy ? '' : dia.slice(8) + '/' + dia.slice(5, 7) + ' ') + d.toLocaleTimeString('es-AR', { ...z, hour: '2-digit', minute: '2-digit', hour12: false }); };
+    const fila = x => '<li><time>' + hora(x.ts) + '</time><p>' + (x.k === 'PEDIDO' ? '<b>' + esc(x.u) + '</b> pidió <b>' + esc(x.m) + '</b>' + (x.x ? ', ' + esc(x.x) : '') : x.k === 'APP' ? 'Alguien se bajó la app (' + esc(x.m) + ')' : '<b>' + esc(x.u) + '</b> en el chat: ' + esc(x.m)) + '</p></li>';
+    c.innerHTML = '<h3>Actividad de la radio</h3><div class="act-n">' + num(a.oy, 'escuchando ahora') + num(a.h24, 'escuchas en 24 hs') + num(a.d7, 'escuchas en 7 días') + num(h.p, 'pedidos hoy') + num(h.c, 'mensajes hoy') + num(h.a, 'bajaron la app hoy') + '</div>'
+      + '<div class="act-b" role="img" aria-label="Escuchas por día, últimas dos semanas">' + L.map(x => '<div title="' + x[0] + ': ' + un(x[1], 'escucha', 'escuchas') + (x[2] ? ', hasta ' + x[2] + ' a la vez' : '') + '"><em>' + (x[1] || '') + '</em><i style="height:' + Math.round(x[1] / max * 60) + 'px"></i><span>' + Number(x[0].slice(8)) + '</span></div>').join('') + '</div>'
+      + '<p class="nota">Cuántas veces tocaron Escuchar cada día.' + (h.o ? ' Hoy llegaron a ser ' + h.o + ' a la vez.' : '') + (a.espera ? ' En espera para sonar: ' + un(a.espera, 'pedido', 'pedidos') + '.' : '') + '</p>'
+      + (a.top.length ? '<h4>Lo más pedido del mes</h4><ol class="act-t">' + a.top.map(x => '<li>' + esc(x[0]) + ' <span>' + un(x[1], 'vez', 'veces') + '</span></li>').join('') + '</ol>' : '')
+      + '<h4>Lo último</h4><div class="act-f">' + [['', 'Todo'], ['PEDIDO', 'Pedidos'], ['CHAT', 'Chat'], ['APP', 'App']].map(x => '<button type="button" data-ac="' + x[0] + '" aria-pressed="' + (x[0] === actQue) + '">' + x[1] + '</button>').join('') + '</div>'
+      + (l.length ? '<ul class="act-l">' + l.slice(0, actCuantos).map(fila).join('') + '</ul>' + (l.length > actCuantos ? '<button type="button" class="bt dos" data-ac="mas">Ver más</button>' : '') : '<p class="nota">Todavía no hay nada.</p>');
+    c.setAttribute('data-no', '');
+    c.onclick = function (e) { const b = e.target.closest('[data-ac]'); if (!b) return; if (b.dataset.ac === 'mas') actCuantos += 40; else { actQue = b.dataset.ac; actCuantos = 25; } actividad(a); };
+    clearInterval(actReloj);
+    actReloj = setInterval(async function () {
+      if (!c.isConnected) return clearInterval(actReloj);
+      if (document.hidden || !c.offsetWidth || !quien.ses) return;
+      try { const r = await pedir({ action: 'gActividad', ses: quien.ses }); if (r.ok && c.isConnected) actividad(r.act); else if (!r.ok) clearInterval(actReloj); } catch (e) {}
+    }, 30000);
+  }
   function mias(r, aviso) {
     if (r.admin) try { localStorage.setItem('gu_dueno', '1'); } catch (e) {}
     mio = r; const c = $('[data-p=mis]'), A = r.admin ? r.todo.filter(x => x.av.length) : [];
     c.innerHTML = '<p class="nota">' + esc(r.mail) + '</p>' + (aviso ? '<p class="tip" role="status">' + esc(aviso) + '</p>' : '')
-      + (r.admin ? nuevas(r.temas) : '') + (r.admin ? '<h3>' + (A.length ? 'Para revisar' : 'No hay avisos para revisar') + '</h3>' + A.map(x => tarjeta(x, 1, 1)).join('') : '')
+      + (r.act ? '<div id="gu-act"></div>' : '') + (r.admin ? nuevas(r.temas) : '') + (r.admin ? '<h3>' + (A.length ? 'Para revisar' : 'No hay avisos para revisar') + '</h3>' + A.map(x => tarjeta(x, 1, 1)).join('') : '')
       + (r.l.length ? (r.admin ? '<h3>Las tuyas</h3>' : '') + r.l.map(x => tarjeta(x)).join('') : r.admin ? '' : '<p>Con este mail no hay nada publicado.</p>')
       + (r.admin ? '<h3>Todo lo publicado</h3><p class="nota">' + [r.todo.filter(x => x.vis && x.vis.l).length + ' abiertas por su link', r.todo.filter(x => x.vis && x.vis.e).length + ' con el organizador adentro', r.todo.filter(x => !x.sc).length + ' confirmadas'].join(', ') + '. Esto lo ves solo vos.</p><label>Buscar<input type="search" id="gu-tq" placeholder="Nombre, ciudad o mail" autocomplete="off"></label><p class="nota" id="gu-tn"></p><div class="ls" id="gu-tl"></div>' : '');
     if (r.admin) { const mov = x => !x.vis ? '' : [x.vis.u, x.vis.e].sort().pop() || '', p = () => { const q = sin($('#gu-tq').value.trim()), L = r.todo.slice().sort((a, b) => mov(b).localeCompare(mov(a))).filter(x => !q || sin([x.n, x.c, pais(x.p), UNO[x.k], x.mail].join(' ')).includes(q)); $('#gu-tn').textContent = (L.length === 1 ? '1 publicación' : L.length + ' publicaciones') + ', lo que se movió último primero'; $('#gu-tl').innerHTML = L.slice(0, 100).map(x => tarjeta(x, 1)).join(''); }; $('#gu-tq').addEventListener('input', p); p(); }
+    if (r.act) actividad(r.act);
     paso('mis', r.admin ? 'Tu panel' : 'Mis publicaciones');
   }
   function editar(x, copia) {
