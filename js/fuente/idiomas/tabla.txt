@@ -577,3 +577,5 @@ Elegí “Instalar aplicación” o “Agregar a la pantalla principal”. ¦ Ch
 Confirmá. Listo, queda con tus aplicaciones. ¦ Confirm. That's it, it's now with your apps. ¦ Confirmez. C'est fait, elle est avec vos applis. ¦ Confirme. Pronto, fica junto dos seus apps. ¦ Conferma. Fatto, è insieme alle tue app.
 Ya la tengo, no mostrar más ¦ I already have it, don't show again ¦ Je l'ai déjà, ne plus afficher ¦ Já tenho, não mostrar mais ¦ Ce l'ho già, non mostrare più
 Entendido ¦ Got it ¦ Compris ¦ Entendi ¦ Ho capito
+Preparando la descarga… ¦ Getting it ready… ¦ Préparation… ¦ Preparando o download… ¦ Preparazione…
+Tocá Escuchar: en unos segundos ya la podés descargar. ¦ Tap Listen: in a few seconds you can get the app. ¦ Touchez Écouter : dans quelques secondes, vous pourrez la télécharger. ¦ Toque em Ouvir: em alguns segundos você já pode baixar. ¦ Tocca Ascolta: tra pochi secondi potrai scaricarla.

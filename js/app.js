@@ -1,6 +1,8 @@
 /* El Manijero · descargar la app (la web instalada en el teléfono o la computadora; sin tiendas y siempre al día).
-   El botón aparece solo si se puede instalar y todavía no está. En Android y la compu instala con un toque;
-   en iPhone, Apple obliga a hacerlo a mano: se muestran los pasos. */
+   Android y compu: el botón aparece recién cuando el navegador ya deja instalar (Chrome pide un toque y unos 30 segundos
+   en la página), así un toque descarga de verdad. Instalada, se va solo.
+   iPhone: Apple no permite instalar con un botón; ahí se muestran los pasos.
+   Dentro de Instagram y parecidos no se puede instalar: en Android el botón abre Chrome. */
 (function () {
   const btn = document.getElementById('btn-app'), ua = navigator.userAgent;
   if (!btn) return;
@@ -12,26 +14,35 @@
   // En teléfonos bajitos va adentro del cuadro de Sonido, al lado del idioma, para no tapar el chat
   const casa = btn.parentNode, bajito = matchMedia('(max-width: 768px) and (max-height: 680px)'), lugar = () => (bajito.matches ? document.querySelector('.card-audio .titulo-fila') : casa).appendChild(btn);
   lugar(); if (bajito.addEventListener) bajito.addEventListener('change', lugar);
+  const deUnToque = 'onbeforeinstallprompt' in window && !adentro, android = /Android/.test(ua), rotulo = btn.querySelector('span');
+  if (deUnToque && navigator.serviceWorker) navigator.serviceWorker.register('/sw.js').catch(function () {});
   let oferta = null;
   const ver = si => { btn.hidden = !si || !!leer('app_ya'); };
 
+  function listo(e) { oferta = e; guardar('app_instalada', ''); rotulo.textContent = 'Descargar la app'; btn.disabled = false; ver(true); }
+  if (window.ofertaApp) listo(window.ofertaApp); // llegó antes que este archivo (ver el encabezado de index.html)
   window.addEventListener('beforeinstallprompt', function (e) { // el navegador avisa que se puede y que no está instalada
-    e.preventDefault(); oferta = e; guardar('app_instalada', ''); ver(true);
+    e.preventDefault(); listo(e);
   });
   window.addEventListener('appinstalled', function () {
     oferta = null; guardar('app_instalada', '1'); ver(false); cerrar();
     mostrarToast(tr('Listo: El Manijero ya está en tu pantalla de inicio.'));
   });
 
-  if (EN_CELU && !leer('app_instalada')) {
-    const mirar = navigator.getInstalledRelatedApps ? navigator.getInstalledRelatedApps().catch(() => []) : Promise.resolve([]);
-    mirar.then(l => { if (l.length && !oferta) guardar('app_instalada', '1'); else ver(true); });
-  }
+  if (deUnToque) {
+    // Viene de Instagram a descargarla: que sepa que ya sale
+    if (/[?&]bajar\b/.test(location.search) && !oferta && !leer('app_instalada')) {
+      rotulo.textContent = 'Preparando la descarga…'; btn.disabled = true; ver(true);
+      mostrarToast(tr('Tocá Escuchar: en unos segundos ya la podés descargar.'));
+      setTimeout(function () { if (!oferta) { btn.disabled = false; ver(false); } }, 90000);
+    }
+  } else if (EN_CELU && !leer('app_instalada')) ver(true);
 
   btn.addEventListener('click', async function () {
+    if (!oferta && adentro && android) { location.href = 'intent://estudiotango.com/?bajar#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=https%3A%2F%2Festudiotango.com%2F;end'; return; }
     if (!oferta) return pasos();
     const o = oferta; oferta = null;
-    try { o.prompt(); const r = await o.userChoice; if (r.outcome === 'accepted') ver(false); } catch (e) { pasos(); }
+    try { o.prompt(); const r = await o.userChoice; ver(false); } catch (e) { pasos(); }
   });
 
   let caja = null;
