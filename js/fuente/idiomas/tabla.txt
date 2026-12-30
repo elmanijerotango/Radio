@@ -604,3 +604,7 @@ Sin confirmar por el organizador ¦ Not confirmed by the organizer ¦ Non confir
 Sin confirmar por el dueño ¦ Not confirmed by the owner ¦ Non confirmé par le propriétaire ¦ Não confirmado pelo dono ¦ Non confermato dal proprietario
 Sin confirmar por la orquesta ¦ Not confirmed by the orchestra ¦ Non confirmé par l'orchestre ¦ Não confirmado pela orquestra ¦ Non confermato dall'orchestra
 Sin confirmar por quien da las clases ¦ Not confirmed by the teachers ¦ Non confirmé par les professeurs ¦ Não confirmado por quem dá as aulas ¦ Non confermato da chi tiene le lezioni
+## Contacto de las orquestas
+Escribirles por Instagram ¦ Message them on Instagram ¦ Leur écrire sur Instagram ¦ Escrever no Instagram ¦ Scrivere su Instagram
+Escribirles por Facebook ¦ Message them on Facebook ¦ Leur écrire sur Facebook ¦ Escrever no Facebook ¦ Scrivere su Facebook
+Mandarles un mail ¦ Email them ¦ Leur envoyer un mail ¦ Enviar um e-mail ¦ Mandare una mail
