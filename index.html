@@ -2,20 +2,20 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <script src="js/idioma.js?v=5"></script>
+  <script src="js/idioma.js?v=6"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Estudio Tango · Radio de tango 24 hs, milongas, orquestas y música para clases</title>
   <meta name="description" content="Radio de tango las 24 horas, guía mundial de milongas, orquestas para contratar y tandas listas para clases y prácticas. La música la maneja El Manijero.">
   <meta property="og:type" content="website"><meta property="og:site_name" content="Estudio Tango"><meta property="og:title" content="Estudio Tango">
   <meta property="og:description" content="Radio 24 hs, milongas, orquestas y tandas para clases y prácticas. La música la maneja El Manijero.">
   <link rel="canonical" href="https://estudiotango.com/"><meta property="og:url" content="https://estudiotango.com/"><meta property="og:image" content="https://estudiotango.com/img/compartir.jpg"><meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="img/icono.png"><link rel="apple-touch-icon" href="img/icono.png"><meta name="theme-color" content="#2b0d08">
+  <link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="El Manijero"><link rel="icon" href="img/icono.png"><link rel="apple-touch-icon" href="img/app-192.png"><meta name="theme-color" content="#2b0d08">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Oswald:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/radio.css?v=48">
   <link rel="stylesheet" href="css/guia.css?v=9">
   <link rel="stylesheet" href="css/practica.css?v=5">
-  <link rel="stylesheet" href="css/retro.css?v=8">
+  <link rel="stylesheet" href="css/retro.css?v=9">
 </head>
 <body>
 
@@ -30,6 +30,7 @@
 <symbol id="i-vinyl" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M16 3.937a9 9 0 1 0 5 8.063" /> <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M20 4l-3.5 10l-2.5 2" /></symbol>
 <symbol id="i-instagram" viewBox="0 0 24 24"><path d="M4 8a4 4 0 0 1 4 -4h8a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4h-8a4 4 0 0 1 -4 -4z" /> <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /> <path d="M16.5 7.5v.01" /></symbol>
 <symbol id="i-mundo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M3.6 9h16.8" /> <path d="M3.6 15h16.8" /> <path d="M11.5 3a17 17 0 0 0 0 18" /> <path d="M12.500 3a17 17 0 0 1 0 18" /></symbol>
+<symbol id="i-bajar" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /> <path d="M7 11l5 5l5 -5" /> <path d="M12 4l0 12" /></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path stroke="none" d="M0 0h24v24H0z" fill="none" /> <path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></symbol>
   </svg>
 
@@ -84,6 +85,7 @@
         </button>
         <div id="carga-estado" class="carga-estado" style="display:none"></div>
         <p class="maneja"><span>En la música, <b>El Manijero</b></span> <a class="ig" href="https://www.instagram.com/elmanijerotango/" target="_blank" rel="noopener" aria-label="Instagram de El Manijero"><svg class="ti" aria-hidden="true"><use href="#i-instagram"></use></svg>@elmanijerotango</a></p>
+        <button type="button" class="btn-app" id="btn-app" hidden><svg class="ti" aria-hidden="true"><use href="#i-bajar"></use></svg> <span>Descargar la app</span></button>
         <button type="button" class="ahora-corto" id="ahora-corto" data-ir="sonando" hidden></button>
       </div>
     </div>
@@ -343,6 +345,7 @@
   <script src="js/biblioteca.js?v=2"></script>
   <script src="js/practica.js?v=9"></script>
   <script src="js/inicio.js?v=30"></script>
+  <script src="js/app.js?v=1"></script>
   <script type="module" src="js/escenario.js?v=50"></script>
 
 </body>

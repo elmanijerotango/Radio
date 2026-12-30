@@ -562,3 +562,18 @@ Ver más ¦ See more ¦ Voir plus ¦ Ver mais ¦ Vedi di più
 Mové el mapa con dos dedos ¦ Move the map with two fingers ¦ Déplace la carte avec deux doigts ¦ Mova o mapa com dois dedos ¦ Muovi la mappa con due dita
 Para acercar, usá Ctrl y la rueda ¦ To zoom, use Ctrl and scroll ¦ Pour zoomer, utilise Ctrl et la molette ¦ Para aproximar, use Ctrl e a roda ¦ Per ingrandire, usa Ctrl e la rotella
 Para acercar, usá ⌘ y la rueda ¦ To zoom, use ⌘ and scroll ¦ Pour zoomer, utilise ⌘ et la molette ¦ Para aproximar, use ⌘ e a roda ¦ Per ingrandire, usa ⌘ e la rotella
+## Descargar la app
+Descargar la app ¦ Get the app ¦ Télécharger l'appli ¦ Baixar o app ¦ Scarica l'app
+Listo: El Manijero ya está en tu pantalla de inicio. ¦ Done: El Manijero is on your home screen. ¦ C'est fait : El Manijero est sur votre écran d'accueil. ¦ Pronto: El Manijero já está na sua tela de início. ¦ Fatto: El Manijero è nella tua schermata Home.
+El Manijero en tu teléfono ¦ El Manijero on your phone ¦ El Manijero sur votre téléphone ¦ El Manijero no seu celular ¦ El Manijero sul tuo telefono
+Tocá los tres puntitos de arriba. ¦ Tap the three dots at the top. ¦ Touchez les trois points en haut. ¦ Toque nos três pontinhos de cima. ¦ Tocca i tre puntini in alto.
+Elegí “Abrir en el navegador”. ¦ Choose “Open in browser”. ¦ Choisissez « Ouvrir dans le navigateur ». ¦ Escolha “Abrir no navegador”. ¦ Scegli “Apri nel browser”.
+Ahí volvé a tocar “Descargar la app”. ¦ There, tap “Get the app” again. ¦ Là, touchez à nouveau « Télécharger l'appli ». ¦ Lá, toque de novo em “Baixar o app”. ¦ Lì tocca di nuovo “Scarica l'app”.
+Tocá Compartir: el cuadradito con la flecha para arriba. Si no lo ves, está en los tres puntitos. ¦ Tap Share: the square with the arrow pointing up. If you can't see it, look in the three dots. ¦ Touchez Partager : le carré avec la flèche vers le haut. S'il n'apparaît pas, il est dans les trois points. ¦ Toque em Compartilhar: o quadradinho com a seta para cima. Se não aparecer, está nos três pontinhos. ¦ Tocca Condividi: il quadratino con la freccia in su. Se non lo vedi, è nei tre puntini.
+Bajá y elegí “Agregar a inicio”. ¦ Scroll down and choose “Add to Home Screen”. ¦ Descendez et choisissez « Sur l'écran d'accueil ». ¦ Desça e escolha “Adicionar à Tela de Início”. ¦ Scorri e scegli “Aggiungi alla schermata Home”.
+Tocá “Agregar”. Listo, queda con tus aplicaciones. ¦ Tap “Add”. That's it, it's now with your apps. ¦ Touchez « Ajouter ». C'est fait, elle est avec vos applis. ¦ Toque em “Adicionar”. Pronto, fica junto dos seus apps. ¦ Tocca “Aggiungi”. Fatto, è insieme alle tue app.
+Tocá el menú del navegador: los tres puntitos. ¦ Open the browser menu: the three dots. ¦ Ouvrez le menu du navigateur : les trois points. ¦ Abra o menu do navegador: os três pontinhos. ¦ Apri il menu del browser: i tre puntini.
+Elegí “Instalar aplicación” o “Agregar a la pantalla principal”. ¦ Choose “Install app” or “Add to Home screen”. ¦ Choisissez « Installer l'application » ou « Ajouter à l'écran d'accueil ». ¦ Escolha “Instalar app” ou “Adicionar à tela inicial”. ¦ Scegli “Installa app” o “Aggiungi a schermata Home”.
+Confirmá. Listo, queda con tus aplicaciones. ¦ Confirm. That's it, it's now with your apps. ¦ Confirmez. C'est fait, elle est avec vos applis. ¦ Confirme. Pronto, fica junto dos seus apps. ¦ Conferma. Fatto, è insieme alle tue app.
+Ya la tengo, no mostrar más ¦ I already have it, don't show again ¦ Je l'ai déjà, ne plus afficher ¦ Já tenho, não mostrar mais ¦ Ce l'ho già, non mostrare più
+Entendido ¦ Got it ¦ Compris ¦ Entendi ¦ Ho capito
