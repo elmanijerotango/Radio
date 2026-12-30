@@ -564,7 +564,6 @@ Para acercar, usá Ctrl y la rueda ¦ To zoom, use Ctrl and scroll ¦ Pour zoome
 Para acercar, usá ⌘ y la rueda ¦ To zoom, use ⌘ and scroll ¦ Pour zoomer, utilise ⌘ et la molette ¦ Para aproximar, use ⌘ e a roda ¦ Per ingrandire, usa ⌘ e la rotella
 ## Descargar la app
 Descargar la app ¦ Get the app ¦ Télécharger l'appli ¦ Baixar o app ¦ Scarica l'app
-Listo: El Manijero ya está en tu pantalla de inicio. ¦ Done: El Manijero is on your home screen. ¦ C'est fait : El Manijero est sur votre écran d'accueil. ¦ Pronto: El Manijero já está na sua tela de início. ¦ Fatto: El Manijero è nella tua schermata Home.
 El Manijero en tu teléfono ¦ El Manijero on your phone ¦ El Manijero sur votre téléphone ¦ El Manijero no seu celular ¦ El Manijero sul tuo telefono
 Tocá los tres puntitos de arriba. ¦ Tap the three dots at the top. ¦ Touchez les trois points en haut. ¦ Toque nos três pontinhos de cima. ¦ Tocca i tre puntini in alto.
 Elegí “Abrir en el navegador”. ¦ Choose “Open in browser”. ¦ Choisissez « Ouvrir dans le navigateur ». ¦ Escolha “Abrir no navegador”. ¦ Scegli “Apri nel browser”.
@@ -579,3 +578,7 @@ Ya la tengo, no mostrar más ¦ I already have it, don't show again ¦ Je l'ai d
 Entendido ¦ Got it ¦ Compris ¦ Entendi ¦ Ho capito
 Preparando la descarga… ¦ Getting it ready… ¦ Préparation… ¦ Preparando o download… ¦ Preparazione…
 Tocá Escuchar: en unos segundos ya la podés descargar. ¦ Tap Listen: in a few seconds you can get the app. ¦ Touchez Écouter : dans quelques secondes, vous pourrez la télécharger. ¦ Toque em Ouvir: em alguns segundos você já pode baixar. ¦ Tocca Ascolta: tra pochi secondi potrai scaricarla.
+Listo. Si no ves el ícono en la pantalla principal, está en tu lista de aplicaciones: mantenelo apretado y arrastralo. ¦ Done. If the icon isn't on your home screen, find it in your app list: press and drag it. ¦ C'est fait. Si l'icône n'est pas sur l'écran d'accueil, elle est dans la liste des applis : appuyez longuement et faites-la glisser. ¦ Pronto. Se o ícone não estiver na tela inicial, está na lista de apps: segure e arraste. ¦ Fatto. Se l'icona non è nella schermata Home, è nell'elenco delle app: tienila premuta e trascinala.
+¿Querés tener a El Manijero en tu pantalla principal? ¦ Want El Manijero on your home screen? ¦ Voulez-vous El Manijero sur votre écran d'accueil ? ¦ Quer ter El Manijero na sua tela inicial? ¦ Vuoi El Manijero nella tua schermata Home?
+Sí, agregar ¦ Yes, add it ¦ Oui, ajouter ¦ Sim, adicionar ¦ Sì, aggiungi
+Ahora no ¦ Not now ¦ Pas maintenant ¦ Agora não ¦ Non ora

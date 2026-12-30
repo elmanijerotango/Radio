@@ -19,14 +19,14 @@
   let oferta = null;
   const ver = si => { btn.hidden = !si || !!leer('app_ya'); };
 
-  function listo(e) { oferta = e; guardar('app_instalada', ''); rotulo.textContent = 'Descargar la app'; btn.disabled = false; ver(true); }
+  function listo(e) { oferta = e; guardar('app_instalada', ''); rotulo.textContent = 'Descargar la app'; btn.disabled = false; ver(true); setTimeout(ofrecer, 1500); }
   if (window.ofertaApp) listo(window.ofertaApp); // llegó antes que este archivo (ver el encabezado de index.html)
   window.addEventListener('beforeinstallprompt', function (e) { // el navegador avisa que se puede y que no está instalada
     e.preventDefault(); listo(e);
   });
   window.addEventListener('appinstalled', function () {
-    oferta = null; guardar('app_instalada', '1'); ver(false); cerrar();
-    mostrarToast(tr('Listo: El Manijero ya está en tu pantalla de inicio.'));
+    oferta = null; guardar('app_instalada', '1'); ver(false); cerrar(); const pide = document.querySelector('.app-pide'); if (pide) pide.remove();
+    mostrarToast(tr('Listo. Si no ves el ícono en la pantalla principal, está en tu lista de aplicaciones: mantenelo apretado y arrastralo.'));
   });
 
   if (deUnToque) {
@@ -44,6 +44,17 @@
     const o = oferta; oferta = null;
     try { o.prompt(); const r = await o.userChoice; ver(false); } catch (e) { pasos(); }
   });
+
+  // Lo ofrece una vez, cuando ya se puede: si dice que no, recién vuelve a preguntar a los 7 días
+  function ofrecer() {
+    if (!oferta || caja || document.querySelector('.app-pide') || leer('app_ya') || Date.now() - Number(leer('app_luego') || 0) < 6048e5) return;
+    if (document.hidden || document.querySelector('[aria-modal="true"]')) return void setTimeout(ofrecer, 20000);
+    const c = document.createElement('div'); c.className = 'app-pide'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', tr('Descargar la app'));
+    c.innerHTML = '<img src="img/app-192.png" alt="" width="52" height="52"><p>¿Querés tener a El Manijero en tu pantalla principal?</p><div><button type="button" class="app-ok">Sí, agregar</button><button type="button" class="app-no">Ahora no</button></div>';
+    c.querySelector('.app-ok').onclick = function () { c.remove(); btn.click(); };
+    c.querySelector('.app-no').onclick = function () { guardar('app_luego', String(Date.now())); c.remove(); };
+    document.body.appendChild(c);
+  }
 
   let caja = null;
   function cerrar() { if (caja) { caja.remove(); caja = null; btn.focus(); } }
