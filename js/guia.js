@@ -652,15 +652,18 @@ const Guia = (function () {
     }
     tj.addEventListener('click', e => { if (e.target.closest('.ce')) return cerrarT(); const b = e.target.closest('.tl'); if (b) abrirFicha(b.dataset.id); });
     const mismo = L => { const a = L[0].x; return L.every(z => Math.abs(z.x.y - a.y) < .0004 && Math.abs(z.x.x - a.x) < .0004); };
+    const rotulo = x => '★ ' + x.n.replace(/ Tango Club$/i, ''), subir = (q, v = 0) => { if ((q.v || 0) === v) return; q.v = v; q.m.setOffset([0, v]); q.b.classList.toggle('sube', v < 0); q.b.classList.toggle('baja', v > 0); };
     function poner() {
       cola = 0; const G = [];
       enMapa.forEach(z => { const p = mp.project([z.x.x, z.x.y]), g = !z.x.des && G.find(h => !h.l[0].x.des && Math.abs(h.p.x - p.x) < 46 && Math.abs(h.p.y - p.y) < 34); if (g) g.l.push(z); else G.push({ p, l: [z] }); });
+      // La destacada nunca tapa a las demás: si hay un número u otro pin en su lugar, sube (o baja) como un cartelito
+      G.forEach(g => { if (!g.l[0].x.des) return; const an = 16 + rotulo(g.l[0].x).length * 4.7, libre = v => !G.some(h => h !== g && Math.abs(h.p.x - g.p.x) < an + (h.l[0].x.des ? an : h.l.length > 1 ? 21 : 34) && Math.abs(h.p.y + (h.v || 0) - g.p.y - v) < 40); g.v = [0, -46, 46, -88, 88].find(libre); if (g.v == null) g.v = -46; });
       const eran = new Map(pines.map(q => [q.k, q])); pines = G.map(g => {
-        const k = g.l.map(z => z.x.id + (z.no ? '-' : '') + z.h).join(); if (eran.has(k)) { const q = eran.get(k); eran.delete(k); return q; }
+        const k = g.l.map(z => z.x.id + (z.no ? '-' : '') + z.h).join(); if (eran.has(k)) { const q = eran.get(k); eran.delete(k); subir(q, g.v); return q; }
         const b = document.createElement('button'), n = g.l.length, una = g.l[0], dice = n > 1 ? g.l.slice(0, 4).map(z => z.x.n).join(', ') : una.x.n + (una.h ? ', ' + una.h : '');
-        b.type = 'button'; b.className = 'pin' + (n > 1 ? ' gr' : '') + (g.l.every(z => z.no) ? ' no' : '') + (g.l.some(z => z.x.id === elegido) ? ' on' : '') + (una.x.des ? ' des' : ''); b.textContent = n > 1 ? n : una.x.des ? '★ ' + una.x.n.replace(/ Tango Club$/i, '') : una.h || UNO[una.x.k];
+        b.type = 'button'; b.className = 'pin' + (n > 1 ? ' gr' : '') + (g.l.every(z => z.no) ? ' no' : '') + (g.l.some(z => z.x.id === elegido) ? ' on' : '') + (una.x.des ? ' des' : ''); b.textContent = n > 1 ? n : una.x.des ? rotulo(una.x) : una.h || UNO[una.x.k];
         b.addEventListener('click', e => { e.stopPropagation(); if (n === 1 || mismo(g.l) || mp.getZoom() > 16.5) return tarjetas(g.l, b); cerrarT(); const c = new maplibregl.LngLatBounds(); g.l.forEach(z => c.extend([z.x.x, z.x.y])); mp.fitBounds(c, { padding: 70, maxZoom: 17 }); });
-        const m = new maplibregl.Marker({ element: b, anchor: 'center' }).setLngLat([una.x.x, una.x.y]).addTo(mp); b.setAttribute('aria-label', dice); return { k, m };
+        const m = new maplibregl.Marker({ element: b, anchor: 'center' }).setLngLat([una.x.x, una.x.y]).addTo(mp); b.setAttribute('aria-label', dice); const q = { k, m, b }; subir(q, g.v); return q;
       });
       eran.forEach(q => q.m.remove());
     }
