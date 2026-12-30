@@ -285,7 +285,7 @@ function reproducirAudio(x) {
   oyentesTema = new AbortController();
   const opc = { signal: oyentesTema.signal };
   const el = prepararReproductor();
-  el.src = x.A;
+  el.src = (offsetSeg ? x : conLocutor(x, CORTINA_DURACION_SEG)).A;
 
   // Terminó: sigue el próximo del programa, aunque falte un instante
   let pasado = false;

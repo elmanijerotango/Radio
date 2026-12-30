@@ -71,7 +71,12 @@ async function txCargar(t) {
     salto = 0;
   }
   try {
-    await txTraer(t, x, salto, dur);
+    const y = conLocutor(x, dur);
+    try { await txTraer(t, y, salto, dur); } catch (e) {
+      if (y === x || tx !== t || t.segs.some(s => s.x === y)) throw e;
+      txMalos[y.ID] = 1; // no cargó la locución: va la cortina sola
+      await txTraer(t, x, salto, dur);
+    }
     t.ult = x;
   } catch (e) {
     if (tx === t) console.warn('No se pudo cargar', x.T, e.message);
