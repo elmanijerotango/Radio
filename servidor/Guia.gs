@@ -28,6 +28,7 @@ function guiaPost(b) {
     case 'gEntrar': return guEntrar(b);
     case 'gCambiar': return guCambiar(b);
     case 'gAvisar': return guAvisar(b);
+    case 'gVio': return guVio(b);
     case 'gMusica': return oqTemas(b);
     case 'gFirma': return oqFirma(b);
     case 'gTema': return oqGuardar(b);
@@ -258,6 +259,7 @@ function guPublicar(b) {
   Object.assign(x, { Estado: 'ACTIVA', Mail: mail, Publica: de, Llave: '', Alta: hoy, Cambio: hoy, Confirmada: hoy });
   const r = guConCerrojo(() => { guEscribir(x); return { ok: true }; });
   if (!r.ok) { guBorrarFoto(x.Foto); return r; }
+  guNovedad('Publicaron', x);
   const s = { ok: true, x: guVer(x), sinFoto: sinFoto };
   if (!q) s.ses = guSesion(mail); // para publicar otra, corregir o subir música sin gastar otro código
   return s;
@@ -307,12 +309,14 @@ function guMandarEsperas() { // se llama sola cada tanto, cuando alguien mira la
   } catch (e) { Logger.log(e); } finally { lock.releaseLock(); }
 }
 function guConfirmar(b) {
+  let nueva = null;
   const r = guConCerrojo(() => {
     const x = guLeer().filter(f => f.ID === String(b.id) && f.Llave && f.Llave === guHuella(b.llave))[0];
     if (!x || (x.Estado !== 'CONFIRMAR' && x.Estado !== 'ACTIVA')) return { ok: false, msj: 'Ese botón ya no sirve: la publicación se borró.' };
-    if (x.Estado === 'CONFIRMAR') { x.Estado = 'ACTIVA'; x.Alta = x.Cambio = x.Confirmada = new Date().toISOString(); guEscribir(x); }
+    if (x.Estado === 'CONFIRMAR') { x.Estado = 'ACTIVA'; x.Alta = x.Cambio = x.Confirmada = new Date().toISOString(); guEscribir(x); nueva = x; }
     return { ok: true, x: guVer(x), mail: x.Mail };
   });
+  if (nueva) guNovedad('Publicaron', nueva);
   if (r.ok) { r.ses = guSesion(r.mail); delete r.mail; }
   return r;
 }
@@ -328,7 +332,8 @@ function guMias(q) {
   if (q.admin) {
     r.admin = true;
     r.temas = oqNuevos();
-    r.todo = guFilas().map(x => Object.assign(guVer(x), { mail: x.Mail, av: guJson(x.Avisos, []).map(a => a.m) })).reverse();
+    const vis = guVistas();
+    r.todo = guFilas().map(x => Object.assign(guVer(x), { mail: x.Mail, vis: vis[x.ID] || null, av: guJson(x.Avisos, []).map(a => a.m) })).reverse();
   }
   return r;
 }
@@ -337,7 +342,7 @@ function guEntrar(b) {
   const mail = guMail(b.mail);
   const r = guConCerrojo(() => { const e = guCodigoBien(mail, b.cod, true); return { ok: !e, msj: e, cod: 1 }; });
   if (!r.ok) return r;
-  const ses = guSesion(mail);
+  const ses = guSesion(mail); guEntro(mail);
   return Object.assign(guMias({ mail: mail, admin: guAdmins().indexOf(mail) >= 0 }), { ses: ses });
 }
 function guCambiar(b) {
@@ -367,11 +372,52 @@ function guCambiar(b) {
     else return { ok: false, msj: 'No se pudo hacer.' };
     x.Cambio = ahora;
     guEscribir(x);
-    return { ok: true, vieja: vieja };
+    return { ok: true, vieja: vieja, x: x };
   });
   if (!r.ok) { guBorrarFoto(foto); return r; }
+  if (!q.admin) guNovedad({ editar: 'Editaron', borrar: 'Borraron', sigue: 'Confirmaron' }[b.que] || 'Cambiaron las fechas de', r.x);
   guBorrarFoto(r.vieja);
   return q.solo && b.que === 'borrar' ? { ok: true, mail: q.mail, l: [] } : guMias(q);
+}
+
+// ── Novedades para el dueño ── un mail en el momento y, en su panel, cuántas veces abrieron cada ficha. Nada de esto sale en la guía
+const GU_VISTAS = ['ID', 'Veces', 'PorLink', 'Ultima', 'Entro'];
+function guNovedad(que, x) {
+  try {
+    const c = CacheService.getScriptCache(), k = 'gu_no' + guHuella(que + x.ID).slice(0, 20);
+    if (c.get(k) || guAdmins().indexOf(x.Mail) >= 0 || MailApp.getRemainingDailyQuota() <= 40) return; // los últimos mails del día son para los códigos
+    c.put(k, '1', 900);
+    MailApp.sendEmail({ to: guAdmins().join(','), name: 'Estudio Tango', subject: que + ' ' + x.Nombre, body: que + ' ' + x.Nombre + ' (' + x.Ciudad + ').\nLo hizo: ' + x.Mail + (que === 'Borraron' ? '' : '\n\nVerla: ' + GU_WEB + 'm/#' + x.ID) });
+  } catch (e) { Logger.log(e); }
+}
+function guVistas() {
+  const h = getHojaOCrear('GUIA_VISTAS', GU_VISTAS), u = h.getLastRow(), r = {};
+  if (u > 1) h.getRange(2, 1, u - 1, 5).getDisplayValues().forEach((f, i) => { if (f[0]) r[f[0]] = { fila: i + 2, n: Number(f[1]) || 0, l: Number(f[2]) || 0, u: f[3], e: f[4] }; });
+  return r;
+}
+function guAnotar(ids, como) { // con el cerrojo puesto
+  const v = guVistas(), h = getHojaOCrear('GUIA_VISTAS', GU_VISTAS); let sig = h.getLastRow() + 1;
+  ids.forEach(id => { const x = v[id] || { fila: sig++, n: 0, l: 0, u: '', e: '' }; como(x); h.getRange(x.fila, 1, 1, 5).setNumberFormat('@').setValues([[id, String(x.n), String(x.l), x.u, x.e]]); });
+  SpreadsheetApp.flush();
+}
+function guVio(b) {
+  const id = String(b.id || ''), cid = rvLimpio(b.cid, 40), c = CacheService.getScriptCache();
+  if (!/^[\w-]{4,20}$/.test(id) || !cid) return { ok: true };
+  const k = 'gu_vi' + guHuella(cid + id).slice(0, 24);
+  if (c.get(k)) return { ok: true };
+  c.put(k, '1', 1800); // la misma persona cuenta una vez cada media hora
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(3000)) return { ok: true };
+  try { if (guFilas().some(x => x.ID === id)) guAnotar([id], x => { x.n++; if (b.link) x.l++; x.u = new Date().toISOString(); }); } catch (e) { Logger.log(e); } finally { lock.releaseLock(); }
+  return { ok: true };
+}
+function guEntro(mail) {
+  try {
+    if (guAdmins().indexOf(mail) >= 0) return;
+    const l = guFilas().filter(x => x.Mail === mail); if (!l.length) return;
+    guConCerrojo(() => { guAnotar(l.map(x => x.ID), x => { x.e = new Date().toISOString(); }); return { ok: true }; });
+    if (l.some(x => x.Confirmada === 'NO')) guNovedad('Entró a ver lo suyo:', l[0]);
+  } catch (e) { Logger.log(e); }
 }
 
 // ── "Avisar que algo está mal" ── al dueño le llega un mail por el primer aviso de cada publicación

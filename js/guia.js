@@ -233,8 +233,17 @@ const Guia = (function () {
     marcas();
   }
 
-  function abrirFicha(id, nota) {
+  // Cuántas veces se abrió cada ficha: lo ve solo el dueño, en su panel, y lo que mira él no cuenta
+  const vistas = {};
+  function vio(id, link) {
+    let mio = 0; try { mio = localStorage.getItem('gu_dueno'); } catch (e) {}
+    if (vistas[id] || mio) return; vistas[id] = 1; pedir({ action: 'gVio', id, link: link ? 1 : 0 });
+  }
+  const cuandoVio = s => { const d = new Date(s); return d.toLocaleDateString(LOC, { day: 'numeric', month: 'numeric' }) + ' ' + d.toLocaleTimeString(LOC, { hour: '2-digit', minute: '2-digit' }); };
+  const visitas = v => !v ? 'Todavía no la abrió nadie' : (v.n ? (v.n === 1 ? 'La abrieron 1 vez' : 'La abrieron ' + v.n + ' veces') + (v.l ? ', ' + v.l + ' por el link directo' : '') + '. Última: ' + cuandoVio(v.u) : 'Todavía no la abrió nadie') + (v.e ? '. Entró a lo suyo: ' + cuandoVio(v.e) : '');
+  function abrirFicha(id, nota, link) {
     const x = datos.find(z => z.id === id); if (!x) return;
+    if (!nota) vio(id, link);
     const wa = String(x.wa || '').replace(/\D/g, ''), ig = String(x.ig || '').trim();
     const web = /^https?:\/\/\S+$/i.test(ig) ? ig : /^@?[\w.]{2,30}$/.test(ig) && !/\.(com|ar|net|org|es|de|it|fr|uy|cl|br)$/i.test(ig) ? 'https://instagram.com/' + ig.replace('@', '') : /^[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(ig) ? 'https://' + ig : '';
     if (x.k === 'o') return fichaOrq(x, nota, wa, ig, web);
@@ -471,7 +480,7 @@ const Guia = (function () {
   let mio = null, suya = ''; // suya: la ficha desde la que tocó "¿Es tuya? Editala"
   function tarjeta(x, panel, av) {
     const h = !panel && (x.w || x.fs) && seHace(x, iso(hoy())), no = nos(x).includes(iso(hoy())), sem = !panel && (x.w || x.fs), at = ' data-id="' + esc(x.id) + '"';
-    return '<div class="mio' + (av ? ' av' : '') + '"><span class="tip">' + UNO[x.k] + '</span><h3>' + esc(x.n) + '</h3><p class="nota">' + esc(panel ? x.c + '. ' + x.mail : [cuando(x), x.l || x.c].filter(Boolean).join('. ')) + '</p>' + (av ? '<p class="mot">' + MOTIVOS.filter(m => x.av.includes(m)).map(m => { const n = x.av.filter(a => a === m).length; return m + (n > 1 ? ' (' + n + ' avisos)' : ''); }).join('. ') + '</p>' : '')
+    return '<div class="mio' + (av ? ' av' : '') + '"><span class="tip">' + UNO[x.k] + '</span><h3>' + esc(x.n) + '</h3><p class="nota">' + esc(panel ? x.c + '. ' + x.mail : [cuando(x), x.l || x.c].filter(Boolean).join('. ')) + '</p>' + (panel ? '<p class="nota">' + esc(visitas(x.vis)) + (x.sc ? '. Sin confirmar' : '') + '</p>' : '') + (av ? '<p class="mot">' + MOTIVOS.filter(m => x.av.includes(m)).map(m => { const n = x.av.filter(a => a === m).length; return m + (n > 1 ? ' (' + n + ' avisos)' : ''); }).join('. ') + '</p>' : '')
       + (panel ? '' : sello(x) + (nos(x).length ? '<p class="mot">No se hace: ' + esc(verNos(x).replace(/\n/g, ', ').replace(', y ', ' y ')) + '</p>' : ''))
       + '<div class="bs">' + (!panel && x.w ? '<button class="bt" data-m="sigue"' + at + '>Sigue en pie</button>' : '') + (av ? '<button class="bt dos" data-m="bien" data-id="' + esc(x.id) + '">Está bien, dejarla</button>' : '') + (panel ? '' : '<button class="bt dos" data-m="editar" data-id="' + esc(x.id) + '">Editar</button><button class="bt dos" data-m="' + (x.k === 'o' ? 'musica' : 'repetir') + '" data-id="' + esc(x.id) + '">' + (x.k === 'o' ? 'Nuestra música' : 'Repetir en otra fecha o lugar') + '</button>') + (h ? '<button class="bt dos" data-m="' + (no ? 'sihoy' : 'nohoy') + '" data-id="' + esc(x.id) + '">' + (no ? 'Hoy sí se hace' : 'Hoy no se hace') + '</button>' : '') + (sem ? '<button class="bt dos" data-m="elegir"' + at + '>Fechas que no se hace</button>' : '') + '<button class="bt dos" data-m="borrar" data-id="' + esc(x.id) + '">Borrar</button></div><div class="cal" hidden></div></div>';
   }
@@ -502,12 +511,13 @@ const Guia = (function () {
     mias(r, !x ? 'Esa publicación figura con otro mail.' : x.w ? 'Tocá Editar para sumar el flyer o cambiar algo. Si está todo bien, tocá Sigue en pie.' : 'Tocá Editar para sumar el flyer o cambiar algo.');
   }
   function mias(r, aviso) {
+    if (r.admin) try { localStorage.setItem('gu_dueno', '1'); } catch (e) {}
     mio = r; const c = $('[data-p=mis]'), A = r.admin ? r.todo.filter(x => x.av.length) : [];
     c.innerHTML = '<p class="nota">' + esc(r.mail) + '</p>' + (aviso ? '<p class="tip" role="status">' + esc(aviso) + '</p>' : '')
       + (r.admin ? nuevas(r.temas) : '') + (r.admin ? '<h3>' + (A.length ? 'Para revisar' : 'No hay avisos para revisar') + '</h3>' + A.map(x => tarjeta(x, 1, 1)).join('') : '')
       + (r.l.length ? (r.admin ? '<h3>Las tuyas</h3>' : '') + r.l.map(x => tarjeta(x)).join('') : r.admin ? '' : '<p>Con este mail no hay nada publicado.</p>')
-      + (r.admin ? '<h3>Todo lo publicado</h3><label>Buscar<input type="search" id="gu-tq" placeholder="Nombre, ciudad o mail" autocomplete="off"></label><p class="nota" id="gu-tn"></p><div class="ls" id="gu-tl"></div>' : '');
-    if (r.admin) { const p = () => { const q = sin($('#gu-tq').value.trim()), L = r.todo.filter(x => !q || sin([x.n, x.c, pais(x.p), UNO[x.k], x.mail].join(' ')).includes(q)); $('#gu-tn').textContent = (L.length === 1 ? '1 publicación' : L.length + ' publicaciones') + ', lo último primero'; $('#gu-tl').innerHTML = L.slice(0, 100).map(x => tarjeta(x, 1)).join(''); }; $('#gu-tq').addEventListener('input', p); p(); }
+      + (r.admin ? '<h3>Todo lo publicado</h3><p class="nota">' + [r.todo.filter(x => x.vis && x.vis.l).length + ' abiertas por su link', r.todo.filter(x => x.vis && x.vis.e).length + ' con el organizador adentro', r.todo.filter(x => !x.sc).length + ' confirmadas'].join(', ') + '. Esto lo ves solo vos.</p><label>Buscar<input type="search" id="gu-tq" placeholder="Nombre, ciudad o mail" autocomplete="off"></label><p class="nota" id="gu-tn"></p><div class="ls" id="gu-tl"></div>' : '');
+    if (r.admin) { const mov = x => !x.vis ? '' : [x.vis.u, x.vis.e].sort().pop() || '', p = () => { const q = sin($('#gu-tq').value.trim()), L = r.todo.slice().sort((a, b) => mov(b).localeCompare(mov(a))).filter(x => !q || sin([x.n, x.c, pais(x.p), UNO[x.k], x.mail].join(' ')).includes(q)); $('#gu-tn').textContent = (L.length === 1 ? '1 publicación' : L.length + ' publicaciones') + ', lo que se movió último primero'; $('#gu-tl').innerHTML = L.slice(0, 100).map(x => tarjeta(x, 1)).join(''); }; $('#gu-tq').addEventListener('input', p); p(); }
     paso('mis', r.admin ? 'Tu panel' : 'Mis publicaciones');
   }
   function editar(x, copia) {
@@ -707,7 +717,7 @@ const Guia = (function () {
     const [a, c] = p.querySelectorAll('button'); a.addEventListener('click', () => abrir()); c.addEventListener('click', () => abrir(true));
     document.getElementById('orq-abrir').addEventListener('click', () => abrir(false, 'orquestas'));
     const cual = /^#orquesta/.test(h) ? 'orquestas' : 'guia';
-    if (ed || una || h === '#guia' || h === '#orquestas') { if (history.state && history.state.guia) history.replaceState(null, ''); history.replaceState(null, '', location.pathname + location.search); addEventListener('DOMContentLoaded', () => abrir(false, cual).then(() => { if (ed) (h.startsWith('#confirmar') ? confirmarLlave : entrarConLlave)(ed[1], ed[2]); else if (una) { const x = datos.find(z => z.id === una[1]); if (x) abrirFicha(x.id); else mostrarToast('Esa publicación ya no está.'); } })); }
+    if (ed || una || h === '#guia' || h === '#orquestas') { if (history.state && history.state.guia) history.replaceState(null, ''); history.replaceState(null, '', location.pathname + location.search); addEventListener('DOMContentLoaded', () => abrir(false, cual).then(() => { if (ed) (h.startsWith('#confirmar') ? confirmarLlave : entrarConLlave)(ed[1], ed[2]); else if (una) { const x = datos.find(z => z.id === una[1]); if (x) abrirFicha(x.id, '', true); else mostrarToast('Esa publicación ya no está.'); } })); }
   })();
   return { abrir, cerrar, traer };
 })();
