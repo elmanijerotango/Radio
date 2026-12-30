@@ -652,12 +652,14 @@ const Guia = (function () {
     }
     tj.addEventListener('click', e => { if (e.target.closest('.ce')) return cerrarT(); const b = e.target.closest('.tl'); if (b) abrirFicha(b.dataset.id); });
     const mismo = L => { const a = L[0].x; return L.every(z => Math.abs(z.x.y - a.y) < .0004 && Math.abs(z.x.x - a.x) < .0004); };
-    const rotulo = x => '★ ' + x.n.replace(/ Tango Club$/i, ''), subir = (q, v = 0) => { if ((q.v || 0) === v) return; q.v = v; q.m.setOffset([0, v]); q.b.classList.toggle('sube', v < 0); q.b.classList.toggle('baja', v > 0); };
+    const rotulo = x => '★ ' + x.n.replace(/ Tango Club$/i, ''), subir = (q, v = [0, 0]) => { if (String(q.v || [0, 0]) === String(v)) return; q.v = v; q.m.setOffset(v); q.b.classList.toggle('sube', !v[0] && v[1] < 0); q.b.classList.toggle('baja', !v[0] && v[1] > 0); };
     function poner() {
       cola = 0; const G = [];
       enMapa.forEach(z => { const p = mp.project([z.x.x, z.x.y]), g = !z.x.des && G.find(h => !h.l[0].x.des && Math.abs(h.p.x - p.x) < 46 && Math.abs(h.p.y - p.y) < 34); if (g) g.l.push(z); else G.push({ p, l: [z] }); });
       // La destacada nunca tapa a las demás: si hay un número u otro pin en su lugar, sube (o baja) como un cartelito
-      G.forEach(g => { if (!g.l[0].x.des) return; const an = 16 + rotulo(g.l[0].x).length * 4.7, libre = v => !G.some(h => h !== g && Math.abs(h.p.x - g.p.x) < an + (h.l[0].x.des ? an : h.l.length > 1 ? 21 : 34) && Math.abs(h.p.y + (h.v || 0) - g.p.y - v) < 40); g.v = [0, -46, 46, -88, 88].find(libre); if (g.v == null) g.v = -46; });
+      G.forEach(g => { if (!g.l[0].x.des) return; const an = 16 + rotulo(g.l[0].x).length * 4.7, la = Math.round(an + 26);
+        const pisa = ([a, b]) => G.filter(h => h !== g && Math.abs(h.p.x + (h.v ? h.v[0] : 0) - g.p.x - a) < an + (h.l[0].x.des ? an : h.l.length > 1 ? 21 : 44) && Math.abs(h.p.y + (h.v ? h.v[1] : 0) - g.p.y - b) < 40).length;
+        const van = [[0, 0], [0, -46], [0, 46], [la, 0], [-la, 0], [la, -46], [-la, -46], [la, 46], [-la, 46], [0, -88], [0, 88]], n = van.map(pisa); g.v = van[n.indexOf(Math.min(...n))]; });
       const eran = new Map(pines.map(q => [q.k, q])); pines = G.map(g => {
         const k = g.l.map(z => z.x.id + (z.no ? '-' : '') + z.h).join(); if (eran.has(k)) { const q = eran.get(k); eran.delete(k); subir(q, g.v); return q; }
         const b = document.createElement('button'), n = g.l.length, una = g.l[0], dice = n > 1 ? g.l.slice(0, 4).map(z => z.x.n).join(', ') : una.x.n + (una.h ? ', ' + una.h : '');
