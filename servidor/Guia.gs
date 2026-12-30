@@ -77,6 +77,7 @@ function guVer(x) {
   const no = guNo(x); if (no.length) r.no = no;
   if ('mpc'.indexOf(x.Tipo) >= 0 && x.Confirmada === 'NO') r.sc = 1; // la cargamos nosotros y su organizador todavía no la confirmó
   else if ('mpc'.indexOf(x.Tipo) >= 0 && d.w) r.cf = x.Confirmada || x.Alta;
+  if (!x.Mail) r.sm = 1; // sin mail: el organizador nos escribe para manejarla
   return Object.assign(d, r);
 }
 // Fechas en que no se hace. Las que ya pasaron no cuentan, y se van de la planilla en el próximo cambio.
@@ -366,7 +367,7 @@ function guCambiar(b) {
     let vieja = '';
     const ahora = new Date().toISOString(), suya = x.Mail === q.mail; // lo que toca el dueño del panel en lo ajeno no la confirma
     x.NoHoy = guNo(x).join(',');
-    if (b.que === 'editar') { if (foto) { vieja = x.Foto; x.Foto = foto; } Object.assign(x, v.r); x.NoHoy = guNo(x).filter(d => guSeHace(x, d)).join(','); if (suya) x.Confirmada = ahora; }
+    if (b.que === 'editar') { if (foto) { vieja = x.Foto; x.Foto = foto; } const era = guJson(x.Datos, {}), nd = guJson(v.r.Datos, {}); ['des', 'aud', 'org'].forEach(c => { if (era[c]) nd[c] = era[c]; }); v.r.Datos = JSON.stringify(nd); Object.assign(x, v.r); x.NoHoy = guNo(x).filter(d => guSeHace(x, d)).join(','); if (suya) x.Confirmada = ahora; }
     else if (b.que === 'borrar') { if (x.Tipo === 'o') oqBorrarFicha(x.ID); x.Estado = 'BORRADA'; x.Llave = ''; vieja = x.Foto; x.Foto = ''; }
     else if (b.que === 'fechas') x.NoHoy = guLimpiarNo(Array.isArray(b.dias) ? b.dias : []).filter(d => guSeHace(x, d)).join(',');
     else if (b.que === 'nohoy') x.NoHoy = (b.dia ? guLimpiarNo(guNo(x).concat(b.dia)) : guNo(x).filter(d => d > guHoy())).join(','); // páginas viejas que quedaron abiertas

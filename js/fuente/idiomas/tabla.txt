@@ -582,3 +582,11 @@ Listo. Si no ves el ícono en la pantalla principal, está en tu lista de aplica
 ¿Querés tener a El Manijero en tu pantalla principal? ¦ Want El Manijero on your home screen? ¦ Voulez-vous El Manijero sur votre écran d'accueil ? ¦ Quer ter El Manijero na sua tela inicial? ¦ Vuoi El Manijero nella tua schermata Home?
 Sí, agregar ¦ Yes, add it ¦ Oui, ajouter ¦ Sim, adicionar ¦ Sì, aggiungi
 Ahora no ¦ Not now ¦ Pas maintenant ¦ Agora não ¦ Non ora
+## Destacadas
+Destacada ¦ Featured ¦ À la une ¦ Destaque ¦ In evidenza
+Escuchá su aviso ¦ Hear their ad ¦ Écoute leur annonce ¦ Ouça o anúncio ¦ Ascolta il loro annuncio
+Escuchar el aviso ¦ Play the ad ¦ Écouter l'annonce ¦ Ouvir o anúncio ¦ Ascoltare l'annuncio
+En la voz de El Manijero ¦ Voiced by El Manijero ¦ Avec la voix d'El Manijero ¦ Na voz de El Manijero ¦ Con la voce di El Manijero
+Organizan ¦ Hosted by ¦ Organisation ¦ Organização ¦ Organizzano
+Escribirles por WhatsApp ¦ Message them on WhatsApp ¦ Leur écrire sur WhatsApp ¦ Escrever no WhatsApp ¦ Scrivere su WhatsApp
+¿Es tuya? Escribinos ¦ Is this yours? Write to us ¦ C'est la tienne ? Écris-nous ¦ É sua? Escreva para nós ¦ È tua? Scrivici
