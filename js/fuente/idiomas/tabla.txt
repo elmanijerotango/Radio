@@ -309,8 +309,6 @@ Foto de la orquesta ¦ Orchestra photo ¦ Photo de l'orchestre ¦ Foto da orques
 Vista previa del flyer ¦ Flyer preview ¦ Aperçu du flyer ¦ Prévia do flyer ¦ Anteprima del flyer
 Cuándo se hace ¦ When is it held? ¦ Quand a-t-elle lieu ? ¦ Quando acontece ¦ Quando si fa
 Todas las semanas ¦ Every week ¦ Toutes les semaines ¦ Toda semana ¦ Ogni settimana
-Una vez o en fechas puntuales ¦ Once or on specific dates ¦ Une fois ou à des dates précises ¦ Uma vez ou em datas específicas ¦ Una volta o in date precise
-Agregar otra fecha ¦ Add another date ¦ Ajouter une date ¦ Adicionar outra data ¦ Aggiungi un'altra data
 Qué días ¦ Which days ¦ Quels jours ¦ Quais dias ¦ Quali giorni
 Empieza el ¦ Starts on ¦ Commence le ¦ Começa em ¦ Inizia il
 Termina el ¦ Ends on ¦ Finit le ¦ Termina em ¦ Finisce il
@@ -456,7 +454,6 @@ Un tema no se pudo subir. ¦ One track couldn't be uploaded. ¦ Un morceau n'a p
 ¡Gracias por la música! Ya se escucha en su ficha. ¦ Thanks for the music! It's now on your page. ¦ Merci pour la musique ! On l'écoute déjà sur votre fiche. ¦ Obrigado pela música! Já toca na sua página. ¦ Grazie per la musica! Si ascolta già nella vostra scheda.
 ¿Seguro? ¦ Sure? ¦ Sûr ? ¦ Tem certeza? ¦ Sicuro?
 Fecha ¦ Date ¦ Date ¦ Data ¦ Data
-Quitar esta fecha ¦ Remove this date ¦ Retirer cette date ¦ Remover esta data ¦ Togli questa data
 Cada fecha lleva día y hora de comienzo. ¦ Each date needs a day and a start time. ¦ Chaque date a besoin d'un jour et d'une heure de début. ¦ Cada data precisa de dia e hora de início. ¦ Ogni data ha un giorno e un'ora di inizio.
 Revisá las fechas: cada una lleva día y hora. ¦ Check the dates: each needs a day and a time. ¦ Vérifie les dates : chacune a un jour et une heure. ¦ Confira as datas: cada uma tem dia e hora. ¦ Controlla le date: ognuna ha giorno e ora.
 Esas fechas ya pasaron. ¦ Those dates have passed. ¦ Ces dates sont passées. ¦ Essas datas já passaram. ¦ Quelle date sono già passate.
@@ -590,3 +587,16 @@ En la voz de El Manijero ¦ Voiced by El Manijero ¦ Avec la voix d'El Manijero 
 Organizan ¦ Hosted by ¦ Organisation ¦ Organização ¦ Organizzano
 Escribirles por WhatsApp ¦ Message them on WhatsApp ¦ Leur écrire sur WhatsApp ¦ Escrever no WhatsApp ¦ Scrivere su WhatsApp
 ¿Es tuya? Escribinos ¦ Is this yours? Write to us ¦ C'est la tienne ? Écris-nous ¦ É sua? Escreva para nós ¦ È tua? Scrivici
+## Días puntuales en el calendario
+Días puntuales ¦ Specific days ¦ Jours précis ¦ Dias específicos ¦ Giorni precisi
+Tocá los días que se hace. Puede ser uno solo o varios. ¦ Tap the days it's on. One or several. ¦ Touche les jours où ça a lieu. Un seul ou plusieurs. ¦ Toque nos dias em que acontece. Pode ser um ou vários. ¦ Tocca i giorni in cui si fa. Uno solo o più.
+Algún día es en otro horario ¦ Some days are at a different time ¦ Certains jours ont un autre horaire ¦ Algum dia é em outro horário ¦ Qualche giorno ha un altro orario
+Mes anterior ¦ Previous month ¦ Mois précédent ¦ Mês anterior ¦ Mese precedente
+Mes siguiente ¦ Next month ¦ Mois suivant ¦ Próximo mês ¦ Mese successivo
+1 día ¦ 1 day ¦ 1 jour ¦ 1 dia ¦ 1 giorno
+{n} días ¦ {n} days ¦ {n} jours ¦ {n} dias ¦ {n} giorni
+Todavía no marcaste ninguno. ¦ None marked yet. ¦ Aucun jour marqué pour l'instant. ¦ Você ainda não marcou nenhum. ¦ Non ne hai ancora segnato nessuno.
+Quitar este horario ¦ Remove this time ¦ Retirer cet horaire ¦ Remover este horário ¦ Togli questo orario
+Sumar otro horario ese día ¦ Add another time that day ¦ Ajouter un autre horaire ce jour-là ¦ Adicionar outro horário nesse dia ¦ Aggiungi un altro orario quel giorno
+Entran hasta 30 días por vez. ¦ Up to 30 days at a time. ¦ Jusqu'à 30 jours à la fois. ¦ Até 30 dias por vez. ¦ Fino a 30 giorni alla volta.
+Marcá en el calendario al menos un día. ¦ Mark at least one day on the calendar. ¦ Marque au moins un jour sur le calendrier. ¦ Marque pelo menos um dia no calendário. ¦ Segna almeno un giorno sul calendario.

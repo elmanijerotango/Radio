@@ -105,11 +105,12 @@ const Guia = (function () {
 <form class="form" data-p="datos"><label id="gu-que">Qué querés publicar<select name="k">${op}</select></label>
 <label><span id="gu-ln">Nombre</span><input name="n" required maxlength="60"></label>
 <label><span id="gu-lf">Flyer o foto</span><input name="foto" type="file" accept="image/*"></label><img class="prev" alt="Vista previa del flyer" hidden>
-<label data-v="agenda">Cuándo se hace<select name="modo"><option value="w">Todas las semanas</option><option value="fs">Una vez o en fechas puntuales</option></select></label>
-<div class="ls" data-v="agenda" data-modo="fs"><div class="ls" id="gu-fs"></div><button type="button" class="bt oro" data-h="masfecha">Agregar otra fecha</button></div>
+<label data-v="agenda">Cuándo se hace<select name="modo"><option value="w">Todas las semanas</option><option value="fs">Días puntuales</option></select></label>
+<div class="ls" data-v="agenda" data-modo="fs"><p>Tocá los días que se hace. Puede ser uno solo o varios.</p><div class="alm" id="gu-fs"></div><p class="nota" id="gu-fr" role="status"></p></div>
 <fieldset data-v="agenda" data-modo="w"><legend>Qué días</legend><div class="sem">${[1, 2, 3, 4, 5, 6, 0].map(i => '<label><input type="checkbox" name="w" value="' + i + '"><span>' + DIAS[i] + '</span></label>').join('')}</div></fieldset>
 <div class="par" data-v="festival"><label>Empieza el<input name="desde" type="date"></label><label>Termina el<input name="hasta" type="date"></label></div>
-<div class="par" data-v="horas" data-modo="w"><label><span id="gu-h1">Desde las</span><input name="h1" type="time" value="21:00"></label><label><span id="gu-h2">Hasta las</span><input name="h2" type="time"></label></div>
+<div class="par" data-v="horas"><label><span id="gu-h1">Desde las</span><input name="h1" type="time" value="21:00"></label><label><span id="gu-h2">Hasta las</span><input name="h2" type="time"></label></div>
+<div class="ls" data-v="agenda" data-modo="fs"><label class="ck" id="gu-fo" hidden><input name="otro" type="checkbox"><span>Algún día es en otro horario</span></label><div class="ls" id="gu-fl" hidden></div></div>
 <label class="ck" data-v="milonga"><input name="a" type="checkbox">Hay clase antes</label><label data-v="milonga">DJ u orquesta en vivo<small>¿Quién pasa música? Muchos eligen por el DJ</small><input name="j" maxlength="60"></label>
 <label class="ck" data-v="show"><input name="cena" type="checkbox">Incluye cena</label>
 <label data-v="clase">Nivel<select name="niv"><option value="Todos los niveles">Todos los niveles</option><option value="Principiantes">Principiantes</option><option value="Intermedios">Intermedios</option><option value="Avanzados">Avanzados</option></select></label>
@@ -137,7 +138,8 @@ const Guia = (function () {
     elegirCiudad($('#gu-ciu'), c => ir(c));
     const f = $('[data-p=datos]');
     f.k.addEventListener('change', campos); f.modo.addEventListener('change', campos);
-    $('#gu-fs').addEventListener('click', e => { if (e.target.closest('[data-quita]')) { e.target.closest('.una').remove(); verQuitar(); } });
+    $('#gu-fs').addEventListener('click', marcarDia); $('#gu-fl').addEventListener('click', otroHorario); $('#gu-fl').addEventListener('input', e => { const i = e.target, z = fx[+i.closest('.una').dataset.n]; z[1] = z[1] || f.h1.value; z[2] = z[2] == null ? f.h2.value : z[2]; z[+i.dataset.h] = i.value; });
+    f.otro.addEventListener('change', () => { if (!f.otro.checked) fx = fx.filter((z, i) => fx.findIndex(w => w[0] === z[0]) === i).map(z => [z[0], '', null]); almanaque(); }); f.h1.addEventListener('change', almanaque); f.h2.addEventListener('change', almanaque);
     f.foto.addEventListener('change', async () => { const a = f.foto.files[0]; fotoNueva = ''; falta(''); if (a) { try { fotoNueva = await achicar(a); } catch (e) { f.foto.value = ''; falta('Esa imagen no se puede abrir. Probá con otra.'); } } verPrevia(fotoNueva); });
     elegirCiudad($('#gu-pc'), c => { f.ciudad = c; verWa(); });
     f.wa.addEventListener('focus', traerTel); f.wa.addEventListener('input', verWa);
@@ -356,16 +358,31 @@ const Guia = (function () {
     const o = k === 'o'; $('#gu-que').hidden = o && deOrq(); $('[data-p=datos]').l.required = tiene('lugar', k); const vivo = k === 'v'; $('#gu-lw').textContent = vivo ? 'Link para verlo' : 'Instagram o web'; $('[data-p=datos]').ig.required = vivo; $('[data-p=datos]').ig.maxLength = vivo ? 190 : 80; $('[data-p=datos]').v1.required = o;
     $('#gu-ln').textContent = o ? 'Nombre de la orquesta' : 'Nombre'; $('#gu-lf').textContent = o ? 'Foto de la orquesta' : 'Flyer o foto';
     $('#gu-h1').textContent = k === 'f' ? 'Comienza a las' : 'Desde las'; $('#gu-h2').textContent = k === 'f' ? 'Cierra a las' : 'Hasta las';
-    if (ag && m === 'fs' && !$('#gu-fs').children.length) otraFecha(); }
-  function otraFecha(f) {
-    const ult = $('#gu-fs').lastElementChild, h = n => ult ? ult.querySelectorAll('input')[n].value : ['', '21:00', ''][n], d = document.createElement('div'); d.className = 'una';
-    f = f || ['', h(1), h(2)];
-    d.innerHTML = '<label>Fecha<input type="date"></label><label>Desde las<input type="time"></label><label>Hasta las<input type="time"></label><button type="button" class="mal" data-quita>Quitar esta fecha</button>';
-    d.querySelectorAll('input').forEach((i, n) => { i.value = f[n] || ''; }); $('#gu-fs').append(d); verQuitar();
+    if (ag && m === 'fs') almanaque(); }
+  // Los días puntuales se marcan en un calendario. fx: [día, desde, hasta]; sin hora propia, vale la de todos
+  let fx = [], mesA = 0; const TOPE = 30;
+  function almanaque() {
+    const f = $('[data-p=datos]'), h = hoy(), p = new Date(h.getFullYear(), h.getMonth() + mesA, 1), fin = new Date(p.getFullYear(), p.getMonth() + 1, 0).getDate(), n = p.toLocaleDateString(LOC, { month: 'long', year: 'numeric' }), fut = fx.filter(z => z[0] >= iso(h)).sort((a, b) => (a[0] + a[1]).localeCompare(b[0] + b[1])), ds = [...new Set(fut.map(z => z[0]))];
+    let c = ''; for (let i = 1; i <= fin; i++) { const d = new Date(p.getFullYear(), p.getMonth(), i), k = iso(d); c += '<button type="button" data-fe="' + k + '" aria-pressed="' + ds.includes(k) + '" aria-label="' + corta(k) + '"' + (d < h ? ' disabled' : '') + (i === 1 ? ' style="grid-column:' + ((d.getDay() + 6) % 7 + 1) + '"' : '') + '>' + i + '</button>'; }
+    $('#gu-fs').innerHTML = '<div class="mes"><button type="button" data-va="-1" aria-label="Mes anterior"' + (mesA ? '' : ' disabled') + '>‹</button><h4>' + n[0].toUpperCase() + n.slice(1) + '</h4><button type="button" data-va="1" aria-label="Mes siguiente"' + (mesA < 12 ? '' : ' disabled') + '>›</button></div><div class="sm">' + [1, 2, 3, 4, 5, 6, 0].map(i => '<span>' + DIAS[i] + '</span>').join('') + c + '</div>';
+    $('#gu-fr').innerHTML = ds.length ? '<b>' + (ds.length === 1 ? '1 día' : tr('{n} días', ds.length)) + '</b>: ' + ds.map(corta).join(', ') + '.' : 'Todavía no marcaste ninguno.';
+    $('#gu-fo').hidden = !ds.length; $('#gu-fl').hidden = !f.otro.checked || !ds.length;
+    if (f.otro.checked) $('#gu-fl').innerHTML = fut.map(z => { const i = fx.indexOf(z), rep = fut.filter(w => w[0] === z[0]).length > 1; return '<div class="una" data-n="' + i + '"><h4>' + corta(z[0]) + '</h4><label>Desde las<input type="time" data-h="1" value="' + esc(z[1] || f.h1.value) + '"></label><label>Hasta las<input type="time" data-h="2" value="' + esc(z[2] == null ? f.h2.value : z[2]) + '"></label><button type="button" class="mal" data-' + (rep ? 'saca' : 'suma') + '>' + (rep ? 'Quitar este horario' : 'Sumar otro horario ese día') + '</button></div>'; }).join('');
   }
-  function verQuitar() { const l = [...$('#gu-fs').children]; l.forEach(u => { u.querySelector('[data-quita]').hidden = l.length < 2; }); }
+  function marcarDia(e) {
+    const b = e.target.closest('button'); if (!b) return; falta('');
+    if (b.dataset.va) { mesA += +b.dataset.va; almanaque(); const q = $('#gu-fs [data-va="' + b.dataset.va + '"]'); (q.disabled ? $('#gu-fs [data-va]:not(:disabled)') : q).focus({ preventScroll: true }); return; }
+    const k = b.dataset.fe; if (!k) return;
+    if (fx.some(z => z[0] === k)) fx = fx.filter(z => z[0] !== k); else { if (fx.filter(z => z[0] >= iso(hoy())).length >= TOPE) return mostrarToast('Entran hasta 30 días por vez.'); fx.push([k, '', null]); }
+    almanaque(); $('#gu-fs [data-fe="' + k + '"]').focus({ preventScroll: true });
+  }
+  function otroHorario(e) {
+    const b = e.target.closest('button'); if (!b) return; const n = +b.closest('.una').dataset.n;
+    if ('saca' in b.dataset) fx.splice(n, 1); else { if (fx.length >= TOPE) return mostrarToast('Entran hasta 30 días por vez.'); const f = $('[data-p=datos]'); fx[n][1] = fx[n][1] || f.h1.value; const h = fx[n][2] || f.h2.value; fx.push([fx[n][0], h > fx[n][1] ? h : fx[n][1], '']); }
+    almanaque();
+  }
   function verPrevia(src) { const i = $('.prev'); i.hidden = !src; if (src) i.src = src; }
-  function limpiar() { const f = $('[data-p=datos]'); f.reset(); f.ciudad = null; $('#gu-pc').setCustomValidity(''); fotoNueva = ''; editando = null; repite = null; listo = null; avisado = false; sinOlvido(); $('#gu-fs').textContent = ''; verPrevia(''); $('#gu-wa').textContent = ''; campos(); f.querySelector('.ppal').textContent = 'Publicar'; }
+  function limpiar() { const f = $('[data-p=datos]'); f.reset(); f.ciudad = null; $('#gu-pc').setCustomValidity(''); fotoNueva = ''; editando = null; repite = null; listo = null; avisado = false; sinOlvido(); fx = []; mesA = 0; verPrevia(''); $('#gu-wa').textContent = ''; campos(); f.querySelector('.ppal').textContent = 'Publicar'; }
   function achicar(a) {
     return new Promise((si, no) => {
       const u = URL.createObjectURL(a), i = new Image();
@@ -387,9 +404,9 @@ const Guia = (function () {
     if (!c) return falta('Elegí la ciudad de la lista.');
     Object.assign(d, { c: c.n, p: c.p, y: c.y, x: c.x });
     if (tiene('agenda', k) && f.modo.value === 'fs') {
-      d.fs = [...$('#gu-fs').children].map(u => [...u.querySelectorAll('input')].map(i => i.value));
-      if (d.fs.some(z => !z[0] || !z[1])) return falta('Cada fecha lleva día y hora de comienzo.');
-      if (!editando && d.fs.every(z => z[0] < iso(hoy()))) return falta('Esas fechas ya pasaron.');
+      const vig = fx.filter(z => z[0] >= iso(hoy())); d.fs = (vig.length ? vig : fx).map(z => [z[0], z[1] || v('h1'), z[2] == null ? v('h2') : z[2]]);
+      if (!d.fs.length) return falta('Marcá en el calendario al menos un día.');
+      if (d.fs.some(z => !z[1])) return falta('Falta el horario.');
     } else if (tiene('agenda', k)) { d.w = [...f.querySelectorAll('[name=w]:checked')].map(i => +i.value); d.h1 = v('h1'); d.h2 = v('h2'); if (!d.w.length) return falta('Elegí al menos un día.'); if (!d.h1) return falta('Falta el horario.'); }
     if (tiene('festival', k)) { d.desde = v('desde'); d.hasta = v('hasta') || d.desde; if (!d.desde || d.hasta < d.desde || d.hasta < iso(hoy())) return falta('Revisá las fechas de inicio y de fin.'); d.h1 = v('h1'); d.h2 = v('h2'); if (!d.h1) return falta('Falta la hora de comienzo.'); }
     if (tiene('milonga', k)) { d.a = f.a.checked; d.j = v('j'); }
@@ -547,9 +564,13 @@ const Guia = (function () {
   function editar(x, copia) {
     limpiar(); if (copia) repite = x.id; else editando = x.id; const f = $('[data-p=datos]');
     f.k.value = x.k; f.modo.value = x.fs ? 'fs' : 'w';
-    if (x.fs) (copia ? [['', x.fs[0][1], x.fs[0][2]]] : x.fs).forEach(z => otraFecha(z));
     campos();
     ['n', 'l', 'wa', 'ig', 'b', 'h1', 'h2', 'desde', 'hasta', 'j', 'at', 'g', 'fo'].forEach(k => { f[k].value = x[k] || ''; });
+    if (x.fs) { // la hora que más se repite es la de todos
+      const m = {}; x.fs.forEach(z => { const k = z[1] + '|' + (z[2] || ''); m[k] = (m[k] || 0) + 1; }); const [a, b] = Object.keys(m).sort((p, q) => m[q] - m[p])[0].split('|');
+      f.h1.value = a; f.h2.value = b; fx = copia ? [] : x.fs.map(z => z[1] === a && (z[2] || '') === b ? [z[0], '', null] : [z[0], z[1], z[2] || '']); f.otro.checked = fx.some(z => z[1]);
+      const p = quedan(x)[0]; if (!copia && p) { const h = hoy(), d = new Date(p[0] + 'T00:00'); mesA = Math.min(12, (d.getFullYear() - h.getFullYear()) * 12 + d.getMonth() - h.getMonth()); } almanaque();
+    }
     f.vi.value = x.vi || 0; f.v1.value = (x.vs || [])[0] || ''; f.v2.value = (x.vs || [])[1] || '';
     if (x.niv) f.niv.value = x.niv; f.a.checked = !!x.a; f.cena.checked = !!x.cena; f.env.checked = !!x.env;
     f.querySelectorAll('[name=w]').forEach(i => { i.checked = !!x.w && x.w.includes(+i.value); });
@@ -598,7 +619,7 @@ const Guia = (function () {
       amias: () => { if (subiendo) return falta('Todavía se está subiendo.'); if (mio && quien.ses) mias(mio); else pedir(Object.assign({ action: 'gEntrar' }, pase())).then(r => r.ok ? mias(r) : otraVez(r.msj)); },
       suya: () => { const id = b.parentElement.dataset.x; $('#gu-ficha').close(); suya = id; if (!quien.ses) return pedirMail('mis'); paso('mis', 'Mis publicaciones'); $('[data-p=mis]').innerHTML = '<p>Entrando…</p>'; pedir({ action: 'gEntrar', ses: quien.ses }).then(r => r.ok ? entro(r) : otraVez(r.msj)); },
       mias: () => (suya = '', quien.ses) ? pedir({ action: 'gEntrar', ses: quien.ses }).then(r => r.ok ? mias(r) : otraVez(r.msj)) : pedirMail('mis'),
-      atras: () => paso('datos'), completar: () => { const i = $('[data-p=datos]')[$('.olvido').dataset.va]; sinOlvido(); i.focus({ preventScroll: true }); i.scrollIntoView({ block: 'center' }); }, igual: () => { sinOlvido(); $('[data-p=datos]').requestSubmit(); }, masfecha: () => { otraFecha(); $('#gu-fs').lastElementChild.querySelector('input').focus(); }, otro: () => pedirMail(destino),
+      atras: () => paso('datos'), completar: () => { const i = $('[data-p=datos]')[$('.olvido').dataset.va]; sinOlvido(); i.focus({ preventScroll: true }); i.scrollIntoView({ block: 'center' }); }, igual: () => { sinOlvido(); $('[data-p=datos]').requestSubmit(); }, otro: () => pedirMail(destino),
       mal: () => { b.parentElement.innerHTML = '<p>¿Qué pasa?</p>' + MOTIVOS.map((m, i) => '<button class="bt dos" data-mo="' + i + '">' + m + '</button>').join(''); }
     }[d.h] || (() => {}))();
   }
