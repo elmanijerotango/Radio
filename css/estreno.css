@@ -27,6 +27,7 @@
 .es-saltar { position: absolute; right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); padding: 11px 18px; border: 1px solid #fff3d666; border-radius: 24px; background: #1a0a06b0; color: #fff3d6; font: 500 15px Inter, sans-serif; cursor: pointer; }
 /* Se abre: primero las hojas hacia adentro y enseguida se entra */
 .abre .es-hoja { transition: transform 2.7s cubic-bezier(.45, .02, .22, 1) 1.5s; } .abre .es-hoja::after { transition: opacity 1.8s 1.7s; opacity: .62; }
+.es-vidrio { transition: opacity 1.2s 1.6s; } .abre .es-vidrio { opacity: 0; }
 .abre .es-hoja.izq { transform: rotateY(82deg); } .abre .es-hoja.der { transform: rotateY(-82deg); }
 .abre .es-casa { animation: es-entra 3.1s cubic-bezier(.55, .03, .75, .55) 2.1s forwards; } .abre .es-sombra { opacity: 0; transition-delay: 1.5s; }
 @keyframes es-entra { 0% { transform: scale(1); opacity: 1; } 82% { opacity: 1; } 100% { transform: scale(5.4); opacity: 0; visibility: hidden; } }
