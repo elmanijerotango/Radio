@@ -30,6 +30,7 @@ function conLocutor(x, dura) {
   const n = Math.floor(x.ini / 660000), mitad = x.ini % 660000 < 330000 ? 0 : 1, m = (n >> 1) * 2 + mitad, hoy = LOCUTOR_FECHA.find(a => x.ini >= a.de && x.ini < a.a);
   const sem = LOCUTOR_SEMANAS[Math.max(0, Math.floor((x.ini - LOCUTOR_LUNES) / 604800000)) % LOCUTOR_SEMANAS.length];
   const des = n % 4 === 1 && LOCUTOR_DESTACADOS.length ? LOCUTOR_DESTACADOS[((n >> 2) + mitad) % LOCUTOR_DESTACADOS.length] : null;
+  if (!des && n % 3 === 2) return x; // una de cada tres cortinas va sola, con su música
   const enero = x.ini >= LOCUTOR_MES.de && x.ini < LOCUTOR_MES.a;
   const v = des || (hoy && n % 4 === mitad * 2 && !(enero && (n >> 2) % 2) ? hoy.v : enero && n % 4 === mitad * 2 ? LOCUTOR_MES.v[((n >> 2) + mitad * 3) % LOCUTOR_MES.v.length] : n % 2 ? sem[m % sem.length] : LOCUTOR[m % LOCUTOR.length]), id = 'voz-' + v[0];
   if (v[1] + 1.5 > dura || txMalos[id]) return x; // no entra entero: la cortina sola
