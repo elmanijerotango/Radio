@@ -3,10 +3,10 @@
    o con la música de la persona (js/biblioteca.js). El buscador usa practica/todos.json, toda la biblioteca de la radio.
    Suena aparte de la radio, solo en este aparato. Baja por adelantado los temas que vienen, para aguantar un corte de internet. */
 const Practica = (function () {
-  const V = '?v=3', LLAVE = 'pra_1', CORTINA_SEG = 30, ADELANTO = 6;
+  const V = '?v=4', LLAVE = 'pra_1', CORTINA_SEG = 30, ADELANTO = 6;
   // Qué tandas entran en cada estilo (la letra de cada tema): m movida, t tranquila, v media, p Pugliese, x milongas. w valses. Se repite en orden, y la que no hay se saltea
   const ESTILOS = {
-    tranquila: { n: 'Tranquila', d: 'Di Sarli, D’Agostino, Canaro. Para principiantes o para trabajar el abrazo.', o: 'ttwttvtxt' },
+    tranquila: { n: 'Tranquila', d: 'Di Sarli, Caló, De Angelis. Para principiantes o para trabajar el abrazo.', o: 'ttwttvtxt' },
     variada: { n: 'Variada', d: 'Dos de tango, una de vals, dos de tango, una de milonga. Como en la milonga.', o: 'tmwvtxmpwtvx' },
     movida: { n: 'Movida', d: 'D’Arienzo, Biagi, Tanturi. Con ritmo.', o: 'mmwvmxmmwmvx' }
   };
@@ -28,7 +28,7 @@ const Practica = (function () {
     if (datos) return datos;
     const d = await (await fetch('practica/temas.json' + V)).json();
     d.temas = d.temas.map(t => ({ id: t[0], t: t[1], o: d.orq[t[2]], e: t[3], d: t[4], v: t[5], u: d.base + t[6] }));
-    return datos = d;
+    d.cortinas = mezclar(d.cortinas.map(c => d.base + c)); return datos = d;
   }
   const mia = () => gusto.de === 'mia', fuente = () => mia() ? Biblioteca.temas() : datos.temas;
   async function traerTodos() { // toda la biblioteca de la radio, para el buscador
@@ -42,7 +42,7 @@ const Practica = (function () {
     fuente().forEach(t => { if (t.e === clase && !usados[t.id] && !usados[t.t.toLowerCase()] && !noVan[t.id] && !esCumparsita(t)) (por[t.o] = por[t.o] || []).push(t); });
     let ops = Object.keys(por).filter(o => por[o].length >= cant);
     if (!ops.length) { // biblioteca chica: si no alcanza de una sola orquesta, se mezclan
-      const s = Object.values(por).flat(); if (!mia() || s.length < cant) return null;
+      const s = Object.values(por).flat(); if ((!mia() && clase !== 'x' && clase !== 'w') || s.length < cant) return null;
       const l = mezclar(s).slice(0, cant); l.forEach(marcar(usados)); ultimas.push('Varias'); return l;
     }
     // primero las orquestas que hace más que no suenan; entre iguales, más chance a la que tiene más temas
@@ -54,7 +54,7 @@ const Practica = (function () {
     return l;
   }
   function marcar(usados) { return t => { usados[t.id] = usados[t.t.toLowerCase()] = 1; }; }
-  const cortina = n => ({ cor: 1, t: 'Cortina', o: '', d: CORTINA_SEG, v: .6, u: datos.cortina, n });
+  const cortina = n => ({ cor: 1, t: 'Cortina', o: '', d: CORTINA_SEG, v: .5, u: datos.cortinas[n % datos.cortinas.length], n });
   function armar() {
     const cors = mia() ? mezclar(Biblioteca.temas().filter(t => t.e === 'c')) : [];
     const usados = {}, ultimas = [], orden = ESTILOS[gusto.estilo].o, fin = mezclar(fuente().filter(t => t.e !== 'c' && esCumparsita(t) && !noVan[t.id]))[0], meta = gusto.min * 60 - (fin ? fin.d : 0);
