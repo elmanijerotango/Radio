@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/'
 WEB, VERSION = 'https://estudiotango.com/', '1'
 API = 'https://script.google.com/macros/s/AKfycbw1x9KMW1ZH3QBmVk_dickovUFfNmeHo7IcJtGeNq8RITfBFaKG83jkG8tbm7wxQMxEsQ/exec?action=guia'
-UNO = dict(m='Milonga', p='Práctica', f='Festival', s='Show', t='Teatro', c='Clase', r='Profesor', e='Escuela', z='Zapatos', i='Indumentaria', l='Libros', d='Sala de ensayo', x='Tango', o='Orquesta')
+UNO = dict(m='Milonga', p='Práctica', f='Festival', s='Show', t='Teatro', c='Clase', r='Profesor', e='Escuela', z='Zapatos', i='Indumentaria', l='Libros', d='Sala de ensayo', j='Tango DJ', x='Tango', o='Orquesta')
 DIAS = ['Domingos', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábados']
 MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
 HOY = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=3)).date()

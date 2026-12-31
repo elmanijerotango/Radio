@@ -2,7 +2,7 @@
    La puerta de calle, la entrada al salón y la noche de estreno (guirnaldas, Obelisco iluminado y fuegos artificiales).
    Se prende y se apaga solo con las fechas de abajo. Para verlo en cualquier momento: ?estreno */
 window.Estreno = (function () {
-  const LISTO = false, DE = Date.parse('2027-01-01T00:00:00-03:00'), HASTA = Date.parse('2027-02-01T00:00:00-03:00');
+  const LISTO = true, DE = Date.parse('2027-01-01T00:00:00-03:00'), HASTA = Date.parse('2027-02-01T00:00:00-03:00');
   const prueba = /[?&]estreno/.test(location.search), ya = Date.now(), noche = prueba || (LISTO && ya >= DE && ya < HASTA);
   if (!noche) return { noche: false };
   const K = 'estreno_visto', hoy = new Date().toDateString(), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;

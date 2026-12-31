@@ -6,7 +6,7 @@
 const GU_HOJA = 'GUIA';
 const GU_COLS = ['ID', 'Estado', 'Tipo', 'Nombre', 'Lugar', 'Ciudad', 'Pais', 'Lat', 'Lon', 'Datos', 'Foto', 'Mail', 'Publica', 'Llave', 'Alta', 'Cambio', 'NoHoy', 'Avisos', 'Confirmada']; // NoHoy: las fechas suspendidas, separadas por coma
 const GU_WEB = 'https://estudiotango.com/';
-const GU_TIPOS = { m: 'Milonga', p: 'Práctica', f: 'Festival o encuentro', s: 'Show', t: 'Teatro', c: 'Clase', r: 'Profesor', e: 'Escuela', z: 'Zapatos', i: 'Indumentaria', l: 'Libros', d: 'Sala de ensayo', v: 'Streaming', x: 'Otro', o: 'Orquesta' };
+const GU_TIPOS = { m: 'Milonga', p: 'Práctica', f: 'Festival o encuentro', s: 'Show', t: 'Teatro', c: 'Clase', r: 'Profesor', e: 'Escuela', z: 'Zapatos', i: 'Indumentaria', l: 'Libros', d: 'Sala de ensayo', v: 'Streaming', j: 'Tango DJ', x: 'Otro', o: 'Orquesta' };
 const GU_MOTIVOS = ['Ya no existe o cambió', 'Los datos están mal', 'Es publicidad o un engaño'];
 const GU_POR_DIA = 12;        // publicaciones por mail y por día
 const GU_CODIGO_SEG = 900;    // cuánto dura un código
@@ -182,7 +182,7 @@ function guDatos(d) {
   const k = String(d.k || ''), r = { Tipo: k, Nombre: guTexto(d.n, 60), Lugar: guTexto(d.l, 90), Ciudad: guTexto(d.c, 60), Pais: String(d.p || '').toUpperCase().slice(0, 2), Lat: Number(d.y), Lon: Number(d.x) }, o = {};
   if (!GU_TIPOS[k]) return { msj: 'Elegí qué querés publicar.' };
   if (r.Nombre.length < 2) return { msj: 'Falta el nombre.' };
-  if (!r.Lugar && k !== 'o' && k !== 'v') return { msj: 'Falta el lugar.' };
+  if (!r.Lugar && k !== 'o' && k !== 'v' && k !== 'j') return { msj: 'Falta el lugar.' };
   if (!r.Ciudad || !/^[A-Z]{2}$/.test(r.Pais) || !(Math.abs(r.Lat) <= 90) || !(Math.abs(r.Lon) <= 180)) return { msj: 'Elegí la ciudad de la lista.' };
   const hora = s => /^([01]\d|2[0-3]):[0-5]\d$/.test(s) ? s : '', dia = s => /^20\d\d-[01]\d-[0-3]\d$/.test(s) ? s : '';
   if ('mpstc'.indexOf(k) >= 0) {

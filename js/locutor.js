@@ -16,9 +16,10 @@ const LOCUTOR_LUNES = Date.parse('2026-12-28T00:00:00-03:00');
 // Avisos con fecha: desde y hasta cuándo se pasan (hora de Buenos Aires). Van cada tanto, nunca dos veces seguidas
 const LOCUTOR_FECHA = [
   { v: ['inaugura', 19.9], de: 0, a: Date.parse('2027-01-01T00:00:00-03:00') },
-  { v: ['enero1', 41.2], de: Date.parse('2027-01-01T08:00:00-03:00'), a: Date.parse('2027-01-01T21:30:00-03:00') },
-  { v: ['mes', 30.8], de: Date.parse('2027-01-01T00:00:00-03:00'), a: Date.parse('2027-02-01T00:00:00-03:00') }
+  { v: ['enero1', 41.2], de: Date.parse('2027-01-01T08:00:00-03:00'), a: Date.parse('2027-01-01T21:30:00-03:00') }
 ];
+// Mes de inauguración: contarle a la gente todo lo que hay. Rotan solos durante enero de 2027
+const LOCUTOR_MES = { de: Date.parse('2027-01-01T00:00:00-03:00'), a: Date.parse('2027-02-01T00:00:00-03:00'), v: [['mes', 30.8], ['en-hoy', 29.1], ['en-pedir', 30.6], ['en-milongas', 34.5], ['en-mundo', 41.3], ['en-app', 31.6], ['en-musicos', 33.1], ['en-oficios', 29.9]] };
 // Los destacados de la guía: uno cada 44 minutos, rotando. Si alguno deja de ser destacado, sacarlo de acá
 const LOCUTOR_DESTACADOS = [['av-viruta', 32.5], ['av-fuego', 38.8], ['av-moncheri', 39.4]];
 
@@ -29,7 +30,8 @@ function conLocutor(x, dura) {
   const n = Math.floor(x.ini / 660000), mitad = x.ini % 660000 < 330000 ? 0 : 1, m = (n >> 1) * 2 + mitad, hoy = LOCUTOR_FECHA.find(a => x.ini >= a.de && x.ini < a.a);
   const sem = LOCUTOR_SEMANAS[Math.max(0, Math.floor((x.ini - LOCUTOR_LUNES) / 604800000)) % LOCUTOR_SEMANAS.length];
   const des = n % 4 === 1 && LOCUTOR_DESTACADOS.length ? LOCUTOR_DESTACADOS[((n >> 2) + mitad) % LOCUTOR_DESTACADOS.length] : null;
-  const v = des || (hoy && n % 4 === mitad * 2 ? hoy.v : n % 2 ? sem[m % sem.length] : LOCUTOR[m % LOCUTOR.length]), id = 'voz-' + v[0];
+  const enero = x.ini >= LOCUTOR_MES.de && x.ini < LOCUTOR_MES.a;
+  const v = des || (hoy && n % 4 === mitad * 2 && !(enero && (n >> 2) % 2) ? hoy.v : enero && n % 4 === mitad * 2 ? LOCUTOR_MES.v[((n >> 2) + mitad * 3) % LOCUTOR_MES.v.length] : n % 2 ? sem[m % sem.length] : LOCUTOR[m % LOCUTOR.length]), id = 'voz-' + v[0];
   if (v[1] + 1.5 > dura || txMalos[id]) return x; // no entra entero: la cortina sola
   return Object.assign({}, x, { ID: id, A: 'voz/' + v[0] + '.mp3?v=3' });
 }
