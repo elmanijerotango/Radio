@@ -57,7 +57,7 @@ function actualizarBadgeChat() {
 }
 
 // ── Pedir un tango: se busca y se elige de lo que hay cargado ──
-let catalogo = null;
+let catalogo = null, catalogoDe = 0;
 
 function abrirPedirTema() {
   document.getElementById('modal-pedido').style.display = 'flex';
@@ -66,7 +66,7 @@ function abrirPedirTema() {
   input.value = '';
   input.focus();
   buscarPedido();
-  if (catalogo) return;
+  if (catalogo && Date.now() - catalogoDe < 300000) return; // se vuelve a pedir cada tanto, por si entraron temas nuevos
   fetch(GAS_URL + '?action=getCatalogo')
     .then(r => r.json())
     .then(function (d) {
@@ -75,12 +75,15 @@ function abrirPedirTema() {
         const [o, g] = corregirTema(t[2], t[1], t[3]);
         return { id: t[0], t: t[1], o, g, b: sinTildes(t[1] + ' ' + o + ' ' + g) };
       });
+      catalogoDe = Date.now();
       buscarPedido();
     })
-    .catch(function () { avisoPedido('No se pudo cargar la lista. Cerrá y probá de nuevo.'); });
+    .catch(function () { if (!catalogo) avisoPedido('No se pudo cargar la lista. Cerrá y probá de nuevo.'); });
 }
 
 function cerrarPedirTema() { document.getElementById('modal-pedido').style.display = 'none'; }
+// "la romántica milonguera", "orquesta de Pugliese": las palabras de relleno no cuentan, salvo que sea lo único que se escribió
+function sinRelleno(l) { const q = l.filter(p => !/^(el|la|los|las|de|del|y|con|orquesta|tipica)$/.test(p)); return q.length ? q : l; }
 function sinTildes(s) { return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 function avisoPedido(msg) {
   const d = document.createElement('div');
@@ -91,7 +94,7 @@ function avisoPedido(msg) {
 
 function buscarPedido() {
   if (!catalogo) { avisoPedido('Buscando los tangos…'); return; }
-  const palabras = sinTildes(document.getElementById('pedido-valor').value).split(/\s+/).filter(Boolean);
+  const palabras = sinRelleno(sinTildes(document.getElementById('pedido-valor').value).split(/\s+/).filter(Boolean));
   if (!palabras.length) { avisoPedido('Hay ' + catalogo.length.toLocaleString(IDI === 'es' ? 'es-AR' : LOC) + ' temas para elegir. Escribí el nombre o la orquesta.'); return; }
   const hay = catalogo.filter(t => palabras.every(p => t.b.includes(p)));
   if (!hay.length) { avisoPedido('No lo tenemos. Probá con otro nombre o con la orquesta.'); return; }

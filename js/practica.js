@@ -228,7 +228,7 @@ const Practica = (function () {
     const n = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''), q = n($('#pra-q-in').value).split(/\s+/).filter(Boolean), r = $('#pra-res'); if (q.join('').length < 2) { r.innerHTML = ''; return; }
     let l = Biblioteca.temas().filter(t => t.e !== 'c'); try { l = l.concat(await traerTodos()); } catch (e) {}
     if (!$('#pra-q-in') || n($('#pra-q-in').value).split(/\s+/).filter(Boolean).join() !== q.join()) return;
-    vistos = l.filter(t => { const x = n(t.t + ' ' + t.o); return q.every(p => x.includes(p)); }).slice(0, 30);
+    vistos = l.filter(t => { const x = n(t.t + ' ' + t.o); return sinRelleno(q).every(p => x.includes(p)); }).slice(0, 30);
     $('#pra-res').innerHTML = vistos.map((t, k) => '<div class="pra-h"><p>' + esc(t.t) + '<small>' + esc(t.o) + (t.mia ? ', de tu biblioteca' : '') + '</small></p>' + (plan.length ? '<button class="bt dos" data-b="' + k + '">Que siga</button><button class="bt" data-b="' + k + '" data-ya="1">Ahora</button>' : '<button class="bt" data-b="' + k + '" data-ya="1">Empezar con este</button>') + '</div>').join('') || '<p class="nota">No está ese tango.</p>';
   }
   function pintar() {
