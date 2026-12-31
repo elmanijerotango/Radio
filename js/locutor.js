@@ -4,15 +4,15 @@
    Para sumar uno: subir el mp3 a voz/ (75 segundos, con su música) y agregarlo acá con el segundo en que termina de hablar. */
 // Los de siempre: van intercalados con los de la semana
 const LOCUTOR = [['id1', 14.5], ['quien1', 11.9], ['id2', 12.0], ['id3', 13.4], ['quien2', 10.1], ['id4', 11.6], ['id5', 9.8]];
-// El repertorio cambia solo cada lunes a las 0 (hora de Buenos Aires): poemas del rinconcito, picardías (pic) y "¿Sabías que...?" (sab).
-// Al terminar la última semana vuelve a la primera; para sumar otra, agregar un renglón
-const LOCUTOR_SEMANAS = [
+// Poemas del rinconcito, picardías (pic) y "¿Sabías que...?" (sab): van los 28, uno atrás del otro, y recién ahí se vuelve a empezar
+const LOCUTOR_RINCON = [
   [['byron', 37.1], ['pic1', 25.5], ['sab1', 19.3], ['organillo', 33.3], ['pic2', 20.8], ['sab3', 21.5], ['verlaine', 33.9]],
   [['musset', 30.1], ['pic3', 26.0], ['sab4', 21.6], ['agustini', 31.1], ['pic4', 22.3], ['sab5', 21.0], ['dowson', 36.0]],
   [['rossetti', 33.9], ['pic5', 19.8], ['sab7', 17.1], ['silva', 30.2], ['pic6', 24.7], ['sab8', 19.7], ['heine', 32.0]],
   [['carriego', 31.4], ['pic7', 24.6], ['sab6', 21.6], ['moore', 30.8], ['pic8', 21.2], ['sab2', 19.3], ['valmore', 34.4]]
-];
-const LOCUTOR_LUNES = Date.parse('2026-12-28T00:00:00-03:00');
+].flat();
+// Turnos del rinconcito, de cada 24 (los que quedan libres de destacados y de cortinas solas)
+const LOCUTOR_TURNOS = [3, 6, 7, 15, 19, 22];
 // Avisos con fecha: desde y hasta cuándo se pasan (hora de Buenos Aires). Van cada tanto, nunca dos veces seguidas
 const LOCUTOR_FECHA = [
   { v: ['inaugura', 19.9], de: 0, a: Date.parse('2027-01-01T00:00:00-03:00') },
@@ -26,13 +26,13 @@ const LOCUTOR_DESTACADOS = [['av-viruta', 32.5], ['av-fuego', 38.8], ['av-monche
 // Devuelve la cortina con locución, o la misma si no corresponde. "dura": cuántos segundos va a sonar
 function conLocutor(x, dura) {
   if (!esCortina(x)) return x;
-  // Turnos de 11 minutos (lo que dura una tanda): uno de siempre, uno de la semana. La mitad del turno evita que se repita en tandas cortas
+  // Turnos de 11 minutos (lo que dura una tanda): los avisos, los de siempre y el rinconcito. La mitad del turno evita que se repita en tandas cortas
   const n = Math.floor(x.ini / 660000), mitad = x.ini % 660000 < 330000 ? 0 : 1, m = (n >> 1) * 2 + mitad, hoy = LOCUTOR_FECHA.find(a => x.ini >= a.de && x.ini < a.a);
-  const sem = LOCUTOR_SEMANAS[Math.max(0, Math.floor((x.ini - LOCUTOR_LUNES) / 604800000)) % LOCUTOR_SEMANAS.length];
+  const tur = LOCUTOR_TURNOS.indexOf(n % 24), sem = LOCUTOR_RINCON[(Math.floor(n / 24) * LOCUTOR_TURNOS.length + Math.max(0, tur) + mitad * 14) % LOCUTOR_RINCON.length];
   const des = n % 4 === 1 && LOCUTOR_DESTACADOS.length ? LOCUTOR_DESTACADOS[((n >> 2) + mitad) % LOCUTOR_DESTACADOS.length] : null;
   if (!des && n % 3 === 2) return x; // una de cada tres cortinas va sola, con su música
   const enero = x.ini >= LOCUTOR_MES.de && x.ini < LOCUTOR_MES.a;
-  const v = des || (hoy && n % 4 === mitad * 2 && !(enero && (n >> 2) % 2) ? hoy.v : enero && n % 4 === mitad * 2 ? LOCUTOR_MES.v[((n >> 2) + mitad * 3) % LOCUTOR_MES.v.length] : n % 2 ? sem[m % sem.length] : LOCUTOR[m % LOCUTOR.length]), id = 'voz-' + v[0];
+  const v = des || (hoy && n % 4 === mitad * 2 && !(enero && (n >> 2) % 2) ? hoy.v : enero && n % 4 === mitad * 2 ? LOCUTOR_MES.v[((n >> 2) + mitad * 3) % LOCUTOR_MES.v.length] : tur >= 0 ? sem : LOCUTOR[m % LOCUTOR.length]), id = 'voz-' + v[0];
   if (v[1] + 1.5 > dura || txMalos[id]) return x; // no entra entero: la cortina sola
   return Object.assign({}, x, { ID: id, A: 'voz/' + v[0] + '.mp3?v=3' });
 }
