@@ -608,3 +608,5 @@ Sin confirmar por quien da las clases ¦ Not confirmed by the teachers ¦ Non co
 Escribirles por Instagram ¦ Message them on Instagram ¦ Leur écrire sur Instagram ¦ Escrever no Instagram ¦ Scrivere su Instagram
 Escribirles por Facebook ¦ Message them on Facebook ¦ Leur écrire sur Facebook ¦ Escrever no Facebook ¦ Scrivere su Facebook
 Mandarles un mail ¦ Email them ¦ Leur envoyer un mail ¦ Enviar um e-mail ¦ Mandare una mail
+Mes de inauguración ¦ Opening month ¦ Mois d’inauguration ¦ Mês de inauguração ¦ Mese di inaugurazione
+Saltar ¦ Skip ¦ Passer ¦ Pular ¦ Salta

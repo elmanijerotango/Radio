@@ -1,0 +1,35 @@
+/* ═══ Mes de inauguración: la puerta de calle y la noche de estreno. --m es un metro de la fachada en la pantalla ═══ */
+.de-noche .bg-overlay { background-color: #0d0604; background-image: url('../img/estreno/salon-compu.jpg?v=1'); }
+@media (max-aspect-ratio: 9/10) { .de-noche .bg-overlay { background-image: url('../img/estreno/salon-celu.jpg?v=1'); } }
+.de-noche .bg-overlay.con-fotos canvas { filter: brightness(.60) sepia(.38) saturate(1.35) hue-rotate(-12deg); }
+.en-puerta { overflow: hidden; } .en-puerta #app, .en-puerta .chat-fab, .en-puerta .chat-flotante { opacity: 0 !important; pointer-events: none !important; } #app { transition: opacity 1.4s; }
+.estreno { position: fixed; inset: 0; z-index: 9000; overflow: hidden; opacity: 0; transition: opacity .5s; -webkit-user-select: none; user-select: none; touch-action: none; }
+.estreno.lista { opacity: 1; } .estreno.chau { opacity: 0; } .estreno:not(.abre) { background: #0b0a10; }
+.es-casa { position: absolute; left: 50%; top: 50%; width: calc(var(--m) * 10); height: calc(var(--m) * 6.2); margin: calc(var(--m) * -3.02) 0 0 calc(var(--m) * -5); transform-origin: 50% 62%; will-change: transform; }
+.es-frente { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* Las hojas: 1,05 x 2,75 m cada una, con las bisagras en el marco */
+.es-hojas { position: absolute; left: 39.5%; top: 43.06%; width: 21%; height: 44.36%; perspective: calc(var(--m) * 7); perspective-origin: 50% 45%; }
+.es-hoja { position: absolute; top: 0; height: 100%; width: 50%; transform-origin: 0 50%; backface-visibility: visible; will-change: transform; } .es-hoja.izq { left: 0; } .es-hoja.der { right: 0; transform-origin: 100% 50%; }
+.es-hoja img { position: absolute; inset: 0; width: 100%; height: 100%; } .es-hoja.der img { transform: scaleX(-1); }
+.es-hoja::after { content: ''; position: absolute; inset: 0; background: #160703; opacity: 0; }
+.es-vidrio { position: absolute; left: 14.6%; right: 14.6%; top: 6.3%; bottom: 41.6%; overflow: hidden; mix-blend-mode: multiply; } .es-hoja.izq .es-vidrio { right: 14.7%; }
+/* La pareja que baila del otro lado del vidrio */
+.es-vidrio i { position: absolute; width: calc(var(--m) * 1.9); height: calc(var(--m) * 1.9); top: 24%; background: url('../img/estreno/pareja.webp') center / contain no-repeat; filter: blur(calc(var(--m) * .022)); opacity: .62; animation: es-baila 9s ease-in-out infinite alternate; }
+.es-hoja.izq i { left: calc(var(--m) * -.10); } .es-hoja.der i { left: calc(var(--m) * -1.15); }
+@keyframes es-baila { 0% { transform: translateX(calc(var(--m) * -.55)) rotate(-1.5deg); } 35% { transform: translateX(calc(var(--m) * -.12)) rotate(1.5deg) scaleX(.93); } 60% { transform: translateX(calc(var(--m) * .02)) rotate(-1deg) scaleX(.86); } 100% { transform: translateX(calc(var(--m) * .5)) rotate(2deg); } }
+.es-sombra { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 70% at 50% 58%, transparent 45%, #05040ab3 100%), linear-gradient(transparent 62%, #05040ae6 100%); transition: opacity 1.6s; pointer-events: none; }
+.es-pie { position: absolute; left: 0; right: 0; bottom: max(5vh, 26px); display: grid; justify-items: center; gap: 12px; transition: opacity .5s, transform .5s; }
+.es-pie p { margin: 0; font: 400 clamp(17px, 2.2vw, 22px) Marcellus, serif; letter-spacing: .16em; text-transform: uppercase; color: #f3d08c; text-shadow: 0 2px 12px #000; text-align: center; }
+.es-entrar { min-width: 210px; padding: 16px 40px; border: 1px solid #ffdf9e; border-radius: 40px; background: linear-gradient(#a3221b, #7d1414); color: #fff3d6; font: 400 24px Marcellus, serif; letter-spacing: .08em; cursor: pointer; box-shadow: 0 6px 30px #000a, 0 0 34px #ffb14a55; animation: es-late 2.6s ease-in-out infinite; }
+.es-entrar:hover { background: linear-gradient(#b92a22, #8d1818); } .es-entrar:focus-visible, .es-saltar:focus-visible { outline: 3px solid #ffdf9e; outline-offset: 3px; }
+@keyframes es-late { 50% { box-shadow: 0 6px 30px #000a, 0 0 56px #ffb14a99; } }
+.estreno.toco .es-pie { opacity: 0; transform: translateY(14px); pointer-events: none; }
+.es-saltar { position: absolute; right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); padding: 11px 18px; border: 1px solid #fff3d666; border-radius: 24px; background: #1a0a06b0; color: #fff3d6; font: 500 15px Inter, sans-serif; cursor: pointer; }
+/* Se abre: primero las hojas hacia adentro y enseguida se entra */
+.abre .es-hoja { transition: transform 2.7s cubic-bezier(.45, .02, .22, 1) 1.5s; } .abre .es-hoja::after { transition: opacity 1.8s 1.7s; opacity: .62; }
+.abre .es-hoja.izq { transform: rotateY(82deg); } .abre .es-hoja.der { transform: rotateY(-82deg); }
+.abre .es-casa { animation: es-entra 3.1s cubic-bezier(.55, .03, .75, .55) 2.1s forwards; } .abre .es-sombra { opacity: 0; transition-delay: 1.5s; }
+@keyframes es-entra { 0% { transform: scale(1); opacity: 1; } 82% { opacity: 1; } 100% { transform: scale(5.4); opacity: 0; visibility: hidden; } }
+.mes { width: 100%; margin: 0; font: 400 15px Marcellus, serif; letter-spacing: .14em; text-transform: uppercase; color: #ffdf9e; text-align: center; text-shadow: 0 1px 8px #000; }
+html:not(.de-noche) .mes { display: none; } @media (max-width: 768px) { .mes { display: none; } }
+@media (prefers-reduced-motion: reduce) { .es-vidrio i, .es-entrar { animation: none; } .abre .es-casa { animation: none; opacity: 0; transition: opacity 1s 1.5s; } .abre .es-hoja { transition: none; transform: none !important; } }

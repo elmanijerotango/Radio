@@ -36,6 +36,11 @@ const FRAG = `
 precision highp float;
 varying vec3 vP, vN, vL; varying vec2 vU, vW; varying vec4 vR;
 uniform vec3 col, col2, emi; uniform float metal, rug, laca, felpa, vida, alto; uniform sampler2D env, luz, tex, texN, texR, reflejo;
+#ifdef NOCHE
+uniform float prende;
+// Las luces se prenden en ola, desde la puerta hacia el fondo
+float ola(vec3 p) { float x = (p.x + 1.2) * .8387 + (-p.z - .3) * .5446; return smoothstep(0., 1., (prende * 19. - x - 3.) / 3.5); }
+#endif
 #define PI 3.14159265
 vec3 deco(vec3 c, float r) { return pow(c, vec3(2.4)) * r; }
 vec3 entorno(vec3 d, float r) {
@@ -54,6 +59,15 @@ void main() {
     vec3 E = deco(texture2D(luz, vW).rgb, 8.);
   #else
     vec3 E = deco(vL, 8.);
+  #endif
+  float en = 1.;
+  #ifdef NOCHE
+    en = .045 + .955 * ola(vP);
+    #ifdef PISO
+      E *= 1.18 * en;
+    #else
+      float le = dot(E, vec3(.3, .55, .15)); le = le / (1. + le * .62); E = le * vec3(1.42, .86, .46) * en;
+    #endif
   #endif
   vec3 al = col;
   #ifdef VETA
@@ -93,8 +107,15 @@ void main() {
       if (laca > 0.) o += entorno(Rr, metal < .5 && ru > .19 ? .34 : .1) * fres(.04, c, .2) * laca * oc;
     #endif
   #endif
+  #if defined(NOCHE) && !defined(PISO)
+    o *= .35 + .65 * en;
+  #endif
   if (felpa > 0.) o += (al * 1.6 + .02) * E * pow(1. - c, 2.6) * felpa;
-  o += emi;
+  #ifdef NOCHE
+    o += emi * smoothstep(.05, 1., en);
+  #else
+    o += emi;
+  #endif
   #ifdef VU
     o = mix(o, o * vec3(.55, .35, .25), smoothstep(.62, .5, length((vU - vec2(.5, .1)) * vec2(2.3, 1.))) * 0.);
   #endif
@@ -115,9 +136,11 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
+// Cada tira: de dónde a dónde va (metros del salón: x a lo largo, y hacia los ventanales, z alto) y cuánto cuelga
+const GUIRNALDAS = [[-.5, -6.2, 4.1, 3.5, 7.6, 4.1, .55], [3.5, 7.6, 4.1, 6.4, -6.2, 4.1, .6], [6.4, -6.2, 4.1, 10.2, 7.6, 4.1, .55], [-.5, 3.2, 4.1, 11, 3.2, 4.1, .6], [-.5, -1.6, 4.1, 11, -1.6, 4.1, .6]];
 const suave = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
 
-export async function crear(caja, avance) {
+export async function crear(caja, avance, noche) {
   const lienzo = document.createElement('canvas');
   lienzo.setAttribute('aria-hidden', 'true');
   const enCelu = () => window.Recorrido ? Recorrido.movil.matches : innerWidth / innerHeight < 0.9, celu = enCelu();
@@ -129,10 +152,10 @@ export async function crear(caja, avance) {
   const rt = new T.WebGLRenderTarget(8, 8, { type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
   const aniso = Math.min(8, r.capabilities.getMaxAnisotropy());
 
-  let listos = 0, total = 19;
+  let listos = 0, total = 19; const DE_NOCHE = ['ciudad', 'luz-piso', 'reflejo-mesa', 'reflejo-pista', 'reflejo-dj'];
   const paso = x => { listos++; avance && avance(Math.min(1, listos / total)); return x; };
   const tl = new T.TextureLoader(), gl_ = new GLTFLoader(); gl_.setMeshoptDecoder(MeshoptDecoder);
-  const tx = (n, o = {}) => tl.loadAsync(B + n + '.webp' + V).then(function (t) {
+  const tx = (n, o = {}) => tl.loadAsync(B + (noche && DE_NOCHE.includes(n) ? 'estreno/' : '') + n + '.webp' + V).then(function (t) {
     t.wrapS = o.rep ? T.RepeatWrapping : T.ClampToEdgeWrapping; t.wrapT = o.rep ? T.RepeatWrapping : T.ClampToEdgeWrapping;
     if (o.rep) t.anisotropy = aniso;
     if (o.sin) { t.generateMipmaps = false; t.minFilter = T.LinearFilter; }
@@ -145,13 +168,14 @@ export async function crear(caja, avance) {
     tx('pareja-color', { noflip: 1 }), tx('pareja-normal', { noflip: 1 }), tx('pareja-brillo', { noflip: 1 })
   ]).then(function (t) { ['mesa', 'pista', 'dj', 'lpiso', 'larq', 'veta', 'parquet', 'ciudad', 'afiches', 'pc', 'pn', 'pr'].forEach((k, i) => { u[k] = t[i]; }); u.ciudad.wrapS = u.mesa.wrapS = u.pista.wrapS = u.dj.wrapS = T.RepeatWrapping; });
   u.etiqueta = etiqueta();
-  const comun = { espejo: { value: espejo }, reflejo: { value: rt.texture }, vida: { value: 1 }, alto: { value: 2 } }, hechos = {}, giran = [], agujas = [];
+  const comun = { espejo: { value: espejo }, reflejo: { value: rt.texture }, vida: { value: 1 }, alto: { value: 2 }, prende: { value: 1 } }, hechos = {}, giran = [], agujas = [];
 
   function material(nombre, zona, giratorio) {
     const lm = nombre.startsWith('LM '), n = lm ? nombre.slice(3) : nombre, m = MAT[n] || { c: [.1, .05, .03], r: .5 }, k = nombre + zona + (giratorio || '');
     if (hechos[k]) return hechos[k];
     const d = {}, U = { col: { value: new T.Vector3(...(m.dos ? m.dos[0] : m.c || [1, 1, 1])) }, col2: { value: new T.Vector3(...(m.dos ? m.dos[1] : [0, 0, 0])) }, emi: { value: new T.Vector3(...(m.e || [0, 0, 0])) }, metal: { value: m.m || 0 }, rug: { value: m.r }, laca: { value: m.laca || 0 }, felpa: { value: m.felpa || 0 }, env: { value: u[zona] }, luz: { value: null }, tex: { value: null }, texN: { value: null }, texR: { value: null } };
     Object.assign(U, comun);
+    if (noche) d.NOCHE = 1;
     if (lm) { d.MAPA_LUZ = 1; U.luz.value = u.larq; }
     if (m.dos) { d.VETA = 1; U.tex.value = u.veta; }
     if (m.piso) { d.PISO = 1; d.PASOS = celu ? 3 : 6; d.MAPA_LUZ = 1; U.luz.value = u.lpiso; U.tex.value = u.parquet; }
@@ -215,9 +239,10 @@ export async function crear(caja, avance) {
   const P = [], C = [], K = [];
   const HALO = { 'Bombita': [1.1, .10], 'Pantallita': [.5, .12], 'Opalina': [.8, .12], 'Cristal arana': [3.2, .10], 'Lente': [1.1, .42] };
   datos.luces.forEach(function (l) { const h = HALO[l[0]]; if (!h) return; P.push(l[1], l[3], -l[2]); const s = l[0] === 'Bombita' && l[4] > .16 ? 1.5 : 1; C.push(l[5] * h[1], l[6] * h[1], l[7] * h[1]); K.push(h[0] * s, l[4]); });
+  if (noche) guirnaldas(P, C, K);
   const gh = new T.BufferGeometry(); gh.setAttribute('position', new T.Float32BufferAttribute(P, 3)); gh.setAttribute('c', new T.Float32BufferAttribute(C, 3)); gh.setAttribute('k', new T.Float32BufferAttribute(K, 2));
-  const halo = new T.Points(gh, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { h: { value: 1 }, vida: comun.vida },
-    vertexShader: 'attribute vec3 c; attribute vec2 k; uniform float h; varying vec3 v; void main() { vec4 q = modelViewMatrix * vec4(position, 1.); float d = -q.z; q.xyz *= max(.1, 1. - k.y * 1.15 / d); gl_Position = projectionMatrix * q; gl_PointSize = min(900., k.x * h * projectionMatrix[1][1] / d); v = c * smoothstep(.2, 1.2, d); }',
+  const halo = new T.Points(gh, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { h: { value: 1 }, vida: comun.vida, prende: comun.prende },
+    vertexShader: 'attribute vec3 c; attribute vec2 k; uniform float h, prende; varying vec3 v; void main() { float x = (position.x + 1.2) * .8387 + (-position.z - .3) * .5446, on = smoothstep(0., 1., (prende * 19. - x - 3.) / 3.5); vec4 q = modelViewMatrix * vec4(position, 1.); float d = -q.z; q.xyz *= max(.1, 1. - k.y * 1.15 / d); gl_Position = projectionMatrix * q; gl_PointSize = min(900., k.x * h * projectionMatrix[1][1] / d); v = c * smoothstep(.2, 1.2, d) * on; }',
     fragmentShader: 'varying vec3 v; uniform float vida; void main() { float r = length(gl_PointCoord - .5) * 2., a = pow(max(0., 1. - r), 2.6); gl_FragColor = vec4(v * a * vida, 1.); }' }));
   halo.renderOrder = 9; halo.frustumCulled = false; esc.add(halo);
   datos.haz.forEach(function (q) {
@@ -228,6 +253,44 @@ export async function crear(caja, avance) {
   });
   cam.layers.enable(1); cam2.layers.set(0);
 
+  // ── Inauguración: guirnaldas de lamparitas y fuegos artificiales detrás de los ventanales ──
+  function guirnaldas(P, C, K) {
+    const hilo = [], bola = [], cols = [[1, .62, .26], [1, .70, .36], [1, .55, .20]];
+    GUIRNALDAS.forEach(function (g, j) {
+      const n = Math.round(Math.hypot(g[3] - g[0], g[4] - g[1]) / .42); let antes = null;
+      for (let i = 0; i <= n * 2; i++) {
+        const u = i / n / 2, p = sal(g[0] + (g[3] - g[0]) * u, g[1] + (g[4] - g[1]) * u, g[2] + (g[5] - g[2]) * u - g[6] * 4 * u * (1 - u));
+        if (antes) hilo.push(...antes.toArray(), ...p.toArray()); antes = p;
+        if (i % 2) { p.y -= .06; bola.push(p); const c = cols[(i + j) % 3]; P.push(p.x, p.y, p.z); C.push(c[0] * .44, c[1] * .44, c[2] * .44); K.push(.36, .05); }
+      }
+    });
+    const gg = new T.BufferGeometry(); gg.setAttribute('position', new T.Float32BufferAttribute(hilo, 3)); esc.add(new T.LineSegments(gg, new T.LineBasicMaterial({ color: 0x120a06 })));
+    const e = new T.InstancedMesh(new T.SphereGeometry(.028, 10, 8), new T.ShaderMaterial({ uniforms: { prende: comun.prende }, vertexShader: 'uniform float prende; varying float on; void main() { vec4 p = instanceMatrix * vec4(position, 1.); float x = (p.x + 1.2) * .8387 + (-p.z - .3) * .5446; on = smoothstep(0., 1., (prende * 19. - x - 3.) / 3.5); gl_Position = projectionMatrix * viewMatrix * p; }', fragmentShader: 'varying float on; void main() { gl_FragColor = vec4(mix(vec3(.05, .03, .02), vec3(1., .86, .58), on), 1.); }' }), bola.length);
+    const M = new T.Matrix4(); bola.forEach((p, i) => e.setMatrixAt(i, M.makeTranslation(p.x, p.y, p.z))); e.frustumCulled = false; esc.add(e);
+  }
+  let fuegos = null;
+  if (noche) {
+    const B_ = 7, N = celu ? 110 : 170, dir = [], sem = []; let q = 7; const az = () => (q = (q * 16807) % 2147483647) / 2147483647;
+    for (let b = 0; b < B_; b++) for (let i = 0; i < N; i++) { const a = az() * 6.2832, z = az() * 2 - 1, w = Math.sqrt(1 - z * z), k = .78 + .22 * az(); dir.push(w * Math.cos(a) * k, z * k, w * Math.sin(a) * k); sem.push(b, az()); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(dir, 3)); g.setAttribute('s', new T.Float32BufferAttribute(sem, 2));
+    const o = sal(4, 8.2 + 21, 0), der = sal(5, 8.2 + 21, 0).sub(o);
+    fuegos = new T.Points(g, new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { fuerza: { value: 0 }, h: halo.material.uniforms.h, o: { value: o }, der: { value: der } },
+      vertexShader: `attribute vec2 s; uniform float fuerza, h; uniform vec3 o, der; varying vec3 v; uniform float seg;
+        float az(float n) { return fract(sin(n * 91.345) * 47453.5453); }
+        void main() {
+          float per = 5.6 + s.x * .37, T = seg / per + s.x / 7. + .13 * s.x, n = floor(T), e = fract(T) * per, id = n * 7.31 + s.x * 3.17;
+          vec3 c = o + der * (az(id) * 24. - 11.) + vec3(0., 5.9 + 3.6 * az(id + 1.7), 0.);
+          float tam = 2.1 + 2.0 * az(id + 4.1), sube = .85, u = e - sube; vec3 p; float b;
+          if (u < 0.) { float k = e / sube; p = c - vec3(0., (1. - k) * (1. - k) * 9., 0.) - vec3(0., s.y * .5 * (1. - k), 0.); b = .20 * (1. - s.y) * k; }
+          else { float r = 1. - exp(-u * 2.7); p = c + position * tam * r - vec3(0., .42 * u * u, 0.); b = pow(max(0., 1. - u / (2.1 + s.y * .9)), 1.6) * (u > 1.1 ? .55 + .45 * sin(u * 34. + s.y * 60.) : 1.); }
+          float t = az(id + 9.3); vec3 co = t < .38 ? vec3(1., .46, .08) : t < .60 ? vec3(1., .09, .05) : t < .74 ? vec3(1., .74, .42) : t < .88 ? vec3(.14, .36, 1.) : vec3(.12, .85, .25);
+          v = mix(co, vec3(1., .95, .85), exp(-max(u, 0.) * 9.)) * b * smoothstep(-.1, .22, abs(u) + step(u, 0.)) * fuerza;
+          vec4 q = viewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * q; gl_PointSize = clamp(.15 * h * projectionMatrix[1][1] / -q.z, 1.8, 16.);
+        }`,
+      fragmentShader: 'varying vec3 v; void main() { float r = length(gl_PointCoord - .5) * 2.; gl_FragColor = vec4(v * (pow(max(0., 1. - r), 2.2) * .9 + 1.3 * smoothstep(.5, .0, r)), 1.);\n#include <colorspace_fragment>\n}' }));
+    fuegos.material.uniforms.seg = { value: 0 }; fuegos.frustumCulled = false; fuegos.renderOrder = 1; esc.add(fuegos);
+  }
+
   let ancho = 0, altoPx = 0, calidad = 1;
   function medir() {
     const w = caja.clientWidth, h = caja.clientHeight, dp = devicePixelRatio || 1, d = Math.min(dp, celu ? 2 : 1.5) * calidad;
@@ -237,9 +300,10 @@ export async function crear(caja, avance) {
     cam.aspect = w / h;
   }
   const v = new T.Vector3(), mira = new T.Vector3(), sx = { x: 0, y: 0 };
-  function pose(t, vaiven, mx, my) {
-    const q = camino(t, cam.aspect, enCelu());
-    if (celu && enCelu()) { gDj.visible = t < 5 && t > 1.8 || t > 6.3; gMesa.visible = t < 5.2 || t > 7.3; }   // lo que queda atrás no se dibuja
+  // libre: una cámara suelta (la entrada de la inauguración), en vez del punto t del recorrido
+  function pose(t, vaiven, mx, my, libre) {
+    const q = libre || camino(t, cam.aspect, enCelu());
+    if (libre) gDj.visible = gMesa.visible = true; else if (celu && enCelu()) { gDj.visible = t < 5 && t > 1.8 || t > 6.3; gMesa.visible = t < 5.2 || t > 7.3; }   // lo que queda atrás no se dibuja
     cam.position.set(q.p[0], q.p[2], -q.p[1]); mira.set(q.m[0], q.m[2], -q.m[1]);
     const dist = cam.position.distanceTo(mira);
     v.subVectors(mira, cam.position).cross(cam.up).normalize();
@@ -253,6 +317,7 @@ export async function crear(caja, avance) {
     const s = ms / 1000;
     giran.forEach(function (p) { p.matrix.copy(p.userData.base).multiply(new T.Matrix4().makeRotationY(-s * (p.userData.k === 1 ? 3.49 : 3.49))); p.updateMatrixWorld(true); if (p.userData.vin) p.userData.vin.uniforms.modelo3.value.setFromMatrix4(p.matrix); });
     agujas.forEach(function (p) { const k = p.userData.k; p.matrix.copy(p.userData.base).multiply(new T.Matrix4().makeRotationZ(.25 + .32 * Math.sin(s * 5.1 + k) * Math.sin(s * 2.3 + k * 2) - .25 * Math.abs(Math.sin(s * 3.7)))); p.updateMatrixWorld(true); });
+    if (fuegos) { fuegos.material.uniforms.seg.value = s % 3600; fuegos.visible = fuegos.material.uniforms.fuerza.value > .01; }
     const piso = esc.userData.piso;
     // Cámara espejada bajo el piso
     cam2.matrixAutoUpdate = false; cam2.matrixWorld.copy(S).multiply(cam.matrixWorld).multiply(flip); cam2.matrixWorldInverse.copy(cam2.matrixWorld).invert(); cam2.matrixWorldAutoUpdate = false;
@@ -262,5 +327,12 @@ export async function crear(caja, avance) {
     r.render(esc, cam);
   }
   medir();
-  return { lienzo, medir, pose, dibujar, r, esc, cam, bajarCalidad() { if (calidad > (celu ? .9 : .5)) { calidad *= .8; medir(); return true; } return false; } };
+  // La entrada: de la puerta, por el medio del salón, hasta quedar frente a la radio (donde empieza el recorrido). k de 0 a 1
+  function entrada(k) {
+    const L = (x, y, z) => { const p = sal(x, y, z); return [p.x, -p.z, p.y]; }, ce = enCelu(), F = camino(0, cam.aspect, ce), nor = (p, m) => { const d = p.map((_, i) => m[i] - p[i]), l = Math.hypot(...d); return d.map(x => x / l); };
+    const A = [L(2.5, -6.2, 1.72), L(5.7, 4.2, 2.35)], B = [L(3.35, -3.1, 1.60), L(5.5, 3.4, 1.72)], P = [A[0], B[0], F.p], D = [nor(...A), nor(...B), nor(F.p, F.m)];
+    const u = k * k * (3 - 2 * k) * .55 + (1 - Math.pow(1 - k, 2)) * .45, q = (a, b, c) => { const w = 2 * b - (a + c) / 2; return (1 - u) * (1 - u) * a + 2 * u * (1 - u) * w + u * u * c; }, p = [0, 1, 2].map(i => q(P[0][i], P[1][i], P[2][i])), d = [0, 1, 2].map(i => q(D[0][i], D[1][i], D[2][i])), e = suave((k - .35) / .65);
+    return { p, m: p.map((x, i) => x + d[i] * 3), f: (ce ? 62 : 60) * (1 - e) + F.f * e, c: [F.c[0] * e, F.c[1] * e] };
+  }
+  return { entrada, sal: (x, y, z) => { const p = sal(x, y, z); return [p.x, -p.z, p.y]; }, prender(x, f) { comun.prende.value = x; if (fuegos) fuegos.material.uniforms.fuerza.value = f; }, camino: t => camino(t, cam.aspect, enCelu()), lienzo, medir, pose, dibujar, r, esc, cam, bajarCalidad() { if (calidad > (celu ? .9 : .5)) { calidad *= .8; medir(); return true; } return false; } };
 }

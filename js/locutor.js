@@ -16,7 +16,8 @@ const LOCUTOR_LUNES = Date.parse('2026-12-28T00:00:00-03:00');
 // Avisos con fecha: desde y hasta cuándo se pasan (hora de Buenos Aires). Van cada tanto, nunca dos veces seguidas
 const LOCUTOR_FECHA = [
   { v: ['inaugura', 19.9], de: 0, a: Date.parse('2027-01-01T00:00:00-03:00') },
-  { v: ['enero1', 41.2], de: Date.parse('2027-01-01T08:00:00-03:00'), a: Date.parse('2027-01-01T21:30:00-03:00') }
+  { v: ['enero1', 41.2], de: Date.parse('2027-01-01T08:00:00-03:00'), a: Date.parse('2027-01-01T21:30:00-03:00') },
+  { v: ['mes', 30.8], de: Date.parse('2027-01-01T00:00:00-03:00'), a: Date.parse('2027-02-01T00:00:00-03:00') }
 ];
 // Los destacados de la guía: uno cada 44 minutos, rotando. Si alguno deja de ser destacado, sacarlo de acá
 const LOCUTOR_DESTACADOS = [['av-viruta', 32.5], ['av-fuego', 38.8], ['av-moncheri', 39.4]];
