@@ -610,3 +610,4 @@ Escribirles por Facebook ¦ Message them on Facebook ¦ Leur écrire sur Faceboo
 Mandarles un mail ¦ Email them ¦ Leur envoyer un mail ¦ Enviar um e-mail ¦ Mandare una mail
 Mes de inauguración ¦ Opening month ¦ Mois d’inauguration ¦ Mês de inauguração ¦ Mese di inaugurazione
 Saltar ¦ Skip ¦ Passer ¦ Pular ¦ Salta
+Todavía estoy aprendiendo. ¡Se reciben sugerencias! ¦ I'm still learning. Suggestions are welcome! ¦ J’apprends encore. Les suggestions sont les bienvenues ! ¦ Ainda estou aprendendo. Aceito sugestões! ¦ Sto ancora imparando. Accetto suggerimenti!
