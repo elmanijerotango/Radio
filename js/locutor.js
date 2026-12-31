@@ -32,9 +32,10 @@ function conLocutor(x, dura) {
   const n = Math.floor(x.ini / 660000), mitad = x.ini % 660000 < 330000 ? 0 : 1, m = (n >> 1) * 2 + mitad, hoy = LOCUTOR_FECHA.find(a => x.ini >= a.de && x.ini < a.a);
   const tur = LOCUTOR_TURNOS.indexOf(n % 24), sem = LOCUTOR_RINCON[(Math.floor(n / 24) * LOCUTOR_TURNOS.length + Math.max(0, tur) + mitad * 14) % LOCUTOR_RINCON.length];
   const ld = LOCUTOR_DESTACADOS.filter(d => !d[2] || x.ini >= d[2]), des = n % 4 === 1 && ld.length ? ld[((n >> 2) + mitad) % ld.length] : null;
-  if (!des && n % 3 === 2) return x; // una de cada tres cortinas va sola, con su música
+  const es31 = n % 2 === 0 && x.ini < LOCUTOR_31.a; // una cortina sí y una no
+  if (!des && !es31 && n % 3 === 2) return x; // una de cada tres cortinas va sola, con su música
   const enero = x.ini >= LOCUTOR_MES.de && x.ini < LOCUTOR_MES.a;
-  const v = des || (n % 2 === 0 && x.ini < LOCUTOR_31.a ? LOCUTOR_31.v : hoy && n % 4 === mitad * 2 && !(enero && (n >> 2) % 2) ? hoy.v : enero && n % 4 === mitad * 2 ? LOCUTOR_MES.v[((n >> 2) + mitad * 3) % LOCUTOR_MES.v.length] : tur >= 0 ? sem : LOCUTOR[m % LOCUTOR.length]), id = 'voz-' + v[0];
+  const v = des || (es31 ? LOCUTOR_31.v : hoy && n % 4 === mitad * 2 && !(enero && (n >> 2) % 2) ? hoy.v : enero && n % 4 === mitad * 2 ? LOCUTOR_MES.v[((n >> 2) + mitad * 3) % LOCUTOR_MES.v.length] : tur >= 0 ? sem : LOCUTOR[m % LOCUTOR.length]), id = 'voz-' + v[0];
   if (v[1] + 1.5 > dura || txMalos[id]) return x; // no entra entero: la cortina sola
   return Object.assign({}, x, { ID: id, T: 'El Manijero', O: 'Estudio Tango', A: 'voz/' + v[0] + '.mp3?v=3' });
 }
