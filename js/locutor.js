@@ -20,8 +20,8 @@ const LOCUTOR_FECHA = [
 ];
 // Mes de inauguración: contarle a la gente todo lo que hay. Rotan solos durante enero de 2027
 const LOCUTOR_MES = { de: Date.parse('2027-01-01T00:00:00-03:00'), a: Date.parse('2027-02-01T00:00:00-03:00'), v: [['mes', 30.8], ['en-hoy', 29.1], ['en-pedir', 30.6], ['en-milongas', 34.5], ['en-mundo', 41.3], ['en-app', 31.6], ['en-musicos', 33.1], ['en-oficios', 29.9]] };
-// Los destacados de la guía: uno cada 44 minutos, rotando. Si alguno deja de ser destacado, sacarlo de acá
-const LOCUTOR_DESTACADOS = [['av-viruta', 32.5], ['av-fuego', 38.8], ['av-moncheri', 39.4]];
+// Los destacados de la guía: uno cada 44 minutos, rotando. El tercer dato, si está, es desde cuándo se pasa. Si alguno deja de ser destacado, sacarlo de acá
+const LOCUTOR_DESTACADOS = [['av-viruta', 32.5, Date.parse('2027-01-01T00:00:00-03:00')], ['av-fuego', 38.8], ['av-moncheri', 39.4]];
 
 // Devuelve la cortina con locución, o la misma si no corresponde. "dura": cuántos segundos va a sonar
 function conLocutor(x, dura) {
@@ -29,7 +29,7 @@ function conLocutor(x, dura) {
   // Turnos de 11 minutos (lo que dura una tanda): los avisos, los de siempre y el rinconcito. La mitad del turno evita que se repita en tandas cortas
   const n = Math.floor(x.ini / 660000), mitad = x.ini % 660000 < 330000 ? 0 : 1, m = (n >> 1) * 2 + mitad, hoy = LOCUTOR_FECHA.find(a => x.ini >= a.de && x.ini < a.a);
   const tur = LOCUTOR_TURNOS.indexOf(n % 24), sem = LOCUTOR_RINCON[(Math.floor(n / 24) * LOCUTOR_TURNOS.length + Math.max(0, tur) + mitad * 14) % LOCUTOR_RINCON.length];
-  const des = n % 4 === 1 && LOCUTOR_DESTACADOS.length ? LOCUTOR_DESTACADOS[((n >> 2) + mitad) % LOCUTOR_DESTACADOS.length] : null;
+  const ld = LOCUTOR_DESTACADOS.filter(d => !d[2] || x.ini >= d[2]), des = n % 4 === 1 && ld.length ? ld[((n >> 2) + mitad) % ld.length] : null;
   if (!des && n % 3 === 2) return x; // una de cada tres cortinas va sola, con su música
   const enero = x.ini >= LOCUTOR_MES.de && x.ini < LOCUTOR_MES.a;
   const v = des || (hoy && n % 4 === mitad * 2 && !(enero && (n >> 2) % 2) ? hoy.v : enero && n % 4 === mitad * 2 ? LOCUTOR_MES.v[((n >> 2) + mitad * 3) % LOCUTOR_MES.v.length] : tur >= 0 ? sem : LOCUTOR[m % LOCUTOR.length]), id = 'voz-' + v[0];
