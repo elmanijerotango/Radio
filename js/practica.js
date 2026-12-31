@@ -3,7 +3,7 @@
    o con la música de la persona (js/biblioteca.js). El buscador usa practica/todos.json, toda la biblioteca de la radio.
    Suena aparte de la radio, solo en este aparato. Baja por adelantado los temas que vienen, para aguantar un corte de internet. */
 const Practica = (function () {
-  const V = '?v=8', LLAVE = 'pra_1', CORTINA_SEG = 60, ADELANTO = 6;
+  const V = '?v=9', LLAVE = 'pra_1', CORTINA_SEG = 60, ADELANTO = 6;
   // Qué tandas entran en cada estilo (la letra de cada tema): m movida, t tranquila, v media, p Pugliese, x milongas. w valses. Se repite en orden, y la que no hay se saltea
   const ESTILOS = {
     tranquila: { n: 'Tranquila', d: 'Di Sarli, Caló, De Angelis. Para principiantes o para trabajar el abrazo.', o: 'ttwttvtxt' },
