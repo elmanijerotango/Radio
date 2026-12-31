@@ -9,7 +9,7 @@ window.Estreno = (function () {
   let visto = ''; try { visto = localStorage.getItem(K); } catch (e) {}
   // Quien llega por el link de una milonga o de una orquesta va derecho a su ficha, y la puerta se abre una sola vez por día
   const conPuerta = prueba ? !/^#(guia|orquesta)-/.test(location.hash) : !location.hash && visto !== hoy;
-  document.documentElement.classList.add('de-noche');
+  document.documentElement.classList.add('de-noche'); if (conPuerta) document.documentElement.classList.add('con-puerta');
   // Segundos desde que se abre: la cámara entra, las luces se prenden en ola, y al final queda la radio
   const T = { hojas: 1.5, camara: 1.9, llega: 13.2, luces: 1.6, todas: 7.2, fuegos: 4.2, app: 11.6 };
   let t0 = conPuerta ? 0 : -1, adentro = !conPuerta, caja = null, clip = null, sonando = false, fin = false;
@@ -27,7 +27,7 @@ window.Estreno = (function () {
     const hoja = l => '<div class="es-hoja ' + l + '"><img src="img/estreno/hoja.webp" alt=""><div class="es-vidrio"><i></i></div></div>';
     caja.innerHTML = '<div class="es-casa"><div class="es-hojas">' + hoja('izq') + hoja('der') + '</div><img class="es-frente" src="img/estreno/fachada.webp" alt=""></div><div class="es-sombra"></div>'
       + '<div class="es-pie"><p>Mes de inauguración</p><button type="button" class="es-entrar"><span>Entrar</span></button></div><button type="button" class="es-saltar" hidden>Saltar</button>';
-    document.body.append(caja); medir(); addEventListener('resize', medir);
+    document.body.append(caja); document.documentElement.classList.remove('con-puerta'); medir(); addEventListener('resize', medir);
     caja.querySelector('.es-entrar').addEventListener('click', entrar); caja.querySelector('.es-saltar').addEventListener('click', terminar);
     clip = new Audio('voz/estreno.mp3?v=1'); clip.preload = 'auto';
     // La página de abajo no se mueve mientras está la puerta
