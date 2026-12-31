@@ -23,10 +23,10 @@ function pintarPedido(x) {
 }
 
 function renderTemaActual(x, i) {
-  setEl('now-name', esCortina(x) ? 'Cortina' : x.T);
+  setEl('now-name', esCortina(x) ? nombreCortina(x) : x.T);
   setEl('now-orq',  esCortina(x) ? 'Enseguida volvemos con otra tanda' : x.O);
   const corto = document.getElementById('ahora-corto'); // en la primera pantalla, abajo del botón
-  corto.hidden = false; corto.textContent = esCortina(x) ? 'Cortina' : x.T + ', ' + x.O;
+  corto.hidden = false; corto.textContent = esCortina(x) ? nombreCortina(x) : x.T + ', ' + x.O;
   pintarPedido(x);
   setEl('time-total', fmt(x.D));
   setEl('meta-lufs', '—');
@@ -50,7 +50,7 @@ function renderCola(temas) {
   document.getElementById('queue-list').innerHTML = temas.map(function (x, k) {
     return '<div class="q-item ' + (k ? '' : 'q-next') + '">' +
       (k ? '<span class="q-num">' + hora(x.ini) + '</span>' : '<svg class="ti q-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>') +
-      '<div class="q-info"><div class="q-track">' + escapeHtml(esCortina(x) ? 'Cortina' : x.T) + '</div>' +
+      '<div class="q-info"><div class="q-track">' + escapeHtml(esCortina(x) ? nombreCortina(x) : x.T) + '</div>' +
       '<div class="q-orq">' + escapeHtml(esCortina(x) ? 'pausa entre tandas' : x.O + (x.por ? ' · pedido por ' + x.por : '')) + '</div>' +
       dedicatoriasDe(x).map(d => '<div class="q-dedic">' + DEDIC + ' ' + escapeHtml(textoDedicatoria(d)) + '</div>').join('') + '</div>' +
       '<span class="chip ch-' + x.G.toLowerCase() + '">' + escapeHtml(x.G) + '</span></div>';

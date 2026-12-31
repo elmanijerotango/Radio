@@ -96,9 +96,9 @@ function penActivar(L, hasta) {
   const h = getHoja(HOJAS.DESCARGAS), v = h.getDataRange().getValues(), k = v[0].map(x => String(x).trim()), estan = {};
   v.forEach(f => { estan[String(f[k.indexOf('ID')])] = 1; });
   const filas = L.slice(0, hasta).filter(x => !estan[x[1]]).map(x => { const d = { ID: x[1], Titulo: x[2], Orquesta: x[3], Genero: x[4], AudioURL: PEN_MUSICA + x[1] + '.mp3', Activo: 'SI', DuracionSeg: x[6] }; return k.map(c => c in d ? d[c] : ''); });
-  // Las correcciones de género hechas en lote.json (tango, vals, milonga, cortina) pasan solas a la planilla
-  const gen = {}; L.forEach(x => { gen[x[1]] = x[4]; });
-  v.forEach((f, n) => { const g = gen[String(f[k.indexOf('ID')])]; if (n && g && g !== f[k.indexOf('Genero')]) h.getRange(n + 1, k.indexOf('Genero') + 1).setValue(g); });
+  // Las correcciones de nombre y de género hechas en lote.json (tango, vals, milonga, cortina) pasan solas a la planilla
+  const gen = {}; L.forEach(x => { gen[x[1]] = x; });
+  v.forEach((f, n) => { const x = gen[String(f[k.indexOf('ID')])]; if (!n || !x) return; [['Genero', 4], ['Titulo', 2]].forEach(c => { const q = k.indexOf(c[0]); if (String(f[q]) !== x[c[1]]) h.getRange(n + 1, q + 1).setValue(x[c[1]]); }); });
   if (filas.length) h.getRange(h.getLastRow() + 1, 1, filas.length, k.length).setValues(filas);
   CacheService.getScriptCache().remove('rv_cat');
   return filas.length;

@@ -34,5 +34,7 @@ function conLocutor(x, dura) {
   const enero = x.ini >= LOCUTOR_MES.de && x.ini < LOCUTOR_MES.a;
   const v = des || (hoy && n % 4 === mitad * 2 && !(enero && (n >> 2) % 2) ? hoy.v : enero && n % 4 === mitad * 2 ? LOCUTOR_MES.v[((n >> 2) + mitad * 3) % LOCUTOR_MES.v.length] : tur >= 0 ? sem : LOCUTOR[m % LOCUTOR.length]), id = 'voz-' + v[0];
   if (v[1] + 1.5 > dura || txMalos[id]) return x; // no entra entero: la cortina sola
-  return Object.assign({}, x, { ID: id, A: 'voz/' + v[0] + '.mp3?v=3' });
+  return Object.assign({}, x, { ID: id, T: 'El Manijero', O: 'Estudio Tango', A: 'voz/' + v[0] + '.mp3?v=3' });
 }
+// Cómo se muestra una cortina: con su nombre si va sola, o como Cortina si habla el locutor
+function nombreCortina(x) { return conLocutor(x, 60) === x ? x.T : 'Cortina'; }

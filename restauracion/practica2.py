@@ -18,5 +18,5 @@ for x,c in zip(L,M):
         E.append([x[1],x[2],eo.index(o),e or CL[o],round(x[6]),g,x[1]+'.mp3'])
 C=['Wham_Wake_Me_Up_Before_You_Go_Go','The_Foundations_Build_Me_Up_Buttercup','Sinnerman_Nina_Simone','Shandi_He_s_A_Dream','Sergio_Mendes_Magalenha','Roy_Orbison_Oh_Pretty_woman','Ray_Charles_Hit_The_Road_Jack','Samba_De_Raiz_Conselho','Oscar_D_Leon_El_Manicero','Shaggy_Angel','Vince_Giordano_and_The_Nighthawks_Shake_taht_thing','Tears_For_Fears_Everybody_wants_to_rule_the_world']
 w=lambda n,d:json.dump(d,open('practica/'+n,'w'),ensure_ascii=False,separators=(',',':'))
-w('temas.json',dict(base=B,orq=eo,cortinas=['C_'+c+'.mp3' for c in C],temas=E));w('todos.json',dict(base=B,orq=orq,temas=T))
+w('temas.json',dict(base=B,orq=eo,cortinas=[[x[1]+'.mp3',x[2]] for x in json.load(open('herramientas/lote.json'))[672:728]],temas=E));w('todos.json',dict(base=B,orq=orq,temas=T))
 print(len(E),Counter(x[3] for x in E),len(T),sum(x[5] for x in T)/len(T))

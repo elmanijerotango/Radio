@@ -3,7 +3,7 @@
    o con la música de la persona (js/biblioteca.js). El buscador usa practica/todos.json, toda la biblioteca de la radio.
    Suena aparte de la radio, solo en este aparato. Baja por adelantado los temas que vienen, para aguantar un corte de internet. */
 const Practica = (function () {
-  const V = '?v=6', LLAVE = 'pra_1', CORTINA_SEG = 30, ADELANTO = 6;
+  const V = '?v=7', LLAVE = 'pra_1', CORTINA_SEG = 60, ADELANTO = 6;
   // Qué tandas entran en cada estilo (la letra de cada tema): m movida, t tranquila, v media, p Pugliese, x milongas. w valses. Se repite en orden, y la que no hay se saltea
   const ESTILOS = {
     tranquila: { n: 'Tranquila', d: 'Di Sarli, Caló, De Angelis. Para principiantes o para trabajar el abrazo.', o: 'ttwttvtxt' },
@@ -28,7 +28,7 @@ const Practica = (function () {
     if (datos) return datos;
     const d = await (await fetch('practica/temas.json' + V)).json();
     d.temas = d.temas.map(t => ({ id: t[0], t: t[1], o: d.orq[t[2]], e: t[3], d: t[4], v: t[5], u: d.base + t[6] }));
-    d.cortinas = mezclar(d.cortinas.map(c => d.base + c)); return datos = d;
+    d.cortinas = mezclar(d.cortinas.map(c => ({ u: d.base + c[0], t: c[1] }))); return datos = d;
   }
   const mia = () => gusto.de === 'mia', fuente = () => mia() ? Biblioteca.temas() : datos.temas;
   async function traerTodos() { // toda la biblioteca de la radio, para el buscador
@@ -54,7 +54,7 @@ const Practica = (function () {
     return l;
   }
   function marcar(usados) { return t => { usados[t.id] = usados[t.t.toLowerCase()] = 1; }; }
-  const cortina = n => ({ cor: 1, t: 'Cortina', o: '', d: CORTINA_SEG, v: .5, u: datos.cortinas[n % datos.cortinas.length], n });
+  const cortina = n => { const c = datos.cortinas[n % datos.cortinas.length]; return { cor: 1, t: c.t, o: '', d: CORTINA_SEG, v: .5, u: c.u, n }; };
   function armar() {
     const cors = mia() ? mezclar(Biblioteca.temas().filter(t => t.e === 'c')) : [];
     const usados = {}, ultimas = [], orden = ESTILOS[gusto.estilo].o, fin = mezclar(fuente().filter(t => t.e !== 'c' && esCumparsita(t) && !noVan[t.id]))[0], meta = gusto.min * 60 - (fin ? fin.d : 0);
@@ -235,7 +235,7 @@ const Practica = (function () {
     puerta(); if (!raiz) return; const t = plan[i]; if (!t) return inicio();
     const T = {}; plan.slice(i + 1).forEach(x => { if (!x.cor) (T[x.n] = T[x.n] || []).push(x); });
     const clase = x => x.ult ? 'Para cerrar' : x.e === 'x' ? 'Milongas' : x.e === 'w' ? 'Valses' : 'Tangos', de = plan.filter(x => x.n === t.n && !x.cor);
-    $('#pra-c').innerHTML = '<div class="pra-ya"><p class="tip">' + (t.cor ? 'Cambio de pareja' : t.suelto ? 'Lo elegiste vos' : t.ult ? 'El último tango' : clase(t) + ', ' + (de.indexOf(t) + 1) + ' de ' + de.length) + '</p><h3>' + esc(t.cor ? 'Cortina' : t.t) + '</h3><p class="pra-o">' + (t.cor ? 'Ya viene ' + esc((plan[i + 1] || {}).o || '') : esc(t.o)) + '</p><div class="pra-barra"><i></i></div><div class="pra-t"><span id="pra-s">' + min(el.currentTime || 0) + '</span><span id="pra-q">' + falta() + '</span></div>'
+    $('#pra-c').innerHTML = '<div class="pra-ya"><p class="tip">' + (t.cor ? 'Cambio de pareja' : t.suelto ? 'Lo elegiste vos' : t.ult ? 'El último tango' : clase(t) + ', ' + (de.indexOf(t) + 1) + ' de ' + de.length) + '</p><h3>' + esc(t.t) + '</h3><p class="pra-o">' + (t.cor ? 'Ya viene ' + esc((plan[i + 1] || {}).o || '') : esc(t.o)) + '</p><div class="pra-barra"><i></i></div><div class="pra-t"><span id="pra-s">' + min(el.currentTime || 0) + '</span><span id="pra-q">' + falta() + '</span></div>'
       + '<div class="pra-bs"><button class="bt" data-h="pausa" id="pra-p"></button><button class="bt dos" data-h="saltear">Saltear</button><button class="bt dos" data-h="tanda">Cambiar la tanda</button><button class="bt dos" data-h="repite" aria-pressed="' + repetir + '">Repetir este</button><button class="bt dos pra-an" data-h="nova"' + (t.cor ? ' disabled' : '') + '>No me sirve, que no suene más</button></div></div>' + '<div id="pra-per" class="pra-per"></div><h3>Buscar un tango</h3>' + buscador()
       + '<h3>Lo que viene</h3><ol class="pra-l">' + Object.values(T).map(l => '<li><b>' + esc(l.every(x => x.o === l[0].o) ? l[0].o : 'Varias orquestas') + '</b><span>' + clase(l[0]) + '</span><p>' + l.map(x => esc(x.t)).join(', ') + '</p></li>').join('') + '</ol><button class="mal" data-h="fin">Terminar</button>';
     ponerPer(); estado();

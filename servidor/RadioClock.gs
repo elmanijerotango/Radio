@@ -4,7 +4,7 @@
    Un activador por minuto agrega la tanda siguiente cuando falta poco. */
 
 const RV_ADELANTO_MS = 5 * 60 * 1000;
-const RV_CORTINA_SEG = 45;
+const RV_CORTINA_SEG = 60;
 const RV_PATRON = ['Tango','Tango','Tango','Vals','Tango','Tango','Tango','Milonga'];
 const RV_MAX_PEDIDOS = 30;
 // Las orquestas de ahora tienen prioridad: se llevan casi 3 de cada 4 tandas mientras les queden temas sin repetir
