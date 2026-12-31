@@ -25,15 +25,44 @@ function tickRelojRadio() {
   rvAsegurar(10000);
 }
 
+// ── Brindis de fin de año ── suena clavado a las 00:00 del 1/1 (hora de Buenos Aires): los tangos de antes se eligen
+// para terminar un ratito antes, y la cortina se estira hasta la medianoche.
+const RV_BRINDIS = { ini: Date.parse('2027-01-01T00:00:00-03:00'), ID: 'brindis2027', T: 'Brindis de Año Nuevo', O: 'El Manijero', G: 'Tango', A: 'https://estudiotango.com/voz/redes/enero/brindis.mp3', D: 39.9 };
+function rvHastaBrindis(t, meta) {
+  const falta = (meta - t) / 1000;
+  if (falta <= 0 || falta > 1260) return null; // todavía entra una tanda común
+  const cat = rvCatalogo(), est = rvLeer('rv_estado', { num: 0, orq: [], rec: [], cor: [] }), rec = {}, ids = {}; (est.rec || []).forEach(n => { rec[n] = 1; });
+  rvLeer('rv_pedidos', []).forEach(p => { ids[p.id] = 1; });
+  const porOrq = {}; cat.forEach(x => { if (x.G === 'Tango' && x.D > 100 && x.D < 260 && !rec[x.n] && !ids[x.ID]) (porOrq[x.O] = porOrq[x.O] || []).push(x); });
+  const orqs = Object.keys(porOrq).filter(o => porOrq[o].length >= 8);
+  let mejor = [];
+  // Tiene que sobrar entre 25 y 60 segundos, que es lo que dura la cortina
+  for (let k = 0; k < 3000 && falta > 130 && orqs.length; k++) {
+    const l = [], pool = rvMezclar(porOrq[rvAzar(orqs)]).slice(0, 12); let s = 0;
+    pool.forEach(x => { if (falta - s - x.D - 0.7 >= 25) { l.push(x); s += x.D + 0.7; } });
+    if (falta - s <= 60) { mejor = l; break; }
+  }
+  const cor = rvAzar(cat.filter(x => x.G === 'Cortina'));
+  let u = t;
+  const salida = mejor.map(x => { const y = { ID: x.ID, T: x.T, O: x.O, G: x.G, A: x.A, D: Math.round(x.D * 10) / 10, ini: Math.round(u) }; u += y.D * 1000 + 700; return y; });
+  if (cor && meta - u > 6000) salida.push({ ID: cor.ID, T: cor.T, O: cor.O, G: 'Cortina', A: cor.A, D: Math.round((meta - u - 200) / 100) / 10, ini: Math.round(u) });
+  est.rec = (est.rec || []).concat(mejor.map(x => x.n)).slice(-450);
+  salida.push(Object.assign({}, RV_BRINDIS, { ini: meta }));
+  return { salida: salida, est: est };
+}
+
 function rvAsegurar(esperaMs) {
   const lock = LockService.getScriptLock();
   if (!lock.tryLock(esperaMs)) return;
   try {
     let prog = rvLeer('rv_prog', []);
     for (let i = 0; i < 4 && rvFin(prog) - Date.now() < RV_ADELANTO_MS; i++) {
+      const bri = rvHastaBrindis(Math.max(rvFin(prog) + 700, Date.now() + 2000), RV_BRINDIS.ini);
+      if (bri) { rvGuardar('rv_estado', bri.est); prog = prog.concat(bri.salida); continue; }
       const tanda = rvArmarTanda();
       if (!tanda.length) break;
       let t = Math.max(rvFin(prog) + 700, Date.now() + 2000);
+      if (t < RV_BRINDIS.ini) while (tanda.length > 1 && t + tanda.reduce((a, x) => a + x.D * 1000 + 700, 0) > RV_BRINDIS.ini - 150000) tanda.splice(tanda.length - 2, 1); // un tema larguísimo no puede tapar el brindis
       tanda.forEach(x => { x.ini = Math.round(t); t += x.D * 1000 + 700; });
       prog = prog.concat(tanda);
     }
