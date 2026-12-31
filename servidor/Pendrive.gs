@@ -73,7 +73,7 @@ function penLink() {
 }
 
 // ── Del pen drive a la radio ── pasa de a tandas los temas de herramientas/lote.json a Cloudflare (servicio "musica") y los activa.
-// Corre solo cada 6 horas porque Google limita cuánto se puede subir por día; cuando termina, se borra el activador.
+// Corre solo cada hora porque Google limita cuánto se puede subir por día, y después revisa si hay temas o correcciones nuevas en la lista.
 // Los temas de antes quedan con Activo = GUARDADO: para volver a pasarlos se cambia a SI.
 const PEN_MUSICA = 'https://musica.elmanijerotango.workers.dev/';
 function penCompletar() {
@@ -90,13 +90,15 @@ function penCompletar() {
     }
   } catch (e) { nota = String(e).slice(0, 90); }
   const n = penActivar(L, Math.min(i, L.length));
-  if (i >= L.length) ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'penCompletar').forEach(t => ScriptApp.deleteTrigger(t));
   Logger.log('PASADOS ' + Math.min(i, L.length) + ' de ' + L.length + ' · activados ahora ' + n + ' ' + nota);
 }
 function penActivar(L, hasta) {
   const h = getHoja(HOJAS.DESCARGAS), v = h.getDataRange().getValues(), k = v[0].map(x => String(x).trim()), estan = {};
   v.forEach(f => { estan[String(f[k.indexOf('ID')])] = 1; });
   const filas = L.slice(0, hasta).filter(x => !estan[x[1]]).map(x => { const d = { ID: x[1], Titulo: x[2], Orquesta: x[3], Genero: x[4], AudioURL: PEN_MUSICA + x[1] + '.mp3', Activo: 'SI', DuracionSeg: x[6] }; return k.map(c => c in d ? d[c] : ''); });
+  // Las correcciones de género hechas en lote.json (tango, vals, milonga, cortina) pasan solas a la planilla
+  const gen = {}; L.forEach(x => { gen[x[1]] = x[4]; });
+  v.forEach((f, n) => { const g = gen[String(f[k.indexOf('ID')])]; if (n && g && g !== f[k.indexOf('Genero')]) h.getRange(n + 1, k.indexOf('Genero') + 1).setValue(g); });
   if (filas.length) h.getRange(h.getLastRow() + 1, 1, filas.length, k.length).setValues(filas);
   CacheService.getScriptCache().remove('rv_cat');
   return filas.length;
