@@ -71,3 +71,44 @@ function penLink() {
   Logger.log('LINK ' + GU_WEB + 'pendrive/#' + c);
   Logger.log('LIBRE ' + (penLibre() / 1073741824).toFixed(1) + ' GB');
 }
+
+// ── Del pen drive a la radio ── pasa de a tandas los temas de herramientas/lote.json a Cloudflare (servicio "musica") y los activa.
+// Corre solo cada 6 horas porque Google limita cuánto se puede subir por día; cuando termina, se borra el activador.
+// Los temas de antes quedan con Activo = GUARDADO: para volver a pasarlos se cambia a SI.
+const PEN_MUSICA = 'https://musica.elmanijerotango.workers.dev/';
+function penCompletar() {
+  const P = PropertiesService.getScriptProperties(), ini = Date.now(), H = { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() };
+  const L = JSON.parse(UrlFetchApp.fetch('https://raw.githubusercontent.com/elmanijerotango/Radio/main/herramientas/lote.json').getContentText());
+  let i = Number(P.getProperty('r2_i') || 0), nota = '';
+  try {
+    while (i < L.length && Date.now() - ini < 240000) {
+      const g = L.slice(i, i + 8);
+      const b = UrlFetchApp.fetchAll(g.map(x => ({ url: 'https://www.googleapis.com/drive/v3/files/' + x[0] + '?alt=media', headers: H }))).map(r => r.getBlob());
+      const s = UrlFetchApp.fetchAll(g.map((x, j) => ({ url: PEN_MUSICA + x[1] + '.mp3', method: 'post', contentType: 'audio/mpeg', headers: { 'x-clave': P.getProperty('r2_clave') }, payload: b[j] })));
+      if (s.some(r => Number(r.getContentText()) < 200000)) throw new Error('incompleto');
+      i += g.length; P.setProperty('r2_i', String(Math.min(i, L.length)));
+    }
+  } catch (e) { nota = String(e).slice(0, 90); }
+  const n = penActivar(L, Math.min(i, L.length));
+  if (i >= L.length) ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'penCompletar').forEach(t => ScriptApp.deleteTrigger(t));
+  Logger.log('PASADOS ' + Math.min(i, L.length) + ' de ' + L.length + ' · activados ahora ' + n + ' ' + nota);
+}
+function penActivar(L, hasta) {
+  const h = getHoja(HOJAS.DESCARGAS), v = h.getDataRange().getValues(), k = v[0].map(x => String(x).trim()), estan = {};
+  v.forEach(f => { estan[String(f[k.indexOf('ID')])] = 1; });
+  const filas = L.slice(0, hasta).filter(x => !estan[x[1]]).map(x => { const d = { ID: x[1], Titulo: x[2], Orquesta: x[3], Genero: x[4], AudioURL: PEN_MUSICA + x[1] + '.mp3', Activo: 'SI', DuracionSeg: x[6] }; return k.map(c => c in d ? d[c] : ''); });
+  if (filas.length) h.getRange(h.getLastRow() + 1, 1, filas.length, k.length).setValues(filas);
+  CacheService.getScriptCache().remove('rv_cat');
+  return filas.length;
+}
+// Una sola vez: guarda los tangos de antes (las cortinas siguen) y deja andando el pase de los que faltan
+function penEstrenar() {
+  const h = getHoja(HOJAS.DESCARGAS), v = h.getDataRange().getValues(), k = v[0].map(x => String(x).trim()), a = k.indexOf('Activo'), g = k.indexOf('Genero'), u = k.indexOf('AudioURL');
+  h.copyTo(SpreadsheetApp.openById(SS_ID)).setName('DESCARGAS copia 31-12').hideSheet();
+  penCompletar();
+  const col = v.slice(1).map(f => [String(f[a]).trim().toUpperCase() === 'SI' && String(f[g]).trim().toLowerCase() !== 'cortina' && String(f[u]).indexOf(PEN_MUSICA) !== 0 ? 'GUARDADO' : f[a]]);
+  h.getRange(2, a + 1, col.length, 1).setValues(col); SpreadsheetApp.flush();
+  if (!ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === 'penCompletar') && Number(PropertiesService.getScriptProperties().getProperty('r2_i')) < 672) ScriptApp.newTrigger('penCompletar').timeBased().everyHours(6).create();
+  CacheService.getScriptCache().remove('rv_cat');
+  const c = {}; rvCatalogo().forEach(t => { c[t.G] = (c[t.G] || 0) + 1; }); Logger.log('ACTIVOS ' + JSON.stringify(c)); Logger.log('FIN');
+}
