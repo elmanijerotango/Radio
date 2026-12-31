@@ -1,9 +1,9 @@
 # Arma practica/temas.json (elegidos por orquesta) y todos.json (buscador) con la música nueva de Cloudflare
 import json,glob,re,os
 from collections import Counter
-L=json.load(open('herramientas/lote.json'))[:672]
-M=open('/home/claude/pen/m.txt').read().rstrip('\n');assert len(M)==672,len(M)
-CL={"Juan D'Arienzo":'m','Rodolfo Biagi':'m','Ricardo Tanturi':'m','Enrique Rodríguez':'m','Donato Racciatti':'m','Carlos Di Sarli':'t','Miguel Caló':'t','Alfredo de Angelis':'t','Lucio Demare':'t','Anibal Troilo':'v','Ricardo Malerba':'v','Domingo Federico':'v','Florindo Sassone':'v','Osvaldo Pugliese':'p','Alfredo Gobbi':'p'}
+T0=json.load(open('herramientas/lote.json'));L=T0[:672]+[x for x in T0[672:] if x[4]!='Cortina']
+M=open('/home/claude/pen/m.txt').read().rstrip('\n');M+='~'*(len(L)-672)
+CL={"Juan D'Arienzo":'m','Rodolfo Biagi':'m','Ricardo Tanturi':'m','Enrique Rodríguez':'m','Donato Racciatti':'m','Carlos Di Sarli':'t','Miguel Caló':'t','Alfredo de Angelis':'t','Lucio Demare':'t','Anibal Troilo':'v','Ricardo Malerba':'v','Domingo Federico':'v','Florindo Sassone':'v','Osvaldo Pugliese':'p','Alfredo Gobbi':'p','Sexteto Milonguero':'v','Romántica Milonguera':'t','Sans Souci':'t','Sexteto Cristal':'v','Los Mancifesta':'m','Cortando Clavos':'m','Tango Bardo':'m','Misteriosa Buenos Aires':'v','Gente de Tango':'t'}
 B='https://musica.elmanijerotango.workers.dev/'
 ya=set();orq=[];T=[];E=[];eo=[]
 for x,c in zip(L,M):
