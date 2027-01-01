@@ -1,0 +1,17 @@
+name: Clima de los temas
+on:
+  push: { branches: [ritmo], paths: ['herramientas/ritmo/clima.py'] }
+permissions: { contents: write }
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy: { fail-fast: false, matrix: { p: [0,1,2,3,4,5,6,7,8,9] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy transformers && pip install -q torch torchvision --index-url https://download.pytorch.org/whl/cpu
+      - run: python3 herramientas/ritmo/clima.py ${{ matrix.p }} 10
+      - run: |
+          git config user.name "Estudio Tango" && git config user.email "elmanijerotango@gmail.com"
+          git add herramientas/ritmo/clima && git commit -qm "Clima ${{ matrix.p }}"
+          for i in 1 2 3 4 5 6 7 8 9; do git pull -q --rebase && git push -q && exit 0; sleep $((RANDOM % 15)); done; exit 1
