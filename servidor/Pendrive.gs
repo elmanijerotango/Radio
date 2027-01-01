@@ -73,6 +73,7 @@ function penLink() {
 }
 
 // ── Del pen drive a la radio ── pasa de a tandas los temas de herramientas/lote.json a Cloudflare (servicio "musica") y los activa.
+// El primer dato de cada tema es su archivo en Drive, o un link si viene de la biblioteca de antes.
 // Corre solo cada hora porque Google limita cuánto se puede subir por día, y después revisa si hay temas o correcciones nuevas en la lista.
 // Los temas de antes quedan con Activo = GUARDADO: para volver a pasarlos se cambia a SI.
 const PEN_MUSICA = 'https://musica.elmanijerotango.workers.dev/';
@@ -83,7 +84,7 @@ function penCompletar() {
   try {
     while (i < L.length && Date.now() - ini < 240000) {
       const g = L.slice(i, i + 8);
-      const b = UrlFetchApp.fetchAll(g.map(x => ({ url: 'https://www.googleapis.com/drive/v3/files/' + x[0] + '?alt=media', headers: H }))).map(r => r.getBlob());
+      const b = UrlFetchApp.fetchAll(g.map(x => x[0].indexOf('http') === 0 ? { url: x[0] } : { url: 'https://www.googleapis.com/drive/v3/files/' + x[0] + '?alt=media', headers: H })).map(r => r.getBlob());
       const s = UrlFetchApp.fetchAll(g.map((x, j) => ({ url: PEN_MUSICA + x[1] + '.mp3', method: 'post', contentType: 'audio/mpeg', headers: { 'x-clave': P.getProperty('r2_clave') }, payload: b[j] })));
       if (s.some(r => Number(r.getContentText()) < 200000)) throw new Error('incompleto');
       i += g.length; P.setProperty('r2_i', String(Math.min(i, L.length)));

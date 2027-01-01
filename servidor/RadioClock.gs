@@ -5,11 +5,12 @@
 
 const RV_ADELANTO_MS = 5 * 60 * 1000;
 const RV_CORTINA_SEG = 60;
-const RV_PATRON = ['Tango','Tango','Tango','Vals','Tango','Tango','Tango','Milonga'];
+const RV_PATRON = ['Tango','Tango','Tango','Tango','Vals','Tango','Tango','Tango','Tango','Milonga'];
 const RV_MAX_PEDIDOS = 30;
-// Las orquestas de ahora tienen prioridad: se llevan casi 3 de cada 4 tandas mientras les queden temas sin repetir
-const RV_AHORA = ['Tango Bardo', 'Misteriosa Buenos Aires', 'Gente de Tango', 'Forever Tango', 'Ariel Ardit', 'Sexteto Milonguero', 'Romántica Milonguera', 'Sans Souci', 'Sexteto Cristal', 'Sexteto Neotango', 'Sexteto Obsesión', 'Los Mancifesta', 'Cortando Clavos'];
-const RV_PRIORIDAD = 0.72;
+// Las orquestas de ahora tienen prioridad: se llevan más de la mitad de las tandas mientras les queden temas sin repetir
+const RV_AHORA = ['Tango Bardo', 'Misteriosa Buenos Aires', 'Gente de Tango', 'Forever Tango', 'Ariel Ardit', 'Sexteto Milonguero', 'Romántica Milonguera', 'Sans Souci', 'Sexteto Cristal', 'Sexteto Neotango', 'Sexteto Obsesión', 'Los Mancifesta', 'Cortando Clavos', 'Color Tango', 'El Arranque', 'Los Reyes del Tango', 'Sexteto Mayor', 'Las del Abasto'];
+const RV_PRIORIDAD = 0.6;
+const RV_MEMORIA = 850; // cuántos temas se recuerdan para no repetir: unos dos días de radio
 
 function rvLeer(clave, defecto) {
   const v = PropertiesService.getScriptProperties().getProperty(clave);
@@ -49,7 +50,7 @@ function rvHastaBrindis(t, meta) {
   let u = t;
   const salida = mejor.map(x => { const y = { ID: x.ID, T: x.T, O: x.O, G: x.G, A: x.A, D: Math.round(x.D * 10) / 10, ini: Math.round(u) }; u += y.D * 1000 + 700; return y; });
   if (cor && meta - u > 6000) salida.push({ ID: cor.ID, T: cor.T, O: cor.O, G: 'Cortina', A: cor.A, D: Math.round((meta - u - 200) / 100) / 10, ini: Math.round(u) });
-  est.rec = (est.rec || []).concat(mejor.map(x => x.n)).slice(-450);
+  est.rec = (est.rec || []).concat(mejor.map(x => x.n)).slice(-RV_MEMORIA);
   salida.push(Object.assign({}, RV_BRINDIS, { ini: meta }));
   return { salida: salida, est: est };
 }
@@ -151,12 +152,12 @@ function rvArmarTanda() {
   const frescos = libres.filter(t => !rec[t.n]);
   if (!orq && !elegidos.length && genero !== 'Tango') {
     // Valses y milongas hay pocos: van siempre los que hace más que no suenan. Si una orquesta tiene una tanda
-    // entera descansada (unas 10 horas), va ella; si no, se arma mezclando orquestas.
+    // entera descansada (más de un día), va ella; si no, se arma mezclando orquestas.
     const ult = {}; est.rec.forEach((n, i) => { ult[n] = i; });
     const edad = t => t.n in ult ? est.rec.length - ult[t.n] : 9999;
     const orden = rvMezclar(libres).sort((a, b) => edad(b) - edad(a)), g = {};
     orden.forEach(t => (g[t.O] = g[t.O] || []).push(t));
-    const ops = Object.keys(g).filter(o => g[o].length >= cant && edad(g[o][cant - 1]) >= 180).sort((a, b) => edad(g[b][cant - 1]) - edad(g[a][cant - 1]));
+    const ops = Object.keys(g).filter(o => g[o].length >= cant && edad(g[o][cant - 1]) >= 400).sort((a, b) => edad(g[b][cant - 1]) - edad(g[a][cant - 1]));
     orq = ops[0] || '';
     (orq ? g[orq] : orden).slice(0, cant).forEach(t => elegidos.push(t));
   }
@@ -177,7 +178,7 @@ function rvArmarTanda() {
   const cortinas = cat.filter(t => t.G === 'Cortina');
   const cor = rvAzar(cortinas.filter(t => est.cor.indexOf(t.n) < 0)) || rvAzar(cortinas);
   if (orq) est.orq = est.orq.concat(orq).slice(-5);
-  est.rec = est.rec.concat(elegidos.map(t => t.n)).slice(-450);
+  est.rec = est.rec.concat(elegidos.map(t => t.n)).slice(-RV_MEMORIA);
   if (cor) est.cor = est.cor.concat(cor.n).slice(-20);
   rvGuardar('rv_estado', est);
   rvGuardar('rv_pedidos', pend);
