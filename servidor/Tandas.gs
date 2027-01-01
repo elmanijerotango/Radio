@@ -1,3 +1,4 @@
+// En el servidor este archivo va pegado al final de RadioClock.gs
 /* ═══ El Manijero · Tandas.gs · cómo se arma una tanda ═══
    Que sean de la misma orquesta no alcanza. Cada tema tiene una ficha: [cantado, cantante, año, disco, pulso, rítmico o melódico, fuerza, clima, huella].
    Una tanda sale de un tema y de los que más se le parecen: todos cantados o todos instrumentales, sin cambiar de cantante
