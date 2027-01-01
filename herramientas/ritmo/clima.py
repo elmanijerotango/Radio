@@ -3,7 +3,16 @@ import json,subprocess,sys,tempfile,os,re,urllib.request,concurrent.futures as c
 import numpy as np,torch
 from transformers import ClapModel,ClapProcessor
 p,tot=int(sys.argv[1]),int(sys.argv[2]);L=json.load(open('herramientas/ritmo/lista.json'))[p::tot]
-N='laion/larger_clap_music';M=ClapModel.from_pretrained(N).eval();Pr=ClapProcessor.from_pretrained(N);W=10
+N='laion/clap-htsat-unfused';M=ClapModel.from_pretrained(N).eval();Pr=ClapProcessor.from_pretrained(N);W=10
+from faster_whisper import WhisperModel
+Wh=WhisperModel('small',device='cpu',compute_type='int8',cpu_threads=4)
+def voz(d): # escucha tres tramos de 30 s: cuántas palabras entiende y con qué seguridad
+    x=d[:len(d)//3*3].reshape(-1,3).mean(1).astype(np.float32);o=[]
+    for c in(.42,.6,.8):
+        a=int(max(0,len(x)*c-240000));g,_=Wh.transcribe(x[a:a+480000],language='es',beam_size=1,condition_on_previous_text=False,temperature=0);g=list(g)
+        o.append([' '.join(s.text.strip() for s in g),round(float(np.mean([s.avg_logprob for s in g])),2) if g else -9,round(float(np.mean([s.no_speech_prob for s in g])),2) if g else 1])
+    return o
+VZ={}
 def t2(x):return x if torch.is_tensor(x) else x.pooler_output
 def baja(x):
     k,u=x
@@ -36,9 +45,10 @@ with cf.ThreadPoolExecutor(4) as ex,torch.no_grad():
             sr=480000;ps=np.linspace(len(d)*.06,len(d)*.92-sr,W).astype(int)
             i=Pr.feature_extractor([d[max(0,s):max(0,s)+sr] for s in ps],sampling_rate=48000,return_tensors='pt')
             v=t2(M.get_audio_features(**i));v=torch.nn.functional.normalize(v,dim=-1).numpy()
-            ks.append(k);E.append((v*400).clip(-127,127).astype(np.int8));D.append(dsp(d))
+            ks.append(k);E.append((v*400).clip(-127,127).astype(np.int8));D.append(dsp(d));VZ[k]=voz(d)
         print(a,len(ks),flush=True)
     os.makedirs('herramientas/ritmo/clima',exist_ok=True);np.savez_compressed(f'herramientas/ritmo/clima/c{p}.npz',k=ks,e=np.array(E),d=np.array(D))
+    json.dump(VZ,open(f'herramientas/ritmo/clima/v{p}.json','w'),ensure_ascii=False)
     if p==0:
         T=json.load(open('herramientas/ritmo/frases.json'));i=Pr(text=T,return_tensors='pt',padding=True)
         v=t2(M.get_text_features(input_ids=i['input_ids'],attention_mask=i['attention_mask']));np.save('herramientas/ritmo/clima/t.npy',torch.nn.functional.normalize(v,dim=-1).numpy())
