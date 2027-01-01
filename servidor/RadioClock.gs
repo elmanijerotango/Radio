@@ -149,6 +149,17 @@ function rvArmarTanda() {
   const cant = genero === 'Milonga' ? 3 : 4;
   const libres = cat.filter(t => t.G === genero && !(t.ID in por));
   const frescos = libres.filter(t => !rec[t.n]);
+  if (!orq && !elegidos.length && genero !== 'Tango') {
+    // Valses y milongas hay pocos: van siempre los que hace más que no suenan. Si una orquesta tiene una tanda
+    // entera descansada (unas 10 horas), va ella; si no, se arma mezclando orquestas.
+    const ult = {}; est.rec.forEach((n, i) => { ult[n] = i; });
+    const edad = t => t.n in ult ? est.rec.length - ult[t.n] : 9999;
+    const orden = rvMezclar(libres).sort((a, b) => edad(b) - edad(a)), g = {};
+    orden.forEach(t => (g[t.O] = g[t.O] || []).push(t));
+    const ops = Object.keys(g).filter(o => g[o].length >= cant && edad(g[o][cant - 1]) >= 180).sort((a, b) => edad(g[b][cant - 1]) - edad(g[a][cant - 1]));
+    orq = ops[0] || '';
+    (orq ? g[orq] : orden).slice(0, cant).forEach(t => elegidos.push(t));
+  }
   if (!orq && !elegidos.length) {
     const cuenta = l => { const o = {}; l.forEach(t => { o[t.O] = (o[t.O] || 0) + 1; }); return o; };
     const armar = (l, evitar) => { const o = cuenta(l); return Object.keys(o).filter(x => o[x] >= cant && evitar.indexOf(x) < 0); };
