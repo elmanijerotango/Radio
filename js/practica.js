@@ -3,7 +3,7 @@
    o con la música de la persona (js/biblioteca.js). El buscador usa practica/todos.json, toda la biblioteca de la radio.
    Suena aparte de la radio, solo en este aparato. Baja por adelantado los temas que vienen, para aguantar un corte de internet. */
 const Practica = (function () {
-  const V = '?v=10', LLAVE = 'pra_1', CORTINA_SEG = 60, ADELANTO = 6;
+  const V = '?v=11', LLAVE = 'pra_1', CORTINA_SEG = 60, ADELANTO = 6;
   // Qué tandas entran en cada estilo (la letra de cada tema): m movida, t tranquila, v media, p Pugliese, x milongas. w valses. Se repite en orden, y la que no hay se saltea
   const ESTILOS = {
     tranquila: { n: 'Tranquila', d: 'Di Sarli, Caló, De Angelis. Para principiantes o para trabajar el abrazo.', o: 'ttwttvtxt' },
@@ -13,7 +13,7 @@ const Practica = (function () {
   const TIEMPOS = [[60, '1 hora'], [90, '1 hora y media'], [120, '2 horas'], [180, '3 horas']];
   const nuevoEl = () => { const a = new Audio(); a.preload = 'auto'; a.crossOrigin = 'anonymous'; return a; };
   let el = nuevoEl();
-  let raiz = null, datos = null, dentro = false, plan = [], i = -1, sonando = false, bajados = {}, bajando = false, fallos = 0, pedido = 0, repetir = false, todos = null, leyendo = '', carpetaVieja = false;
+  let raiz = null, datos = null, dentro = false, plan = [], i = -1, sonando = false, bajados = {}, bajando = false, fallos = 0, pedido = 0, repetir = false, todos = null, leyendo = '', fichas = null, ritAntes = 0, carpetaVieja = false;
   let gusto = leer('pra_gusto') || { min: 90, estilo: 'variada', cor: true }; if (!gusto.de) gusto.de = 'manijero'; let nada = 0, noVan = leer('pra_novan') || {};
 
   function leer(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -27,6 +27,7 @@ const Practica = (function () {
   async function traer() {
     if (datos) return datos;
     const d = await (await fetch('practica/temas.json' + V)).json();
+    try { fichas = await (await fetch('practica/fichas.json' + V)).json(); } catch (e) {} // sin las fichas, arma solo por orquesta
     d.temas = d.temas.map(t => ({ id: t[0], t: t[1], o: d.orq[t[2]], e: t[3], d: t[4], v: t[5], u: d.base + t[6] }));
     d.cortinas = mezclar(d.cortinas.map(c => ({ u: d.base + c[0], t: c[1] }))); return datos = d;
   }
@@ -36,7 +37,7 @@ const Practica = (function () {
     return todos;
   }
   const esCumparsita = t => /cumparsita/i.test(t.t);
-  // Una tanda: cuatro tangos (o tres milongas) de una sola orquesta, sin repetir temas
+  // Una tanda: cuatro tangos (o tres milongas) de una sola orquesta que peguen entre sí, sin repetir temas
   function tanda(clase, usados, ultimas) {
     const cant = clase === 'x' ? 3 : 4, viejos = leer('pra_ya') || [], por = {};
     fuente().forEach(t => { if (t.e === clase && !usados[t.id] && !usados[t.t.toLowerCase()] && !noVan[t.id] && !esCumparsita(t)) (por[t.o] = por[t.o] || []).push(t); });
@@ -47,8 +48,16 @@ const Practica = (function () {
     }
     // primero las orquestas que hace más que no suenan; entre iguales, más chance a la que tiene más temas
     const hace = o => { const p = ultimas.lastIndexOf(o); return p < 0 ? 99 : ultimas.length - p; }, lejos = Math.max(...ops.map(hace));
-    ops = ops.filter(o => hace(o) === lejos); if (lejos < 2 && ultimas.length) return null;
+    const otras = mezclar(ops.filter(o => hace(o) !== lejos && hace(o) > 1)); ops = ops.filter(o => hace(o) === lejos); if (lejos < 2 && ultimas.length) return null;
     const bolsa = []; ops.forEach(o => por[o].forEach(() => bolsa.push(o)));
+    if (fichas && !mia()) { // tanda pareja (js/tandas.js); de dos posibles, la que más contrasta con la anterior
+      const r = [], ver = [...new Set(mezclar(bolsa))].concat(otras);
+      for (const tope of [3.6, 5, 7]) {
+        for (const q of ver) { if (r.length > 1) break; const l = por[q].map(t => ({ ID: t.id, T: t.t, O: t.o, x: t })), n = l.filter(t => !viejos.includes(t.ID)), a = tdElegir(n, fichas, cant, tope) || (tope > 4 && tdElegir(l, fichas, cant, tope)); if (a) r.push(a); }
+        if (r.length) break;
+      }
+      if (r.length) { const a = r.sort((a, b) => Math.abs(b.rit - ritAntes) - Math.abs(a.rit - ritAntes))[0], l = a.l.map(t => t.x); ritAntes = a.rit; l.forEach(marcar(usados)); ultimas.push(l[0].o); return l; }
+    }
     const o = bolsa[Math.floor(Math.random() * bolsa.length)], l = mezclar(por[o]).sort((a, b) => viejos.includes(a.id) - viejos.includes(b.id)).slice(0, cant);
     l.forEach(t => { usados[t.id] = usados[t.t.toLowerCase()] = 1; }); ultimas.push(o);
     return l;

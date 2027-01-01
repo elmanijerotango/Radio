@@ -9,7 +9,8 @@ const RV_PATRON = ['Tango','Tango','Tango','Tango','Vals','Tango','Tango','Tango
 const RV_MAX_PEDIDOS = 30;
 // Las orquestas de ahora tienen prioridad: se llevan más de la mitad de las tandas mientras les queden temas sin repetir
 const RV_AHORA = ['Tango Bardo', 'Misteriosa Buenos Aires', 'Gente de Tango', 'Forever Tango', 'Ariel Ardit', 'Sexteto Milonguero', 'Romántica Milonguera', 'Sans Souci', 'Sexteto Cristal', 'Sexteto Neotango', 'Sexteto Obsesión', 'Los Mancifesta', 'Cortando Clavos', 'Color Tango', 'El Arranque', 'Los Reyes del Tango', 'Sexteto Mayor', 'Las del Abasto'];
-const RV_PRIORIDAD = 0.6;
+const RV_PRIORIDAD = 0.72;
+const RV_MEMORIA_AHORA = 540;
 const RV_MEMORIA = 850; // cuántos temas se recuerdan para no repetir: unos dos días de radio
 
 function rvLeer(clave, defecto) {
@@ -113,6 +114,10 @@ function rvMedir(t) {
 }
 
 // ── Armado de tandas ──
+// La ficha de cada tema (pulso, cantado o no, huella de sonido). Si no se puede traer, la radio sigue armando por orquesta
+function rvFichas() {
+  try { const r = UrlFetchApp.fetch('https://raw.githubusercontent.com/elmanijerotango/Radio/main/practica/fichas.json', { muteHttpExceptions: true }); return r.getResponseCode() === 200 ? JSON.parse(r.getContentText()) : null; } catch (e) { return null; }
+}
 function rvAzar(l) { return l[Math.floor(Math.random() * l.length)]; }
 function rvMezclar(l) {
   l = l.slice();
@@ -149,26 +154,63 @@ function rvArmarTanda() {
 
   const cant = genero === 'Milonga' ? 3 : 4;
   const libres = cat.filter(t => t.G === genero && !(t.ID in por));
-  const frescos = libres.filter(t => !rec[t.n]);
+  // Las orquestas de ahora pueden volver un poco antes (más de un día igual), para que suenen más
+  const rec2 = {}; est.rec.slice(-RV_MEMORIA_AHORA).forEach(n => { rec2[n] = 1; });
+  const frescos = libres.filter(t => !(RV_AHORA.indexOf(t.O) >= 0 ? rec2 : rec)[t.n]);
+  const F = rvFichas();
   if (!orq && !elegidos.length && genero !== 'Tango') {
-    // Valses y milongas hay pocos: van siempre los que hace más que no suenan. Si una orquesta tiene una tanda
-    // entera descansada (más de un día), va ella; si no, se arma mezclando orquestas.
+    // Valses y milongas hay pocos: van los que hace más que no suenan. Si con los más descansados sale una tanda pareja
+    // de una sola orquesta, va ella; si no, se arma mezclando orquestas que peguen entre sí.
     const ult = {}; est.rec.forEach((n, i) => { ult[n] = i; });
     const edad = t => t.n in ult ? est.rec.length - ult[t.n] : 9999;
     const orden = rvMezclar(libres).sort((a, b) => edad(b) - edad(a)), g = {};
-    orden.forEach(t => (g[t.O] = g[t.O] || []).push(t));
-    const ops = Object.keys(g).filter(o => g[o].length >= cant && edad(g[o][cant - 1]) >= 400).sort((a, b) => edad(g[b][cant - 1]) - edad(g[a][cant - 1]));
-    orq = ops[0] || '';
-    (orq ? g[orq] : orden).slice(0, cant).forEach(t => elegidos.push(t));
+    const listos = orden.slice(0, Math.max(cant, Math.ceil(orden.length * 0.35)));
+    listos.forEach(t => (g[t.O] = g[t.O] || []).push(t));
+    let va = null;
+    if (F) {
+      rvMezclar(Object.keys(g)).forEach(o => { if (!va) va = tdElegir(g[o], F, cant, 5); });
+      [6, 9, 14].forEach(tope => { for (let k = 10; !va && k <= listos.length + 5; k += 5) va = tdElegir(listos.slice(0, k), F, cant, tope, true); });
+    }
+    if (va) { va.l.forEach(t => elegidos.push(t)); if (va.l.every(t => t.O === va.l[0].O)) orq = va.l[0].O; est.rit = va.rit; }
+    else {
+      const ops = Object.keys(g).filter(o => g[o].length >= cant);
+      orq = ops.length ? rvAzar(ops) : '';
+      (orq ? g[orq] : orden).slice(0, cant).forEach(t => elegidos.push(t));
+    }
   }
   if (!orq && !elegidos.length) {
     const cuenta = l => { const o = {}; l.forEach(t => { o[t.O] = (o[t.O] || 0) + 1; }); return o; };
     const armar = (l, evitar) => { const o = cuenta(l); return Object.keys(o).filter(x => o[x] >= cant && evitar.indexOf(x) < 0); };
-    let ops = Math.random() < RV_PRIORIDAD ? armar(frescos, est.orq.slice(-2)).filter(o => RV_AHORA.indexOf(o) >= 0) : [];
-    if (!ops.length) ops = armar(frescos, est.orq);
-    if (!ops.length) ops = armar(libres, est.orq.slice(-1));
-    if (!ops.length) ops = armar(libres, []);
-    orq = ops.length ? rvAzar(ops) : '';
+    let ops = armar(frescos, est.orq);
+    if (!ops.length) ops = armar(frescos, est.orq.slice(-2));
+    if (F) {
+      // Tanda pareja (js de Tandas.gs). Después de una rítmica, mejor una más melódica, y al revés
+      const ahora = Math.random() < RV_PRIORIDAD, es = o => RV_AHORA.indexOf(o) >= 0, bolsa = [];
+      const nuevas = armar(frescos, est.orq.slice(-2)).filter(es), lista = rvMezclar(ahora ? nuevas : ops.filter(o => !es(o))).concat(rvMezclar(ops));
+      for (const tope of [3.6, 5]) {
+        for (const o of lista) {
+          if (bolsa.length >= 3) break;
+          const r = tdElegir(frescos.filter(t => t.O === o), F, cant, tope); if (r) bolsa.push(r);
+          if (r && ahora && nuevas.length && !es(o) && bolsa.length === 1) break;
+        }
+        if (bolsa.length) break;
+      }
+      if (bolsa.length) {
+        const antes = est.rit || 0; bolsa.sort((a, b) => Math.abs(b.rit - antes) - Math.abs(a.rit - antes));
+        bolsa[0].l.forEach(t => elegidos.push(t)); orq = bolsa[0].l[0].O; est.rit = bolsa[0].rit;
+      }
+    }
+    if (!elegidos.length) {
+      if (!ops.length) ops = armar(libres, est.orq.slice(-1));
+      if (!ops.length) ops = armar(libres, []);
+      orq = ops.length ? rvAzar(ops) : '';
+    }
+  } else if (F && orq && elegidos.length && elegidos.length < cant && F[elegidos[0].ID]) {
+    // Un pedido: la tanda se completa con los que más se le parecen
+    for (const l of [frescos, libres]) {
+      const r = elegidos.length === 1 && tdDesde(elegidos[0], l.filter(t => t.O === orq), F, cant);
+      if (r) { r.l.forEach(t => { if (elegidos.indexOf(t) < 0) elegidos.push(t); }); break; }
+    }
   }
   [frescos.filter(t => t.O === orq), libres.filter(t => t.O === orq), frescos, libres].forEach(l => {
     rvMezclar(l).forEach(t => { if (elegidos.length < cant && elegidos.indexOf(t) < 0) elegidos.push(t); });
