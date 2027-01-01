@@ -2,11 +2,11 @@
 
 // Números reales. Cada uno aparece recién cuando pasa su mínimo;
 // agregando ?numeros=1 a la dirección se ven siempre.
-const MINIMOS = { ahora: 5, dia: 20, semana: 50 };
+const MINIMOS = { ahora: 5 };
 const verNumeros = /[?&]numeros=1/.test(location.search);
 function pintarOyentes() {
   const el = document.getElementById('oyentes-txt');
-  const l = [[oyentes, MINIMOS.ahora, 'ahora'], [escuchas.dia, MINIMOS.dia, 'últimas 24 hs'], [escuchas.semana, MINIMOS.semana, 'últimos 7 días']]
+  const l = [[oyentes, MINIMOS.ahora, 'ahora']] // las de 24 horas y 7 días se ven solo en el panel del dueño
     .filter(x => verNumeros || x[0] >= x[1]);
   el.classList.toggle('oyentes-nums', l.length > 0);
   if (!l.length) { el.textContent = 'En vivo para oyentes de todo el mundo'; return; }
