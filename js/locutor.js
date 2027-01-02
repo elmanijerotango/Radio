@@ -23,7 +23,7 @@ const LOCUTOR_31 = { v: ['justo31', 45.9], a: Date.parse('2027-01-01T00:00:00-03
 // Mes de inauguración: contarle a la gente todo lo que hay. Rotan solos durante enero de 2027
 const LOCUTOR_MES = { de: Date.parse('2027-01-01T00:00:00-03:00'), a: Date.parse('2027-02-01T00:00:00-03:00'), v: [['mes', 30.8], ['en-hoy', 29.1], ['en-pedir', 30.6], ['en-milongas', 34.5], ['en-mundo', 41.3], ['en-app', 31.6], ['en-musicos', 33.1], ['en-oficios', 29.9]] };
 // Los destacados de la guía: uno cada 44 minutos, rotando. El tercer dato, si está, es desde cuándo se pasa. Si alguno deja de ser destacado, sacarlo de acá
-const LOCUTOR_DESTACADOS = [['av-viruta', 32.5, Date.parse('2027-01-01T00:00:00-03:00')], ['av-fuego', 38.8], ['av-moncheri', 39.4]];
+const LOCUTOR_DESTACADOS = [['av-viruta', 32.5, Date.parse('2027-01-01T00:00:00-03:00')], ['av-fuego', 38.8], ['av-moncheri', 39.4], ['av-hipolito', 41.1]];
 
 // Devuelve la cortina con locución, o la misma si no corresponde. "dura": cuántos segundos va a sonar
 function conLocutor(x, dura) {
